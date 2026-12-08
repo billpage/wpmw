@@ -598,7 +598,7 @@ have net $`0`$ on every slice: they carry no probability, only move it,
 putting $`+\delta`$ in one place and $`-\delta`$ in another, and the negative
 mass $`M`$ lives in them.
 
-The third figure (§7) shows this on the well run. The line of figure 2b is
+Figure 3 (§7) shows this on the well run. The line of figure 2b is
 born at $`t = 4.91`$, has 3 births and 2 annihilations, and leaves through
 $`t = 12`$ at both ends; its signed count is 0 on the slices
 $`t = 3, 6, 9, 11.5`$. Seven lines started in the initial packet (its centre
@@ -685,23 +685,23 @@ the sign of the world.
 
 ![Nodal fluxes and event rates](https://raw.githubusercontent.com/billpage/wpmw/output/figures/flux_lines_rates.png)
 
-*Top: births $`B`$, annihilations $`A`$, their difference and $`dM/dt`$ for
+**Figure 1.** *Top: births $`B`$, annihilations $`A`$, their difference and $`dM/dt`$ for
 the well packet and the Eckart summit packet. Bottom: cumulative births of
 the line rule, WPMW's cumulative events at three reaches, and the negative
 mass $`M`$.*
 
 ![A field line of the flux form](https://raw.githubusercontent.com/billpage/wpmw/output/figures/flux_lines_portrait.png)
 
-*Left: $`W`$ in the well at $`t = 6`$, with $`W = 0`$ in black and the birth
-point of the traced line. Right: that line in $`(t, p)`$; red where it runs
+**Figure 2.** *(a) Left: $`W`$ in the well at $`t = 6`$, with $`W = 0`$ in black and the birth
+point of the traced line. (b) Right: that line in $`(t, p)`$; red where it runs
 forward in time ($`W > 0`$), blue where it runs backward, births and
 annihilations marked.*
 
 ![Lines crossing one slice](https://raw.githubusercontent.com/billpage/wpmw/output/figures/flux_lines_slice.png)
 
-*Left: the line of figure 2b (thick) and seven lines from the initial packet in
+**Figure 3.** *(a) Left: the line of figure 2b (thick) and seven lines from the initial packet in
 $`(t, p)`$, with the slice $`t = 9`$ dashed and its nine crossings numbered from
-the top in $`p`$. Right: $`W`$ at $`t = 9`$ with the same numbered crossings;
+the top in $`p`$. (b) Right: $`W`$ at $`t = 9`$ with the same numbered crossings;
 circles forward, squares backward, the line of figure 2b outlined (§5).*
 
 ---
