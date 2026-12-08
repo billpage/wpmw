@@ -44,6 +44,7 @@ docs/
                 served by GitHub Pages
 src/            Python implementations (runnable demos / scripts)
   wpmwlib/      Shared library modules imported by the scripts
+lean/           Lean 4 proofs with Mathlib (see lean/README.md)
 references/     bibliography.md (links to papers; PDFs are NOT committed)
 ```
 
