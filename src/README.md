@@ -1295,6 +1295,27 @@ see that directory's README for the ladder itself.
   worlds per `nu`; (c) every rule at `t = 3`, cross-seed deficit against
   population.
 
+- `demo_flux_lines.py` — companion to
+  `docs/analysis/flux_lines_and_identity.md` (step 27): the Wigner flux form
+  on extended phase space. Part A checks the coordinate-free statements FL1 to
+  FL7 exactly in SymPy (`n = 1, 2`); Part B integrates the Schrödinger
+  equation for a harmonic cat, step 24's Pöschl–Teller well packet and step
+  16's Eckart summit packet, and measures the negative mass, the birth and
+  annihilation fluxes across the nodal set and WPMW's gross event rate at
+  three reaches; Part C traces field lines through births; Part D tests the
+  candidate momentum currents of FL-SP1 in two dimensions (note §11). About
+  five minutes; `--parts A` or `--parts D` runs the exact checks alone.
+
+  ![Nodal fluxes and event rates](https://raw.githubusercontent.com/billpage/wpmw/output/figures/flux_lines_rates.png)
+
+- `flux_lines_candidates.sage` — the FL-SP1 checks of step 27 §11 in
+  SageMath, independently of `demo_flux_lines.py`: the candidate multipliers in
+  two and three dimensions, uniqueness under continuity and symmetry in a
+  polynomial ansatz, rotation covariance. Prints `CHECKS 58`, `FAILURES []`
+  (Sage 10.10, 8 December 2026). Run with `sage` or the `run_sage` tool; CI
+  cannot run it. The general statements are proved in
+  [`../lean/Wpmw/FluxLines.lean`](../lean/Wpmw/FluxLines.lean).
+
 - `demo_world_crossings.py` — companion to
   `docs/supplement/world_crossings.md`: crossings of worlds in configuration
   space-time, for three particles ([problem G](../docs/analysis/world_clocks.md#test-problems-the-moshinsky-harmonic-model-q-and-the-smoothed-contact-interaction-g) of step 25). Part A checks
