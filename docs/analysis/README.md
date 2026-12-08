@@ -61,7 +61,19 @@ bottom up. Each note states in its §0 what it inherits and what it retracts.
   births at reach `pi`, `2pi`, `4pi` by `t = 24`; on the Eckart summit of step
   16 the births are 0.40 against a growth of 0.23, and the event count 7, 22
   and 51 times as large. All 30 turns of the lines traced fall on the nodal
-  set with the sign FL7 predicts.
+  set with the sign FL7 predicts. Addendum (§11, open item FL-SP1): in more
+  than one dimension the continuity equation fixes only the radial part of the
+  current's multiplier in chord variables. **Proposition FL11**: rotation
+  covariance and smoothness do not single out the chord mean, and the smallest
+  current, the one with no curl in momentum, is not smooth at zero chord, so
+  it would move even the classical flow. **Theorem FL12**, proved in Lean for
+  a twice differentiable potential in any finite dimension: the chord mean is
+  the only differentiable multiplier with a symmetric derivative (a gradient
+  in the chord) that satisfies continuity; with it, FL5(a), (c) and the
+  chord-variable form of (d) are proved in Lean for any dimension. Rule (L) is
+  therefore canonical for any number of particles once the current is asked to
+  be a gradient in the chord. Checked independently in Sage (58 checks in two
+  and three dimensions).
 
 - **26.** **[`population_control.md`](population_control.md)** \
   Population control for the world ensemble of step 25 without the contact

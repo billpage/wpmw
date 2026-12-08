@@ -17,10 +17,15 @@ Part B  (numerical)      exact Schroedinger runs on three cases (harmonic cat,
         WPMW's gross event rate Gamma(t) at three reaches.
 Part C  (numerical)      field lines of Omega traced in (t, x, p) through
         birth points of the well run; figure.
+Part D  (SymPy, exact)   FL-SP1 (section 11): candidate momentum currents in
+        two dimensions and the conditions that single out the chord mean;
+        a polynomial ansatz solved under continuity and symmetry. The same
+        checks in Sage are src/flux_lines_candidates.sage; the general
+        statements are proved in lean/Wpmw/FluxLines.lean.
 
 Run:
     WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_flux_lines.py
-    (about two minutes; --parts A to run Part A alone)
+    (about five minutes; --parts A or --parts D to run the exact checks alone)
 """
 from __future__ import annotations
 
@@ -654,9 +659,91 @@ def fig_portrait(run, Wt, t_frames, pc, lines, seeds):
     save_fig(fig, "flux_lines_portrait.png")
 
 
+# ======================================================================
+# Part D: FL-SP1, candidate currents in two dimensions (SymPy, exact)
+# ======================================================================
+def part_d():
+    import random
+    import sympy as sp
+
+    banner("Part D: FL-SP1, which conditions single out the chord mean (SymPy)")
+    y1, y2, s = sp.symbols("y1 y2 s")
+    u1, u2 = sp.symbols("u1 u2")
+    Y = sp.Matrix([y1, y2])
+    random.seed(1)
+
+    def at(f, pt):
+        return f.subs({u1: pt[0], u2: pt[1]}, simultaneous=True)
+
+    def setup(deg):
+        V = sum(sp.Rational(random.randint(-9, 9), random.randint(1, 5)) * u1 ** i * u2 ** j
+                for i in range(deg + 1) for j in range(deg + 1 - i))
+        X = (sp.Rational(3, 7), sp.Rational(-2, 5))
+        g = sp.Matrix([sp.diff(V, u1), sp.diff(V, u2)])
+        dV = sp.expand(at(V, (X[0] + y1, X[1] + y2)) - at(V, (X[0] - y1, X[1] - y2)))
+        gX = at(g, X)
+        chord = -sp.Rational(1, 2) * sp.Matrix(
+            [sp.integrate(sp.expand(at(g[k], (X[0] + s * y1, X[1] + s * y2))), (s, -1, 1))
+             for k in range(2)])
+        R = dV - 2 * (Y.T * gX)[0]
+        seg = -gX - sp.Rational(1, 4) * sp.Matrix(
+            [sp.integrate(sp.expand(sp.diff(R, v).subs({y1: s * y1, y2: s * y2},
+                                                         simultaneous=True)), (s, -1, 1))
+             for v in (y1, y2)])
+        radial = -sp.Rational(1, 2) * dV * Y / (y1 ** 2 + y2 ** 2)
+        trap = -sp.Rational(1, 2) * (at(g, (X[0] + y1, X[1] + y2)) + at(g, (X[0] - y1, X[1] - y2)))
+        T3 = lambda a, b, c: sum(at(sp.diff(V, (u1, u2)[i], (u1, u2)[j], (u1, u2)[k]), X)
+                                 * a[i] * b[j] * c[k]
+                                 for i in range(2) for j in range(2) for k in range(2))
+        TY = sp.Matrix([T3((1, 0), Y, Y), T3((0, 1), Y, Y)])
+        tangent = chord + (y1 ** 2 + y2 ** 2) * TY - T3(Y, Y, Y) * Y
+        return dict(chord=chord, segment=seg, radial=radial, trapezoid=trap,
+                    tangential=tangent), dV, gX
+
+    def conds(m, dV, gX, chord):
+        poly = all(sp.simplify(e).is_polynomial(y1, y2) for e in m)
+        return {
+            "continuity": sp.simplify((Y.T * m)[0] + dV / 2) == 0,
+            "smooth, m(0) = -grad V": poly and all(
+                sp.simplify(m[k].subs({y1: 0, y2: 0}) + gX[k]) == 0 for k in range(2)),
+            "symmetric": sp.simplify(sp.diff(m[1], y1) - sp.diff(m[0], y2)) == 0,
+            "P-curl-free": sp.simplify(y1 * m[1] - y2 * m[0]) == 0,
+            "= chord mean": all(sp.simplify(m[k] - chord[k]) == 0 for k in range(2)),
+        }
+
+    for deg in (3, 4):
+        cands, dV, gX = setup(deg)
+        print(f"  generic V of degree {deg}:")
+        names = list(conds(cands["chord"], dV, gX, cands["chord"]))
+        print("    " + f"{'candidate':12s}" + "".join(f"{n:>24s}" for n in names))
+        for name, m in cands.items():
+            c = conds(m, dV, gX, cands["chord"])
+            print("    " + f"{name:12s}" + "".join(f"{str(v):>24s}" for v in c.values()))
+
+    print("  polynomial ansatz m_i = sum a Y^alpha, |alpha| < deg (generic V):")
+    for deg in (3, 4, 5):
+        cands, dV, gX = setup(deg)
+        mons = [y1 ** i * y2 ** (d - i) for d in range(deg) for i in range(d + 1)]
+        A = [[sp.Symbol(f"a{k}_{n}") for n in range(len(mons))] for k in range(2)]
+        m = sp.Matrix([sum(a * mm for a, mm in zip(A[k], mons)) for k in range(2)])
+        unknowns = A[0] + A[1]
+        coeffs = lambda e: sp.Poly(sp.expand(e), y1, y2).coeffs()
+        E1 = coeffs((Y.T * m)[0] + dV / 2)
+        E3 = coeffs(sp.diff(m[1], y1) - sp.diff(m[0], y2))
+        E4 = [A[k][n] for k in range(2) for n, mm in enumerate(mons)
+              if sp.Poly(mm, y1, y2).total_degree() % 2 == 1]
+        for label, E in (("continuity", E1), ("continuity, even", E1 + E4),
+                         ("continuity, symmetric", E1 + E3)):
+            M, _ = sp.linear_eq_to_matrix(E, unknowns)
+            print(f"    deg {deg}: {label:22s} free parameters {len(unknowns) - M.rank()}")
+        sol = sp.solve(E1 + E3, unknowns, dict=True)[0]
+        diff = [sp.simplify(m.subs(sol)[k] - cands["chord"][k]) for k in range(2)]
+        print(f"    deg {deg}: continuity + symmetry solution - chord mean = {diff}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--parts", default="ABC")
+    ap.add_argument("--parts", default="ABCD")
     args = ap.parse_args()
     if "A" in args.parts:
         part_a()
@@ -664,6 +751,8 @@ def main():
         out = part_b()
         if "C" in args.parts:
             part_c(out["PT well packet"])
+    if "D" in args.parts:
+        part_d()
 
 
 if __name__ == "__main__":

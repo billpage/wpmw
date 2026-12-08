@@ -54,7 +54,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | Z | step 19 (Z1–Z5) | — |
 | WC | step 25 (WC0–WC10) | The first two-letter prefix: every single letter is taken. "World clock". |
 | PC | step 26 (PC1–PC7) | "Population control". Not the PC of particle-in-cell codes cited in that note. |
-| FL | step 27 (FL0–FL10) | "Flux lines". First note of the branch that follows the time-reversed reading of David Cyganski's slides. Not the Fokker–Planck abbreviation xFP. |
+| FL | step 27 (FL0–FL12) | "Flux lines". First note of the branch that follows the time-reversed reading of David Cyganski's slides. Not the Fokker–Planck abbreviation xFP. |
 | CX | supplement/world_crossings.md (CX1–CX6) | "Crossing". Cited from step 26 (PC-SP4); see §9. |
 | HJ | supplement/jordan_lifting_and_pair_chemistry.md (HJ1–HJ5) | "Hahn–Jordan". Not H (Holland supplement) or J (emission and absorption supplement). |
 | CA | supplement/chord_action.md (CA0–CA7) | "Chord action". Restates WC7; not the channel or cell symbols of the demos. |
@@ -538,11 +538,13 @@ No labelled results. See the note's own sections.
 | [Prop FL1](flux_lines_and_identity.md#1-extended-phase-space-and-its-forms) | 1 | i_(X_H) vol_E = (−d theta)^n/n!, and d(W (−d theta)^n/n!) = X_H(W) vol_E: Liouville's equation is the closure of the weighted Cartan form. | exact (SymPy, n = 1, 2) |
 | [Cor FL2](flux_lines_and_identity.md#1-extended-phase-space-and-its-forms) | 1 | P1's clock is the integral of theta along a world; CA1's chord action is a difference of two such integrals; theta → theta + dF shifts a misalignment by F(x) − F(x'), for a boost the lever of L8. | restatement |
 | [Prop FL4](flux_lines_and_identity.md#2-the-wigner-flux-form) | 2 | d Omega_W = (d_t W + div J) vol_E, so the continuity equation is its closure; X_W spans its kernel; dt(X_W) = W, so lines run forward where W > 0 and backward where W < 0. | exact (SymPy, n = 1, 2) |
-| [Prop FL5](flux_lines_and_identity.md#2-the-wigner-flux-form) | 2 | The chord-mean current, J_P the Wigner transform of the force averaged along the chord, satisfies continuity exactly, equals the Moyal series current term by term, is the only current with J_X = PW/m vanishing at large P in one dimension, and in any dimension is the mean current of events drawn as straight momentum segments through the parent. | exact (SymPy); n ≥ 2 uniqueness is FL-SP1 |
+| [Prop FL5](flux_lines_and_identity.md#2-the-wigner-flux-form) | 2 | The chord-mean current, J_P the Wigner transform of the force averaged along the chord, satisfies continuity exactly, equals the Moyal series current term by term, is the only current with J_X = PW/m vanishing at large P in one dimension, and in any dimension is the mean current of events drawn as straight momentum segments through the parent. | exact (SymPy); (a), (c) and the chord form of (d) proved in Lean; n ≥ 2 uniqueness: Thm FL12 |
 | [Prop FL6](flux_lines_and_identity.md#2-the-wigner-flux-form) | 2 | Under the second-order condition dq(X) = (p/m) dt(X), theta(X) = L dt(X); along a line of Omega_W the P1 clock winds at L/hbar per unit time on both sides of a node. | exact (SymPy, n = 1, 2) |
 | [Prop FL7](flux_lines_and_identity.md#3-folds-where-lines-turn-in-time) | 3 | A line crossing the nodal set reverses in time and moves there purely in momentum; a birth where J_P^Q.grad_P W > 0, an annihilation where < 0; the halves separate as sqrt(t − t*); no folds for deg V ≤ 2. | 30 of 30 traced turns agree (numerical) |
 | [Prop FL8](flux_lines_and_identity.md#3-folds-where-lines-turn-in-time) | 3 | dM/dt = B − A, births minus annihilations across the nodal set; the line picture is minimal at every instant, the equality case of V2. | numerical check to 4.1 and 2.8 per cent rms (well, Eckart) |
 | [Prop FL10](flux_lines_and_identity.md#4-identity-rules) | 4 | The three identity rules give the same current; persistent identity is the statement that every fold is closed through the sea; WPMW's current has its folds at its parents, opened by ±xi_q, and its mean is Omega_W of the realised generator. | measured: WPMW's events 5.5 to 69 times the line rule's births |
+| [Prop FL11](flux_lines_and_identity.md#11-addendum-what-fixes-the-current-in-more-than-one-dimension-fl-sp1) | 11 | In two or more dimensions continuity fixes only the radial part of the current's multiplier; the momentum-curl-free (smallest) current is not smooth at zero chord; a rotation-covariant tangential addition keeps continuity, smoothness and evenness, so these do not single out the chord mean; continuity with a symmetric derivative leaves no freedom in a polynomial ansatz. | exact (SymPy; Sage, 58 checks, n = 2, 3) |
+| [Thm FL12](flux_lines_and_identity.md#11-addendum-what-fixes-the-current-in-more-than-one-dimension-fl-sp1) | 11 | For V of class C² in any finite dimension, the chord mean is the only differentiable multiplier with a symmetric derivative (a gradient in the chord) that satisfies continuity. | proved in Lean (Wpmw.FluxLines.chordMean_unique, commit 639cda6); answers FL-SP1 |
 
 ## 5. No-go and negative results
 
@@ -940,7 +942,7 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 
 | ID | Question | Status | Related |
 |---|---|---|---|
-| [FL-SP1](flux_lines_and_identity.md#9-open-items) | In more than one dimension, what singles out the chord-mean current besides its realisation by straight segments? Decides whether rule (L) is canonical for several particles. | open; Sage tests and Lean planned | Prop FL5 |
+| [FL-SP1](flux_lines_and_identity.md#9-open-items) | In more than one dimension, what singles out the chord-mean current besides its realisation by straight segments? Decides whether rule (L) is canonical for several particles. | answered: Thm FL12 (Lean); why a gradient is physical stays open | Prop FL5, Thm FL12 |
 | [FL-SP2](flux_lines_and_identity.md#9-open-items) | Can WPMW's events be realised with their folds concentrated on the nodes, and can a line be made to turn only where a world of the other direction passes (David Cyganski's readings (2), (4))? | open | Prop FL10; PC-SP4 |
 | [FL-SP3](flux_lines_and_identity.md#9-open-items) | Omega_W = d alpha locally, alpha linear in W: is alpha the bilinear action of CA-SP2? | open | CA-SP2 |
 | [FL-SP4](flux_lines_and_identity.md#9-open-items) | Two particles: does the fold flux in relative coordinates account for V5? | open | Prop V5 |

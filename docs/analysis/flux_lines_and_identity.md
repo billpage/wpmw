@@ -41,7 +41,19 @@
 > reach `pi`, `2pi`, `4pi` by `t = 24`; on the Eckart summit of step 16 the
 > births are 0.40 against a growth of 0.23, and the event count 7, 22 and 51
 > times as large. All 30 turns of the lines traced fall on the nodal set with
-> the sign FL7 predicts.
+> the sign FL7 predicts. Addendum (§11, open item FL-SP1): in more than one
+> dimension the continuity equation fixes only the radial part of the
+> current's multiplier in chord variables. **Proposition FL11**: rotation
+> covariance and smoothness do not single out the chord mean, and the
+> smallest current, the one with no curl in momentum, is not smooth at zero
+> chord, so it would move even the classical flow. **Theorem FL12**, proved
+> in Lean for a twice differentiable potential in any finite dimension: the
+> chord mean is the only differentiable multiplier with a symmetric
+> derivative (a gradient in the chord) that satisfies continuity; with it,
+> FL5(a), (c) and the chord-variable form of (d) are proved in Lean for any
+> dimension. Rule (L) is therefore canonical for any number of particles once
+> the current is asked to be a gradient in the chord. Checked independently
+> in Sage (58 checks in two and three dimensions).
 
 *Ladder abstract — see the [full list](README.md#the-ladder).*
 
@@ -56,6 +68,7 @@
 9. [Numerical verification](#8-numerical-verification)
 10. [Open items](#9-open-items)
 11. [Sources](#10-sources)
+12. [Addendum: what fixes the current in more than one dimension](#11-addendum-what-fixes-the-current-in-more-than-one-dimension-fl-sp1)
 
 ## 0. What this note asks, settles and leaves open
 
@@ -96,11 +109,12 @@ Definition CA1 and Propositions CA2, CA3 of the supplement
 [`chord_action.md`](../supplement/chord_action.md); the test cases of steps 16
 and 24 (the Eckart summit packet and the Pöschl–Teller well packet).
 
-**Settles.** FL1 to FL10 below. **Corrects nothing.** It sharpens one remark
+**Settles.** FL1 to FL10 below, and FL11, FL12 in the addendum (§11). **Corrects nothing.** It sharpens one remark
 of the review: the current $`J`$ is not free up to a divergence-free part once
 postulate (S) is imposed, at least in one dimension (FL5(c)).
 
-**Leaves open.** FL-SP1 to FL-SP4 (§9).
+**Leaves open.** FL-SP2 to FL-SP4 (§9). FL-SP1 is answered in the addendum
+(§11, Theorem FL12).
 
 **Notation.** $`n`$ degrees of freedom; $`Q = \mathbb R^n`$ with points
 $`q`$; $`T^*Q = \mathbb R^{2n}`$ with points $`(q, p)`$; mass $`m`$ (one mass
@@ -273,7 +287,9 @@ place of $`V'''Y^2/6`$. Theorem L7 of step 22 met the same pair of rules: the
 partners' own forces subtract the trapezoid residual, the compensated kernel
 the midpoint residual. In more than one dimension (c) fails, since any
 current $`(0, g)`$ with $`\nabla_P\cdot g = 0`$ and decay can be added; (d) is
-what singles out the chord mean there (FL-SP1).
+one thing that singles out the chord mean there, and §11 gives another that
+does not refer to events: its multiplier is a gradient in the chord
+(Theorem FL12).
 
 From here on $`J`$ means the chord-mean current, and
 $`X_W = W\,\partial_t + (P/m)W\cdot\partial_X + J_P\cdot\partial_P`$. Then
@@ -671,9 +687,10 @@ Part C: field lines of Omega through birth points (PT well)
   one that is realised by events (FL5(d)) and covariant under rotations, or
   does a natural condition single it out without reference to events? The
   answer decides whether rule (L) is canonical for two or more particles.
-  Planned: candidate conditions tested in Sage, then the algebraic core
-  (uniqueness in one dimension, straight segments giving the chord mean for
-  polynomial potentials in any dimension) proved in the `lean/` project.
+  **Answered** in §11: rotation covariance does not (Proposition FL11); the
+  symmetry of the multiplier's derivative does (Theorem FL12, proved in
+  Lean). What remains is physical: why the current should be a gradient in
+  the chord, beyond its being the current of straight segments.
 - **FL-SP2.** Can WPMW's events be realised so that their folds concentrate
   on the nodes, for instance absorption choosing partners along the lines of
   $`\Omega_W`$ of the realised ensemble? That would be population control by
@@ -721,3 +738,178 @@ Part C: field lines of Omega through birth points (PT well)
 - This ladder: step 4 (P1, Lemma 0, Lemma 1), step 17 (G2, G5), step 22 (L7,
   L8), step 24 (V1, V2, V5), step 25 (WC6), supplement `chord_action.md`
   (CA1 to CA3).
+
+---
+
+## 11. Addendum: what fixes the current in more than one dimension (FL-SP1)
+
+**The question.** In chord variables a momentum current that is linear in the
+state, local in the midpoint and unchanged by shifts of momentum (Galilean
+covariance) acts on $`\tilde\rho(X, Y)`$ by multiplication: its multiplier
+$`m(X, Y)`$ is a covector at each half-chord $`Y`$, and
+$`J_P = (\pi\hbar)^{-n}\int dY\,m\,\tilde\rho\,e^{-2iP\cdot Y/\hbar}`$. Since
+$`\partial_P`$ acts as $`-2iY/\hbar`$, the continuity equation fixes only the
+radial component,
+
+```math
+m(X, Y)\cdot Y = -\tfrac12\bigl[V(X + Y) - V(X - Y)\bigr] ,
+```
+
+and any $`m + t`$ with $`t(Y)\cdot Y = 0`$ also satisfies it. In one dimension
+$`t = 0`$ and nothing is left to choose (FL5(c)). In more than one, the choice
+of $`t`$ moves the field lines of $`\Omega_W`$ and with them the folds, so rule
+(L) is only canonical if something fixes $`t`$.
+
+**Candidates.** With $`T = V'''(X)`$ the third-derivative tensor at the midpoint:
+
+| candidate | multiplier $`m(X, Y)`$ |
+|---|---|
+| chord mean (FL5) | $`-\tfrac12\int_{-1}^{1}\nabla V(X + sY)\,ds`$ |
+| straight segments (FL5(d)) | $`-\nabla V(X) - \tfrac14\int_{-1}^{1}\nabla_Y R(X, sY)\,ds`$ |
+| radial | $`-\tfrac12[V(X + Y) - V(X - Y)]\,Y/\lvert Y\rvert^2`$ |
+| endpoint average | $`-\tfrac12[\nabla V(X + Y) + \nabla V(X - Y)]`$ |
+| tangential addition | chord mean $`+\,\lvert Y\rvert^2 T(\cdot, Y, Y) - T(Y, Y, Y)\,Y`$ |
+
+The radial multiplier is parallel to $`Y`$, so its current has no curl in
+momentum. By Helmholtz's decomposition it is the current of least
+$`\int\lvert J_P\rvert^2 dP`$ for the given divergence. The tangential addition
+is built from the potential's derivatives at the midpoint alone, is even in
+$`Y`$, vanishes at $`Y = 0`$ and is covariant under rotations and reflections.
+
+**Proposition FL11 (the candidates).** *For a generic polynomial potential of
+degree 3 to 5, in two and three dimensions:*
+
+| | continuity | smooth, $`m(X, 0) = -\nabla V(X)`$ | symmetric $`\partial_Y m`$ | no curl in momentum | rotation covariant |
+|---|---|---|---|---|---|
+| chord mean | yes | yes | yes | no | yes |
+| straight segments | yes, and equal to the chord mean | | | | |
+| radial | yes | **no** | no | yes | yes |
+| endpoint average | **no** | yes | yes | no | yes |
+| tangential addition | yes | yes | **no** | no | yes |
+
+*(a) The radial (smallest) current is not smooth at $`Y = 0`$: along a
+direction $`\hat Y`$ its limit is $`-\hat Y\,(\hat Y\cdot\nabla V(X))`$, which
+depends on the direction, so its classical part is not
+the force current $`-\nabla V\,W`$ and it would bend even the classical flow
+lines. Postulate (S) excludes it. (b) Continuity, smoothness, evenness and
+rotation covariance together leave the chord mean undetermined: the tangential
+addition satisfies all four. (c) In a polynomial ansatz of degree below that of
+$`V`$, continuity alone leaves 3, 6 and 10 free parameters at degrees 3, 4 and 5
+(2, 2 and 6 if the multiplier must be even); continuity with a symmetric
+derivative leaves none, and the one solution is the chord mean.*
+
+*Checked:* SymPy (demo Part D, two dimensions, degrees 3 to 5) and Sage
+(`src/flux_lines_candidates.sage`, two and three dimensions, degrees 3 to 5,
+rotation covariance in two: 58 checks, no failures; Sage 10.10, run on
+8 December 2026).
+
+**Theorem FL12 (the chord mean is the gradient solution).** *Let $`E`$ be a
+finite-dimensional real normed space (configuration space), $`V`$ twice
+continuously differentiable on it and $`X \in E`$. If a multiplier
+$`m : E \to E^*`$ is differentiable, has a symmetric derivative,
+$`\partial_Y m(Y)[Z](W) = \partial_Y m(Y)[W](Z)`$ for all $`Y, Z, W`$, and
+satisfies the continuity equation $`m(Y)(Y) = -\tfrac12[V(X + Y) - V(X - Y)]`$,
+then $`m`$ is the chord-mean multiplier.*
+
+*Proof.* (i) The chord mean satisfies continuity: along the chord
+$`\frac{d}{ds}V(X + sY) = \nabla V(X + sY)\cdot Y`$, integrated from $`-1`$ to
+$`1`$. (ii) It is differentiable with
+$`\partial_Y m_{\rm cm}(Y)[Z] = -\tfrac12\int_{-1}^{1}s\,V''(X + sY)[Z]\,ds`$
+(differentiation under the integral, dominated on a compact neighbourhood),
+which is symmetric because $`V''`$ is. (iii) If $`n`$ is differentiable with a
+symmetric derivative and $`n(Y)(Y) = 0`$ for every $`Y`$, differentiating gives
+$`n(Y)(Z) + \partial n(Y)[Z](Y) = 0`$, and by symmetry
+$`n(Y) = -\partial n(Y)[Y]`$; then $`t \mapsto t\,n(tY)`$ has derivative
+$`n(tY) + t\,\partial n(tY)[Y] = 0`$, so $`n(Y) = 1\cdot n(Y) = 0\cdot n(0) = 0`$.
+Apply (iii) to $`n = m - m_{\rm cm}`$. $`\square`$
+
+On $`E`$, which is star-shaped, a symmetric derivative means that $`m`$ is a
+gradient in the chord, and for the chord mean the potential is
+
+```math
+\Phi(X, Y) = -\frac12\int_{-1}^{1}\frac{V(X + sY) - V(X)}{s}\,ds ,
+\qquad m_{\rm cm} = \nabla_Y\Phi ,
+```
+
+so the quantum current, like the classical force, is derived from one scalar.
+The Lean proof works with the symmetry directly and does not need this
+potential.
+
+**What Lean proves** (`lean/Wpmw/FluxLines.lean`, Lean 4.36.0 with Mathlib
+v4.36.0; `lean_build` of commit `639cda6` on 8 December 2026, log
+`20261208-120246-build-wpmw`, status `ok`; `#print axioms` of every theorem
+below lists only `propext`, `Classical.choice` and `Quot.sound`, run
+`20261208-120302-wpmw-flsp1-axioms`):
+
+| Lean theorem | what it says | where it is used |
+|---|---|---|
+| `current_unique_1d` | two differentiable functions on $`\mathbb R`$ with the same derivative that both tend to 0 at $`+\infty`$ are equal | FL5(c) |
+| `chord_continuity` | for $`V`$ of class $`C^1`$ on any real normed space, $`\int_{-1}^{1}V'(X + sY)(Y)\,ds = V(X + Y) - V(X - Y)`$ | FL5(a), FL12(i) |
+| `hasFDerivAt_residual` | the derivative in $`Y`$ of $`R(X, Y)`$ is $`V'(X + Y) + V'(X - Y) - 2V'(X)`$ | FL5(d) |
+| `segment_eq_chordMean` | $`-\tfrac14\int_{-1}^{1}[V'(X + sY) + V'(X - sY) - 2V'(X)]\,ds = -\tfrac12\int_{-1}^{1}[V'(X + sY) - V'(X)]\,ds`$, any dimension, $`V \in C^1`$ | FL5(d) |
+| `multiplier_unique` | two differentiable multipliers with symmetric derivatives and the same radial component are equal | FL12(iii) |
+| `chordMean_radial`, `hasFDerivAt_chordMean`, `chordMean_symm` | the chord mean satisfies continuity, is differentiable, and has a symmetric derivative ($`E`$ finite-dimensional, $`V \in C^2`$) | FL12(i), (ii) |
+| `chordMean_unique` | Theorem FL12 | FL12 |
+
+A Lean statement is only as good as its formalisation. Here the multiplier is
+a function $`E \to (E \to_L \mathbb R)`$, so "a covector at each half-chord";
+continuity is stated in chord variables, where $`\nabla_P\cdot`$ has become
+$`-2iY\cdot/\hbar`$. Two steps are not formalised: the Fourier dictionary itself
+(that multiplication by $`Y`$ in $`\tilde\rho`$ is $`(i\hbar/2)\partial_P`$ on
+$`W`$), and the transform of the event kernel from CA3,
+$`\int dQ\,\Theta\,Q\,e^{-2iQ\cdot Z/\hbar} = -\tfrac12\nabla R(X, Z)`$, that carries
+FL5(d) from momentum to chord variables. Both are standard; the Lean results
+start where they end. One-dimensional uniqueness is proved in momentum
+variables, with "vanishing at large momentum" as decay at $`+\infty`$.
+
+**Consequences.**
+
+- For any number of particles, rule (L) is canonical once two requirements are
+  made: postulate (S), so that positions stream classically and the current's
+  classical part is the force current; and that the momentum current be a
+  gradient in the chord. The second is equivalent, by FL12 and FL5(d), to
+  realising the current by straight momentum segments through the parent.
+- The momentum-curl-free current, the natural choice in fluid mechanics, is
+  not available: it is not smooth at zero chord and would change the
+  classical flow.
+- What FL12 does not say is why the gradient condition is the physical one.
+  That is the part of FL-SP1 left open (§9).
+
+**Captured output of Part D** (`--parts D`, about one minute):
+
+```text
+========================================================================
+Part D: FL-SP1, which conditions single out the chord mean (SymPy)
+========================================================================
+  generic V of degree 3:
+    candidate                 continuity  smooth, m(0) = -grad V               symmetric             P-curl-free            = chord mean
+    chord                           True                    True                    True                   False                    True
+    segment                         True                    True                    True                   False                    True
+    radial                          True                   False                   False                    True                   False
+    trapezoid                      False                    True                    True                   False                   False
+    tangential                      True                    True                   False                   False                   False
+  generic V of degree 4:
+    candidate                 continuity  smooth, m(0) = -grad V               symmetric             P-curl-free            = chord mean
+    chord                           True                    True                    True                   False                    True
+    segment                         True                    True                    True                   False                    True
+    radial                          True                   False                   False                    True                   False
+    trapezoid                      False                    True                    True                   False                   False
+    tangential                      True                    True                   False                   False                   False
+  polynomial ansatz m_i = sum a Y^alpha, |alpha| < deg (generic V):
+    deg 3: continuity             free parameters 3
+    deg 3: continuity, even       free parameters 2
+    deg 3: continuity, symmetric  free parameters 0
+    deg 3: continuity + symmetry solution - chord mean = [0, 0]
+    deg 4: continuity             free parameters 6
+    deg 4: continuity, even       free parameters 2
+    deg 4: continuity, symmetric  free parameters 0
+    deg 4: continuity + symmetry solution - chord mean = [0, 0]
+    deg 5: continuity             free parameters 10
+    deg 5: continuity, even       free parameters 6
+    deg 5: continuity, symmetric  free parameters 0
+    deg 5: continuity + symmetry solution - chord mean = [0, 0]
+```
+
+Sources for this addendum: Helmholtz's decomposition of a vector field into a
+gradient and a divergence-free part (H. von Helmholtz, *J. reine angew. Math.*
+**55**, 25 (1858)); the Lean and Sage files above.
