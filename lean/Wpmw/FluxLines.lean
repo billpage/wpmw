@@ -224,7 +224,7 @@ theorem chordMean_radial {V : E → ℝ} (hV : ContDiff ℝ 1 V) (X Y : E) :
   have hF : Continuous (fun s : ℝ => fderiv ℝ V (X + s • Y)) :=
     (hV.continuous_fderiv one_ne_zero).comp
       (continuous_const.add (continuous_id.smul continuous_const))
-  rw [chordMean, ContinuousLinearMap.smul_apply,
+  rw [chordMean, smul_apply,
     ContinuousLinearMap.intervalIntegral_apply (hF.intervalIntegrable _ _),
     chord_continuity hV X Y, smul_eq_mul]
 
@@ -298,7 +298,7 @@ theorem chordMean_symm [FiniteDimensional ℝ E] {V : E → ℝ} (hV : ContDiff 
   have hcW : Continuous (fun s : ℝ => (s • fderiv ℝ (fderiv ℝ V) (X + s • Y)) W) :=
     hc.clm_apply continuous_const
   rw [(hasFDerivAt_chordMean hV X Y).fderiv]
-  simp only [ContinuousLinearMap.smul_apply]
+  simp only [smul_apply]
   rw [ContinuousLinearMap.intervalIntegral_apply (hc.intervalIntegrable _ _),
     ContinuousLinearMap.intervalIntegral_apply (hc.intervalIntegrable _ _),
     ContinuousLinearMap.intervalIntegral_apply (hcZ.intervalIntegrable _ _),
@@ -306,7 +306,7 @@ theorem chordMean_symm [FiniteDimensional ℝ E] {V : E → ℝ} (hV : ContDiff 
   congr 1
   apply intervalIntegral.integral_congr
   intro s _
-  simp only [ContinuousLinearMap.smul_apply]
+  simp only [smul_apply]
   rw [second_derivative_symmetric (f := V) (f' := fderiv ℝ V)
     (fun y => (hVd y).hasFDerivAt) (hV1d (X + s • Y)).hasFDerivAt Z W]
 
