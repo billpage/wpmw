@@ -3,7 +3,8 @@
 **A conceptual guide to WPMW for a reader arriving with no prior context:
 what the project is trying to do, what the one central idea is, which words
 mean what, and what is established as against postulated, open, or
-retracted.** Words are defined in the [glossary](docs/GLOSSARY.md).
+retracted.** Words are defined in the [glossary](docs/GLOSSARY.md), symbols
+in [`docs/NOTATION.md`](docs/NOTATION.md).
 
 ---
 

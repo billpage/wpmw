@@ -42,6 +42,10 @@ Read [`README.md`](README.md), [`ORIENTATION.md`](ORIENTATION.md) and
   `ORIENTATION.md` §9. In particular: a positon or negaton is a world of sign
   +1 or −1, not a hole or an antiparticle; sea pairs are ionised and
   recombined, not emitted or absorbed; say "unpaired world", not "body".
+- **Symbols.** Follow [`docs/NOTATION.md`](docs/NOTATION.md): half-chord
+  $`Y`$ with ends at $`X \pm Y`$, $`\omega = \sum dq^i\wedge dp_i`$, and the
+  other conventions of its §1. A note that introduces a symbol used outside
+  itself, or a new sense of an existing one, adds it there in the same commit.
 - **Claims about source documents** (David Cyganski's memos and slides, and
   published papers) are interpretations. Say which document and which
   statement, and do not present a summary as verified fact about it.
