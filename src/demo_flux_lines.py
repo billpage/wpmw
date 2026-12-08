@@ -614,7 +614,102 @@ def part_c(case):
     print(f"  turns where sign(J_p d_pW) matches birth/annihilation: "
           f"{n_ok} of {n_all}")
     fig_portrait(run, Wt, t_frames, pc, lines, seeds)
+
+    # lines from the initial packet (W(0) > 0): its centre and points one width out,
+    # and how all of them cross one slice
+    seeds0 = [np.array([0.0, x, p]) for x, p in
+              [(2.0, 0.0), (1.4, 0.0), (2.6, 0.0), (2.0, 0.83), (2.0, -0.83),
+               (1.4, 0.83), (2.6, -0.83)]]
+    lines0 = [trace(z, nmax=40000) for z in seeds0]
+    named = [("2b", lines[1])] + [(f"0.{k}", L) for k, L in enumerate(lines0)]
+    print("  signed crossings of the slices t = 3, 6, 9, 11.5 by each line:")
+    for name, L in named:
+        tl = L[:, 0]
+        ext = np.where(np.diff(np.sign(np.diff(tl))) != 0)[0] + 1
+        nb = sum(1 for k in ext if tl[k] < tl[k - 1])
+        cnt = []
+        for ts in (3.0, 6.0, 9.0, 11.5):
+            sg = np.sign(tl - ts)
+            idx = np.where(sg[:-1] * sg[1:] < 0)[0]
+            cnt.append(int(sum(np.sign(tl[j + 1] - tl[j]) for j in idx)))
+        label = "the line of fig. 2b" if name == "2b" else f"from t = 0, line {name}"
+        print(f"    {label:24s} t in [{tl.min():5.2f}, {tl.max():5.2f}], births {nb}, "
+              f"annihilations {len(ext) - nb}, net {cnt}")
+    fig_slice(run, Wt, t_frames, pc, named, seeds[1], fW, ts=9.0)
     return lines
+
+
+def fig_slice(run, Wt, t_frames, pc, named, seed, fW, ts=9.0):
+    """Left: the line of fig. 2b and lines from t = 0 in (t, p), with the slice
+    t = ts; right: W(ts) with the numbered crossings of that slice."""
+    cross = []
+    for name, L in named:
+        tl = L[:, 0]
+        sg = np.sign(tl - ts)
+        for j in np.where(sg[:-1] * sg[1:] < 0)[0]:
+            f = (ts - tl[j]) / (tl[j + 1] - tl[j])
+            z = L[j] + f * (L[j + 1] - L[j])
+            cross.append((z[2], z[1], tl[j + 1] > tl[j], name))
+    cross.sort(key=lambda c: -c[0])                  # numbered from the top in p
+    print(f"  crossings of the slice t = {ts:g}, numbered from the top in p:")
+    for n, (p, x, fwd, name) in enumerate(cross, 1):
+        print(f"    {n}: line {name:4s} x = {x:+.3f}, p = {p:+.3f}, "
+              f"{'forward (+)' if fwd else 'backward (-)'}, "
+              f"W there = {fW(np.array([[ts, x, p]]))[0]:+.4f}")
+    fig, ax = plt.subplots(1, 2, figsize=(13, 5.2))
+    for name, L in named:
+        tl = L[:, 0]
+        w = np.sign(np.gradient(tl))
+        lw = 1.6 if name == "2b" else 0.9
+        for sgn, col in ((1, "#b2182b"), (-1, "#2166ac")):
+            ax[0].plot(tl, np.ma.masked_where(w != sgn, L[:, 2]), color=col, lw=lw)
+        ext = np.where(np.diff(np.sign(np.diff(tl))) != 0)[0] + 1
+        for k in ext:
+            birth = tl[k] < tl[k - 1]
+            ax[0].plot(tl[k], L[k, 2], "^" if birth else "v",
+                       ms=6 if name == "2b" else 4, color="k" if birth else "0.5")
+    ax[0].plot(seed[0], seed[2], "ko", ms=4)
+    ax[0].annotate("2b seed", (seed[0], seed[2]), xytext=(seed[0] - 1.3, seed[2] + 1.7),
+                   fontsize=8, arrowprops=dict(arrowstyle="-", lw=0.6, color="0.3"),
+                   bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none"))
+    ax[0].axvline(ts, color="0.3", lw=0.8, ls="--")
+    ylab = [c[0] for c in cross]
+    for k in range(1, len(ylab)):
+        ylab[k] = min(ylab[k], ylab[k - 1] - 0.3)
+    shift = np.mean([c[0] for c in cross]) - np.mean(ylab)
+    for n, ((p, x, fwd, name), yl) in enumerate(zip(cross, ylab), 1):
+        col = "#b2182b" if fwd else "#2166ac"
+        ax[0].plot(ts, p, "o" if fwd else "s", ms=6 if name == "2b" else 4, mfc=col,
+                   mec="k" if name == "2b" else col, zorder=5)
+        ax[0].annotate(str(n), (ts, p), xytext=(ts + 0.55, yl + shift), textcoords="data",
+                       fontsize=9, fontweight="bold", va="center", ha="left", color=col,
+                       arrowprops=dict(arrowstyle="-", lw=0.6, color="0.3"),
+                       bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="0.6", lw=0.5),
+                       zorder=6)
+    ax[0].set_xlabel("t")
+    ax[0].set_ylabel("p")
+    ax[0].set_xlim(0, t_frames[-1])
+    ax[0].set_title("Field lines of Ω: the line of figure 2b (thick) and seven lines from the\n"
+                    "initial packet at t = 0; red forward (W > 0), blue backward (W < 0);\n"
+                    f"▲ birth, ▼ annihilation; dashed: the slice t = {ts:g}", fontsize=9)
+    i = int(np.argmin(np.abs(t_frames - ts)))
+    W = Wt[i]
+    vm = np.abs(W).max()
+    ax[1].pcolormesh(run.xc, pc, W.T, cmap="RdBu_r", vmin=-vm, vmax=vm, shading="auto")
+    for n, (p, x, fwd, name) in enumerate(cross, 1):
+        col = "#b2182b" if fwd else "#2166ac"
+        ax[1].plot(x, p, "o" if fwd else "s", ms=6 if name == "2b" else 4, mfc=col,
+                   mec="k" if name == "2b" else "none")
+        ax[1].annotate(str(n), (x, p), xytext=(5, 4), textcoords="offset points",
+                       fontsize=9, fontweight="bold", color="k",
+                       bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.7))
+    ax[1].set_xlim(-6, 6)
+    ax[1].set_xlabel("x")
+    ax[1].set_ylabel("p")
+    ax[1].set_title(f"W at t = {ts:g} and where these lines cross that slice:\n"
+                    "red forward (+), blue backward (−); outlined: the 2b line", fontsize=9)
+    fig.tight_layout()
+    save_fig(fig, "flux_lines_slice.png")
 
 
 def fig_portrait(run, Wt, t_frames, pc, lines, seeds):
