@@ -20,6 +20,8 @@ Two companions answer related questions. **Where is a word used?** Run
 `PYTHONPATH=src python3 -m wpmwlib.where_used eikonal`, which lists every file,
 heading and sentence, definitional ones first, and cannot drift.
 **Where is a theorem or open item?** [`analysis/INDEX.md`](analysis/INDEX.md).
+**What does a symbol mean?** [`NOTATION.md`](NOTATION.md), which also states
+the conventions the notes share.
 **What is the project about, and in what order do the notes go?**
 [`ORIENTATION.md`](../ORIENTATION.md).
 

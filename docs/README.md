@@ -57,6 +57,10 @@ reading.
   `analysis/` and `supplement/` use, with what each means *here*, where it is
   defined, and what not to confuse it with. For where a word is used, run
   `PYTHONPATH=src python3 -m wpmwlib.where_used WORD`.
+- **[`NOTATION.md`](NOTATION.md)** — the symbols, with the conventions every
+  note shares (units, the Wigner transform, the half-chord, the momentum
+  lattice, the sign of $`\omega`$), their Python and Lean spellings, and the
+  symbols that carry more than one meaning.
 
 ## How they relate
 
