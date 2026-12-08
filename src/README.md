@@ -1302,7 +1302,8 @@ see that directory's README for the ladder itself.
   equation for a harmonic cat, step 24's Pöschl–Teller well packet and step
   16's Eckart summit packet, and measures the negative mass, the birth and
   annihilation fluxes across the nodal set and WPMW's gross event rate at
-  three reaches; Part C traces field lines through births; Part D tests the
+  three reaches; Part C traces field lines through births, and lines from the
+  initial packet with their numbered crossings of the slice `t = 9`; Part D tests the
   candidate momentum currents of FL-SP1 in two dimensions (note §11). About
   five minutes; `--parts A` or `--parts D` runs the exact checks alone.
 

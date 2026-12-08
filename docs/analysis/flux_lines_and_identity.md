@@ -147,6 +147,35 @@ kernel is a line at every point, spanned by Cartan's vortex field
 $`X_H = \partial_t + \partial_p H\cdot\partial_q - \partial_q H\cdot\partial_p`$,
 normalised by the clock, $`dt(X_H) = 1`$ (CM §3).
 
+**Reading $`\omega`$.** For readers new to forms, $`\omega`$ is the canonical
+symplectic form of phase space. On two displacements $`u`$ and $`v`$ it gives
+
+```math
+\omega(u, v) = \sum_i\bigl(u^{q_i}v^{p_i} - u^{p_i}v^{q_i}\bigr) ,
+```
+
+the oriented area of the parallelogram they span, projected onto each
+$`(q^i, p_i)`$ plane and summed over the planes. Three uses in this note:
+
+- *Volume.* $`\mu = \omega^n/n!`$ is the Liouville volume element: $`dq\wedge dp`$
+  for one degree of freedom, $`dq^1\wedge dp_1\wedge dq^2\wedge dp_2`$ for two,
+  where $`\omega^2 = 2\,dq^1\wedge dp_1\wedge dq^2\wedge dp_2`$ and the $`n!`$
+  removes the repeats. So $`W\mu`$ is the probability in a slice of fixed
+  $`t`$, and $`\int W\mu`$ is the ordinary $`\int W\,dq\,dp`$.
+- *Hamilton's equations.* The field $`v = (\partial_p H, -\partial_q H)`$
+  satisfies $`i_v\omega = dH`$ in each slice; $`X_H = \partial_t + v`$.
+- *Its relation to $`\theta`$.* On $`E`$, $`\omega`$ has no $`dt`$ part, so it
+  does not see the time direction, $`i_{\partial_t}\omega = 0`$; the
+  Poincaré–Cartan 2-form adds the Hamiltonian,
+  $`d\theta = dp\wedge dq - dH\wedge dt = -\omega - dH\wedge dt`$.
+
+*The sign convention.* Arnold (1989) and most texts on mechanics define
+$`\omega = \sum_i dp_i\wedge dq^i`$, so that $`\omega = d(p\,dq)`$ with no
+sign. This note takes the opposite order, $`dq\wedge dp`$, to keep $`\mu`$ in the
+usual $`(q, p)`$ orientation. The cost is the minus sign above, which is why
+FL1 is written with $`(-d\theta)^n/n!`$. Only signs move; the checks in Part A
+and the Lean module use the same convention.
+
 **Proposition FL1 (Liouville as a closed form).** *(a)*
 $`i_{X_H}\mathrm{vol}_E = (-d\theta)^n/n!`$. *(b) For a density $`W`$ on
 $`E`$,*
@@ -547,6 +576,69 @@ Three things follow.
   everywhere positive packet, and by $`t = 12`$ has been a positon and a
   negaton eight times each.
 
+**How the lines make $`W`$.** The density at time $`t`$ is read off the lines
+by counting where they cross the slice $`t =`$ const: on the slice
+$`\Omega_W = W\mu`$, and since $`\Omega_W`$ is closed a thin tube of lines carries
+the same flux all along its length. If each line carries flux $`\delta`$,
+
+```math
+W(t, x, p) \approx \frac{\delta}{\Delta x\,\Delta p}\,(N_+ - N_-) ,
+```
+
+where $`N_+`$ and $`N_-`$ count the crossings inside a cell of size
+$`\Delta x\,\Delta p`$ around $`(x, p)`$: forward crossings, where
+$`dt/ds > 0`$, and backward ones. The count is local. Inside $`0 \le t \le T`$ a line does one of
+three things, since lines do not end where $`X_W \ne 0`$: it enters at
+$`t = 0`$ where $`W(0) > 0`$; it enters at $`t = T`$ where $`W(T) < 0`$, running
+backward (reading (4) of the slides: a negaton from the future); or it closes
+on itself between a birth and a later annihilation. A line of the first kind
+crosses every slice once more forward than backward, net $`+1`$, so these lines
+carry the normalisation, $`1/\delta`$ of them. Lines of the other two kinds
+have net $`0`$ on every slice: they carry no probability, only move it,
+putting $`+\delta`$ in one place and $`-\delta`$ in another, and the negative
+mass $`M`$ lives in them.
+
+The third figure (§7) shows this on the well run. The line of figure 2b is
+born at $`t = 4.91`$, has 3 births and 2 annihilations, and leaves through
+$`t = 12`$ at both ends; its signed count is 0 on the slices
+$`t = 3, 6, 9, 11.5`$. Seven lines started in the initial packet (its centre
+and points one width out) have signed count $`+1`$ on every slice; five never
+turn and two make one small U each. Their nine crossings of $`t = 9`$:
+
+| # | line | $`x`$ | $`p`$ | crossing | $`W`$ there |
+|---|---|---|---|---|---|
+| 1 | from $`t = 0`$ | +2.47 | +1.23 | forward (+) | +0.034 |
+| 2 | from $`t = 0`$ | −1.25 | +0.68 | forward (+) | +0.144 |
+| 3 | fig. 2b | +1.74 | −0.28 | forward (+) | +0.107 |
+| 4 | from $`t = 0`$ | +2.37 | −0.31 | forward (+) | +0.133 |
+| 5 | fig. 2b | +0.40 | −0.50 | backward (−) | −0.181 |
+| 6 | from $`t = 0`$ | −1.04 | −0.52 | forward (+) | +0.160 |
+| 7 | from $`t = 0`$ | +1.47 | −1.09 | forward (+) | +0.145 |
+| 8 | from $`t = 0`$ | +1.89 | −1.37 | forward (+) | +0.072 |
+| 9 | from $`t = 0`$ | −0.51 | −1.83 | forward (+) | +0.077 |
+
+Crossings 3 and 5 belong to the line of figure 2b. In $`(t, p)`$ they are 0.2
+apart; in phase space they are 1.35 apart in $`x`$, one running forward in a
+positive region and the other backward in the deepest part of the negative
+lobe: a dipole. At every crossing the sign of the crossing is the sign of
+$`W`$, as FL4(c) requires. Eight lines show the bookkeeping, not $`W`$: the seeds
+are chosen by hand rather than with density $`\lvert W(0)\rvert/\delta`$, and
+the negative lobe would need many lines like that of figure 2b and many loops,
+seeded at births.
+
+The same picture can be run forward in time without knowing the future: start
+signed points from $`W(0)`$, move each, of either sign, with
+$`dx/dt = J/W`$ (equivalently, in the line's own parameter, which stays finite
+at a fold), create a $`\pm`$ pair on the nodal set at the birth rate of FL8,
+and remove a pair when its two members meet at an annihilation. The lines from
+the future are then the negaton halves of later births. Moving the points
+needs $`J/W`$ and placing the births needs the nodal set, both functionals of
+$`W`$ (FL10(d)), so this represents $`W`$ exactly but cannot produce it without
+the state; estimating $`W`$ and $`J^Q`$ from the ensemble itself, as Donoso and
+Martens (2001) do for their trajectories, would be needed to make it a solver,
+and is hardest near the nodes. For the decomposition of a closed current into
+curves in general, see Smirnov (1993).
+
 ---
 
 ## 6. Relation to the literature
@@ -605,12 +697,19 @@ point of the traced line. Right: that line in $`(t, p)`$; red where it runs
 forward in time ($`W > 0`$), blue where it runs backward, births and
 annihilations marked.*
 
+![Lines crossing one slice](https://raw.githubusercontent.com/billpage/wpmw/output/figures/flux_lines_slice.png)
+
+*Left: the line of figure 2b (thick) and seven lines from the initial packet in
+$`(t, p)`$, with the slice $`t = 9`$ dashed and its nine crossings numbered from
+the top in $`p`$. Right: $`W`$ at $`t = 9`$ with the same numbered crossings;
+circles forward, squares backward, the line of figure 2b outlined (§5).*
+
 ---
 
 ## 8. Numerical verification
 
 `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_flux_lines.py`
-(about five minutes; `--parts A` runs the exact checks alone in about 15 s).
+(about five minutes; `--parts A` runs the exact checks alone in about 15 s; Part D's output is in §11).
 Captured:
 
 ```text
@@ -638,7 +737,7 @@ Part A: coordinate-free statements, exact (SymPy)
 Part B: negative mass, nodal fluxes and WPMW's event rate (exact runs)
 ========================================================================
 
-  harmonic cat  (grid 256 x 1024, dx = 0.1250, dp = 0.0245; 28.2 s)
+  harmonic cat  (grid 256 x 1024, dx = 0.1250, dp = 0.0245; 27.0 s)
     norm at t = 12: 1.0000 (no absorbing edge)
     negative mass M: t=0 0.3116, max 0.3118, t=12 0.3117
     integrated births B 0.0000, annihilations A 0.0000, B - A -0.0000 vs M(T) - M(0) +0.0000
@@ -648,7 +747,7 @@ Part B: negative mass, nodal fluxes and WPMW's event rate (exact runs)
     WPMW events, reach 4 pi:      0.000
   csv: flux_lines_harmonic.csv
 
-  PT well packet  (grid 512 x 2048, dx = 0.1250, dp = 0.0123; 161.6 s)
+  PT well packet  (grid 512 x 2048, dx = 0.1250, dp = 0.0123; 152.3 s)
     norm at t = 24: 0.9834
     negative mass M: t=0 0.0000, max 0.7549, t=24 0.4173
     integrated births B 5.2516, annihilations A 4.6592, B - A +0.5923 vs M(T) - M(0) +0.4173
@@ -658,7 +757,7 @@ Part B: negative mass, nodal fluxes and WPMW's event rate (exact runs)
     WPMW events, reach 4 pi:    363.332   (x69.2 the births of the line rule)
   csv: flux_lines_pt.csv
 
-  Eckart summit packet  (grid 512 x 2048, dx = 0.1250, dp = 0.0123; 60.4 s)
+  Eckart summit packet  (grid 512 x 2048, dx = 0.1250, dp = 0.0123; 48.7 s)
     norm at t = 8: 0.9998
     negative mass M: t=0 0.0000, max 0.2260, t=8 0.2260
     integrated births B 0.3961, annihilations A 0.1737, B - A +0.2225 vs M(T) - M(0) +0.2260
@@ -677,6 +776,26 @@ Part C: field lines of Omega through birth points (PT well)
   seed t=9.00 x=+0.500 p=+0.768: t from 8.14 to 12.00; 5 births (t minima), 4 annihilations (t maxima); max |W|/max|W| at turns 4.6e-03
   turns where sign(J_p d_pW) matches birth/annihilation: 30 of 30
   figure: flux_lines_portrait.png
+  signed crossings of the slices t = 3, 6, 9, 11.5 by each line:
+    the line of fig. 2b      t in [ 4.91, 12.00], births 3, annihilations 2, net [0, 0, 0, 0]
+    from t = 0, line 0.0     t in [ 0.00, 12.00], births 0, annihilations 0, net [1, 1, 1, 1]
+    from t = 0, line 0.1     t in [ 0.00, 12.00], births 0, annihilations 0, net [1, 1, 1, 1]
+    from t = 0, line 0.2     t in [ 0.00, 12.00], births 0, annihilations 0, net [1, 1, 1, 1]
+    from t = 0, line 0.3     t in [ 0.00, 12.00], births 0, annihilations 0, net [1, 1, 1, 1]
+    from t = 0, line 0.4     t in [ 0.00, 12.00], births 0, annihilations 0, net [1, 1, 1, 1]
+    from t = 0, line 0.5     t in [ 0.00, 12.00], births 1, annihilations 1, net [1, 1, 1, 1]
+    from t = 0, line 0.6     t in [ 0.00, 12.00], births 1, annihilations 1, net [1, 1, 1, 1]
+  crossings of the slice t = 9, numbered from the top in p:
+    1: line 0.6  x = +2.466, p = +1.227, forward (+), W there = +0.0335
+    2: line 0.1  x = -1.247, p = +0.676, forward (+), W there = +0.1441
+    3: line 2b   x = +1.744, p = -0.278, forward (+), W there = +0.1068
+    4: line 0.2  x = +2.367, p = -0.310, forward (+), W there = +0.1332
+    5: line 2b   x = +0.397, p = -0.500, backward (-), W there = -0.1807
+    6: line 0.5  x = -1.039, p = -0.515, forward (+), W there = +0.1601
+    7: line 0.3  x = +1.470, p = -1.092, forward (+), W there = +0.1448
+    8: line 0.4  x = +1.893, p = -1.370, forward (+), W there = +0.0717
+    9: line 0.0  x = -0.512, p = -1.833, forward (+), W there = +0.0768
+  figure: flux_lines_slice.png
 ```
 
 ---
@@ -727,6 +846,10 @@ Part C: field lines of Omega through birth points (PT well)
 - Steuernagel, O.; Kakofengitis, D.; Ritter, G. — "Wigner flow reveals
   topological order in quantum phase space dynamics." *Phys. Rev. Lett.*
   **110**, 030401 (2013). https://arxiv.org/abs/1208.2970
+- Smirnov, S. K. — "Decomposition of solenoidal vector charges into elementary
+  solenoids, and the structure of normal one-dimensional flows." *Algebra i
+  Analiz* **5**(4), 206–238 (1993); English translation in *St. Petersburg
+  Math. J.* **5**(4), 841–867 (1994). https://www.mathnet.ru/eng/aa405
 - Stueckelberg, E. C. G. — "Remarque à propos de la création de paires de
   particules en théorie de relativité." *Helv. Phys. Acta* **14**, 588 (1941).
 - Wigner, E. — "On the quantum correction for thermodynamic equilibrium."
