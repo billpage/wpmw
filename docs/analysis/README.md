@@ -19,6 +19,50 @@ Newest first: the most recent step is at the top, and the list runs back to
 step 1 at the bottom. To follow the argument from its beginning, read from the
 bottom up. Each note states in its §0 what it inherits and what it retracts.
 
+- **27.** **[`flux_lines_and_identity.md`](flux_lines_and_identity.md)** \
+  First note of a branch that goes back to David Cyganski's slides on the
+  readings of a Wigner particle interaction and follows the time-reversed one,
+  keeping its relation to the other readings (§4.1). The Wigner equation
+  written without coordinates, and what that says about the identity of
+  worlds. On extended phase space `E = R x T*Q`, with the Poincaré–Cartan form
+  `theta = p dq - H dt`, **Proposition FL1**: Liouville's equation is the
+  closure of `W (-d theta)^n / n!`, Cartan's vortex lines weighted by the
+  density, and P1's clock is `theta` integrated along a world (**Corollary
+  FL2**), so the chord action of CA1 is a difference of two Poincaré–Cartan
+  integrals. **Definition FL3** and **Proposition FL4**: the Wigner equation
+  is the closure of the flux form `Omega_W = i_X vol_E`, with `X = W d_t + J`
+  and `J` the Wigner current; its kernel is the line field of `X`, exact,
+  linear in `W` and regular where `W = 0`. **Proposition FL5**: the momentum
+  current is the Wigner transform of the *chord-mean force*, the force
+  averaged along the chord; it equals the Moyal series term by term, it is the
+  only current in one dimension whose position part is classical (postulate
+  (S)) and which vanishes at large momentum, and in any dimension it is the
+  mean current of WPMW's events drawn as straight momentum segments through
+  the parent. **Proposition FL6**: on that current `theta(X) = W L`, so the
+  phase clock winds at `L/hbar` per unit time along every line. **Proposition
+  FL7**: a line reverses its direction in time exactly where it crosses the
+  nodal set `W = 0`, moving there purely in momentum; a birth (a minimum of
+  `t` along the line) is where the quantum current points from `W < 0` to `W >
+  0`, and the two halves separate as the square root of the time since the
+  birth. With `deg V <= 2` there are no folds at all (G2, V1). **Proposition
+  FL8**: the negative mass `M` of `W` changes at the birth flux minus the
+  annihilation flux across the nodal set, and the lines are always minimal, so
+  the line picture is the equality case of V2 at every instant. **Definition
+  FL9** calls an identity rule a decomposition of a signed current into
+  oriented curves with a `W`-null completion, and sets three side by side:
+  line identity (one world per line, sign the direction of time along it),
+  time-monotone segments, and persistent identity (WC6). **Proposition FL10**:
+  persistent identity is the statement that every fold of the signed current
+  is the visible half of an aligned pair; WPMW's current has the folds at its
+  parents, opened by `+-xi_q`, and they cancel in the mean everywhere except
+  on the nodes. Exact runs: in the Pöschl–Teller well of step 24 the line rule
+  makes births of 2.49 and annihilations of 1.89 by `t = 12`, against a growth
+  of `M` of 0.57, and WPMW's gross event count is 5.5, 24 and 69 times the
+  births at reach `pi`, `2pi`, `4pi` by `t = 24`; on the Eckart summit of step
+  16 the births are 0.40 against a growth of 0.23, and the event count 7, 22
+  and 51 times as large. All 30 turns of the lines traced fall on the nodal
+  set with the sign FL7 predicts.
+
 - **26.** **[`population_control.md`](population_control.md)** \
   Population control for the world ensemble of step 25 without the contact
   sink's decoherence (open item WC-SP9). The contact sink keeps only each
