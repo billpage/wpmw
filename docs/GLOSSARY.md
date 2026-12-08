@@ -237,6 +237,22 @@ of the world ontology; [bonds](#bond), kernel tables and banks of
   [clock](#clock); the double path integral of Feynman and Vernon, whose
   exponent it is, but over classical histories only.
 
+### chord-mean current
+
+The momentum current of the Wigner continuity equation chosen by step 27: the
+Wigner transform of the force averaged along the whole [chord](#chord),
+$`-\tfrac12\int_{-1}^{1}\nabla V(\mathbf X + s\mathbf Y)\,ds`$, times
+$`\tilde\rho`$. Its classical part is the force at the midpoint; the rest is the
+quantum current, which points along momentum only. It is the mean current of
+events drawn as straight momentum segments through the parent (Proposition
+FL5(d)).
+
+- **Defined:** [`flux_lines_and_identity.md` §2](analysis/flux_lines_and_identity.md#2-the-wigner-flux-form),
+  Proposition FL5.
+- **Not to confuse with:** the endpoint average of the force, the Wigner
+  transform of the anticommutator, which does not satisfy the continuity
+  equation.
+
 ### clock
 
 Two different things. The **phase clock** $`\theta`$ of postulate P1 winds
@@ -584,6 +600,30 @@ does not happen and its two depositions are lost. It is step 16's Proposition S0
   the sea is a ledger and the floor is the rule that it may not go negative.
   See [depth](#depth).
 
+### flux form
+
+The closed $`2n`$-form $`\Omega_W = i_{X_W}(dt\wedge\mu)`$ on extended phase
+space, with $`X_W = W\,\partial_t + J`$; its closure is the Wigner equation and
+its kernel is the line field of $`X_W`$. Since $`dt(X_W) = W`$, a line runs
+forward in time where $`W > 0`$ and backward where $`W < 0`$.
+
+- **Defined:** [`flux_lines_and_identity.md` §2](analysis/flux_lines_and_identity.md#2-the-wigner-flux-form),
+  Definition FL3.
+- **Not to confuse with:** the Poincaré–Cartan form $`\theta`$, whose vortex lines
+  are the classical motion; for a classical density $`\Omega_W`$ is
+  $`W(-d\theta)^n/n!`$ (Proposition FL1).
+
+### fold
+
+A point where a line of the [flux form](#flux-form) turns in time, on the nodal
+set $`W = 0`$. Read forward in time, a fold at a minimum of $`t`$ is the birth
+of a positon and a negaton at one point, and a fold at a maximum their
+annihilation (Proposition FL7).
+
+- **Defined:** [`flux_lines_and_identity.md` §3](analysis/flux_lines_and_identity.md#3-folds-where-lines-turn-in-time).
+- **Not to confuse with:** the fold of a reach's window (step 11b, the
+  *hard fold*), or the fold of a Lagrangian manifold onto position space.
+
 ### four actions
 
 Focus, Defocus, Right-Hop and Left-Hop: the four collision rules of David
@@ -654,6 +694,17 @@ depletion functional and so cannot repair depletion.
 ---
 
 ## I
+
+### identity rule
+
+A way of dividing a realisation's signed current into worlds (Definition FL9).
+**Line identity** (L): one world per line of the [flux form](#flux-form), its
+sign the direction of time along it, which changes at a [fold](#fold).
+**Persistent identity** (P): worlds and signs are conserved because every fold
+is closed through an [aligned pair](#aligned-pair) (Proposition WC6). The rules
+give the same current and the same observables (Proposition FL10).
+
+- **Defined:** [`flux_lines_and_identity.md` §4](analysis/flux_lines_and_identity.md#4-identity-rules).
 
 ### integer sea
 
@@ -807,7 +858,10 @@ ladder** (step 8), which indexes $`\rho`$ by splitting rung, and the
 **position-pair ladder** (step 9), a lattice of ket–bra pairs. A **rung** is a
 step of whatever lattice a note is built on: an index of the ket–bra splitting
 or separation in steps 8 and 9, and in the collision-layer notes also a
-momentum value, which is the same as a [row](#row).
+momentum value, which is the same as a [row](#row). A **branch** is a line of
+notes that goes back to the source documents with a different reading of the
+quantum Liouville equation; step 27 starts one, following the time-reversed
+reading of David Cyganski's slides.
 
 - **Defined:** [`ORIENTATION.md` §2](../ORIENTATION.md#2-how-the-repository-is-organised-and-the-words-it-uses);
   [`coherence_ladder.md`](analysis/coherence_ladder.md),
@@ -1048,7 +1102,10 @@ In the ledger and sea notes: a [world](#world-carrier) of sign $`+1`$
 (positon) or $`-1`$ (negaton); *positon* is short for *positon world*. A
 world's sign is permanent: no event changes it (Proposition WC6). Neither is
 a particle, a hole or a charge. The observable is $`n_+ - n_-`$, counted over
-[unpaired worlds](#unpaired-world).
+[unpaired worlds](#unpaired-world). On the branch that starts at step 27, under
+line identity, the sign is the direction of time along a line of the
+[flux form](#flux-form) and changes at a [fold](#fold); see
+[identity rule](#identity-rule).
 
 - **Not to confuse with:** the second sense, from step 13's density-matrix
   ensemble E2, in which positon and negaton name the *ket and bra legs of a pair*

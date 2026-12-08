@@ -54,6 +54,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | Z | step 19 (Z1–Z5) | — |
 | WC | step 25 (WC0–WC10) | The first two-letter prefix: every single letter is taken. "World clock". |
 | PC | step 26 (PC1–PC7) | "Population control". Not the PC of particle-in-cell codes cited in that note. |
+| FL | step 27 (FL0–FL10) | "Flux lines". First note of the branch that follows the time-reversed reading of David Cyganski's slides. Not the Fokker–Planck abbreviation xFP. |
 | CX | supplement/world_crossings.md (CX1–CX6) | "Crossing". Cited from step 26 (PC-SP4); see §9. |
 | HJ | supplement/jordan_lifting_and_pair_chemistry.md (HJ1–HJ5) | "Hahn–Jordan". Not H (Holland supplement) or J (emission and absorption supplement). |
 | CA | supplement/chord_action.md (CA0–CA7) | "Chord action". Restates WC7; not the channel or cell symbols of the demos. |
@@ -67,7 +68,7 @@ Open-item ID series, all of the form `<note prefix><suffix><n>`. The suffixes `S
 
 | Suffix | Where used |
 |---|---|
-| -SP | G-SP (step 17), S-SP (16), N-SP (18), Y-SP (20), M-SP (21), L-SP (22), Q-SP (23), V-SP (24), WC-SP (25), PC-SP (26); supplement: CX-SP, J-SP, H-SP, W-SP, R-SP, HJ-SP, CA-SP, ZG-SP |
+| -SP | G-SP (step 17), S-SP (16), N-SP (18), Y-SP (20), M-SP (21), L-SP (22), Q-SP (23), V-SP (24), WC-SP (25), PC-SP (26), FL-SP (27); supplement: CX-SP, J-SP, H-SP, W-SP, R-SP, HJ-SP, CA-SP, ZG-SP |
 | -LS | K-LS (step 15), Z-LS (step 19) |
 | CLS | step 14 |
 | CLA | docs/algorithm/compensated_liouville_algorithm.md |
@@ -160,6 +161,14 @@ Kept apart from the results because a postulate is what everything else assumes,
 | ID | § | Says | Standing |
 |---|---|---|---|
 | [Def PC3](population_control.md#3-k1-resampling-and-the-dipole-centre) | 3 | K1 resampling: in each cell holding both signs keep abs(m) random worlds of the majority sign and add k = ceil(abs(R)_inf / c) ± pairs carrying the removed worlds' first moment R, centred at the dipole centre (Lemma PC4); M0 and M1 of every cell are unchanged and the cell keeps abs(m) + 2k worlds. | October 2026; answers WC-SP9 in part |
+
+### Step 27 — [The flux form and identity](flux_lines_and_identity.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Def FL0](flux_lines_and_identity.md#1-extended-phase-space-and-its-forms) | 1 | Extended phase space E = R x T*Q with the Poincaré–Cartan form theta = p.dq − H dt, the Liouville volume mu = omega^n/n! and vol_E = dt ^ mu; dt is the clock. | December 2026 |
+| [Def FL3](flux_lines_and_identity.md#2-the-wigner-flux-form) | 2 | The flux form of a density W and current J: X_W = W d_t + J, Omega_W = i_(X_W) vol_E. | December 2026 |
+| [Def FL9](flux_lines_and_identity.md#4-identity-rules) | 4 | An identity rule writes a realisation's signed current as oriented curves with a W-null completion: (L) line identity, sign = sign W where the line crosses the slice; (T) time-monotone segments; (P) persistent identity, every fold closed through an aligned pair (WC6). | December 2026 |
 
 ## 4. Results by note
 
@@ -521,6 +530,19 @@ No labelled results. See the note's own sections.
 | [Prop PC5](population_control.md#4-proposition-pc5-absorption-with-a-tolerance) | 4 | Absorption with a tolerance δ (a daughter realised by removing a world of the other sign within δ): its error is the event's dipole moved by up to δ; measured, the absorbed share stays at 0.31 to 0.44, below the 1/2 of Theorem N3, and the bias is at least that of a contact sink of cell 2δ; matching the event's dipole does not help. | answers the absorptive candidate of WC-SP9 (negative off a mesh) |
 | [Prop PC6](population_control.md#5-results) | 5 | Measured, [problem G](world_clocks.md#test-problems-the-moshinsky-harmonic-model-q-and-the-smoothed-contact-interaction-g) at reach 2π against the 4D mesh: K1 at cell 0.7, dipole centre, grid shifted every ten steps, leaves a global-purity deficit of −0.020 at t = 3 and ν = 1e6 (−0.022 at 1e5) against −0.143 for the contact sink at cell 0.35, at N/ν = 1.37 against 1.22; one-body purity −0.012 against −0.082; at ν = 1e6 the deficit shrinks with the cell (−0.099, −0.020, −0.014 at c = 1.0, 0.7, 0.5). | too few worlds per cell make K1 too pure (PC-SP1) |
 | [Prop PC7](population_control.md#51-proposition-pc7-retention-and-credited-absorption) | 5.1 | Retention (K1 leaves a fraction of each cell's opposite-sign pairs as unpaired worlds) and paired absorption within the K1 cell, with the first-moment error credited to K1 (mode C) or not (mode W). (a) Mode C followed by K1 keeps every cell's M0 and M1 exactly as emission followed by K1 (checked to 1.4e-13). (b) Measured at cell 0.7, ν = 1e5, t = 3: retention 0.25, 0.5 gives −0.029, −0.046; mode C −0.054 to −0.064 with f = 0.38 to 0.57; mode W −0.206, a contact sink; K1s10 alone −0.022. Above f = 1/2 the K1 step is a net source (Theorem N3). | recorded for completeness; the rule stays K1s10 (Prop PC6) |
+
+### Step 27 — [The flux form and identity](flux_lines_and_identity.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Prop FL1](flux_lines_and_identity.md#1-extended-phase-space-and-its-forms) | 1 | i_(X_H) vol_E = (−d theta)^n/n!, and d(W (−d theta)^n/n!) = X_H(W) vol_E: Liouville's equation is the closure of the weighted Cartan form. | exact (SymPy, n = 1, 2) |
+| [Cor FL2](flux_lines_and_identity.md#1-extended-phase-space-and-its-forms) | 1 | P1's clock is the integral of theta along a world; CA1's chord action is a difference of two such integrals; theta → theta + dF shifts a misalignment by F(x) − F(x'), for a boost the lever of L8. | restatement |
+| [Prop FL4](flux_lines_and_identity.md#2-the-wigner-flux-form) | 2 | d Omega_W = (d_t W + div J) vol_E, so the continuity equation is its closure; X_W spans its kernel; dt(X_W) = W, so lines run forward where W > 0 and backward where W < 0. | exact (SymPy, n = 1, 2) |
+| [Prop FL5](flux_lines_and_identity.md#2-the-wigner-flux-form) | 2 | The chord-mean current, J_P the Wigner transform of the force averaged along the chord, satisfies continuity exactly, equals the Moyal series current term by term, is the only current with J_X = PW/m vanishing at large P in one dimension, and in any dimension is the mean current of events drawn as straight momentum segments through the parent. | exact (SymPy); n ≥ 2 uniqueness is FL-SP1 |
+| [Prop FL6](flux_lines_and_identity.md#2-the-wigner-flux-form) | 2 | Under the second-order condition dq(X) = (p/m) dt(X), theta(X) = L dt(X); along a line of Omega_W the P1 clock winds at L/hbar per unit time on both sides of a node. | exact (SymPy, n = 1, 2) |
+| [Prop FL7](flux_lines_and_identity.md#3-folds-where-lines-turn-in-time) | 3 | A line crossing the nodal set reverses in time and moves there purely in momentum; a birth where J_P^Q.grad_P W > 0, an annihilation where < 0; the halves separate as sqrt(t − t*); no folds for deg V ≤ 2. | 30 of 30 traced turns agree (numerical) |
+| [Prop FL8](flux_lines_and_identity.md#3-folds-where-lines-turn-in-time) | 3 | dM/dt = B − A, births minus annihilations across the nodal set; the line picture is minimal at every instant, the equality case of V2. | numerical check to 4.1 and 2.8 per cent rms (well, Eckart) |
+| [Prop FL10](flux_lines_and_identity.md#4-identity-rules) | 4 | The three identity rules give the same current; persistent identity is the statement that every fold is closed through the sea; WPMW's current has its folds at its parents, opened by ±xi_q, and its mean is Omega_W of the realised generator. | measured: WPMW's events 5.5 to 69 times the line rule's births |
 
 ## 5. No-go and negative results
 
@@ -913,6 +935,15 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 | [PC-SP2](population_control.md#9-open-items) | K1 costs up to 2k worlds per cell holding both signs: is that affordable in six or twelve relative dimensions, and should the cells be on bond coordinates? | open | WC-SP10, Cor M10 |
 | [PC-SP3](population_control.md#9-open-items) | A principled schedule for shifting the grid (every ten steps is empirical): shift when a dipole would cross a face? | open | Def PC3 |
 | [PC-SP4](population_control.md#9-open-items) | Exact absorption off a mesh: can events be kept on a momentum lattice so that daughters and partners coincide? | open; see supplement/world_crossings.md (CX3: no chance crossings for n ≥ 2; CX5: vertex kin carry an exact record, but the only kin absorption S6 admits is an undo, under 1 % of events) | Prop PC5, Thm N3 |
+
+### Step 27 — [The flux form and identity](flux_lines_and_identity.md#9-open-items)
+
+| ID | Question | Status | Related |
+|---|---|---|---|
+| [FL-SP1](flux_lines_and_identity.md#9-open-items) | In more than one dimension, what singles out the chord-mean current besides its realisation by straight segments? Decides whether rule (L) is canonical for several particles. | open; Sage tests and Lean planned | Prop FL5 |
+| [FL-SP2](flux_lines_and_identity.md#9-open-items) | Can WPMW's events be realised with their folds concentrated on the nodes, and can a line be made to turn only where a world of the other direction passes (David Cyganski's readings (2), (4))? | open | Prop FL10; PC-SP4 |
+| [FL-SP3](flux_lines_and_identity.md#9-open-items) | Omega_W = d alpha locally, alpha linear in W: is alpha the bilinear action of CA-SP2? | open | CA-SP2 |
+| [FL-SP4](flux_lines_and_identity.md#9-open-items) | Two particles: does the fold flux in relative coordinates account for V5? | open | Prop V5 |
 
 ## 8. Defects found in demos
 
