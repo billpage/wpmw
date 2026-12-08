@@ -8,7 +8,9 @@ that does and doesn't mean for the reliability of any given claim, and how
 it bears on the licensing terms in [`LICENSE`](LICENSE) and
 [`LICENSE-DOCS`](LICENSE-DOCS).
 
-Last reviewed: September 2026. Practice in this area — publisher policy,
+Last reviewed: September 2026; the description of how changes are
+delivered, and of computer algebra and Lean checks, was revised on
+8 December 2026. Practice in this area — publisher policy,
 copyright guidance, and community norms around AI-assisted research — is
 still moving; this document describes current practice and current
 guidance, not a permanent settlement, and may be revised as either
@@ -21,7 +23,9 @@ changes.
   about the world, not just what the numbers say), decides what's worth
   pursuing or parking, and is the sole gatekeeper for every change —
   nothing lands in this repository without his own review and explicit
-  action (`git am` against a patch he has read, not an automatic merge).
+  action: merging a pull request whose diff he has read, or `git am` of a
+  patch he has read; never an automatic merge (see "How changes are
+  delivered" below).
 - **David Cyganski** is a collaborator who originated parts of the
   theoretical framework (the phase-space crystal lattice model, the
   four-action microdynamics framework) and contributes source memos and
@@ -41,6 +45,27 @@ for provenance) but not listed as an author in `CITATION.cff` or in any
 citation of this work. See "Why AI isn't listed as a research author"
 below for the reasoning behind that line, not just the fact of it.
 
+## How changes are delivered
+
+Since December 2026 Claude has push access to this repository, under these
+rules (the short form is in [`AGENTS.md`](AGENTS.md)):
+
+| Branch | Who pushes | Review |
+|---|---|---|
+| `main` | Bill only, by merging a pull request or applying a patch | Bill reviews the diff first. |
+| `output` | Bill only, by merging a pull request or applying a patch | Bill reviews the figures first. |
+| `claude/<topic>` | Claude | The branch is what Bill reviews, as a pull request. |
+
+Before December 2026 every change arrived as a patch bundle that Bill
+applied by hand; the commit history from that period shows `git am`
+commits rather than merges. A session without push access still delivers
+patches.
+
+The `lean/` project is the one place where pushing comes before review:
+the Lean build on the owner's server can only see pushed branches, so a
+`claude/<topic>` branch is pushed, built and corrected before the pull
+request is ready.
+
 ## What "verified" means here
 
 A claim in this repository having been "verified" means it was executed
@@ -56,6 +81,15 @@ archived number quoted in a note — as happened when the
 documented transport-code fix — the discrepancy is flagged explicitly
 rather than silently reconciled, and the live result stands as current
 ground truth until it's investigated further.
+
+Since December 2026 the project follows the order "proved, then exact,
+then numerical" (see [`AGENTS.md`](AGENTS.md)). A statement proved in Lean
+counts as a recorded result only when the build of the cited commit has
+no errors and no `sorry`, and the note says in words what the Lean
+statement says, since a proof is only as good as its formalisation. An
+exact check names the system used (SymPy, SageMath, FriCAS or Maple), and
+the scripts for the last three, which CI cannot run, record the version
+and date of their run. Anything numerical is labelled as numerical.
 
 This standard is a real check against the specific failure mode the
 research community is most worried about with AI-assisted work right

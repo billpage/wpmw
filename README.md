@@ -347,6 +347,13 @@ PYTHONPATH=src python3 -m wpmwlib.check_index docs/analysis
 
 `check_abstracts` and `check_index` are not run in CI.
 
+## Instructions for AI agents
+
+[`AGENTS.md`](AGENTS.md) (read by Claude through `CLAUDE.md`) states the
+rules an AI agent follows in this repository: how changes are delivered,
+the checks to run, the ladder conventions, and the order "proved, then
+exact, then numerical" for Lean, computer algebra and numerical checks.
+
 ## File conventions
 
 - Follow the existing directory structure for new files.
@@ -358,8 +365,8 @@ PYTHONPATH=src python3 -m wpmwlib.check_index docs/analysis
 
 This repository is a collaboration between Bill Page and Claude
 (Anthropic). Bill directs the research questions and every design and
-ontological decision, and reviews and applies every change by hand rather
-than merging automatically. Claude drafts analysis notes, implements and
+ontological decision, and reviews every change before it lands, by merging
+a pull request or applying a patch, never automatically. Claude drafts analysis notes, implements and
 numerically verifies code, and is credited as commit author for that
 work — but is not a research author: consistent with current publisher
 and ACM guidance that authorship requires the ability to understand,
