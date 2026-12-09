@@ -250,6 +250,23 @@ $`d\theta`$ says where and $`dt`$ says when. The clock can be imposed only
 where $`dt(X) \ne 0`$, that is, where the line is not tangent to the slice of
 fixed time. Everything in this section is about when that fails.
 
+**Volume forms.** On phase space $`T^*Q`$, with coordinates
+$`q^1, \dots, q^n, p_1, \dots, p_n`$, the symplectic form
+$`\omega = \sum_i dq^i\wedge dp_i`$ has the top power
+
+```math
+\mu = \frac{\omega^n}{n!} = dq^1\wedge dp_1\wedge\cdots\wedge dq^n\wedge dp_n ,
+```
+
+the Liouville volume form (the $`n!`$ cancels the $`n!`$ orderings of the
+commuting factors $`dq^i\wedge dp_i`$). Integrated over a region of phase space,
+$`\mu`$ gives its volume: it is the measure $`dq\,dp`$ against which a Wigner
+function is normalised, $`\int W\mu = 1`$. On extended phase space $`E`$, of
+dimension $`2n + 1`$, the volume form is $`\mathrm{vol}_E = dt\wedge\mu`$, the
+element $`dt\,dq\,dp`$. A slice $`t = \mathrm{const}`$ has dimension $`2n`$, so
+any $`2n`$-form restricted to it is a multiple of $`\mu`$, and that multiple is
+the density an observer at that time sees.
+
 **The equation as a flux form.** The kernel of $`d\theta`$ is also the kernel
 of the $`2n`$-form $`(-d\theta)^n/n!`$, and by FL1(a) that form is
 $`i_{X_H}\mathrm{vol}_E`$, with
