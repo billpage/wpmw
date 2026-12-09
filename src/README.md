@@ -1325,8 +1325,11 @@ see that directory's README for the ladder itself.
   with a cubic term, with its birth and annihilation fluxes. Part B
   (numerical): a toy on the `(t, p)` plane whose lines are level sets of the
   cumulative distribution; folds, signed crossing counts, `dM/dt = B - A` and
-  the square-root opening of a birth. Part C draws three figures. About a
-  minute; `--parts A` runs the exact checks alone.
+  the square-root opening of a birth. Part C draws three figures. Part D is the
+  anatomy of a fold for §4: an exact local model near a node, with its lines
+  (parabolas with their vertices on the node) beside the classical case, and
+  figure 2 of the note. About a minute; `--parts A` runs the exact checks
+  alone.
 
   ![Lines as level sets](https://raw.githubusercontent.com/billpage/wpmw/output/figures/tutorial_quantile_lines.png)
 

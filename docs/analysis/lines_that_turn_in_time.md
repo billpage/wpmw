@@ -91,8 +91,8 @@ readings of a turn change $`W`$ alike (LT3(b)).
 events: with the ladder's events, the vertex of a turn is the parent.
 
 **Companions.** `src/demo_flux_lines_tutorial.py` prints every number in §1 to
-§7 and draws figures 1 to 3; `src/demo_directed_worlds.py` does the same for §8
-and figure 4; `lean/Wpmw/DirectedWorlds.lean` proves the statements of §8 that
+§7 and draws figures 1 to 4; `src/demo_directed_worlds.py` does the same for §8
+and figure 5; `lean/Wpmw/DirectedWorlds.lean` proves the statements of §8 that
 do not depend on a run.
 
 ---
@@ -318,6 +318,31 @@ is not, wherever $`J^Q_P \ne 0`$. So on $`N`$ a line exists and lies in the
 slice, moving purely in momentum (FL7(b)). Crossing $`N`$ transversally,
 $`dt(X_W) = W`$ changes sign and the line turns in time (FL7(a)).
 
+Figure 2 draws this in an exact local model. Near a point of $`N`$, at fixed
+$`X`$, take $`W = \alpha\,u`$ with $`u = P - f\,t`$, so that the node moves with
+the classical force $`f`$, and a constant quantum current $`J^Q_P = J_0`$. Then
+$`X_W = W(\partial_t + f\,\partial_P) + J_0\,\partial_P`$ satisfies the
+continuity equation exactly, and $`t - \alpha u^2/(2J_0)`$ is constant along it:
+every line is a parabola with its vertex on $`N`$, a minimum of $`t`$ when
+$`J_0\,\partial_P W = J_0\alpha > 0`$. Without the quantum current, $`u`$ is
+constant along the flow and the lines run parallel to $`N`$ (Part D of the
+first demo).
+
+![The anatomy of a fold](https://raw.githubusercontent.com/billpage/wpmw/output/figures/tutorial_fold_anatomy.png)
+
+**Figure 2.** *The derivation in one picture, in the $`(t, P)`$ plane at fixed
+$`X`$ ($`\alpha = 1`$, $`f = 0.6`$, $`J_0 = 0.25`$). Shading: the sign of $`W`$;
+black: the nodal line $`N`$; dashed: a slice $`t = \mathrm{const}`$, with the
+density it sees, $`W\mu`$, drawn sideways (red where $`W > 0`$, blue where
+$`W < 0`$). Arrows at sample points: the classical part $`W X_H`$ (grey), the
+quantum part $`J^Q_P\,\partial_P`$ (green) and their sum $`X_W`$ (black,
+dashed). (a) Classical: $`X = W X_H`$ shrinks to zero on $`N`$; the lines run
+parallel to $`N`$, forward where $`W > 0`$ and backward where $`W < 0`$, and
+never meet it. (b) Wigner: on $`N`$ only the green arrow is left, so $`X_W`$
+points along $`\partial_P`$, inside the slice. The heavy line has its vertex
+exactly there: it is tangent to the slice, and on either side $`dt(X_W) = W`$
+has opposite signs, so it turns in time.*
+
 That is the whole derivation. Cartan's equation still says *where*: the
 kernel of $`\Omega_W`$ is a regular line field wherever $`X_W \ne 0`$. What
 fails is *when*. Normalising the line by $`dt(X) = 1`$ would divide by $`W`$,
@@ -391,7 +416,7 @@ so **the lines are the level sets $`F = c`$**.
   $`F = c + F_t\,\delta t + \tfrac12 F_{pp}\,\delta p^2`$ with $`F_t = -J`$ and
   $`F_{pp} = \partial_p W`$ gives the fold formula of §4.
 
-The example drawn in figure 2 is
+The example drawn in figure 3 is
 
 ```math
 W = \frac{e^{-p^2/2}}{\sqrt{2\pi}} - a(t)\,(1 - u^2)\,e^{-u^2/2},\qquad
@@ -405,7 +430,7 @@ The negative region opens at $`t = 1.61`$ and closes at $`t = 8.39`$.
 
 ![Lines as level sets](https://raw.githubusercontent.com/billpage/wpmw/output/figures/tutorial_quantile_lines.png)
 
-**Figure 2.** *(a) $`W(t, p)`$ with $`W = 0`$ in black and the 40 lines
+**Figure 3.** *(a) $`W(t, p)`$ with $`W = 0`$ in black and the 40 lines
 $`F = (k - \tfrac12)/40`$; red where a line runs forward, blue where it runs
 backward, births (upward triangles, minima of $`t`$) on the lower edge of the
 negative region and annihilations (downward triangles) on the upper edge.
@@ -413,7 +438,7 @@ negative region and annihilations (downward triangles) on the upper edge.
 are crossed once, the middle one three times, two forward (circles) and one
 backward (square).*
 
-Read figure 2a forward in time, line by line. A line enters from the left in
+Read figure 3a forward in time, line by line. A line enters from the left in
 $`W > 0`$ and runs on to the upper edge of the negative region (an
 annihilation). Earlier, on the lower edge, the same line was born: one half
 runs forward, below, and carries on to the right; the other half, blue, runs
@@ -478,7 +503,7 @@ not made.
 
 ![Births and annihilations on a node circle](https://raw.githubusercontent.com/billpage/wpmw/output/figures/tutorial_fock_cubic.png)
 
-**Figure 3.** *$`W_1`$ with its node circle coloured by the sign of
+**Figure 4.** *$`W_1`$ with its node circle coloured by the sign of
 $`J^Q_P\,\partial_p W_1`$ for $`\kappa = 1`$: green arcs are births, purple
 arcs annihilations. Arrows: the quantum current on the node, vertical
 everywhere; it points out of the negative disc on the birth arcs and into it
@@ -703,7 +728,7 @@ of its two children and every cancellation at the end of its two worlds:
 
 ![Directed worlds](https://raw.githubusercontent.com/billpage/wpmw/output/figures/directed_worlds.png)
 
-**Figure 4.** *Directed worlds joined from the run. (a) A carrier with six turns
+**Figure 5.** *Directed worlds joined from the run. (a) A carrier with six turns
 in $`(t, p)`$, its pieces numbered in $`\tau`$ order (the short pieces 2, 4 and
 5 are not numbered): it runs forward to $`t = 5.6`$, back to $`t = 1.4`$ and
 forward again to $`t = 6`$. Dots are parents at births, with the reflection
@@ -794,7 +819,8 @@ $`\tau`$ rather than in laboratory time.
 
 `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_flux_lines_tutorial.py`
 (about a minute; `--parts A` runs the exact checks alone). Part A is exact
-(SymPy); Part B is numerical. Captured:
+(SymPy); Part B is numerical; Part D is exact (SymPy) with one numerical line.
+Captured:
 
 ```text
 ========================================================================
@@ -858,6 +884,17 @@ Part C: figures
   figure: tutorial_stueckelberg_line.png
   figure: tutorial_quantile_lines.png
   figure: tutorial_fock_cubic.png
+
+========================================================================
+Part D: the anatomy of a fold (exact local model, then figure)
+========================================================================
+  continuity d_t W + d_P (W f + J0) = 0
+  X_W(t - alpha u^2/(2 J0)) = 0  (every line is a parabola with its vertex on N)
+  on N (u = 0): W X_H = (0, 0), X_W = (0, J_0)
+  classical (J0 = 0): X_W(u) = 0  (lines parallel to N, never meeting it)
+  numerical line from (t, P) = (0.9, +0.04): turns at t = 0.40000,
+    W there = -2.7e-14; predicted t = 0.40000
+  figure: tutorial_fold_anatomy.png
 ```
 
 §8: `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_directed_worlds.py`

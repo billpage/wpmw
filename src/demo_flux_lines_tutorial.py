@@ -19,6 +19,10 @@ Part B  (numerical)      the toy: lines as level sets of F, their folds, the
         square-root opening of a fold. Values are printed before figures.
 Part C  (figures)        a Stueckelberg line; the toy's lines and one slice;
         the node circle of A5.
+Part D  (SymPy, numerical, figure)  the anatomy of a fold (section 4): an exact
+        local model near a point of W = 0, W = alpha (P - f t) with a constant
+        quantum current J0, whose lines are parabolas with their vertices on
+        the node; the classical model (J0 = 0) beside it.
 
 Run:
     WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_flux_lines_tutorial.py
@@ -508,9 +512,137 @@ def part_c(toy, B_fock):
     save_fig(fig, "tutorial_fock_cubic.png")
 
 
+
+# ======================================================================
+# Part D: the anatomy of a fold, an exact local model (section 4)
+# ======================================================================
+FD_ALPHA, FD_F, FD_J0 = 1.0, 0.6, 0.25       # d_P W, classical force, J^Q
+
+
+def part_d():
+    """Near a point of N, at fixed X, take W = alpha u with u = P - f t (the
+    node moves with the classical force f) and X_W = W (d_t + f d_P) + J0 d_P.
+    This is an exact solution of the continuity equation, and every line is a
+    parabola t - t_c = alpha u^2 / (2 J0) with its vertex on N."""
+    import sympy as sp
+    from scipy.integrate import solve_ivp
+
+    banner("Part D: the anatomy of a fold (exact local model, then figure)")
+    t, P, al, f, J0 = sp.symbols("t P alpha f J_0", real=True)
+    u = P - f * t
+    W = al * u
+    Xt, XP = W, W * f + J0                    # X_W = W X_H + J0 d_P
+    print(f"  continuity d_t W + d_P (W f + J0) = "
+          f"{sp.simplify(sp.diff(W, t) + sp.diff(XP, P))}")
+    inv = t - al * u ** 2 / (2 * J0)
+    print(f"  X_W(t - alpha u^2/(2 J0)) = "
+          f"{sp.simplify(Xt * sp.diff(inv, t) + XP * sp.diff(inv, P))}"
+          "  (every line is a parabola with its vertex on N)")
+    print(f"  on N (u = 0): W X_H = ({sp.simplify(Xt.subs(P, f * t))}, "
+          f"{sp.simplify((W * f).subs(P, f * t))}), X_W = "
+          f"({sp.simplify(Xt.subs(P, f * t))}, {sp.simplify(XP.subs(P, f * t))})")
+    print("  classical (J0 = 0): X_W(u) = "
+          f"{sp.simplify((Xt * sp.diff(u, t) + XP * sp.diff(u, P)).subs(J0, 0))}"
+          "  (lines parallel to N, never meeting it)")
+    # numerical: integrate one line in s and find its turn
+    a, fc, j0 = FD_ALPHA, FD_F, FD_J0
+    rhs = lambda s, y: [a * (y[1] - fc * y[0]), a * (y[1] - fc * y[0]) * fc + j0]
+    sol = solve_ivp(rhs, [0, 6], [0.9, fc * 0.9 - 0.5], max_step=1e-3,
+                    rtol=1e-10, atol=1e-12)
+    k = np.argmin(sol.y[0])
+    tt, pp = sol.y[0][k], sol.y[1][k]
+    print(f"  numerical line from (t, P) = (0.9, {fc * 0.9 - 0.5:+.2f}): turns at t ="
+          f" {tt:.5f},\n    W there = {a * (pp - fc * tt):+.1e}; predicted t ="
+          f" {0.9 - a * 0.25 / (2 * j0):.5f}")
+
+    fig, axs = plt.subplots(1, 2, figsize=(12.5, 5.2), sharey=True)
+    tg = np.linspace(-1.5, 1.5, 301)
+    pg = np.linspace(-1.3, 1.3, 261)
+    TT, PP = np.meshgrid(tg, pg, indexing="xy")
+    WW = a * (PP - fc * TT)
+    t_sl = 0.5
+    for ax, quantum in zip(axs, (False, True)):
+        ax.pcolormesh(TT, PP, WW, cmap="RdBu_r", vmin=-2, vmax=2,
+                      shading="auto", alpha=0.35, rasterized=True)
+        ax.plot(tg, fc * tg, color="k", lw=1.6)
+        ax.text(1.45, fc * 1.45 - 0.14, "N: W = 0", ha="right", fontsize=9,
+                bbox=dict(fc="white", ec="none", alpha=0.8))
+        ax.text(-1.4, 1.15, "W > 0", color=RED, fontsize=10)
+        ax.text(1.0, -1.15, "W < 0", color=BLUE, fontsize=10)
+        if quantum:
+            for tc in np.arange(-1.5, 1.6, 0.4):       # one vertex on the slice
+                uu = np.linspace(-1.6, 1.6, 400)
+                tl = tc + a * uu ** 2 / (2 * j0)
+                pl = uu + fc * tl
+                ok = (tl >= -1.5) & (tl <= 1.5) & (np.abs(pl) <= 1.3)
+                fw = uu > 0
+                for msk, col in ((ok & fw, RED), (ok & ~fw, BLUE)):
+                    ax.plot(np.where(msk, tl, np.nan), np.where(msk, pl, np.nan),
+                            color=col, lw=2.2 if abs(tc - t_sl) < 1e-9 else 1.0)
+        else:
+            for u0 in np.arange(-1.2, 1.3, 0.25):
+                if abs(u0) < 1e-9:
+                    continue
+                pl = u0 + fc * tg
+                ax.plot(tg, pl, color=RED if u0 > 0 else BLUE, lw=1.0)
+        # the slice and what it sees
+        ax.axvline(t_sl, color="0.3", ls="--", lw=1)
+        prof = a * (pg - fc * t_sl)
+        ax.fill_betweenx(pg, t_sl, t_sl + 0.15 * prof, where=prof > 0,
+                         color=RED, alpha=0.5, lw=0)
+        ax.fill_betweenx(pg, t_sl, t_sl + 0.15 * prof, where=prof < 0,
+                         color=BLUE, alpha=0.5, lw=0)
+        ax.text(t_sl + 0.03, -1.25, "slice t = const\nsees W mu", fontsize=8.5,
+                bbox=dict(fc="white", ec="none", alpha=0.8))
+        # arrows: W X_H (grey), J^Q d_P (green), X_W (black)
+        sc = 0.55
+        for (tq, du) in ((-0.9, 0.45), (-0.9, -0.45), (t_sl, 0.0), (1.05, -0.45)):
+            pq = fc * tq + du
+            w = a * du
+            cl = np.array([w, w * fc]) * sc
+            qu = np.array([0.0, j0 if quantum else 0.0]) * sc * 2
+            tot = cl + qu
+            if np.hypot(*cl) > 1e-9:
+                ax.annotate("", xy=(tq + cl[0], pq + cl[1]), xytext=(tq, pq),
+                            arrowprops=dict(arrowstyle="-|>", color="0.45", lw=1.6))
+            if quantum:
+                ax.annotate("", xy=(tq + cl[0] + qu[0], pq + cl[1] + qu[1]),
+                            xytext=(tq + cl[0], pq + cl[1]),
+                            arrowprops=dict(arrowstyle="-|>", color="#1a9850", lw=1.6))
+            if np.hypot(*tot) > 1e-9:
+                ax.annotate("", xy=(tq + tot[0], pq + tot[1]), xytext=(tq, pq),
+                            arrowprops=dict(arrowstyle="-|>", color="k", lw=1.2,
+                                            ls="--"))
+            ax.plot(tq, pq, "o", color="k", ms=3.5, zorder=6)
+        ax.set_xlim(-1.5, 1.5)
+        ax.set_ylim(-1.3, 1.3)
+        ax.set_xlabel("t")
+        if quantum:
+            ax.set_title("(b) Wigner: X_W = W X_H + J^Q d_P", fontsize=10)
+            ax.annotate("on N: W X_H = 0, X_W = J^Q d_P\nthe line lies in the slice"
+                        " and turns", xy=(t_sl, fc * t_sl), xytext=(-1.4, -0.72),
+                        fontsize=8.5, arrowprops=dict(arrowstyle="->", lw=0.8),
+                        bbox=dict(fc="white", ec="none", alpha=0.85))
+        else:
+            ax.set_title("(a) classical: X = W X_H", fontsize=10)
+            ax.annotate("on N: X = 0, no line", xy=(t_sl, fc * t_sl),
+                        xytext=(-1.4, -0.72), fontsize=8.5,
+                        arrowprops=dict(arrowstyle="->", lw=0.8),
+                        bbox=dict(fc="white", ec="none", alpha=0.85))
+    axs[0].set_ylabel("P (at fixed X)")
+    axs[1].plot([], [], color="0.45", lw=2, label="W X_H")
+    axs[1].plot([], [], color="#1a9850", lw=2, label="J^Q d_P")
+    axs[1].plot([], [], color="k", lw=1.2, ls="--", label="X_W")
+    axs[1].plot([], [], color=RED, lw=1.5, label="line, forward (W > 0)")
+    axs[1].plot([], [], color=BLUE, lw=1.5, label="line, backward (W < 0)")
+    axs[1].legend(loc="upper left", fontsize=8, framealpha=0.9)
+    fig.tight_layout()
+    save_fig(fig, "tutorial_fold_anatomy.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--parts", default="ABC")
+    ap.add_argument("--parts", default="ABCD")
     args = ap.parse_args()
     t0 = time.time()
     B_fock = 1.0
@@ -520,6 +652,8 @@ def main():
         toy = part_b()
         if "C" in args.parts:
             part_c(toy, B_fock)
+    if "D" in args.parts:
+        part_d()
     print(f"\ndone in {time.time() - t0:.0f} s")
 
 
