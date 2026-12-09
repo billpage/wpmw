@@ -918,13 +918,12 @@ from the chain's first end to its last; the change in `W` across an event, in
 the four cases of $`(\sigma_{\rm in}, \sigma_{\rm out})`$, is $`-1`$ at the
 incoming momentum and $`+1`$ at the outgoing one; and the reflection
 $`P \mapsto 2P' - P`$ is an involution, commutes with a shift of all momenta,
-and keeps $`\sigma(P - P')`$ when $`\sigma`$ flips. Checked with `run_lean` on
-9 December 2026 (Lean 4.36.0, Mathlib v4.36.0, run
-`20261209-110624-directed-worlds-final`): status `ok`; `four_readings` uses no
-axioms, the others `propext`, `Classical.choice` and `Quot.sound`. This was a
-check of the module's text on its own; it becomes a recorded result with a
-`lean_build` of the commit that carries it, which this session could not push.
-No CI job builds Lean.
+and keeps $`\sigma(P - P')`$ when $`\sigma`$ flips. Recorded result: `lean_build("wpmw", "claude/lines-that-turn-in-time")` of
+commit `7bae5f6` returned `ok` on 9 December 2026 (Lean 4.36.0, Mathlib
+v4.36.0; log `20261209-114022-build-wpmw/build.out`), and the lines of
+`lean/Axioms.lean` for these theorems (run `20261209-114033-wpmw-axioms`) list
+`propext`, `Classical.choice` and `Quot.sound`, except `four_readings`, which
+uses no axioms. No CI job builds Lean.
 
 
 ---
