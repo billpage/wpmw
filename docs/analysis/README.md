@@ -19,6 +19,37 @@ Newest first: the most recent step is at the top, and the list runs back to
 step 1 at the bottom. To follow the argument from its beginning, read from the
 bottom up. Each note states in its §0 what it inherits and what it retracts.
 
+- **28.** **[`lines_that_turn_in_time.md`](lines_that_turn_in_time.md)** \
+  Second note of the branch started in step 27, and a tutorial step: it
+  explains step 27's folds before it extends them. Why a line of the Wigner flux
+  form can run backward in time, told three ways: as Stueckelberg's (1941) and
+  Feynman's (1949) reading of pair creation, as readings (2) and (4) of David
+  Cyganski's slides, and from Cartan's equations of motion. **Lemma LT1**: on a
+  slice of fixed time `i_X vol_E` restricts to `dt(X) mu`, so a line turns in time
+  exactly where the form, seen in one slice, vanishes; the classical form
+  `(-d theta)^n/n!` never does, the Wigner form does on `W = 0`, where the quantum
+  current still flows. Relativity is not needed, only a density that can change
+  sign. Two worked examples: a toy on the `(t, p)` plane whose lines are the level
+  sets of the cumulative distribution, so that a fold is Feynman's switchback, and
+  the first excited oscillator state with a cubic term, whose node circle has
+  three birth arcs and three annihilation arcs with equal fluxes
+  `kappa (4 - sqrt 2) e^(-1/2) / (18 pi)`. Then each world is given its own
+  direction in time. **Definition LT2**: a directed world, with
+  `sigma = dt/dtau = +-1` and P1's clock. **Proposition LT3**: equations of motion
+  in Stueckelberg's form, Hamilton's equations for `K = sigma (H + p_t)` on
+  `K = 0` between events (a lapse taken from `W` instead cannot fold), and at an
+  event of the ladder a reflection about the parent's momentum, `P -> 2P' - P`,
+  with `sigma` kept (a kink) or flipped (a birth or an annihilation); the four
+  choices change `W` alike, and in the parent's frame a fold is the time reversal
+  of the world's relative motion; the law is the Galilean limit of the point
+  reflection `2 gamma Y - X` of 4-velocities. **Proposition LT4**: a directed
+  world's net crossing of a slice depends only on its ends, so the worlds that
+  carry probability are conserved and every extra positon–negaton pair is a loop.
+  LT3(b), (c) and LT4 are proved in Lean. Numerical: a signed-particle run of
+  40 000 worlds and 84 675 births joins into exactly 40 000 carriers and 3 275
+  loops from the future. The clock is Oziewicz's, a body `(X, alpha)` read by the
+  laboratory. Open: a rate law that runs in `tau` itself (LT-SP1), and turns at
+  parents only (LT-SP2).
 - **27.** **[`flux_lines_and_identity.md`](flux_lines_and_identity.md)** \
   First note of a branch that goes back to David Cyganski's slides on the
   readings of a Wigner particle interaction and follows the time-reversed one,

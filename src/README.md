@@ -1317,6 +1317,35 @@ see that directory's README for the ladder itself.
   cannot run it. The general statements are proved in
   [`../lean/Wpmw/FluxLines.lean`](../lean/Wpmw/FluxLines.lean).
 
+- `demo_flux_lines_tutorial.py` — companion to
+  `docs/analysis/lines_that_turn_in_time.md` (step 28), §1 to §7, the tutorial
+  on the folds of step 27. Part A (SymPy, exact): the slice lemma LT1 for `n = 1, 2`, the
+  classical and Wigner forms restricted to a slice, the fold formula, and the
+  quantum current on the node circle of the first excited oscillator state
+  with a cubic term, with its birth and annihilation fluxes. Part B
+  (numerical): a toy on the `(t, p)` plane whose lines are level sets of the
+  cumulative distribution; folds, signed crossing counts, `dM/dt = B - A` and
+  the square-root opening of a birth. Part C draws three figures. About a
+  minute; `--parts A` runs the exact checks alone.
+
+  ![Lines as level sets](https://raw.githubusercontent.com/billpage/wpmw/output/figures/tutorial_quantile_lines.png)
+
+- `demo_directed_worlds.py` — companion to §8 of
+  `docs/analysis/lines_that_turn_in_time.md` (step 28): directed worlds. Part A
+  (SymPy, exact): Stueckelberg's Hamiltonian `K = sigma (H + p_t)` and its time
+  reversal; a lapse taken from `W` instead cannot fold; the fold keeps
+  `sigma (P - P')`; the momentum law is the Galilean limit of the point
+  reflection `2 gamma Y - X` of 4-velocities. Part B (numerical): the
+  event-driven pair-branching run of `poisson_kicks_and_pair_branching.md`
+  (`N0 = 40 000`, `t = 6`) with every birth and cell cancellation logged, against
+  the exact Schrödinger marginals. Part C joins the run into directed worlds:
+  counts of carriers and loops, turns, the reflection law, and slice counts
+  against the signed ensemble. Part D draws the figure. About ten seconds;
+  `--parts A` runs the exact checks alone. The general statements are proved
+  in [`../lean/Wpmw/DirectedWorlds.lean`](../lean/Wpmw/DirectedWorlds.lean).
+
+  ![Directed worlds](https://raw.githubusercontent.com/billpage/wpmw/output/figures/directed_worlds.png)
+
 - `demo_world_crossings.py` — companion to
   `docs/supplement/world_crossings.md`: crossings of worlds in configuration
   space-time, for three particles ([problem G](../docs/analysis/world_clocks.md#test-problems-the-moshinsky-harmonic-model-q-and-the-smoothed-contact-interaction-g) of step 25). Part A checks

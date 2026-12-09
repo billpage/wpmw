@@ -55,6 +55,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | WC | step 25 (WC0–WC10) | The first two-letter prefix: every single letter is taken. "World clock". |
 | PC | step 26 (PC1–PC7) | "Population control". Not the PC of particle-in-cell codes cited in that note. |
 | FL | step 27 (FL0–FL12) | "Flux lines". First note of the branch that follows the time-reversed reading of David Cyganski's slides. Not the Fokker–Planck abbreviation xFP. |
+| LT | step 28 (LT1–LT4) | "Lines that turn". Second note of the branch of step 27, and a tutorial step. Not L of step 22. |
 | CX | supplement/world_crossings.md (CX1–CX6) | "Crossing". Cited from step 26 (PC-SP4); see §9. |
 | HJ | supplement/jordan_lifting_and_pair_chemistry.md (HJ1–HJ5) | "Hahn–Jordan". Not H (Holland supplement) or J (emission and absorption supplement). |
 | CA | supplement/chord_action.md (CA0–CA7) | "Chord action". Restates WC7; not the channel or cell symbols of the demos. |
@@ -68,7 +69,7 @@ Open-item ID series, all of the form `<note prefix><suffix><n>`. The suffixes `S
 
 | Suffix | Where used |
 |---|---|
-| -SP | G-SP (step 17), S-SP (16), N-SP (18), Y-SP (20), M-SP (21), L-SP (22), Q-SP (23), V-SP (24), WC-SP (25), PC-SP (26), FL-SP (27); supplement: CX-SP, J-SP, H-SP, W-SP, R-SP, HJ-SP, CA-SP, ZG-SP |
+| -SP | G-SP (step 17), S-SP (16), N-SP (18), Y-SP (20), M-SP (21), L-SP (22), Q-SP (23), V-SP (24), WC-SP (25), PC-SP (26), FL-SP (27), LT-SP (28); supplement: CX-SP, J-SP, H-SP, W-SP, R-SP, HJ-SP, CA-SP, ZG-SP |
 | -LS | K-LS (step 15), Z-LS (step 19) |
 | CLS | step 14 |
 | CLA | docs/algorithm/compensated_liouville_algorithm.md |
@@ -169,6 +170,12 @@ Kept apart from the results because a postulate is what everything else assumes,
 | [Def FL0](flux_lines_and_identity.md#1-extended-phase-space-and-its-forms) | 1 | Extended phase space E = R x T*Q with the Poincaré–Cartan form theta = p.dq − H dt, the Liouville volume mu = omega^n/n! and vol_E = dt ^ mu; dt is the clock. | December 2026 |
 | [Def FL3](flux_lines_and_identity.md#2-the-wigner-flux-form) | 2 | The flux form of a density W and current J: X_W = W d_t + J, Omega_W = i_(X_W) vol_E. | December 2026 |
 | [Def FL9](flux_lines_and_identity.md#4-identity-rules) | 4 | An identity rule writes a realisation's signed current as oriented curves with a W-null completion: (L) line identity, sign = sign W where the line crosses the slice; (T) time-monotone segments; (P) persistent identity, every fold closed through an aligned pair (WC6). | December 2026 |
+
+### Step 28 — [Lines that turn in time](lines_that_turn_in_time.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Def LT2](lines_that_turn_in_time.md#8-a-world-with-a-direction-equations-of-motion) | 8 | A directed world: a curve in E with a parameter tau that always increases, a direction sigma = dt/dtau = +-1 constant between turns, and P1's clock; a piece with sigma = −1 is a negaton read as a positon running backward. | December 2026 |
 
 ## 4. Results by note
 
@@ -545,6 +552,14 @@ No labelled results. See the note's own sections.
 | [Prop FL10](flux_lines_and_identity.md#4-identity-rules) | 4 | The three identity rules give the same current; persistent identity is the statement that every fold is closed through the sea; WPMW's current has its folds at its parents, opened by ±xi_q, and its mean is Omega_W of the realised generator. | measured: WPMW's events 5.5 to 69 times the line rule's births |
 | [Prop FL11](flux_lines_and_identity.md#11-addendum-what-fixes-the-current-in-more-than-one-dimension-fl-sp1) | 11 | In two or more dimensions continuity fixes only the radial part of the current's multiplier; the momentum-curl-free (smallest) current is not smooth at zero chord; a rotation-covariant tangential addition keeps continuity, smoothness and evenness, so these do not single out the chord mean; continuity with a symmetric derivative leaves no freedom in a polynomial ansatz. | exact (SymPy; Sage, 58 checks, n = 2, 3) |
 | [Thm FL12](flux_lines_and_identity.md#11-addendum-what-fixes-the-current-in-more-than-one-dimension-fl-sp1) | 11 | For V of class C² in any finite dimension, the chord mean is the only differentiable multiplier with a symmetric derivative (a gradient in the chord) that satisfies continuity. | proved in Lean (Wpmw.FluxLines.chordMean_unique, commit 639cda6); answers FL-SP1 |
+
+### Step 28 — [Lines that turn in time](lines_that_turn_in_time.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Lem LT1](lines_that_turn_in_time.md#4-cartans-equations-of-motion-where-and-when) | 4 | On a slice t = const, i_X vol_E restricts to dt(X) mu: a line of a flux form turns in time exactly where the form, seen in the slice, vanishes. The classical form restricts to mu and never turns; Omega_W restricts to W mu and turns on W = 0 where J^Q is not zero. | exact (SymPy, n = 1, 2); restates FL4(c) |
+| [Prop LT3](lines_that_turn_in_time.md#8-a-world-with-a-direction-equations-of-motion) | 8 | Equations of motion of a directed world: Hamilton's equations for K = sigma (H + p_t) on K = 0 between turns (lapse sigma; a lapse W cannot fold); at an event P -> 2P' − P about the parent's momentum with sigma kept or flipped, the four choices changing W alike; in the parent's frame a fold reverses sigma and P − P' together; Galilean limit of 2 gamma Y − X. | (b), (c) proved in Lean (Wpmw.DirectedWorlds, run_lean 9 Dec 2026); (a), (d) exact (SymPy); reflection law measured at 84 675 births |
+| [Prop LT4](lines_that_turn_in_time.md#8-a-world-with-a-direction-equations-of-motion) | 8 | The net crossing of a slice by a directed world depends only on its ends: carriers +1, loops 0; with W(0) ≥ 0 sampled by N0 positons there are exactly N0 carriers and as many loops from the future as negatons at T. | proved in Lean (net_crossing); measured: 40 000 carriers, 3 275 loops, slice counts exact |
 
 ## 5. No-go and negative results
 
@@ -943,9 +958,16 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 | ID | Question | Status | Related |
 |---|---|---|---|
 | [FL-SP1](flux_lines_and_identity.md#9-open-items) | In more than one dimension, what singles out the chord-mean current besides its realisation by straight segments? Decides whether rule (L) is canonical for several particles. | answered: Thm FL12 (Lean); why a gradient is physical stays open | Prop FL5, Thm FL12 |
-| [FL-SP2](flux_lines_and_identity.md#9-open-items) | Can WPMW's events be realised with their folds concentrated on the nodes, and can a line be made to turn only where a world of the other direction passes (David Cyganski's readings (2), (4))? | open | Prop FL10; PC-SP4 |
+| [FL-SP2](flux_lines_and_identity.md#9-open-items) | Can WPMW's events be realised with their folds concentrated on the nodes, and can a line be made to turn only where a world of the other direction passes (David Cyganski's readings (2), (4))? | taken up for discrete events in step 28: the vertex is the parent (Prop LT3); the rate law is LT-SP1 | Prop FL10; PC-SP4 |
 | [FL-SP3](flux_lines_and_identity.md#9-open-items) | Omega_W = d alpha locally, alpha linear in W: is alpha the bilinear action of CA-SP2? | open | CA-SP2 |
 | [FL-SP4](flux_lines_and_identity.md#9-open-items) | Two particles: does the fold flux in relative coordinates account for V5? | open | Prop V5 |
+
+### Step 28 — [Lines that turn in time](lines_that_turn_in_time.md#10-open-items)
+
+| ID | Question | Status | Related |
+|---|---|---|---|
+| [LT-SP1](lines_that_turn_in_time.md#10-open-items) | A rate law in tau: can a directed world's turns be drawn while following it in tau, from quantities local to it and its parent, consistently over the whole interval? | open | FL-SP2; CX3; Drummond–Reid |
+| [LT-SP2](lines_that_turn_in_time.md#10-open-items) | With the absorptive realisation for the maxima of t in place of cell cancellation, is every turn a reflection at a parent? | open | Prop LT3; J1, J2 |
 
 ## 8. Defects found in demos
 
@@ -976,8 +998,9 @@ Labels that analysis notes cite but that are defined in [`../supplement/`](../su
 | J1, J2 | supplement/emission_and_absorption.md §5 | P = S + N/2 is conserved exactly by the event channel, but only globally (cell by cell it is violated). | N1 strengthens J1 to pathwise |
 | F3 | supplement/four_action_foundations.md | Endpoint locality selects the symmetric member of the FR family: the four-action model. | cited in step 10 (A1) |
 | T3 | supplement/takabayasi_1954_stochastic_picture.md | No one-body Markov reading: a generator with a signed off-diagonal kernel is not a Markov jump generator. | reappears unweakened in the residual channel (splitting §2.2) |
+| X5 | supplement/poisson_kicks_and_pair_branching.md | Measured: with curved trajectories, cell annihilation in an event-driven pair-branching run leaves a bias that does not fall with N0, set by the momentum width of the cell. | cited in step 28 §8 (the run's excess over the sampling floor) |
 | X7 | supplement/poisson_kicks_and_pair_branching.md §7.1 | Measured: integrate-and-fire clocks with random initial phases only are unbiased for pair branching on the cosine-plus-harmonic problem and about 11 per cent quieter than thinning; the noise is the signed population's counting noise. | cited in step 23 §9.3 (Prop Q11) |
-| CX3, CX5, CX6 | supplement/world_crossings.md §§4, 6, 7 | Exact chance crossings of worlds have probability zero unless n = d(N − 1) = 1 with momenta on a lattice; worlds that share a vertex in their past carry an exact record of it (error = delay only), but by S6 only paired kin absorption is admissible and it is exactly an undo, under one event in a hundred; a harmonic flow refocuses kin exactly after half a period, [problem G](world_clocks.md#test-problems-the-moshinsky-harmonic-model-q-and-the-smoothed-contact-interaction-g) only roughly. Crossings do not replace the sink; K1 resampling (PC6) does. | cited in step 26 (PC-SP4) |
+| CX3, CX5, CX6 | supplement/world_crossings.md §§4, 6, 7 | Exact chance crossings of worlds have probability zero unless n = d(N − 1) = 1 with momenta on a lattice; worlds that share a vertex in their past carry an exact record of it (error = delay only), but by S6 only paired kin absorption is admissible and it is exactly an undo, under one event in a hundred; a harmonic flow refocuses kin exactly after half a period, [problem G](world_clocks.md#test-problems-the-moshinsky-harmonic-model-q-and-the-smoothed-contact-interaction-g) only roughly. Crossings do not replace the sink; K1 resampling (PC6) does. | cited in step 26 (PC-SP4); cited in step 28 (LT-SP1) |
 | J-SP3 | supplement/emission_and_absorption.md | The sea depth is an initial condition, not a theorem. | cited in step 23 §9.4(g): depth is also no remedy for the closed loop |
 
 Open items. Those marked `=` are the same question as an analysis-note item under another ID.
