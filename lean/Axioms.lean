@@ -14,3 +14,10 @@ import Wpmw
 #print axioms Wpmw.FluxLines.chordMean_radial
 #print axioms Wpmw.FluxLines.chordMean_symm
 #print axioms Wpmw.FluxLines.chordMean_unique
+#print axioms Wpmw.DirectedWorlds.net_crossing
+#print axioms Wpmw.DirectedWorlds.net_crossing_carrier
+#print axioms Wpmw.DirectedWorlds.net_crossing_loop
+#print axioms Wpmw.DirectedWorlds.four_readings
+#print axioms Wpmw.DirectedWorlds.reflect_involutive
+#print axioms Wpmw.DirectedWorlds.reflect_boost
+#print axioms Wpmw.DirectedWorlds.fold_smooth_in_parent_frame

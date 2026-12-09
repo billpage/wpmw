@@ -540,6 +540,20 @@ was, so a dipole moves with the flow instead of being pinned to the cell.
   Lemma PC4.
 - **See:** [K1 resampling](#k1-resampling).
 
+### directed world
+
+A world that carries its own direction in time, $`\sigma = dt/d\tau = \pm1`$,
+along a parameter $`\tau`$ that always increases. Between events it moves
+classically, by Hamilton's equations for $`K = \sigma(H + p_t)`$; at an event it
+is reflected about the parent's momentum, $`P \mapsto 2P' - P`$, with
+$`\sigma`$ kept (a kink) or flipped (a birth or an annihilation). A piece with
+$`\sigma = -1`$ is a negaton read as a positon running backward.
+
+- **Defined:** [`lines_that_turn_in_time.md` §8](analysis/lines_that_turn_in_time.md#8-a-world-with-a-direction-equations-of-motion),
+  Definition LT2, Propositions LT3 and LT4.
+- **Not to confuse with:** a line of the [flux form](#flux-form), which turns on
+  the nodal set and has no vertex; a directed world turns at a parent.
+
 ## E
 
 ### eikonal

@@ -99,6 +99,9 @@ The Oziewicz project's tutorial on Cartan's mechanics
 prefix CM) supplies the conventions: a 1-form $`\theta`$ whose exterior
 derivative says *where* a motion goes, and a clock $`\alpha`$ with
 $`\alpha(X) = 1`$ that says *when*.
+Step 28, [`lines_that_turn_in_time.md`](lines_that_turn_in_time.md), is a
+tutorial on the folds of §3, read against Stueckelberg, Feynman and the slides,
+and gives the ladder's events equations of motion with a direction in time.
 
 **Inherits.** P1 and Lemma 0 of step 4
 ([`phase_resonance_microdynamics.md`](phase_resonance_microdynamics.md#2-postulates));
