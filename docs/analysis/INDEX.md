@@ -56,6 +56,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | PC | step 26 (PC1–PC7) | "Population control". Not the PC of particle-in-cell codes cited in that note. |
 | FL | step 27 (FL0–FL12) | "Flux lines". First note of the branch that follows the time-reversed reading of David Cyganski's slides. Not the Fokker–Planck abbreviation xFP. |
 | LT | step 28 (LT1–LT4) | "Lines that turn". Second note of the branch of step 27, and a tutorial step. Not L of step 22. |
+| RL | step 29 (RL0–RL5) | "Rate law". Third note of the branch of step 27. Not R of step 6, nor L of step 22. |
 | CX | supplement/world_crossings.md (CX1–CX6) | "Crossing". Cited from step 26 (PC-SP4); see §9. |
 | HJ | supplement/jordan_lifting_and_pair_chemistry.md (HJ1–HJ5) | "Hahn–Jordan". Not H (Holland supplement) or J (emission and absorption supplement). |
 | CA | supplement/chord_action.md (CA0–CA7) | "Chord action". Restates WC7; not the channel or cell symbols of the demos. |
@@ -69,7 +70,7 @@ Open-item ID series, all of the form `<note prefix><suffix><n>`. The suffixes `S
 
 | Suffix | Where used |
 |---|---|
-| -SP | G-SP (step 17), S-SP (16), N-SP (18), Y-SP (20), M-SP (21), L-SP (22), Q-SP (23), V-SP (24), WC-SP (25), PC-SP (26), FL-SP (27), LT-SP (28); supplement: CX-SP, J-SP, H-SP, W-SP, R-SP, HJ-SP, CA-SP, ZG-SP |
+| -SP | G-SP (step 17), S-SP (16), N-SP (18), Y-SP (20), M-SP (21), L-SP (22), Q-SP (23), V-SP (24), WC-SP (25), PC-SP (26), FL-SP (27), LT-SP (28), RL-SP (29); supplement: CX-SP, J-SP, H-SP, W-SP, R-SP, HJ-SP, CA-SP, ZG-SP |
 | -LS | K-LS (step 15), Z-LS (step 19) |
 | CLS | step 14 |
 | CLA | docs/algorithm/compensated_liouville_algorithm.md |
@@ -176,6 +177,12 @@ Kept apart from the results because a postulate is what everything else assumes,
 | ID | § | Says | Standing |
 |---|---|---|---|
 | [Def LT2](lines_that_turn_in_time.md#8-a-world-with-a-direction-equations-of-motion) | 8 | A directed world: a curve in E with a parameter tau that always increases, a direction sigma = dt/dtau = +-1 constant between turns, and P1's clock; a piece with sigma = −1 is a negaton read as a positon running backward. | December 2026 |
+
+### Step 29 — [A rate law in τ](rate_law_in_tau.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Def RL0](rate_law_in_tau.md#6-a-sea-of-hairpins) | 6 | A hairpin: a directed world running forward and back along the same piece of trajectory (an aligned sea pair read in sigma); W-null and inert as a catalyst. A sea of depth s has s hairpins per cell. | December 2026 |
 
 ## 4. Results by note
 
@@ -561,6 +568,16 @@ No labelled results. See the note's own sections.
 | [Prop LT3](lines_that_turn_in_time.md#8-a-world-with-a-direction-equations-of-motion) | 8 | Equations of motion of a directed world: Hamilton's equations for K = sigma (H + p_t) on K = 0 between turns (lapse sigma; a lapse W cannot fold); at an event P -> 2P' − P about the parent's momentum with sigma kept or flipped, the four choices changing W alike; in the parent's frame a fold reverses sigma and P − P' together; Galilean limit of 2 gamma Y − X. | (b), (c) proved in Lean (Wpmw.DirectedWorlds.four_readings, reflect_boost, fold_smooth_in_parent_frame, commit 7bae5f6); (a), (d) exact (SymPy); reflection law measured at 84 675 births |
 | [Prop LT4](lines_that_turn_in_time.md#8-a-world-with-a-direction-equations-of-motion) | 8 | The net crossing of a slice by a directed world depends only on its ends: carriers +1, loops 0; with W(0) ≥ 0 sampled by N0 positons there are exactly N0 carriers and as many loops from the future as negatons at T. | proved in Lean (Wpmw.DirectedWorlds.net_crossing, commit 7bae5f6); measured: 40 000 carriers, 3 275 loops, slice counts exact |
 
+### Step 29 — [A rate law in τ](rate_law_in_tau.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Prop RL1](rate_law_in_tau.md#2-the-flux-the-turns-must-carry) | 2 | The QLE quantum term is the momentum divergence of chord transfers Phi(P'+xi -> P'-xi) = Theta(X, xi) W(P'): linear in W at the midpoint, with no factor for the density at the departure point; by LT3(b) the turns must carry it. | exact (SymPy, lattice single mode) |
+| [Prop RL2](rate_law_in_tau.md#4-read-backward-a-history-needs-a-density) | 4 | Read in tau, a backward piece of a history generated in laboratory time meets its turn with Kolmogorov's hazard h = b/n_- (event density over backward-piece density); on the lattice h = gamma [n+(j-1) + n-(j+1)]/n-(j), which depends on the state. | exact (Kolmogorov reversal; SymPy); measured: Monte Carlo in tau reproduces W to noise |
+| [Thm RL3](rate_law_in_tau.md#3-one-rate-per-world-cannot-carry-it) | 3 | No one-body jump rule, with any generators for forward and backward pieces, reproduces the single-mode term: closure forces G+ = A, G- = -A, and A, odd with zero diagonal, is not a generator with either sign. The one-body complement of step 2's no-go lemma. | proved in Lean (Wpmw.RateLaw.no_one_body_rule, LEANCOMMIT) |
+| [Prop RL4](rate_law_in_tau.md#5-where-the-missing-information-can-live) | 5 | A turn rate in tau needs the backward-piece density at the turn; it can come from a solved density (mean-field), the future (a two-time problem) or a reservoir of pinned density (a local two-body rule). | argument; covers one-body rates and two-body encounters only |
+| [Prop RL5](rate_law_in_tau.md#6-a-sea-of-hairpins) | 6 | Against a sea of hairpins of depth s: mass action (rate Theta/s per pair) has the local hazard Theta c/s and error (H - s)/s; catalyst-initiated (rate Theta per unpaired world) is exact iff the depth exceeds the deepest deficit, but its hazard Theta c/H needs the actual count. | exact flux formulas (SymPy); measured: mass-action error slope -1.03 in d, catalyst-initiated exact above d* = 0.29 |
+
 ## 5. No-go and negative results
 
 Results that say something cannot be done. Each is as valuable as a positive result, and several are the reason a later step exists.
@@ -603,6 +620,7 @@ Results that say something cannot be done. Each is as valuable as a positive res
 | Step 25 — [Prop WC10](world_clocks.md#82-addendum-three-and-four-particles-in-many-worlds) | Population control by contact annihilation on cells of the relative phase space, as a route to the generator's dynamics: at a fixed cell the deficit in entanglement does not vanish as ν grows, and the cost of refining the cell is exponential in the relative dimension. | A rule that conserves W below cell resolution, or a resolution test (the global purity at fixed resolution) in every run (WC-SP9). |
 | Step 26 — [Prop PC5](population_control.md#4-proposition-pc5-absorption-with-a-tolerance) | Absorption off a mesh, with a tolerance δ, as population control: the absorbed share stays below one half, so the population grows, and the bias is at least that of a contact sink of cell 2δ; dipole matching does not remove it. | K1 resampling (Prop PC6); exact absorption needs partners on the targets, as on a mesh (PC-SP4). |
 | Step 26 — [Prop PC7](population_control.md#51-proposition-pc7-retention-and-credited-absorption) | Leaving part of each cell's opposite-sign population to absorption, with K1 correcting the first moment (retention, credited absorption within the cell): f passes one half but the deficit more than doubles; uncredited, it is a contact sink. | K1s10 alone (Prop PC6). |
+| Step 29 — [Thm RL3](rate_law_in_tau.md#3-one-rate-per-world-cannot-carry-it) | A rule with one rate per world (one-body jump generators for forward and backward pieces) cannot give the single-mode term. | With step 2's lemma: the rate must be linear in a mediator; read in tau it then needs a density (Prop RL2) unless a sea is pinned (Prop RL5). |
 
 ## 6. Corrections and retractions
 
@@ -966,8 +984,16 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 
 | ID | Question | Status | Related |
 |---|---|---|---|
-| [LT-SP1](lines_that_turn_in_time.md#10-open-items) | A rate law in tau: can a directed world's turns be drawn while following it in tau, from quantities local to it and its parent, consistently over the whole interval? | open | FL-SP2; CX3; Drummond–Reid |
+| [LT-SP1](lines_that_turn_in_time.md#10-open-items) | A rate law in tau: can a directed world's turns be drawn while following it in tau, from quantities local to it and its parent, consistently over the whole interval? | taken up in step 29: not necessarily mean-field, but not one-body (Thm RL3); read in tau a turn needs a density, local only against a pinned sea (Props RL2, RL4, RL5) | FL-SP2; CX3; Drummond–Reid |
 | [LT-SP2](lines_that_turn_in_time.md#10-open-items) | With the absorptive realisation for the maxima of t in place of cell cancellation, is every turn a reflection at a parent? | open | Prop LT3; J1, J2 |
+
+### Step 29 — [A rate law in τ](rate_law_in_tau.md#9-open-items)
+
+| ID | Question | Status | Related |
+|---|---|---|---|
+| [RL-SP1](rate_law_in_tau.md#9-open-items) | With catalysed absorption added at matching mass-action rates, is every piece's hazard in tau local to order 1/s, and how does the sea's departure from its depth scale? | open | Prop RL5; J1, J2 |
+| [RL-SP2](rate_law_in_tau.md#9-open-items) | With streaming in x (step 28's model, then the Pöschl–Teller well), does the 1/s law of the mass-action sea survive? | open | Prop RL5 |
+| [RL-SP3](rate_law_in_tau.md#9-open-items) | Is the sea of hairpins the ladder's sea of aligned pairs under (S′), and what fixes its depth s? | open (an ontological decision) | Def RL0; Prop V3; Q-SP2 |
 
 ## 8. Defects found in demos
 

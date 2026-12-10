@@ -707,6 +707,20 @@ depletion functional and so cannot repair depletion.
 - **Defined:** [`sea_depletion.md` §4.3](analysis/sea_depletion.md#43-proposition-v10-collisions-relax-the-sea).
   See [detailed balance](#detailed-balance) and [Volterra lattice](#volterra-lattice).
 
+### hairpin
+
+A [directed world](#directed-world) that runs forward and back along the same
+piece of trajectory: a forward and a backward piece at the same points. It is
+an aligned sea pair read in $`\sigma`$, contributes nothing to $`W`$, and is
+inert as a catalyst, since its two pieces would act with opposite signs. A sea
+of depth $`s`$ has $`s`$ hairpins per cell; against it, a turn rate in
+$`\tau`$ can be local and two-body.
+
+- **Defined:** [`rate_law_in_tau.md` §6](analysis/rate_law_in_tau.md#6-a-sea-of-hairpins),
+  Definition RL0, Proposition RL5.
+- **Not to confuse with:** a fold of a line of the flux form (step 27), which
+  is a single turn.
+
 ---
 
 ## I
