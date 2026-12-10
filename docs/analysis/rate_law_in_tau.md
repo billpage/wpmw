@@ -518,7 +518,15 @@ zero; the matrix of `(A W)_j = γ (W_{j+1} − W_{j−1})` is antisymmetric with
 zero diagonal and, for `γ ≠ 0`, is not a generator with either sign; if
 `G₊ u + G₋ v = A (u − v)` for all nonnegative `u, v` then `G₊ = A` and
 `G₋ = −A`; hence no pair of generators exists; and a flux `n q` with fixed `q`
-cannot equal `γ w` for all `n ≥ 0` and `w`. LEANBUILD No CI job builds
+cannot equal `γ w` for all `n ≥ 0` and `w`. `lean_build` of commit `5168754` (Lean 4.36.0,
+Mathlib v4.36.0, 9 December 2026, log
+`20261209-231011-build-wpmw/build.out`) returned `ok` with no `sorry`; run
+`20261209-231019-wpmw-ratelaw-axioms` (`lean/Axioms.lean` lists the same
+lines) gives, for each of the six theorems, `depends on axioms: [propext,
+Classical.choice, Quot.sound]`. The Lean statement fixes the lattice as
+`Fin M` without wrap-around and asks the identity for every nonnegative pair
+`u, v`, which is the condition that W-null material leaves the evolution of
+`W` unchanged. No CI job builds
 Lean.
 
 ---
