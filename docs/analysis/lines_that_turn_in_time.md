@@ -30,6 +30,17 @@
 > loops from the future. The clock is Oziewicz's, a body `(X, alpha)` read by the
 > laboratory. Open: a rate law that runs in `tau` itself (LT-SP1), and turns at
 > parents only (LT-SP2).
+> Addendum (§13), a turn as a moving mirror: **Proposition LT5**: a turn moves
+> the momentum by `2(P' - P_in)`, `hbar k` for a single mode, is elastic in
+> the parent's frame and changes the kinetic energy by `v' . Delta P` in the
+> laboratory, kink or fold; **Proposition LT6**: in the mean the turns deliver
+> the classical force and its power `-v' . grad V`, the potential energy the
+> parent loses in flight (with the compensated kernel, neither); **Proposition
+> LT7**: with a pair potential every turn and every line conserves `P1 + P2`
+> exactly, and the energy `Delta P1 . (v1' - v2')` is stored in `V` in the
+> mean. Proved in Lean; measured in David Cyganski's cosine basin, `+0.320`
+> from events against `-0.315` in flight. Open: an energy ledger per turn
+> (LT-SP3).
 
 *Ladder abstract — see the [full list](README.md#the-ladder).*
 
@@ -48,6 +59,7 @@
 11. [Open items](#10-open-items)
 12. [Verification](#11-verification)
 13. [Sources](#12-sources)
+14. [Addendum: a turn as a moving mirror](#13-addendum-a-turn-as-a-moving-mirror)
 
 ## 0. What this note asks, settles and leaves open
 
@@ -78,7 +90,8 @@ $`\mathrm{vol}_E = dt\wedge\mu`$.
 
 **Settles.** Lemma LT1 and its corollary (a restatement of FL4(c) in the
 language of slices); the two examples of §5 and §6; Definition LT2 and
-Propositions LT3 and LT4 (§8).
+Propositions LT3 and LT4 (§8); in the addendum (§13), Propositions LT5 to LT7, the
+energy and momentum of a turn.
 
 **Corrects** one framing. That a *world* reverses its direction in time is not
 a conclusion of step 27 but one of its three identity rules, rule (L) of FL9.
@@ -87,7 +100,7 @@ shows that rules (L), (T) and (P) give the same current, so no observable
 decides between them. §8 makes the same point for discrete events: the four
 readings of a turn change $`W`$ alike (LT3(b)).
 
-**Leaves open.** LT-SP1 and LT-SP2 (§10). LT3 takes up FL-SP2 for discrete
+**Leaves open.** LT-SP1 to LT-SP3 (§10). LT3 takes up FL-SP2 for discrete
 events: with the ladder's events, the vertex of a turn is the parent.
 
 **Companions.** `src/demo_flux_lines_tutorial.py` prints every number in §1 to
@@ -813,6 +826,12 @@ $`\tau`$ rather than in laboratory time.
   [`../supplement/emission_and_absorption.md`](../supplement/emission_and_absorption.md)
   for the maxima of $`t`$ in place of cell cancellation, is every turn a
   reflection at a parent, and how does the count of carriers' turns change?
+- **LT-SP3.** An energy ledger per turn: a turn changes the world's kinetic
+  energy by $`v'\cdot\Delta P`$ (LT5), which is balanced only in the mean, by
+  the potential energy lost in flight (LT6, LT7). Can a reservoir, such as
+  step 29's sea of hairpins, hold that imbalance turn by turn without changing
+  $`W`$? If so, energy would be conserved at every turn, as momentum already
+  is for a pair.
 
 ---
 
@@ -1023,3 +1042,225 @@ uses no axioms. No CI job builds Lean.
   [`emission_and_absorption.md`](../supplement/emission_and_absorption.md).
 - This ladder: step 27, [`flux_lines_and_identity.md`](flux_lines_and_identity.md)
   (FL1, FL4 to FL10); steps 17 and 24 (G2, V1).
+
+---
+
+## 13. Addendum: a turn as a moving mirror
+
+**The question.** On 10 December 2026 David Cyganski sent a ChatGPT session
+that asked three questions of the Cartan picture (attachment "Assess Cartan
+Model Relevance", not in this repository):
+
+- (2a) Are energy and momentum conserved where a world turns in time?
+- (2b) Are the turns the marked-Poisson events of the earlier analyses?
+- (2c) How does the momentum of a "virtual photon" enter the balance?
+
+The session's answers were partly right. It computed the per-event transfers
+$`(\Delta E, \Delta P) = (v'\cdot Q, Q)`$, but it looked for the missing energy in
+a mediator. This addendum answers the three questions with LT3's directed
+worlds. The answer to (2b) is yes: the events are the turns of LT3(b), births,
+annihilations and kinks alike, and FL5(d) makes their mean the current of step
+27's smooth lines.
+
+**Notation.** As in §8. A turn at a parent $`(t_e, X, P')`$ on channel
+$`\xi`$ takes the world from $`P_{\rm in}`$ to
+$`P_{\rm out} = 2P' - P_{\rm in}`$, with $`P_{\rm in}, P_{\rm out} = P' \mp \xi`$.
+$`T(P) = \lvert P\rvert^2/2m`$, $`v' = P'/m`$. For a single mode
+$`\cos kx`$, $`\xi = \hbar k/2`$.
+
+**Proposition LT5 (a turn as a moving mirror).** *At every turn, kink or fold:*
+
+*(a) $`\Delta P = P_{\rm out} - P_{\rm in} = 2(P' - P_{\rm in}) = \pm 2\xi`$,
+which is $`\pm\hbar k`$ for a single mode;*
+
+*(b) $`\lvert P_{\rm out} - P'\rvert = \lvert P_{\rm in} - P'\rvert`$: in the
+parent's frame the turn is elastic;*
+
+*(c) $`\Delta T = T(P_{\rm out}) - T(P_{\rm in}) = v'\cdot\Delta P`$;*
+
+*(d) in $`(t, x)`$, $`v_{\rm out} - v' = -(v_{\rm in} - v')`$: the parent's
+line bisects the world's two velocities. At a fold the outgoing piece is the
+same line run back in $`t`$.*
+
+*Proof.* (a), (d) are LT3(b) rewritten. (b) and (c) follow from
+$`P_{\rm out} - P' = P' - P_{\rm in}`$ and
+$`\lvert P_{\rm out}\rvert^2 - \lvert P_{\rm in}\rvert^2 = (P_{\rm out} - P_{\rm in})\cdot(P_{\rm out} + P_{\rm in}) = 2P'\cdot\Delta P`$.
+None of them involves $`\sigma`$. $`\square`$ (Lean: `mirror_elastic`,
+`mirror_energy_mass`, in any dimension; Part A1 of the demo.)
+
+So the parent acts as a mirror moving with velocity $`v'`$. In its own
+frame it reverses the world's relative momentum, and a fold reverses the
+world's arrow of time as well (LT3(c)). In the laboratory its work on the
+world is $`v'\cdot\Delta P`$, which is the work a moving wall does on a ball
+it turns. The transfers $`(v'\cdot\Delta P, \Delta P)`$ are exactly the
+"virtual photon" kinematics of David's session, so (2c) has a mechanical
+reading. They also settle the $`Q`$ versus $`Q/2`$ question of the 17 November
+call: the dipole's ends sit $`\pm\xi`$ from the parent, but the world that
+turns there jumps by the full $`2\xi = \hbar k`$.
+
+**Proposition LT6 (where the energy goes).** *Per unit weight of a parent at
+$`(X, P')`$:*
+
+*(a) with the full kernel, the turns it parents move the mean momentum at
+$`-\nabla V(X)`$ and the mean kinetic energy at
+$`v'\cdot(-\nabla V(X)) = -\tfrac{d}{dt}V(X(t))`$ along the parent's flight.
+So the kinetic energy the turns deliver is, in the mean, the potential energy
+the parent loses between them;*
+
+*(b) with the compensated kernel (the residual of CA3), both rates vanish. The
+classical force does the work continuously in flight, and the turns exchange
+no energy in the mean;*
+
+*(c) in either case $`\Delta T`$ varies from turn to turn: energy is conserved
+in the mean, not turn by turn;*
+
+*(d) along a smooth line of step 27, $`dH/ds = (P/m)\cdot J^Q_P`$. At a fold
+$`dt/ds = 0`$ while $`dH/ds`$ need not vanish, and over FL5(d)'s straight
+segment from $`P' - \xi`$ to $`P' + \xi`$ the same integrand gives
+$`v'\cdot 2\xi`$, the mean of (c) of LT5.*
+
+*Proof.* For any channels, the mean kinetic power is
+$`\sum_q\theta_q\,[T(P' + \xi_q) - T(P' - \xi_q)] = v'\cdot\sum_q\theta_q\,2\xi_q`$,
+the parent's velocity dotted into the mean momentum transfer (Lean:
+`mean_energy`). The full kernel's first moment is $`-\nabla V`$, because its
+classical part is $`\nabla V\cdot\nabla_P\delta(Q)`$ (CA3). The residual's first
+moment is zero, because $`R = O(\lvert Y\rvert^3)`$. Both kernels are odd, so
+their second moments vanish. Part A2 checks (a) and (b) on the Moyal series to
+order $`\hbar^6`$ for any $`V`$, with $`n = 1`$. (d) is $`dH(X_W)`$ with
+$`X_W = W X_H + J^Q_P\partial_P`$ and $`dH(X_H) = 0`$ (Part A4). $`\square`$
+
+**Proposition LT7 (two worlds with a pair potential).** *Let
+$`V = V(x_1 - x_2)`$. Then:*
+
+*(a) the kernel $`\Theta(X, Q)`$ vanishes off $`Q_1 + Q_2 = 0`$, so every turn
+moves $`P_1`$ and $`P_2`$ by opposite amounts and conserves $`P_1 + P_2`$
+exactly. Along every line of $`\Omega_W`$, $`J_{P_1} + J_{P_2} = 0`$;*
+
+*(b) the turn changes the kinetic energy by
+$`\Delta T_1 + \Delta T_2 = \Delta P_1\cdot(v_1' - v_2')`$, which depends on the
+relative velocity only and so is the same in every Galilean frame. It is not
+zero in general;*
+
+*(c) in the mean it equals $`-\nabla V(r)\cdot(v_1' - v_2') = -\tfrac{d}{dt}V(r(t))`$:
+the energy is stored in the pair potential, which no world carries.*
+
+*Proof.* (a) $`R`$ depends on $`Y_1 - Y_2`$ only, so its transform in $`Y`$ is
+supported on $`Q_1 = -Q_2`$. In chord form, the forces on the two particles
+cancel pointwise (Lean: `pair_force_cancel`, one dimension per particle), so
+the chord means of FL5 do too. (b) is LT5(c) applied to each particle with
+$`\Delta P_2 = -\Delta P_1`$ (Lean: `two_body_energy`, `rel_velocity_boost`).
+(c) is LT6(a) for the pair. Part A3 checks (a) and (c) on the Moyal series.
+$`\square`$
+
+**Answers to David's questions.**
+
+- **(2a) Conservation at a turn.** Momentum is conserved exactly at every turn
+  of an isolated pair (LT7(a)). Kinetic energy is conserved only in the
+  parent's frame (LT5(b)). In the laboratory it changes by $`v'\cdot\Delta P`$,
+  or by $`\Delta P_1\cdot v_{\rm rel}`$ for a pair. In the mean, that change is
+  exactly the potential energy lost in flight (LT6, LT7(c)). This is also all
+  that quantum mechanics conserves. In the momentum-space Schrödinger equation
+  each term $`V_k\tilde\psi(p - \hbar k)`$ changes the kinetic energy too, and
+  only $`\langle T + V\rangle`$ is constant.
+- **(2b) The turns are the events.** Births, annihilations and kinks are the
+  four readings of one event (LT3(b)).
+- **(2c) The virtual photon.** One quantum carries $`\hbar k`$, and the rate
+  $`\lvert\kappa\rvert = \lvert V'\rvert/\hbar k`$ times $`\hbar k`$ is the
+  classical force. The quantum's energy is $`v'\cdot\hbar k`$ because the
+  transfer is evaluated at the midpoint, the parent. Its four-momentum
+  $`(v'\cdot\hbar k/c, \hbar k)`$ is spacelike for every $`\lvert v'\rvert < c`$,
+  so non-relativistically that is automatic and is no evidence for a photon.
+  A ledger that conserved energy turn by turn would have to hold the
+  imbalance somewhere. That is a reservoir, and so it is a question for step
+  29's sea (LT-SP3).
+
+**Numerical.** Part B evolves David's cosine basin with the full kernel:
+signed-particle events at rate $`\lvert\kappa\rvert`$, children at
+$`P' \mp \xi`$, and exact flight. Part C evolves two worlds with
+$`V_0(1 - \cos k(x_1 - x_2))`$. Figure 6 draws a turn both ways and the energy
+split.
+
+![A turn as a moving mirror](https://raw.githubusercontent.com/billpage/wpmw/output/figures/moving_mirror.png)
+
+**Figure 6.** *(a) A turn in $`(t, P)`$: the world arrives at $`P_{\rm in}`$
+and leaves at $`2P' - P_{\rm in}`$, run forward (a kink, red) or back in $`t`$
+(a fold, dashed blue). (b) The same turn in $`(t, x)`$: the parent's line
+bisects the incoming and outgoing velocities, as a mirror moving with the
+parent would. (c) Part B: the kinetic energy the events deliver (blue), the
+potential energy the parents lose in flight (orange) and their sum (black),
+per initial world, against $`t`$.*
+
+Captured output of `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_moving_mirror.py`
+(about 20 s):
+
+```text
+
+========================================================================
+Part A: a turn as a moving mirror (SymPy)
+========================================================================
+  A1 |P_out - P'|^2 - |P_in - P'|^2 = 0
+     T(P_out) - T(P_in) - (P'/m).Delta P = 0
+     Delta P = 2 (P' - P_in): True ; the law does not involve sigma, so kinks and folds alike
+  A2 full generator, per unit weight at P':  d<P>/dt = -V1 ;  d<T>/dt = -Pp1*V1/m
+     residual (compensated) part:           d<P>/dt = 0 ;  d<T>/dt = 0
+     (V1 = V'(X); so the mean kinetic power is -(P'/m) V'(X) = -dV/dt along the parent's flight)
+  A3 pair potential, per unit weight at (p1, p2): d<P1 + P2>/dt = 0
+     d<T1 + T2>/dt = V1*p2/m2 - V1*p1/m1  = -V'(r)(v1 - v2)
+     single-mode dipole (p1 +- a, p2 -+ a): Delta T - Delta P1 (v1' - v2') = 0
+  A4 along a line of Omega_W: dH/ds - (P/m) J^Q = 0 ; over a straight segment P' -+ Q: int (P/m) dP = 2*Pp1*Q/m
+
+========================================================================
+Part B: the cosine basin, events' kinetic energy against flight (numerical)
+========================================================================
+  V0 = 3, k = hbar = m = 1, Gaussian at x0 = 1.8 of width 0.55, N0 = 200000, t = 0.3, dt = 5e-4
+  events 368795, final unsigned population 937590 (4.69 N0), 8.0 s
+  max |P_in + P_out - 2P'| over all events: 8.9e-16
+  signed <H>: 3.99940 -> 4.00435  (change +0.00495)
+  kinetic energy delivered by events  / N0: +0.32002
+  potential energy change in flight   / N0: -0.31506
+  sum                                     : +0.00495   (statistical error of the event sum ~ 0.0030)
+  per event, signed Delta T: mean +0.1735, standard deviation 1.0036
+
+========================================================================
+Part C: two bodies, V0 (1 - cos k(x1 - x2)), full kernel (numerical)
+========================================================================
+  N0 = 100000, two Gaussians approaching, t = 0.5: events 56762, population 213524 (2.14 N0), 4.8 s
+  max over events of |(P1 + P2) at one end - at the other|: 8.9e-16
+  signed <P1 + P2>: 0.501314569736 -> 0.501314569736
+  kinetic energy delivered by events / N0: +0.62183
+  pair potential change in flight    / N0: -0.62673
+  sum                                    : -0.00490   (statistical error of the event sum ~ 0.0042)
+
+========================================================================
+Part D: figure
+========================================================================
+  figure: moving_mirror.png
+```
+
+In both runs the reflection law holds to rounding at every event, and the sum
+of the two energy columns is within about 1.6 and 1.2 standard errors of
+zero. In the pair run the signed total momentum does not change in its twelve
+printed digits.
+
+**Lean.** `lean/Wpmw/MovingMirror.lean` proves `mirror_elastic` and
+`mirror_energy_mass` (LT5(b), (c)), `mean_energy` (LT6), and
+`pair_force_cancel`, `two_body_energy` and `rel_velocity_boost` (LT7). Momenta
+are in a real inner product space of any dimension. In words:
+
+- the reflected momentum is as far from the parent's as the incoming one;
+- the kinetic energy changes by the parent's velocity dotted into the
+  transfer, and the mean over any finite set of channels by the parent's
+  velocity dotted into the mean transfer;
+- the two partial derivatives of $`V(x_1 - x_2)`$ cancel;
+- with opposite transfers the energy change is the relative velocity dotted
+  into the first transfer, and a boost leaves the relative velocity unchanged.
+
+Not formalised: the Fourier statements that the full kernel's first moment is
+$`-\nabla V`$ and that a pair kernel lives on $`Q_1 + Q_2 = 0`$ (SymPy, Part A).
+Recorded result: `lean_build("wpmw", "claude/moving-mirror")` of commit
+`6c79bc9` returned `ok` on 10 December 2026 (Lean 4.36.0, Mathlib v4.36.0; log
+`20261210-213407-build-wpmw/build.out`). The lines of `lean/Axioms.lean` for
+these seven theorems (run `20261210-213423-wpmw-moving-mirror-axioms`) list
+`propext`, `Classical.choice` and `Quot.sound`. No CI job builds Lean.
+
+**Leaves open** LT-SP3 (§10).

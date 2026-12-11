@@ -27,3 +27,10 @@ import Wpmw
 #print axioms Wpmw.RateLaw.closure
 #print axioms Wpmw.RateLaw.no_one_body_rule
 #print axioms Wpmw.RateLaw.one_body_flux
+#print axioms Wpmw.MovingMirror.mirror_elastic
+#print axioms Wpmw.MovingMirror.mirror_energy
+#print axioms Wpmw.MovingMirror.mirror_energy_mass
+#print axioms Wpmw.MovingMirror.mean_energy
+#print axioms Wpmw.MovingMirror.pair_force_cancel
+#print axioms Wpmw.MovingMirror.rel_velocity_boost
+#print axioms Wpmw.MovingMirror.two_body_energy

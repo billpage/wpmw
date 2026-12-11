@@ -75,6 +75,17 @@ bottom up. Each note states in its §0 what it inherits and what it retracts.
   loops from the future. The clock is Oziewicz's, a body `(X, alpha)` read by the
   laboratory. Open: a rate law that runs in `tau` itself (LT-SP1), and turns at
   parents only (LT-SP2).
+  Addendum (§13), a turn as a moving mirror: **Proposition LT5**: a turn moves
+  the momentum by `2(P' - P_in)`, `hbar k` for a single mode, is elastic in
+  the parent's frame and changes the kinetic energy by `v' . Delta P` in the
+  laboratory, kink or fold; **Proposition LT6**: in the mean the turns deliver
+  the classical force and its power `-v' . grad V`, the potential energy the
+  parent loses in flight (with the compensated kernel, neither); **Proposition
+  LT7**: with a pair potential every turn and every line conserves `P1 + P2`
+  exactly, and the energy `Delta P1 . (v1' - v2')` is stored in `V` in the
+  mean. Proved in Lean; measured in David Cyganski's cosine basin, `+0.320`
+  from events against `-0.315` in flight. Open: an energy ledger per turn
+  (LT-SP3).
 - **27.** **[`flux_lines_and_identity.md`](flux_lines_and_identity.md)** \
   First note of a branch that goes back to David Cyganski's slides on the
   readings of a Wigner particle interaction and follows the time-reversed one,

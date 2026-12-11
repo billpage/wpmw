@@ -1317,6 +1317,18 @@ see that directory's README for the ladder itself.
   cannot run it. The general statements are proved in
   [`../lean/Wpmw/FluxLines.lean`](../lean/Wpmw/FluxLines.lean).
 
+- `demo_moving_mirror.py` — companion to the addendum of
+  `docs/analysis/lines_that_turn_in_time.md` (step 28 §13, LT5 to LT7, a turn as a
+  moving mirror). Part A (SymPy, exact): the reflection is elastic in the
+  parent's frame and moves the kinetic energy by `v' . Delta P`; the full and
+  compensated generators' mean momentum and power per parent; a pair
+  potential's turns conserve `P1 + P2`; `dH/ds` along a line of step 27. Part B
+  (numerical): David Cyganski's cosine basin with the full kernel, the events'
+  kinetic energy against the potential energy lost in flight. Part C: two
+  bodies with `V0 (1 - cos k(x1 - x2))`. Part D draws figure 6. About 20 s.
+
+  ![A turn as a moving mirror](https://raw.githubusercontent.com/billpage/wpmw/output/figures/moving_mirror.png)
+
 - `demo_vortex_lines.py` — companion to the second addendum of
   `docs/analysis/flux_lines_and_identity.md` (step 27 §12, FL13 and FL14). Part A
   (SymPy, exact): `d(G dt - F dx) = Omega_W` given the integrated QLE, the
