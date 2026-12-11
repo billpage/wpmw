@@ -54,6 +54,13 @@
 > dimension. Rule (L) is therefore canonical for any number of particles once
 > the current is asked to be a gradient in the chord. Checked independently
 > in Sage (58 checks in two and three dimensions).
+> Second addendum (§12, FL-SP3 for one degree of freedom): **Proposition
+> FL13**: `Omega_W = d alpha_W` with `alpha_W = G dt - F dx`, `F` and `G` the
+> cumulative integrals of `W` and `(p/m) W` in momentum; **Proposition FL14**:
+> the lines are the vortex lines of `alpha_W`, as classical motions are those
+> of `theta`, and the extremals of `int alpha_W`, an action with no clock, so
+> its extremals fold; it is built from the state, so it is not an action for
+> `W`, and CA-SP2 stays open.
 
 *Ladder abstract — see the [full list](README.md#the-ladder).*
 
@@ -69,6 +76,7 @@
 10. [Open items](#9-open-items)
 11. [Sources](#10-sources)
 12. [Addendum: what fixes the current in more than one dimension](#11-addendum-what-fixes-the-current-in-more-than-one-dimension-fl-sp1)
+13. [Second addendum: the lines as vortex lines of a 1-form](#12-second-addendum-the-lines-as-vortex-lines-of-a-1-form-fl-sp3-one-degree-of-freedom)
 
 ## 0. What this note asks, settles and leaves open
 
@@ -112,12 +120,14 @@ Definition CA1 and Propositions CA2, CA3 of the supplement
 [`chord_action.md`](../supplement/chord_action.md); the test cases of steps 16
 and 24 (the Eckart summit packet and the Pöschl–Teller well packet).
 
-**Settles.** FL1 to FL10 below, and FL11, FL12 in the addendum (§11). **Corrects nothing.** It sharpens one remark
+**Settles.** FL1 to FL10 below, FL11 and FL12 in the addendum (§11), and FL13
+and FL14 in the second addendum (§12). **Corrects nothing.** It sharpens one remark
 of the review: the current $`J`$ is not free up to a divergence-free part once
 postulate (S) is imposed, at least in one dimension (FL5(c)).
 
-**Leaves open.** FL-SP2 to FL-SP4 (§9). FL-SP1 is answered in the addendum
-(§11, Theorem FL12).
+**Leaves open.** FL-SP2, FL-SP4, and FL-SP3 for $`n \ge 2`$ (§9). FL-SP1 is answered in the addendum
+(§11, Theorem FL12), and FL-SP3 for one degree of freedom in the second
+addendum (§12, Propositions FL13 and FL14).
 
 **Notation.** $`n`$ degrees of freedom; $`Q = \mathbb R^n`$ with points
 $`q`$; $`T^*Q = \mathbb R^{2n}`$ with points $`(q, p)`$; mass $`m`$ (one mass
@@ -823,6 +833,11 @@ Part C: field lines of Omega through birth points (PT well)
 - **FL-SP3.** $`\Omega_W`$ is closed, so locally $`\Omega_W = d\alpha`$ with
   $`\alpha`$ linear in $`W`$. Is $`\alpha`$ related to the bilinear action that
   CA-SP2 asks for?
+  **Answered for one degree of freedom** in §12: $`\alpha_W = G\,dt - F\,dx`$
+  (Proposition FL13), whose vortex lines are the lines of $`\Omega_W`$ and the
+  extremals of $`\int\alpha_W`$ (Proposition FL14). It is an action for the
+  lines of a given state, not for the state, so CA-SP2 stays open. For
+  $`n \ge 2`$, $`\Omega_W`$ is a $`2n`$-form and has no 1-form primitive.
 - **FL-SP4.** Two particles: in $`E = \mathbb R^{4+1}`$, does the fold flux in
   the relative coordinates account for Proposition V5 (the sea's cost of
   entanglement is the negativity of the relative motion)?
@@ -1039,3 +1054,160 @@ Part D: FL-SP1, which conditions single out the chord mean (SymPy)
 Sources for this addendum: Helmholtz's decomposition of a vector field into a
 gradient and a divergence-free part (H. von Helmholtz, *J. reine angew. Math.*
 **55**, 25 (1858)); the Lean and Sage files above.
+
+---
+
+## 12. Second addendum: the lines as vortex lines of a 1-form (FL-SP3, one degree of freedom)
+
+**The question.** $`\Omega_W`$ is closed, so it has primitives, and FL-SP3
+asked what they are. In one degree of freedom there is an explicit one,
+linear in $`W`$.
+
+**Where it came from.** On 10 December 2026 David Cyganski sent a ChatGPT
+session (the attachment "Assess Cartan Model Relevance", not in this
+repository). Starting from this note, the session evolved the cumulative
+field $`F = \int_{-\infty}^{p}W\,dp'`$ by an equation it called an
+autonomous Cartan flux field, and checked it against the Schrödinger
+equation for a cosine basin. That equation is the Wigner equation integrated
+in momentum, so it is equivalent to the QLE and adds no dynamics. What follows
+is this note's reading of it: the field is half of a primitive of
+$`\Omega_W`$.
+
+**Notation.** $`n = 1`$, coordinates $`(t, x, p)`$ on $`E`$ ($`x`$ is $`q`$ of
+FL0); $`\Omega_W = W\,dx\wedge dp - (p/m)W\,dt\wedge dp + J_P\,dt\wedge dx`$ is
+$`i_{X_W}(dt\wedge dx\wedge dp)`$ written out. $`F`$ and $`G`$ are local to this
+section. They are not the four-rule functions of step 2.
+
+**Proposition FL13 (a primitive of the flux form, $`n = 1`$).** *Let*
+
+```math
+F(t, x, p) = \int_{-\infty}^{p} W\,dp' ,\qquad
+G(t, x, p) = \int_{-\infty}^{p} \frac{p'}{m}\,W\,dp' = \frac1m\Bigl(pF - \int_{-\infty}^{p}F\,dp'\Bigr),\qquad
+\alpha_W = G\,dt - F\,dx .
+```
+
+*Then*
+
+```math
+d\alpha_W = W\,dx\wedge dp - \frac{p}{m}W\,dt\wedge dp - (\partial_t F + \partial_x G)\,dt\wedge dx ,
+```
+
+*so $`d\alpha_W = \Omega_W`$ if and only if $`\partial_t F + \partial_x G + J_P = 0`$,
+which is the Wigner equation integrated in $`p`$ from $`-\infty`$, where
+$`J_P`$ vanishes (FL5(c)). Every solution of the Wigner equation therefore has
+the primitive $`\alpha_W`$. It is the one with $`\alpha_W(\partial_p) = 0`$ and
+$`F, G \to 0`$ as $`p \to -\infty`$; any other is $`\alpha_W + df`$.*
+
+*Proof.* Componentwise:
+$`(d\alpha_W)_{xp} = \partial_p F = W`$,
+$`(d\alpha_W)_{tp} = -\partial_p G = -(p/m)W`$,
+$`(d\alpha_W)_{tx} = -\partial_t F - \partial_x G`$. Differentiating the
+last condition in $`p`$ gives back $`\partial_t W + \partial_x(pW/m) + \partial_p J_P = 0`$.
+$`\square`$ (Part A1 of `src/demo_vortex_lines.py`, SymPy.)
+
+**Proposition FL14 (vortex lines and an action, $`n = 1`$).** *(a) The lines of
+$`\Omega_W`$ are the vortex lines of $`\alpha_W`$, the integral curves of
+$`\ker d\alpha_W`$, wherever $`X_W \ne 0`$.*
+
+*(b) They are the curves along which*
+
+```math
+S_W[\gamma] = \int_\gamma \alpha_W = \int \bigl(G\,\dot t - F\,\dot x\bigr)\,d\tau
+```
+
+*is stationary under variations that fix the ends.*
+
+*(c) $`S_W`$ does not depend on the parametrisation of $`\gamma`$, so its
+stationary curves are unparametrised and may turn in $`t`$ freely.*
+
+*(d) $`\alpha_W(X_W) = W(G - pF/m) = -(W/m)\int_{-\infty}^{p}F\,dp'`$, which
+vanishes on the nodal set $`N`$. So normalising a line by $`\alpha_W(X) = 1`$
+fails on $`N`$, just as $`dt(X) = 1`$ does.*
+
+*Proof.* (a) $`\ker d\alpha_W = \ker\Omega_W = \mathrm{span}\,X_W`$ (FL13,
+FL4(b)). (b) For $`\mathcal L = \alpha_i(\gamma)\,\dot\gamma^i`$ the first
+variation is $`\delta S = \int d\alpha(\delta\gamma, \dot\gamma)\,d\tau + [\alpha(\delta\gamma)]`$,
+and the boundary term vanishes with the ends fixed. The Euler–Lagrange
+equations are therefore $`(\partial_i\alpha_j - \partial_j\alpha_i)\dot\gamma^j = 0`$,
+that is, $`i_{\dot\gamma}d\alpha = 0`$ (Arnold §44; Part A2). (c)
+$`\mathcal L(\gamma, \lambda\dot\gamma) = \lambda\,\mathcal L(\gamma, \dot\gamma)`$.
+(d) By FL13 and $`X_W = (W, pW/m, J_P)`$ (Part A3). $`\square`$
+
+**Readings.**
+
+- **Beside FL1.** Classical motions are the vortex lines of
+  $`\theta = p\,dx - H\,dt`$ (Arnold §44). The lines of the Wigner flux form
+  are the vortex lines of $`\alpha_W = G\,dt - F\,dx`$. In Cartan's sense the
+  quantum lines have their own "where" 1-form, but $`\theta`$ is fixed by the
+  Hamiltonian, while $`\alpha_W`$ is built from the state.
+- **Beside step 28 §8.** There a lapse taken from $`W`$, $`K = W p_t + \Phi`$,
+  could not fold. A first-order Lagrangian has no lapse (FL14(c)), and its
+  stationary curves fold wherever the lines do. What it does not supply is
+  "when" (FL14(d)). Step 28's directed worlds still supply that, with
+  $`\sigma`$.
+- **Two limits.** With streaming switched off ($`G = 0`$, the Raman–Nath limit of
+  step 29), $`\alpha_W = -F\,dx`$, $`d\alpha_W = -dF\wedge dx`$, and the lines are
+  the level sets of $`F`$ at fixed $`x`$. That is the toy of step 28 §5 (Part
+  A4). One dimension down, the lines of the Schrödinger current
+  $`(\lvert\psi\rvert^2, j)`$ on $`(t, x)`$ are the level sets of the
+  cumulative of $`\lvert\psi\rvert^2`$, which are Bohm's trajectories.
+- **The cosine basin.** For $`V = V_0(1 - \cos kx)`$ the momentum current is
+  $`J_P = -\kappa(x)\,[F(p + a) - F(p - a)]`$, with $`\kappa = (V_0/\hbar)\sin kx`$
+  and $`a = \hbar k/2`$ (Part A5). This is FL5(d)'s straight segment, written as
+  the difference of $`F`$ at its two ends. With it, FL13's condition is a closed
+  equation for $`F`$ alone, the form David's session evolved.
+
+**What it does not give.** $`\alpha_W`$ is linear in $`W`$ and built from the
+state over the whole interval. So FL14 is a variational principle for the
+lines *of a given state*, as Bohm's guidance law is for his trajectories. It
+is not an action for the state from which the QLE would follow by variation,
+so CA-SP2 stays open. In the terms of step 29 (RL4) it is the "solved
+density" answer, not a rule local to worlds.
+
+The construction is also special to $`n = 1`$, where $`\Omega_W`$ is a 2-form.
+For $`n \ge 2`$ its primitives are $`(2n - 1)`$-forms. A 1-form whose vortex
+lines are the Wigner lines still exists locally (straighten the field), but
+nothing makes it linear in $`W`$ or local in the current, as $`\alpha_W`$ is.
+
+FL-SP3 is answered for one degree of freedom (§9).
+
+**Captured output** of `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_vortex_lines.py`
+(about 20 s). Part B is numerical. It evolves David Cyganski's cosine basin
+($`V_0 = 3`$, $`k = \hbar = m = 1`$, a Gaussian of width $`0.55`$ at
+$`x_0 = 1.8`$) on the momentum lattice $`p\in(a/4)\mathbb Z`$, on which its QLE is
+exact. B1 builds $`\alpha_W`$ from the run and compares the one component of
+$`d\alpha_W - \Omega_W`$ that is not zero by construction. B2 traces the line
+through a birth twice, once from $`\Omega_W`$'s field and once from the kernel
+of $`d\alpha_W`$:
+
+```text
+
+========================================================================
+Part A: the primitive alpha_W = G dt - F dx (SymPy)
+========================================================================
+  A1 (d alpha - Omega_W) components xp, tp, tx: 0, 0, 0
+     QLE residual d_t W + d_x(pW/m) + d_p J_p from the primitive: 0
+  A2 Euler-Lagrange of L = a_i(q) qdot^i minus (i_qdot d alpha)_i: [0, 0, 0]
+  A3 G = (p F - int_{-inf}^p F)/m has G_p = p F_p/m: 0
+     alpha_W(X_W) = W (G - p F/m) = -Derivative(Fh(p), p)*Integral(Fh(u), (u, -oo, p))/m
+  A4 G = 0: i_v d alpha = 0 with dx(v) = 0 gives v_p = -v_t*Derivative(F0(t, x, p), t)/Derivative(F0(t, x, p), p) ; then dF(v) = 0
+  A5 cosine basin: -d_p J_p with J_p = -kappa[F(p+a) - F(p-a)] = kappa*(-W(-a + p) + W(a + p))
+
+========================================================================
+Part B: the cosine basin, the primitive built from a run, and its lines (numerical)
+========================================================================
+  lattice QLE (exact in p on p in (a/4) Z, spectral in x, RK4 dt = 0.005) to t = 2.300; 81 frames kept; 8.4 s
+  B1 (d alpha_W)_tx - (Omega_W)_tx = -F_t - G_x - J_p over the run, t in [1.910, 2.290]: max 4.16e-09 against max|J_p| 7.86e-01
+     ((d alpha_W)_xp = W and (d alpha_W)_tp = -(p/m) W hold by construction)
+  B2 seed on W = 0 at (t, x, p) = (2.000, 1.1781, 0.8464), J_p dW/dp = 0.0110 > 0: a birth
+     line of Omega_W: t runs 2.1450 -> 2.0000 (the fold) -> 2.1495; p from 0.9679 to 0.7025
+     max distance to the vortex line of alpha_W over arc length 0.5: 1.53e-09
+```
+
+The two lines agree to $`1.5\times10^{-9}`$, which is the accuracy of the
+fourth-order time derivative in B1. The line turns at $`t = 2`$ and runs
+backward on one side of the node and forward on the other, as FL7 says.
+
+Sources for this addendum: Arnold §44 (vortex lines, the Poincaré–Cartan
+integral invariant); D. Cyganski, email "Cartan-Poisson Model" of
+10 December 2026 with its attachments (not in this repository).

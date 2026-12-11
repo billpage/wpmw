@@ -130,6 +130,13 @@ bottom up. Each note states in its §0 what it inherits and what it retracts.
   therefore canonical for any number of particles once the current is asked to
   be a gradient in the chord. Checked independently in Sage (58 checks in two
   and three dimensions).
+  Second addendum (§12, FL-SP3 for one degree of freedom): **Proposition
+  FL13**: `Omega_W = d alpha_W` with `alpha_W = G dt - F dx`, `F` and `G` the
+  cumulative integrals of `W` and `(p/m) W` in momentum; **Proposition FL14**:
+  the lines are the vortex lines of `alpha_W`, as classical motions are those
+  of `theta`, and the extremals of `int alpha_W`, an action with no clock, so
+  its extremals fold; it is built from the state, so it is not an action for
+  `W`, and CA-SP2 stays open.
 
 - **26.** **[`population_control.md`](population_control.md)** \
   Population control for the world ensemble of step 25 without the contact
