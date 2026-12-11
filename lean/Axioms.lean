@@ -21,3 +21,9 @@ import Wpmw
 #print axioms Wpmw.DirectedWorlds.reflect_involutive
 #print axioms Wpmw.DirectedWorlds.reflect_boost
 #print axioms Wpmw.DirectedWorlds.fold_smooth_in_parent_frame
+#print axioms Wpmw.RateLaw.generator_zero_diag
+#print axioms Wpmw.RateLaw.chord_antisymm
+#print axioms Wpmw.RateLaw.chord_not_generator
+#print axioms Wpmw.RateLaw.closure
+#print axioms Wpmw.RateLaw.no_one_body_rule
+#print axioms Wpmw.RateLaw.one_body_flux

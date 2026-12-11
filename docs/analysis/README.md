@@ -19,6 +19,31 @@ Newest first: the most recent step is at the top, and the list runs back to
 step 1 at the bottom. To follow the argument from its beginning, read from the
 bottom up. Each note states in its §0 what it inherits and what it retracts.
 
+- **29.** **[`rate_law_in_tau.md`](rate_law_in_tau.md)** \
+  Third note of the branch of step 27, and a tutorial step. Takes up LT-SP1:
+  can the turns of a directed world follow a rate law in `tau` that is local, or
+  must it be mean-field? Only the one-time `W` has to be reproduced. Model: the
+  single-mode QLE term at a fixed position (the Raman–Nath limit),
+  `dW_j/dt = gamma (W_{j+1} - W_{j-1})`, solved exactly by `J_{-j}(2 gamma t)`.
+  **Proposition RL1**: the turns must carry the chord flux
+  `Theta(X, xi) W(P')`, linear in `W` at the midpoint, with no factor for the
+  density at the departure point. **Theorem RL3** (proved in Lean): no rule with
+  one rate per world reproduces it, since the chord matrix is odd with zero
+  diagonal and so is not a rate matrix with either sign; with step 2's lemma
+  against pairwise mass action, the rate must be linear in a mediator.
+  **Proposition RL2**: read in `tau`, a backward piece meets its turn with
+  Kolmogorov's reversed hazard `h = b/n_-`, a ratio of densities that depends on
+  the state, as Nelson's osmotic velocity does. **Proposition RL4**: that density
+  can be solved for (mean-field), supplied by the future (a two-time problem) or
+  pinned by a reservoir. **Definition RL0**: a sea of hairpins, worlds that run
+  forward and back along the same trajectory, of depth `s`. **Proposition RL5**:
+  against such a sea a mass-action rule has the local hazard `|Theta| c/s` and an
+  error of order `1/s`; a catalyst-initiated rule is exact once `s` exceeds the
+  deepest deficit, but its hazard needs the actual count. Numerical: the
+  Kolmogorov hazard reproduces `W` to Monte Carlo noise; mass action against an
+  unpinned sea has error slope `-1.03` in the depth; catalyst-initiated is exact
+  above `d* = 0.29`. Open: a rule local in both readings, streaming, and what
+  fixes the depth.
 - **28.** **[`lines_that_turn_in_time.md`](lines_that_turn_in_time.md)** \
   Second note of the branch started in step 27, and a tutorial step: it
   explains step 27's folds before it extends them. Why a line of the Wigner flux

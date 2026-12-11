@@ -1349,6 +1349,24 @@ see that directory's README for the ladder itself.
 
   ![Directed worlds](https://raw.githubusercontent.com/billpage/wpmw/output/figures/directed_worlds.png)
 
+- `demo_rate_law_in_tau.py` — companion to
+  `docs/analysis/rate_law_in_tau.md` (step 29): can the turns of a directed
+  world follow a local rate law in `tau`? Model: the single-mode QLE term at a
+  fixed position, `dW_j/dt = gamma (W_{j+1} - W_{j-1})`, exact solution
+  `J_{-j}(2 gamma t)`. Part A (SymPy, one value by mpmath, exact): the flux
+  identity, the Bessel solution, Jacobi–Anger, the birth densities that close
+  on `W`, the Kolmogorov hazard, the mass-action flux against a sea. Part B:
+  a rule with one rate per world (exact expectation). Part C: directed worlds
+  sampled in `tau` with the Kolmogorov hazard (mean-field), for `10^4` to
+  `10^6` loops. Part D: mass action against an unpinned sea of hairpins of
+  depth `d N0`, `d` from 0.03 to 100, 16 seeds, the `L^1` error of `W` against
+  the depth. Part E: the catalyst-initiated rule and its threshold depth
+  `d*`. Part F draws the figure. About a quarter of a minute; `--parts A`
+  runs the exact checks alone. Theorem RL3 is proved in
+  [`../lean/Wpmw/RateLaw.lean`](../lean/Wpmw/RateLaw.lean).
+
+  ![A rate law in tau](https://raw.githubusercontent.com/billpage/wpmw/output/figures/rate_law_in_tau.png)
+
 - `demo_world_crossings.py` — companion to
   `docs/supplement/world_crossings.md`: crossings of worlds in configuration
   space-time, for three particles ([problem G](../docs/analysis/world_clocks.md#test-problems-the-moshinsky-harmonic-model-q-and-the-smoothed-contact-interaction-g) of step 25). Part A checks

@@ -807,7 +807,8 @@ $`\tau`$ rather than in laboratory time.
   position only with probability zero (compare Lemma CX3 of
   [`../supplement/world_crossings.md`](../supplement/world_crossings.md)), so the
   rule would have to launch worlds and keep them consistent. This is FL-SP2 for
-  discrete events, and the question behind slides 12, 13 and 28.
+  discrete events, and the question behind slides 12, 13 and 28. Taken up
+  in step 29, [`rate_law_in_tau.md`](rate_law_in_tau.md).
 - **LT-SP2.** Turns at parents only: with the absorptive realisation of
   [`../supplement/emission_and_absorption.md`](../supplement/emission_and_absorption.md)
   for the maxima of $`t`$ in place of cell cancellation, is every turn a
