@@ -55,7 +55,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | WC | step 25 (WC0–WC10) | The first two-letter prefix: every single letter is taken. "World clock". |
 | PC | step 26 (PC1–PC7) | "Population control". Not the PC of particle-in-cell codes cited in that note. |
 | FL | step 27 (FL0–FL14) | "Flux lines". First note of the branch that follows the time-reversed reading of David Cyganski's slides. Not the Fokker–Planck abbreviation xFP. |
-| LT | step 28 (LT1–LT4) | "Lines that turn". Second note of the branch of step 27, and a tutorial step. Not L of step 22. |
+| LT | step 28 (LT1–LT7) | "Lines that turn". Second note of the branch of step 27, and a tutorial step. Not L of step 22. |
 | RL | step 29 (RL0–RL5) | "Rate law". Third note of the branch of step 27. Not R of step 6, nor L of step 22. |
 | CX | supplement/world_crossings.md (CX1–CX6) | "Crossing". Cited from step 26 (PC-SP4); see §9. |
 | HJ | supplement/jordan_lifting_and_pair_chemistry.md (HJ1–HJ5) | "Hahn–Jordan". Not H (Holland supplement) or J (emission and absorption supplement). |
@@ -569,6 +569,9 @@ No labelled results. See the note's own sections.
 | [Lem LT1](lines_that_turn_in_time.md#4-cartans-equations-of-motion-where-and-when) | 4 | On a slice t = const, i_X vol_E restricts to dt(X) mu: a line of a flux form turns in time exactly where the form, seen in the slice, vanishes. The classical form restricts to mu and never turns; Omega_W restricts to W mu and turns on W = 0 where J^Q is not zero. | exact (SymPy, n = 1, 2); restates FL4(c) |
 | [Prop LT3](lines_that_turn_in_time.md#8-a-world-with-a-direction-equations-of-motion) | 8 | Equations of motion of a directed world: Hamilton's equations for K = sigma (H + p_t) on K = 0 between turns (lapse sigma; a lapse W cannot fold); at an event P -> 2P' − P about the parent's momentum with sigma kept or flipped, the four choices changing W alike; in the parent's frame a fold reverses sigma and P − P' together; Galilean limit of 2 gamma Y − X. | (b), (c) proved in Lean (Wpmw.DirectedWorlds.four_readings, reflect_boost, fold_smooth_in_parent_frame, commit 7bae5f6); (a), (d) exact (SymPy); reflection law measured at 84 675 births |
 | [Prop LT4](lines_that_turn_in_time.md#8-a-world-with-a-direction-equations-of-motion) | 8 | The net crossing of a slice by a directed world depends only on its ends: carriers +1, loops 0; with W(0) ≥ 0 sampled by N0 positons there are exactly N0 carriers and as many loops from the future as negatons at T. | proved in Lean (Wpmw.DirectedWorlds.net_crossing, commit 7bae5f6); measured: 40 000 carriers, 3 275 loops, slice counts exact |
+| [Prop LT5](lines_that_turn_in_time.md#13-addendum-a-turn-as-a-moving-mirror) | 13 | A turn as a moving mirror: Delta P = 2(P' − P_in) (hbar k for a single mode), elastic in the parent's frame, Delta T = v'.Delta P in the laboratory, for kinks and folds alike; in (t, x) the parent's line bisects the incoming and outgoing velocities. | proved in Lean (Wpmw.MovingMirror.mirror_elastic, mirror_energy_mass); measured: reflection law to 9e-16 at 368 795 events |
+| [Prop LT6](lines_that_turn_in_time.md#13-addendum-a-turn-as-a-moving-mirror) | 13 | Per unit parent weight the full kernel's turns move the mean momentum at −grad V and the mean kinetic energy at −v'.grad V = −dV/dt along the flight; the compensated kernel's at neither; Delta T varies turn by turn; along a line of step 27 dH/ds = (P/m) J^Q_P. | mean = v'.(mean transfer) proved in Lean (mean_energy); first moments exact (SymPy, Moyal series to hbar^6); measured: +0.320 from events, −0.315 in flight, cosine basin |
+| [Prop LT7](lines_that_turn_in_time.md#13-addendum-a-turn-as-a-moving-mirror) | 13 | Pair potential V(x1 − x2): every turn and every line conserves P1 + P2 exactly; Delta T = Delta P1.(v1' − v2'), Galilean invariant, equal in the mean to −dV(r)/dt. | proved in Lean (pair_force_cancel, two_body_energy, rel_velocity_boost); kernel support exact (SymPy); measured: P1 + P2 unchanged to 12 digits |
 
 ### Step 29 — [A rate law in τ](rate_law_in_tau.md)
 
@@ -988,6 +991,7 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 |---|---|---|---|
 | [LT-SP1](lines_that_turn_in_time.md#10-open-items) | A rate law in tau: can a directed world's turns be drawn while following it in tau, from quantities local to it and its parent, consistently over the whole interval? | taken up in step 29: not necessarily mean-field, but not one-body (Thm RL3); read in tau a turn needs a density, local only against a pinned sea (Props RL2, RL4, RL5) | FL-SP2; CX3; Drummond–Reid |
 | [LT-SP2](lines_that_turn_in_time.md#10-open-items) | With the absorptive realisation for the maxima of t in place of cell cancellation, is every turn a reflection at a parent? | open | Prop LT3; J1, J2 |
+| [LT-SP3](lines_that_turn_in_time.md#10-open-items) | An energy ledger per turn: can a reservoir such as step 29's sea of hairpins hold the imbalance v'.Delta P turn by turn, without changing W, so that energy is conserved at every turn? | open | Props LT5–LT7; RL-SP3 |
 
 ### Step 29 — [A rate law in τ](rate_law_in_tau.md#9-open-items)
 
