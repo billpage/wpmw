@@ -1257,6 +1257,10 @@ are in a real inner product space of any dimension. In words:
 
 Not formalised: the Fourier statements that the full kernel's first moment is
 $`-\nabla V`$ and that a pair kernel lives on $`Q_1 + Q_2 = 0`$ (SymPy, Part A).
-The `lean_build` of this file is recorded in the commit that follows it. No CI job builds Lean.
+Recorded result: `lean_build("wpmw", "claude/moving-mirror")` of commit
+`6c79bc9` returned `ok` on 10 December 2026 (Lean 4.36.0, Mathlib v4.36.0; log
+`20261210-213407-build-wpmw/build.out`). The lines of `lean/Axioms.lean` for
+these seven theorems (run `20261210-213423-wpmw-moving-mirror-axioms`) list
+`propext`, `Classical.choice` and `Quot.sound`. No CI job builds Lean.
 
 **Leaves open** LT-SP3 (§10).
