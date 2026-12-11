@@ -86,7 +86,7 @@ bottom up. Each note states in its §0 what it inherits and what it retracts.
   persistent identity is the statement that every fold of the signed current
   is the visible half of an aligned pair; WPMW's current has the folds at its
   parents, opened by `+-xi_q`, and they cancel in the mean everywhere except
-  on the nodes. Exact runs: in the Pöschl–Teller well of step 24 the line rule
+  on the nodes. Schrödinger runs: in the Pöschl–Teller well of step 24 the line rule
   makes births of 2.49 and annihilations of 1.89 by `t = 12`, against a growth
   of `M` of 0.57, and WPMW's gross event count is 5.5, 24 and 69 times the
   births at reach `pi`, `2pi`, `4pi` by `t = 24`; on the Eckart summit of step
