@@ -34,7 +34,7 @@
 > and persistent identity (WC6). **Proposition FL10**: persistent identity is
 > the statement that every fold of the signed current is the visible half of an
 > aligned pair; WPMW's current has the folds at its parents, opened by
-> `+-xi_q`, and they cancel in the mean everywhere except on the nodes. Exact
+> `+-xi_q`, and they cancel in the mean everywhere except on the nodes. Schrödinger
 > runs: in the Pöschl–Teller well of step 24 the line rule makes births of
 > 2.49 and annihilations of 1.89 by `t = 12`, against a growth of `M` of
 > 0.57, and WPMW's gross event count is 5.5, 24 and 69 times the births at
@@ -531,8 +531,8 @@ passes, is part of FL-SP2.
 
 ## 5. Results
 
-The runs integrate the Schrödinger equation exactly (split-step, $`\hbar = m = 1`$,
-$`\Delta t = 0.005`$) and evaluate $`W`$ and $`J^Q_P`$ from the wave function
+The runs integrate the Schrödinger equation by the split-step Fourier method
+(second order in $`\Delta t`$; $`\hbar = m = 1`$, $`\Delta t = 0.005`$) and evaluate $`W`$ and $`J^Q_P`$ from the wave function
 by FL5 at each frame ($`\Delta t = 0.05`$). The chord grid is padded to four
 times the box, so $`W`$ is sampled at $`\Delta p = \pi\hbar/8x_{\max}`$, fine
 enough to resolve the fringes between parts of the packet at opposite ends of
