@@ -54,7 +54,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | Z | step 19 (Z1–Z5) | — |
 | WC | step 25 (WC0–WC10) | The first two-letter prefix: every single letter is taken. "World clock". |
 | PC | step 26 (PC1–PC7) | "Population control". Not the PC of particle-in-cell codes cited in that note. |
-| FL | step 27 (FL0–FL12) | "Flux lines". First note of the branch that follows the time-reversed reading of David Cyganski's slides. Not the Fokker–Planck abbreviation xFP. |
+| FL | step 27 (FL0–FL14) | "Flux lines". First note of the branch that follows the time-reversed reading of David Cyganski's slides. Not the Fokker–Planck abbreviation xFP. |
 | LT | step 28 (LT1–LT4) | "Lines that turn". Second note of the branch of step 27, and a tutorial step. Not L of step 22. |
 | RL | step 29 (RL0–RL5) | "Rate law". Third note of the branch of step 27. Not R of step 6, nor L of step 22. |
 | CX | supplement/world_crossings.md (CX1–CX6) | "Crossing". Cited from step 26 (PC-SP4); see §9. |
@@ -559,6 +559,8 @@ No labelled results. See the note's own sections.
 | [Prop FL10](flux_lines_and_identity.md#4-identity-rules) | 4 | The three identity rules give the same current; persistent identity is the statement that every fold is closed through the sea; WPMW's current has its folds at its parents, opened by ±xi_q, and its mean is Omega_W of the realised generator. | measured: WPMW's events 5.5 to 69 times the line rule's births |
 | [Prop FL11](flux_lines_and_identity.md#11-addendum-what-fixes-the-current-in-more-than-one-dimension-fl-sp1) | 11 | In two or more dimensions continuity fixes only the radial part of the current's multiplier; the momentum-curl-free (smallest) current is not smooth at zero chord; a rotation-covariant tangential addition keeps continuity, smoothness and evenness, so these do not single out the chord mean; continuity with a symmetric derivative leaves no freedom in a polynomial ansatz. | exact (SymPy; Sage, 58 checks, n = 2, 3) |
 | [Thm FL12](flux_lines_and_identity.md#11-addendum-what-fixes-the-current-in-more-than-one-dimension-fl-sp1) | 11 | For V of class C² in any finite dimension, the chord mean is the only differentiable multiplier with a symmetric derivative (a gradient in the chord) that satisfies continuity. | proved in Lean (Wpmw.FluxLines.chordMean_unique, commit 639cda6); answers FL-SP1 |
+| [Prop FL13](flux_lines_and_identity.md#12-second-addendum-the-lines-as-vortex-lines-of-a-1-form-fl-sp3-one-degree-of-freedom) | 12 | For one degree of freedom Omega_W = d alpha_W, alpha_W = G dt − F dx with F, G the cumulative integrals of W and (p/m) W in momentum, iff d_t F + d_x G + J_P = 0 (the QLE integrated from p = −infinity); the primitive with alpha(d_p) = 0. | exact (SymPy); numerical: built from a cosine-basin run, the remaining component agrees to 4e-9 of max J_P |
+| [Prop FL14](flux_lines_and_identity.md#12-second-addendum-the-lines-as-vortex-lines-of-a-1-form-fl-sp3-one-degree-of-freedom) | 12 | For n = 1 the lines of Omega_W are the vortex lines of alpha_W and the extremals of S_W = int alpha_W with fixed ends; S_W needs no parametrisation, so its extremals fold; alpha_W(X_W) = −(W/m) int F vanishes on N, so it gives no clock. | exact (SymPy, Euler–Lagrange); numerical: line through a birth traced both ways agrees to 1.5e-9 |
 
 ### Step 28 — [Lines that turn in time](lines_that_turn_in_time.md)
 
@@ -977,7 +979,7 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 |---|---|---|---|
 | [FL-SP1](flux_lines_and_identity.md#9-open-items) | In more than one dimension, what singles out the chord-mean current besides its realisation by straight segments? Decides whether rule (L) is canonical for several particles. | answered: Thm FL12 (Lean); why a gradient is physical stays open | Prop FL5, Thm FL12 |
 | [FL-SP2](flux_lines_and_identity.md#9-open-items) | Can WPMW's events be realised with their folds concentrated on the nodes, and can a line be made to turn only where a world of the other direction passes (David Cyganski's readings (2), (4))? | taken up for discrete events in step 28: the vertex is the parent (Prop LT3); the rate law is LT-SP1 | Prop FL10; PC-SP4 |
-| [FL-SP3](flux_lines_and_identity.md#9-open-items) | Omega_W = d alpha locally, alpha linear in W: is alpha the bilinear action of CA-SP2? | open | CA-SP2 |
+| [FL-SP3](flux_lines_and_identity.md#9-open-items) | Omega_W = d alpha locally, alpha linear in W: is alpha the bilinear action of CA-SP2? | answered for n = 1: alpha_W = G dt − F dx (Prop FL13), an action for the lines of a given state, not for the state (Prop FL14); CA-SP2 open; n ≥ 2 has no 1-form primitive | CA-SP2 |
 | [FL-SP4](flux_lines_and_identity.md#9-open-items) | Two particles: does the fold flux in relative coordinates account for V5? | open | Prop V5 |
 
 ### Step 28 — [Lines that turn in time](lines_that_turn_in_time.md#10-open-items)

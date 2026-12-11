@@ -1317,6 +1317,15 @@ see that directory's README for the ladder itself.
   cannot run it. The general statements are proved in
   [`../lean/Wpmw/FluxLines.lean`](../lean/Wpmw/FluxLines.lean).
 
+- `demo_vortex_lines.py` — companion to the second addendum of
+  `docs/analysis/flux_lines_and_identity.md` (step 27 §12, FL13 and FL14). Part A
+  (SymPy, exact): `d(G dt - F dx) = Omega_W` given the integrated QLE, the
+  Euler–Lagrange equations of `int alpha` as `i_qdot d alpha = 0`,
+  `alpha_W(X_W)`, the Raman–Nath limit and the cosine-basin current as a
+  difference of `F`. Part B (numerical): David Cyganski's cosine basin on the
+  momentum lattice, the primitive built from the run, and a line through a
+  birth traced from `Omega_W` and from `ker d alpha_W`. About 20 s.
+
 - `demo_flux_lines_tutorial.py` — companion to
   `docs/analysis/lines_that_turn_in_time.md` (step 28), §1 to §7, the tutorial
   on the folds of step 27. Part A (SymPy, exact): the slice lemma LT1 for `n = 1, 2`, the

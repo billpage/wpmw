@@ -360,6 +360,7 @@ All from [`analysis/flux_lines_and_identity.md`](analysis/flux_lines_and_identit
 | $`J`$ | phase-space current of $`W`$ | FL3 | `J`, `Jres` | — |
 | $`X_W`$ | vector field $`W\partial_t + J`$ | FL3 | — | — |
 | $`\Omega_W`$ | flux form $`i_{X_W}\mathrm{vol}_E`$; closed iff the Wigner equation holds | FL3 | — | — |
+| $`\alpha_W`$ | for $`n = 1`$, the primitive $`G\thinspace dt - F\thinspace dx`$ of $`\Omega_W`$, with $`F`$, $`G`$ the cumulative momentum integrals of $`W`$ and $`(p/m)W`$ (local to step 27 §12; not the four-rule $`F`$, $`G`$) | FL13 | `F`, `G` | — |
 | $`J_P`$ | momentum current; the chord-mean current is the Wigner transform of $`-\tfrac12\int_{-1}^{1}\nabla V(X + sY)\thinspace ds`$ | FL12 | — | `chordMean V X Y` |
 | $`s`$ (chord) | position along a chord, $`s\in[-1, 1]`$ | FL12 | — | `s` |
 | (L), (T), (P) | identity rules: line, time-monotone segment, persistent | FL9 | — | — |
