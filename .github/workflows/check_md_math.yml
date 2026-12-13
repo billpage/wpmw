@@ -7,12 +7,11 @@ on:
       - "**.md"
       - "src/wpmwlib/check_md_math.py"
       - ".github/workflows/check_md_math.yml"
+  # No path filter on pull requests: `check` is a required status check on
+  # main, and a filtered workflow never reports on a PR that touches no
+  # markdown, which would leave that PR waiting forever.
   pull_request:
     branches: [main]
-    paths:
-      - "**.md"
-      - "src/wpmwlib/check_md_math.py"
-      - ".github/workflows/check_md_math.yml"
 
 jobs:
   check:
