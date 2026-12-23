@@ -579,8 +579,8 @@ def fig_main(b, c, d):
     a.grid(axis="y", color=GRID, lw=0.8)
     a.set_axisbelow(True)
     a.legend(frameon=False, loc="lower left", fontsize=9)
-    a.set(xlabel="momentum site $j$", ylabel="$W_j$ at $t = 3$",
-          title="(b) Step 29's model, without a sea")
+    a.set(xlabel="momentum site $j$", ylabel="$W_j$ at $t = 3$", ylim=(-0.62, 0.55),
+          xticks=range(-10, 5, 2), title="(b) Step 29's model, without a sea")
 
     a = axs[1, 0]
     gc = 0.5 * (GX[1:] + GX[:-1])

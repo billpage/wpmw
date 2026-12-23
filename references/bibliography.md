@@ -843,3 +843,20 @@ Cited by `docs/supplement/zero_gap_superposition.md`.
   of a chosen observable and a phase, evolving by a copy rule; §VI names the
   "nodes issue" (an unoccupied value can never be copied), which the empty
   gap realises on an interval (Remark ZG8).
+
+## Interacting lines and Stueckelberg's evolution parameter (step 30)
+
+Cited by `docs/analysis/interacting_lines.md`, with Hall, Deckert and Wiseman (2014)
+under "Trajectory ensembles that sample rho(x) rather than W(x, p)".
+
+- Donoso, A.; Martens, C. C. — "Quantum tunneling using entangled classical
+  trajectories." *Phys. Rev. Lett.* **87**, 223202 (2001). An ensemble moved with the
+  Wigner current divided by the density; no pairs are made.
+  https://doi.org/10.1103/PhysRevLett.87.223202
+- Horwitz, L. P.; Piron, C. — "Relativistic dynamics." *Helv. Phys. Acta* **46**,
+  316–326 (1973). Makes Stueckelberg's parameter one universal time for many particles.
+- Land, M. — "Discrete Symmetries of Off-Shell Electromagnetism" (2006).
+  https://arxiv.org/abs/hep-th/0603213. §1.1 reviews Stueckelberg's 1941 model of pair
+  creation and redraws his figure.
+- Stueckelberg, E. C. G. — "Remarque à propos de la création de paires de particules en
+  théorie de relativité." *Helv. Phys. Acta* **14**, 588–594 (1941).
