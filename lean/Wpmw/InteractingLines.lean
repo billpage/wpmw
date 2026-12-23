@@ -25,6 +25,7 @@
     one-step flux `-κ (W k + W (k + 1))`.
 -/
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
@@ -139,7 +140,7 @@ theorem cross_minimal (c : Pair) (h : c.Single) :
   rw [← h1, ← h2]
   unfold Pair.Single at hs
   unfold Pair.unsigned Pair.netD Pair.netR
-  rcases hs with ⟨a | a, b | b⟩ <;> rw [a, b] <;> simp <;> ring
+  rcases hs with ⟨a | a, b | b⟩ <;> rw [a, b] <;> simp
 
 /-- A pair is born (the population grows) exactly when there is no world to move: no
 positon in the donor and no negaton in the receiver. -/
