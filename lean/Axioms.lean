@@ -34,3 +34,11 @@ import Wpmw
 #print axioms Wpmw.MovingMirror.pair_force_cancel
 #print axioms Wpmw.MovingMirror.rel_velocity_boost
 #print axioms Wpmw.MovingMirror.two_body_energy
+#print axioms Wpmw.InteractingLines.straddle_step
+#print axioms Wpmw.InteractingLines.flux_divergence
+#print axioms Wpmw.InteractingLines.straddle_deriv
+#print axioms Wpmw.InteractingLines.cross_net
+#print axioms Wpmw.InteractingLines.cross_single
+#print axioms Wpmw.InteractingLines.cross_minimal
+#print axioms Wpmw.InteractingLines.cross_birth
+#print axioms Wpmw.InteractingLines.four_actions_flux
