@@ -22,6 +22,8 @@ random without bias (rule "round"), or a Poisson number (rule "poisson").
 Faces of one parity touch disjoint pairs of cells, so a step does the even and
 the odd faces in turn, in random order.
 
+Worlds that leave the box fly on without interacting.
+
 After the flight, worlds of opposite sign in one cell are cancelled (contact
 recombination); this is the only step that is not exact in the mean.
 
@@ -58,6 +60,7 @@ class InteractingLines:
         self.np = int(round((ph - self.pl) / self.hp))
         self.births = self.annihilated = self.cancelled = self.steps = 0
         self.max_pop = self.x.size
+        self.n_away = 0
         self.minus_force, self.per_world, self.strength = minus_force, per_world, strength
         # Toeplitz kernels: cell j contributes to face f if f - r <= j < f + r
         n = 2 * self.np
@@ -77,14 +80,25 @@ class InteractingLines:
             self.next_id = self.x.size
             self.start_pairs, self.end_pairs, self.fold_at = [], [], []
         self.t = 0.0
+        self.away = ([], [], [], [])                 # x, p, sign, id of worlds outside
 
     # ------------------------------------------------------------------
     def _cells(self):
         i = np.floor((self.x - self.xl) / self.hx).astype(np.int64)
         j = np.floor((self.p - self.pl) / self.hp).astype(np.int64)
-        if (i < 0).any() or (i >= self.nx).any() or (j < 0).any() or (j >= self.np).any():
-            raise RuntimeError("a world left the box; enlarge it")
-        return i * self.np + j
+        return i, j, i * self.np + j
+
+    def _set_aside(self):
+        """Worlds that leave the box fly on without interacting."""
+        i, j, c = self._cells()
+        out = (i < 0) | (i >= self.nx) | (j < 0) | (j >= self.np)
+        if out.any():
+            ids = self.ids[out] if self.track else np.zeros(int(out.sum()), np.int64)
+            for a, b in zip(self.away, (self.x[out], self.p[out], self.sg[out], ids)):
+                a.append(b)
+            self._keep(~out)
+            c = c[~out]
+        return c
 
     def _keep(self, keep):
         self.x, self.p, self.sg = self.x[keep], self.p[keep], self.sg[keep]
@@ -93,8 +107,12 @@ class InteractingLines:
 
     def _sorted(self, key):
         """Indices sorted by key, random within equal keys."""
-        perm = self.rng.permutation(key.size)
-        return perm[np.argsort(key[perm], kind="stable")]
+        o = self.rng.permutation(key.size)
+        k = key[o]                                   # radix sort, 16 bits at a time
+        o = o[np.argsort((k & 0xFFFF).astype(np.uint16), kind="stable")]
+        if key.size and key.max() >= 1 << 16:
+            o = o[np.argsort((key[o] >> 16).astype(np.uint16), kind="stable")]
+        return o
 
     @staticmethod
     def _ranges(start, count):
@@ -108,7 +126,7 @@ class InteractingLines:
 
     def cancel(self):
         """Contact recombination: opposite signs in one cell, partners at random."""
-        c = self._cells()
+        c = self._set_aside()
         m = self.nx * self.np
         npos = np.bincount(c[self.sg > 0], minlength=m)
         nneg = np.bincount(c[self.sg < 0], minlength=m)
@@ -128,7 +146,7 @@ class InteractingLines:
     # ------------------------------------------------------------------
     def flux(self):
         """J_f at every face f = 0..np of every column, in worlds per unit time."""
-        c = self._cells()
+        c = self._cells()[2]
         m = self.nx * self.np
         cnt = np.bincount(c, weights=self.sg, minlength=m).reshape(self.nx, self.np)
         if self.per_world:
@@ -175,7 +193,7 @@ class InteractingLines:
 
     def _cross(self, d, r, direc, k):
         """k units cross from cell d to cell r (disjoint pairs)."""
-        c = self._cells()
+        c = self._cells()[2]
         m = self.nx * self.np
         cnt = np.bincount(c, weights=self.sg, minlength=m).astype(np.int64)
         o = self._sorted(c)
@@ -219,19 +237,31 @@ class InteractingLines:
         self._keep(keep)
 
     # ------------------------------------------------------------------
+    def _fly(self, dt):
+        self.x, self.p = self.flight(self.x, self.p, dt)
+        for i in range(len(self.away[0])):
+            self.away[0][i], self.away[1][i] = self.flight(self.away[0][i], self.away[1][i], dt)
+        self.t += dt
+
     def run(self, t_end, dt, each=None):
         for _ in range(int(round(t_end / dt))):
-            self.x, self.p = self.flight(self.x, self.p, 0.5 * dt)
-            self.t += 0.5 * dt
+            self._fly(0.5 * dt)
             self.cancel()
             self.push(dt)
-            self.x, self.p = self.flight(self.x, self.p, 0.5 * dt)
-            self.t += 0.5 * dt
+            self._fly(0.5 * dt)
             self.max_pop = max(self.max_pop, self.x.size)
             self.steps += 1
             if each is not None:
                 each(self)
         self.cancel()
+        if self.away[0]:                             # bring the set-aside worlds back
+            x, p, sg, ids = (np.concatenate(a) for a in self.away)
+            self.n_away = x.size
+            self.x, self.p = np.concatenate([self.x, x]), np.concatenate([self.p, p])
+            self.sg = np.concatenate([self.sg, sg])
+            if self.track:
+                self.ids = np.concatenate([self.ids, ids])
+            self.away = ([], [], [], [])
         return self
 
     def join(self):
