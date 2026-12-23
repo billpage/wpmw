@@ -219,7 +219,7 @@ def parents_run(rng, n0, t_end, cell, sync=0.05):
 
 
 def hist(x, p, sg, n0, bx=BX, bp=BP):
-    return np.histogram2d(x, p, (bx, bp), weights=sg)[0] / n0
+    return np.histogram2d(x, p, (bx, bp), weights=np.asarray(sg, float))[0] / n0
 
 
 def to_cells(run, W, bx, bp):
@@ -283,7 +283,9 @@ def summarise(name, Hs, R, births, nneg, secs):
     print(f"  {name}: births {np.mean(births):.3f}, negatons at T {np.mean(nneg):.4f}; L1 of the"
           f" x, p marginals {single[0]:.3f}, {single[1]:.3f};\n    W on cells, relative L2: bias"
           f" {bias:.3f}, noise {np.sqrt(var) / nr:.3f}; seed-to-seed spread of <x>, <x^2>:"
-          f" {sd[0]:.4f}, {sd[2]:.3f}  ({S} seeds, {secs:.0f} s)", flush=True)
+          f" {sd[0]:.4f}, {sd[2]:.3f}"
+          + (f" (+- {100 / np.sqrt(2 * (S - 1)):.0f} per cent)" if S > 1 else "")
+          + f"  ({S} seeds, {secs:.0f} s)", flush=True)
 
 
 def part_c(seed, quick):
@@ -318,7 +320,7 @@ def part_c(seed, quick):
             return hist(x, p, sg, n0), ev / n0, (sg < 0).sum() / n0
         return f
 
-    S = 4 if quick else 16
+    S = 4 if quick else 100
     print("  cell 0.25 x 0.125 unless marked; births per initial world")
     o = many(par(40000), S); summarise("parent events,     N0 = 4e4", o[0], R, *o[1:])
     par_b = np.mean(o[1])
@@ -434,7 +436,7 @@ def part_d(seed, quick):
         T, b, mx, l1, aw = [], [], [], [], []
         for s in range(S):
             e = barrier_run(np.random.default_rng(seed + 300 + s), n0, cell, dt)
-            H = np.histogram(e.x, GX, weights=e.sg)[0] / n0
+            H = np.histogram(e.x, GX, weights=e.sg.astype(float))[0] / n0
             T.append(float(e.sg[e.x > 0].sum()) / n0)
             b.append(e.births / n0); mx.append(e.x.size / n0); aw.append(e.n_away / n0)
             l1.append(np.abs(H - R.sum(1)).sum())
