@@ -1030,6 +1030,7 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 | [IL-SP4](interacting_lines.md#10-open-items) | Two particles on a line with a pair potential: entanglement against a known case, and the number of worlds needed. | open | M5, V5, LT7; FL-SP4 |
 | [IL-SP5](interacting_lines.md#10-open-items) | An action for the ensemble whose extremals are IL2. | open | CA-SP2; FL14 |
 | [IL-SP6](interacting_lines.md#10-open-items) | Can the push strength be derived from a relation between worlds, such as their clocks, instead of being read from V? | open | CA3; steps 20 to 23 |
+| [IL-SP7](interacting_lines.md#10-open-items) | Is the sign of a world a parity (Royer 1977), and a push an exchange of signs in a phase space filled at density 2/h? No births and no turns; the background returns. | open; a proposal, not adopted and not simulated; it would replace both premises of IL0 | Def IL0; Prop FL10; step 16 §2 (W as a mean parity) |
 
 ## 8. Defects found in demos
 

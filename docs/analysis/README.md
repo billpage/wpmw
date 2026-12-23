@@ -48,8 +48,9 @@ bottom up. Each note states in its §0 what it inherits and what it retracts.
   sizes against 0.500 exact and 0.250 classical.
   Relaxes, in this branch, postulate (S)'s ban on momentum steps (S6). Open: the
   decoherence made by cancelling in cells (IL-SP1), a rule without cells (IL-SP2),
-  standard results (IL-SP3), two particles (IL-SP4), an action (IL-SP5) and why
-  worlds push with this strength (IL-SP6).
+  standard results (IL-SP3), two particles (IL-SP4), an action (IL-SP5), why
+  worlds push with this strength (IL-SP6) and whether a world's sign is a parity
+  (IL-SP7).
 - **29.** **[`rate_law_in_tau.md`](rate_law_in_tau.md)** \
   Third note of the branch of step 27, and a tutorial step. Takes up LT-SP1:
   can the turns of a directed world follow a rate law in `tau` that is local, or

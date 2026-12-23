@@ -853,10 +853,16 @@ under "Trajectory ensembles that sample rho(x) rather than W(x, p)".
   trajectories." *Phys. Rev. Lett.* **87**, 223202 (2001). An ensemble moved with the
   Wigner current divided by the density; no pairs are made.
   https://doi.org/10.1103/PhysRevLett.87.223202
+- Feynman, R. P. — "The Theory of Positrons." *Phys. Rev.* **76**, 749–759 (1949). Pair
+  creation as one line turning in time, with the picture of a bombardier over a road.
+  https://doi.org/10.1103/PhysRev.76.749
 - Horwitz, L. P.; Piron, C. — "Relativistic dynamics." *Helv. Phys. Acta* **46**,
   316–326 (1973). Makes Stueckelberg's parameter one universal time for many particles.
 - Land, M. — "Discrete Symmetries of Off-Shell Electromagnetism" (2006).
   https://arxiv.org/abs/hep-th/0603213. §1.1 reviews Stueckelberg's 1941 model of pair
   creation and redraws his figure.
+- Royer, A. — "Wigner function as the expectation value of a parity operator." *Phys.
+  Rev. A* **15**, 449–450 (1977). The sign of W at a point as the sign of a mean parity
+  about it (open item IL-SP7). https://doi.org/10.1103/PhysRevA.15.449
 - Stueckelberg, E. C. G. — "Remarque à propos de la création de paires de particules en
   théorie de relativité." *Helv. Phys. Acta* **14**, 588–594 (1941).

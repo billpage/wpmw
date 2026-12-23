@@ -636,7 +636,8 @@ A point where a line of the [flux form](#flux-form) turns in time, on the nodal
 set $`W = 0`$. Read forward in time, a fold at a minimum of $`t`$ is the birth
 of a positon and a negaton at one point, and a fold at a maximum their
 annihilation (Proposition FL7). Step 30 takes a fold as one world turning in time, by
-the owner's decision for that branch (Definition IL0).
+the owner's decision for that branch (Definition IL0), and says why it turns
+([§4.1](analysis/interacting_lines.md#41-why-a-world-turns)).
 
 - **Defined:** [`flux_lines_and_identity.md` §3](analysis/flux_lines_and_identity.md#3-folds-where-lines-turn-in-time).
 - **Not to confuse with:** the fold of a reach's window (step 11b, the
@@ -777,7 +778,8 @@ passing the reader.
 The model of step 30: [directed worlds](#directed-world) that push each other in
 momentum. A world is pushed at its own time and position by the net number of
 worlds whose momentum chord covers its momentum ([straddle count](#straddle-count)),
-and turns in time only where there is no world left to push. No [sea](#sea) is needed.
+and turns in time only on $`W = 0`$: a pair is born where the push finds no world to carry
+it, and vanishes where a positon is pushed into a negaton. No [sea](#sea) is needed.
 
 - **Defined:** [`interacting_lines.md` §§4, 5](analysis/interacting_lines.md#4-the-push-and-the-equations-of-motion),
   Definitions IL0, IL2 and IL4.

@@ -121,6 +121,17 @@ def part_a():
             - kap / 2 * (c - a) + kap / 2 * (d - b))
     print("  A8 four actions: flux across k | k+1 plus kappa (W_k + W_(k+1)) =",
           sp.expand(four + kap * (b + c)))
+    # IL-SP7: signs as parities, densities n+- = (B +- W)/2 with B = 2/h, and an
+    # exchange of a positon in d with a negaton in r
+    B, w0 = sp.symbols("B W")
+    plus, minus = (B + w0) / 2, (B - w0) / 2
+    print("  A9 parity filling: n+ - n- - W, n+ + n- - B, dJ/dP for a constant =",
+          sp.simplify(plus - minus - w0), sp.simplify(plus + minus - B),
+          sp.simplify((th * sp.integrate(B, (u, P - xi, P + xi))).diff(P)))
+    change = {"d": {1: -1, -1: 1}, "r": {1: 1, -1: -1}}
+    net = tuple(sum(sg * dn for sg, dn in change[c].items()) for c in "dr")
+    tot = tuple(sum(change[c].values()) for c in "dr")
+    print(f"     one exchange: net change (donor, receiver) = {net}, change of the number {tot}")
 
 
 # ======================================================================

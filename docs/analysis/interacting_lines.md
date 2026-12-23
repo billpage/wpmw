@@ -28,8 +28,9 @@
 > sizes against 0.500 exact and 0.250 classical.
 > Relaxes, in this branch, postulate (S)'s ban on momentum steps (S6). Open: the
 > decoherence made by cancelling in cells (IL-SP1), a rule without cells (IL-SP2),
-> standard results (IL-SP3), two particles (IL-SP4), an action (IL-SP5) and why
-> worlds push with this strength (IL-SP6).
+> standard results (IL-SP3), two particles (IL-SP4), an action (IL-SP5), why
+> worlds push with this strength (IL-SP6) and whether a world's sign is a parity
+> (IL-SP7).
 
 *Ladder abstract — see the [full list](README.md#the-ladder).*
 
@@ -99,7 +100,7 @@ pair: postulate (S), Theorem S6 of step 16, and "jumps only, no hops" in the
 algorithm specification. Here worlds step in momentum because other worlds push
 them. The compensated ladder (steps 14 to 26) keeps its postulates.
 
-**Leaves open.** IL-SP1 to IL-SP6 (§10).
+**Leaves open.** IL-SP1 to IL-SP7 (§10).
 
 **Companions.** `src/demo_interacting_lines.py` prints every number and draws
 the figures; `src/wpmwlib/interacting_lines.py` is the engine;
@@ -351,6 +352,13 @@ have to be explained.
 
 A **kink** is a step in momentum *without* a reversal: the world carries on.
 
+*A picture of the geometry.* Feynman (1949) compared pair creation to what a
+bombardier sees when he flies low over a road. Suddenly there seem to be three roads,
+and only when two of them join and end does he see that it was one road doubling back.
+The aircraft's position is the present, $`t`$, and the road is the world. The sign of a
+crossing is the direction in which the road runs there. This says what a turn is. Why a
+world turns is a separate question, taken up in §4.1 once the push is defined.
+
 ---
 
 ## 4. The push, and the equations of motion
@@ -447,6 +455,51 @@ make the density that moves them, and for a singular set of finitely many lines
 $`W`$ is a sum of points. Either the density is smoothed, or the push is realised by
 a rule for finitely many worlds, as in §5.
 
+### 4.1 Why a world turns
+
+A turn needs a cause only in this sense: given the push, could the worlds do anything
+else? They could not, for three reasons taken together.
+
+1. **The net count is conserved.** A net current that stopped at one value of $`P`$
+   would pile worlds up there, so it has to go on through a place where $`W`$ changes
+   sign.
+2. **The push is not proportional to $`W`$ at the point pushed.** Classically
+   $`J_P = -V'(X)\,W`$, which vanishes wherever $`W`$ does, and no line ever turns. The
+   same holds in quantum mechanics when $`V`$ is at most quadratic. In general
+   $`N_\xi(X, P)`$ counts worlds up to $`\xi`$ away in momentum, and it can differ from
+   zero where $`W(X, P) = 0`$.
+3. **No positon and negaton lie side by side uncounted.** This is the choice of IL0(b):
+   no sea. With a sea, the current at $`W = 0`$ could be carried by the worlds of
+   hidden pairs, positons one way and negatons the other, and nothing would have to be
+   born there or vanish.
+
+In a phrase: a classical force acts on the world that is there, while this push acts on
+the place, whether or not a net world is there. Turning is the mark of that
+non-locality. The third reason is a choice of description and not a fact about $`W`$,
+as FL10 requires.
+
+*A picture of the cause.* Think of momentum as a wire. The push fixes the net current
+$`J_P`$ along it, and there are two kinds of carrier. A current towards larger $`P`$ is
+either positons moving that way or negatons moving the other way:
+
+```text
+momentum P  ------------------------------------------>
+net current  ==>==============>==============>=========
+
+W > 0 | W < 0        + -->   meet   <-- -     annihilation
+W < 0 | W > 0        <-- -   part   + -->     birth
+```
+
+Where $`W`$ changes sign the carrier has to change, but the current goes on. So pairs
+vanish or are born there, as electrons and holes do at a p–n junction, recombining under
+forward bias and being generated under reverse bias. The conditions are those of §3: with
+$`J_P > 0`$ a birth has $`\partial_PW > 0`$ and an annihilation $`\partial_PW < 0`$.
+
+*Limits of the picture.* A negaton is not a hole, and its sign is not an electric
+charge. In a junction the current follows from the local field and the density of
+carriers. Here it is set by worlds elsewhere in momentum, and that is the part the
+picture does not explain (IL-SP6).
+
 ---
 
 ## 5. The rule for finitely many worlds
@@ -488,17 +541,24 @@ number of worlds, positons and negatons together, is then the least one that the
 net counts allow.*
 
 *(c) A pair is born if and only if the donor holds no positon and the receiver no
-negaton: a world turns only where there is no world left to push.*
+negaton. A pair vanishes if and only if the donor holds a positon and the receiver a
+negaton.*
 
 *Proof.* (a) `cross_net` and `flux_divergence`; the last sentence is linearity of
 the expectation, given the counts at the start of the step. (b) `cross_single`,
-`cross_minimal`. (c) `cross_birth`. All in `lean/Wpmw/InteractingLines.lean`; the
+`cross_minimal`. (c) Births: `cross_birth`. Annihilations: the first row of the table,
+by definition. The theorems are in `lean/Wpmw/InteractingLines.lean`; the
 Lean statements are put in words in §11. $`\square`$
+
+So the two kinds of turn have opposite causes. A birth is a push with no world to
+carry it. An annihilation is a positon pushed into a negaton, or a negaton into a
+positon.
 
 Part (c) is where step 28's freedom goes. LT3(b) showed that the four readings of a turn
 have the same effect on $`W`$ and left the choice open. Here the occupancy makes the
-choice. It is also why folds go to the nodes: with many worlds per cell, only cells
-near $`W = 0`$ are empty of the right sign.
+choice. It is also why folds go to the nodes. With many worlds per cell, only cells
+near $`W = 0`$ are empty of the right sign, and only there do cells of opposite sign
+meet.
 
 **What is not exact.** Three things, all inside a cell or a step: worlds pushed and
 worlds pushing share a position only to within $`h_x`$; the joining after the flight
@@ -533,7 +593,8 @@ $`-\kappa(W_k + W_{k+1})`$. $`\square`$
 The picture for (a) is a bucket brigade. A parent event moves one unit from
 $`P' - \xi`$ to $`P' + \xi`$ in one jump. The same change of $`W`$ is made if every
 world on the way hands its place to the next. With many worlds on the way, nobody
-has to be created.
+has to be created. The picture stops there. It has one kind of carrier, so it says
+nothing about turning; for that see §4.1.
 
 Part (b) says that the four actions reduce to one, a step between neighbours. In one
 dimension this could not be otherwise: the current is unique (FL5(c)), so two rules
@@ -757,6 +818,38 @@ have made only a short search.
 - **IL-SP6.** What fixes the strength: can $`\Theta_V`$ be derived from a relation
   between the worlds, for instance their clocks (steps 20 to 23, CA3), instead of being
   read from $`V`$?
+- **IL-SP7.** Is the sign of a world a *parity*, and a push an *exchange* of signs? This is
+  a proposal by Claude (23 December 2026), not adopted and not simulated. It would replace
+  both premises of IL0, which is for the owner to decide. Details below.
+
+**On IL-SP7.** *The sign.* For a normalised state $`W(X, P) = \frac{2}{h}\langle\Pi_{XP}\rangle`$,
+where $`\Pi_{XP}`$ is reflection about the point $`(X, P)`$, with eigenvalues $`\pm1`$
+(Royer 1977; used in
+[`sea_population_equilibrium.md` §2](sea_population_equilibrium.md#2-the-excess-is-not-small-against-the-sea)).
+With $`p_\pm`$ the probabilities of the two outcomes, define
+
+```math
+n_\pm = \frac{2}{h}\,p_\pm = \frac12\Bigl(\frac{2}{h} \pm W\Bigr) ,\qquad
+n_+ - n_- = W ,\qquad n_+ + n_- = \frac{2}{h} .
+```
+
+Read as densities of positons ("even") and negatons ("odd"), they are never negative and
+fill phase space evenly. Since a constant solves the QLE, $`n_+`$ obeys it too. It is
+half the shifted density $`W' = W + 2/h`$ of
+[`phase_space_crystal_lattice_algorithm.md`](../algorithm/phase_space_crystal_lattice_algorithm.md).
+
+*The push.* Let a positon in the donor cell and a negaton in the receiver change places.
+The net counts change by $`-2`$ and $`+2`$ and the number of worlds in each cell not at
+all (Part A9), so half as many exchanges as units of flux give the same change of $`W`$.
+Read as two worlds exchanging signs, as two spins do, no world is born, turns in time or
+has its momentum changed.
+
+*What it costs or leaves open.* The filled background returns, though with a density set
+by $`\hbar`$. Parities about different points do not commute, so a definite sign for
+every world is an added assumption. The strength of the push, and where the momentum goes,
+are as unexplained as before. To be tested: whether finite cells run out of worlds to
+exchange, which would bias the mean, and whether the noise of a filled phase space is
+affordable.
 
 ---
 
@@ -767,7 +860,7 @@ have made only a short search.
 exact checks alone, `--quick` for fewer seeds and cases). Part A is exact (SymPy); in Part B the
 exact births are a quadrature of the Bessel solution; Parts B to E are numerical. The
 output below was captured in two runs, Part E separately, at commit
-`fb12904`:
+`fb12904`; line A9 was added afterwards, and Part A run again with it:
 
 ```text
 ========================================================================
@@ -787,6 +880,8 @@ Part A: exact statements (SymPy)
   A7 both vanish          : net change (donor, receiver) = (-1, 1)
   A7 pair born            : net change (donor, receiver) = (-1, 1)
   A8 four actions: flux across k | k+1 plus kappa (W_k + W_(k+1)) = 0
+  A9 parity filling: n+ - n- - W, n+ + n- - B, dJ/dP for a constant = 0 0 0
+     one exchange: net change (donor, receiver) = (-2, 2), change of the number (0, 0)
 
 ========================================================================
 Part B: step 29's model with no sea (stochastic)
@@ -927,6 +1022,10 @@ theorems (run `20261223-141855-wpmw-interacting-lines-axioms`) list `propext`,
 - Stueckelberg, E. C. G. — *Helv. Phys. Acta* **14**, 322–323 and 588–594 (1941). Read
   here through M. Land, "Discrete Symmetries of Off-Shell Electromagnetism",
   https://arxiv.org/abs/hep-th/0603213, whose §1.1 redraws Stueckelberg's figure.
+- Feynman, R. P. — "The Theory of Positrons." *Phys. Rev.* **76**, 749–759 (1949).
+  https://doi.org/10.1103/PhysRev.76.749
+- Royer, A. — "Wigner function as the expectation value of a parity operator."
+  *Phys. Rev. A* **15**, 449–450 (1977). https://doi.org/10.1103/PhysRevA.15.449
 - Horwitz, L. P.; Piron, C. — "Relativistic dynamics." *Helv. Phys. Acta* **46**,
   316–326 (1973).
 - Wigner, E. — "On the quantum correction for thermodynamic equilibrium." *Phys. Rev.*
