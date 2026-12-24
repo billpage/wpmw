@@ -13,12 +13,12 @@
     RP2): the half turn about `(X, P)` on wave functions; done twice it is the identity;
     at `x = X - Y` the integrand of its mean is the integrand of Wigner's formula; and it
     exchanges the plane waves of momentum `P + K` and `P - K`.
-  * `dens_sum`, `dens_diff`, `dens_pos`, `cur_sum`, `cur_diff`, `force` (RP4): the two
+  * `dens_sum`, `dens_diff`, `dens_pos`, `cur_sum`, `cur_diff`, `force` (RP5, RP6): the two
     populations `(B ± W)/2`; their currents add to one that does not depend on `P`, and
     differ by the current of the quantum Liouville equation; the force on a world of
     sign `s` is the classical one plus `s Jq/(B + s W)`; both populations are positive
     where `|W| < B`.
-  * `exchange_net`, `exchange_number` (RP5): one exchange of signs changes the net counts
+  * `exchange_net`, `exchange_number` (§7, reading A): one exchange of signs changes the net counts
     of donor and receiver by `-2` and `+2` and leaves the number of worlds alone.
 -/
 import Mathlib.Analysis.InnerProductSpace.Basic

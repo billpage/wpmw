@@ -661,11 +661,11 @@ def fig_results():
     gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.1])
     a = fig.add_subplot(gs[0, 0])
     a.axvspan(-1, 1, color=GRID, alpha=0.75, lw=0, zorder=0)
-    H = b["H_B1"]
+    H = b["H_B0"]
     a.stairs(baseline=None, values=b["newton"] / h, edges=be, color=MUTED, lw=1.2, ls=":",
              label=f"Newton only: {b['newton'][half:].sum():.3f} transmitted")
     a.stairs(baseline=None, values=H.mean(0) / h, edges=be, color=YES, lw=2,
-             label=f"yes minus no, mean of {len(H)} runs: {b['T_B1'].mean():.3f}")
+             label=f"yes minus no, mean of {len(H)} runs: {b['T_B0'].mean():.3f}")
     a.plot(0.5 * (be[1:] + be[:-1]), R / h, color=INK, lw=1.3, label=f"Schrödinger: {R[half:].sum():.3f}")
     a.set(xlim=(-24, 24), ylim=(-0.01, 0.155), xlabel="position $X$", ylabel=r"$|\psi|^2$", title="(a) Barrier at t = 14, reading B")
     a.grid(color=GRID, lw=0.6)

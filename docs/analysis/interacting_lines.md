@@ -819,8 +819,11 @@ have made only a short search.
   between the worlds, for instance their clocks (steps 20 to 23, CA3), instead of being
   read from $`V`$?
 - **IL-SP7.** Is the sign of a world a *parity*, and a push an *exchange* of signs? This is
-  a proposal by Claude (23 December 2026), not adopted and not simulated. It would replace
-  both premises of IL0, which is for the owner to decide. Details below.
+  a proposal by Claude (23 December 2026), not adopted. It would replace both premises of
+  IL0, which is for the owner to decide. Outline below; developed and simulated on
+  24 December 2026 in
+  [`signs_as_parities.md`](../supplement/signs_as_parities.md), which also finds a second
+  reading, with permanent signs.
 
 **On IL-SP7.** *The sign.* For a normalised state $`W(X, P) = \frac{2}{h}\langle\Pi_{XP}\rangle`$,
 where $`\Pi_{XP}`$ is reflection about the point $`(X, P)`$, with eigenvalues $`\pm1`$
@@ -847,9 +850,10 @@ has its momentum changed.
 *What it costs or leaves open.* The filled background returns, though with a density set
 by $`\hbar`$. Parities about different points do not commute, so a definite sign for
 every world is an added assumption. The strength of the push, and where the momentum goes,
-are as unexplained as before. To be tested: whether finite cells run out of worlds to
-exchange, which would bias the mean, and whether the noise of a filled phase space is
-affordable.
+are as unexplained as before. Two questions
+were left here: whether finite cells run out of worlds to exchange, which would bias the
+mean, and whether the noise of a filled phase space is affordable. The supplement answers
+both for one particle on a line (its §8).
 
 ---
 

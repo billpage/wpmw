@@ -1,0 +1,738 @@
+# Signs as parities: what the Wigner function measures at a point, and a model of worlds that answer yes or no
+
+**The Wigner function at a point of phase space is the chance that the state
+is even about that point, minus the chance that it is odd, times 2/h (Royer
+1977). Both chances lie between 0 and 1, so nothing negative is left except a
+difference. This note summarises Royer's paper and what later authors made of
+it, uses it to say what sits in the gap of D. Cyganski's zero-gap state and
+why a kick by Q shows up at Q/2, and then takes a step that none of those
+authors take: worlds fill phase space evenly, and each carries one answer,
+yes or no. The quantum Liouville equation then has two readings with nothing
+born, destroyed or turned in time. In one, worlds follow Newton's paths and
+exchange signs. In the other, signs are permanent and a finite quantum force
+bends the paths. Simulations of the second keep the interference that the
+interacting lines of step 30 lose. The price is a full and noisy background.**
+
+---
+
+## 0. Status, and how to read this
+
+Supplement to step 30
+([`../analysis/interacting_lines.md`](../analysis/interacting_lines.md)), where
+the idea is open item IL-SP7. Companion demo:
+`src/demo_signs_as_parities.py`, which produces every number and figure below.
+
+**Two parts of different standing.** Sections 1 to 4 are established physics, or
+follow from it in a line or two. Sections 5 to 8 are a proposal by Claude (December
+2026), tested on two problems with one particle on a line. It has not been adopted
+as part of the WPMW ontology. That is Bill Page's decision.
+
+**What was read.** Royer's paper, in full. Of the later work, the open versions, in
+part or through extracts. Of Grossmann's paper the abstract only, and of Royer's own
+later papers (1985, 1989) only the titles and citations. The statements about other
+authors here are this note's reading of them.
+
+**Labels** RP1 to RP7 and open items RP-SP1 to RP-SP6 belong to this supplement.
+**Corrects nothing** in the ladder.
+
+**Words used.** Only these, each explained where it first matters.
+
+| word | meaning |
+|---|---|
+| phase space | the plane of position $`X`$ and momentum $`P`$ of one particle on a line |
+| $`W(X, P)`$ | Wigner's function, normalised so that $`\int W\,dX\,dP = 1`$ |
+| half turn | rotation of phase space by 180° about a chosen point |
+| even, odd | unchanged, or changed only in sign, by the half turn |
+| world | one copy of the system, in which the particle has one position and one momentum |
+| sign | a world's answer. A "yes" world has the sign $`+1`$ and is elsewhere in this project called a *positon*; a "no" world has $`-1`$ and is a *negaton* |
+| QLE | the quantum Liouville equation, Schrödinger's equation written for $`W`$ |
+
+---
+
+## 1. A question to start with: what is in the gap?
+
+On 10 November 2026 David Cyganski proposed this state: two raised-cosine pulses
+centred at $`x = \pm d`$, with a stretch between them where the wave function is
+*exactly* zero ([`zero_gap_superposition.md`](zero_gap_superposition.md)). The
+particle is never found in the gap. Yet $`W`$ is not zero there. It has a band of
+stripes, positive and negative, as strong as $`W`$ can ever be.
+
+What is that band a property *of*? It is not a probability of being there. Royer's
+paper gives a direct answer. Take the middle of the gap and turn the state through half
+a turn about it. The two pulses change places. If they are in phase the state looks
+exactly as before, and it is even about that point. If they are in opposite phase it
+comes back reversed, and it is odd.
+
+![The half turn, and the zero-gap state turned about the middle of the gap](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_mirror.png)
+
+**Figure 1.** *(a) The operation. (b), (c) Two raised-cosine pulses with an empty gap,
+turned about the middle of the gap. Solid: the state. Dashed: the same state after the
+half turn. (d) About a point with the state on one side only, the two do not overlap.*
+
+So the band records a relation between the two pulses, their relative phase, and it is
+stored at their midpoint because the midpoint is where the half turn carries one onto the
+other. In numbers (Part A2 of the demo), with $`p_+`$ the chance of finding the state even
+about the point, $`p_-`$ odd, and $`\theta`$ the relative phase:
+
+| turned about | $`\theta`$ | $`p_+`$ | $`p_-`$ |
+|---|---|---|---|
+| middle of the gap, $`P = 0`$ | $`0`$ | 1 | 0 |
+| middle of the gap, $`P = 0`$ | $`\pi`$ | 0 | 1 |
+| middle of the gap, $`P = 0`$ | $`\pi/2`$ | 0.5 | 0.5 |
+| middle of the gap, $`P = \pi\hbar/4d`$ | $`\pi/2`$ | 0.990 | 0.010 |
+| centre of one pulse | $`\pi/2`$ | 0.75 | 0.25 |
+| a point with nothing around it | $`\pi/2`$ | 0.5 | 0.5 |
+
+---
+
+## 2. Royer (1977)
+
+A. Royer, "Wigner function as the expectation value of a parity operator," *Phys. Rev. A*
+**15**, 449–450. Two pages. The equation numbers below are his. He writes $`r, p`$ for the
+point and $`f(r, p)`$ for the function. Here they are $`X, P`$ and $`W`$.
+
+### 2.1 His question
+
+Wigner's function was introduced in 1932 by the formula (1),
+
+```math
+W(X, P) = \frac{2}{h}\int dY\, e^{-2iPY/\hbar}\,\psi^*(X - Y)\,\psi(X + Y) .
+```
+
+Royer remarks that this form, and its twin in momentum (2), look arbitrary. Moyal's
+expression (3), which presents $`W`$ as the Fourier transform of a "characteristic
+function", is better motivated, but still indirect. His point is that $`W`$ has a much
+more direct meaning.
+
+### 2.2 The half turn
+
+He rewrites the formula as a mean value (4), and reads off the operator (5):
+
+```math
+W(X, P) = \frac{2}{h}\,\langle\psi|\Pi_{XP}|\psi\rangle ,\qquad
+\Pi_{XP} = \int dY\, e^{-2iPY/\hbar}\,|X - Y\rangle\langle X + Y| .
+```
+
+On a wave function this is
+
+```math
+(\Pi_{XP}\,\psi)(x) = e^{2iP(x - X)/\hbar}\,\psi(2X - x) .
+```
+
+- At the origin, $`\Pi`$ takes $`\psi(x)`$ to $`\psi(-x)`$ (6), and reverses both the
+  position and the momentum operator (7). It is the ordinary parity operator.
+- At another point it is the same operator carried there by a displacement,
+  $`\Pi_{XP} = D\,\Pi\,D^{-1}`$ (8), where $`D`$ is Glauber's shift of phase space (9), (10).
+- It reflects position about $`X`$ *and* momentum about $`P`$ (11). In phase space, two
+  reflections at once are a half turn.
+- Done twice it does nothing (12).
+
+His first conclusion is that $`W`$ at a point is $`2/h`$ times the mean parity about that
+point. Equivalently, it is proportional to the overlap of $`\psi`$ with its own mirror
+image, and so it measures how well the state is *centred* there.
+
+### 2.3 Even and odd parts
+
+The second half of the paper matters most for us. Because $`\Pi_{XP}^2 = 1`$, its only
+values are $`\pm1`$ (13). Any state splits, about any point, into an even and an odd part,
+$`\psi = \psi^+ + \psi^-`$ with $`\psi^\pm = \tfrac12(1 \pm \Pi_{XP})\psi`$ (15), (19),
+(20). Then
+
+```math
+W(X, P) = \frac{2}{h}\Bigl(\lVert\psi^+\rVert^2 - \lVert\psi^-\rVert^2\Bigr) \quad (22) ,\qquad
+\lVert\psi^+\rVert^2 + \lVert\psi^-\rVert^2 = 1 \quad (23) .
+```
+
+From this he draws three consequences.
+
+- **The bound.** $`-2/h \le W \le 2/h`$ (24). It was known before from Schwarz's
+  inequality.
+- **When it is reached.** At the lower end if and only if $`\psi`$ is odd about the
+  point, at the upper end if and only if it is even.
+- **Any value is possible.** For any point and any number in that range there is a state
+  with that value of $`W`$ there (25).
+
+*A misprint.* The sentence after (24) says "antisymmetric" for both ends. The upper end
+needs a *symmetric* state, as (22) shows.
+
+**Proposition RP1 (Royer's identity).** *Let $`p_\pm(X, P) = \lVert\psi^\pm\rVert^2`$ be
+the probabilities of finding the state even or odd about $`(X, P)`$. Then*
+
+```math
+W = \frac{2}{h}(p_+ - p_-) ,\qquad p_+ + p_- = 1 ,\qquad
+p_\pm = \frac12\Bigl(1 \pm \frac{h}{2}W\Bigr) ,
+```
+
+*and $`p_+ = 1`$ ($`p_- = 1`$) exactly when the state is even (odd) about the point.*
+
+*Proof.* (22) and (23), read with Born's rule for the two outcomes of $`\Pi_{XP}`$. The
+algebra is proved in Lean for any norm-preserving linear map on a complex inner-product
+space, including both cases of equality (`royer_difference`, `royer_sum`, `royer_bound`,
+`royer_upper_iff`, `royer_lower_iff`), and so is the step from the half turn to Wigner's
+integrand (`halfTurn_wigner`). $`\square`$
+
+### 2.4 What the paper does not say
+
+- It calls $`\lVert\psi^\pm\rVert^2`$ squared norms, not probabilities. That word is a
+  short step, and others took it (§3).
+- It does not discuss negative values. They need no discussion once (22) is seen: "odd" is
+  then more likely than "even".
+- It has nothing on measurement, on how $`W`$ changes in time, or on more than one
+  particle.
+- Worlds do not appear in it.
+
+---
+
+## 3. What others made of it
+
+| who | what they did | what it adds here |
+|---|---|---|
+| Grossmann 1976 | found the same operators in the same year, from the mathematics of quantisation: the half turn is what a spike at one point of phase space becomes | the name *Grossmann–Royer operators* |
+| Leibfried et al. 1996, 1998 | measured $`W`$ of a trapped ion; explained it to a general audience with mirrors | the clearest popular account; a negative value was measured |
+| Banaszek & Wódkiewicz 1996; Banaszek et al. 1999 | measured $`W`$ of light point by point: shift the state, count photons, compare even with odd counts | each point of $`W`$ is an experiment of its own |
+| Lutterbach & Davidovich 1997; Bertet et al. 2002 | the same for a microwave field in a cavity, one atom reading the parity | one atom, one answer: yes or no |
+| Mukamel et al. 2003; Smith et al. 2005 | an interferometer that turns a beam over and recombines it with itself | a machine that sorts even from odd (figure 2) |
+| Ozorio de Almeida 1998, 2006 | built phase-space mechanics on half turns and shifts | states the reading of §5 almost in words |
+| Tilma et al. 2016; Rundle & Everitt 2021 | extended "mean of a displaced parity" to spins and to any quantum system | the idea is not special to position and momentum |
+| Koczor et al. 2023 | described other phase-space functions by other parity operators | $`W`$ is the one built on the plain half turn |
+| Banaszek & Wódkiewicz 1998 | Bell's inequality with parities at chosen points | §3.3 |
+| Wang et al. 2016 | one superposition shared by two cavities; measured the joint parity | §3.3 |
+| Booth, Chabaud & Emeriau 2022 | what negative $`W`$ implies for hidden variables | §3.3 |
+
+### 3.1 It is measured, one answer at a time
+
+The laboratory methods share one plan. Shift the state so that the chosen point sits at the
+origin, then ask for its parity. For a harmonic oscillator the parity is that of the number
+of quanta, so an even count is a yes and an odd count a no:
+
+```math
+W(X, P) = \frac{2}{h}\sum_n (-1)^n\,q_n ,
+```
+
+where $`q_n`$ is the probability of $`n`$ quanta in the shifted state. Banaszek and
+co-workers scanned 800 points this way with 8000 counting intervals at each. Leibfried and
+co-workers used about 24 million preparations for one state of the ion. For that state, the
+first excited one, the mirror image about the origin is the state reversed, so $`W`$ is
+negative there.
+
+The interferometer is the most literal version. It splits a beam, turns one copy over and
+recombines the two. The even part of the light leaves by one port and the odd part by the
+other. The difference of the two counts is $`W`$.
+
+![An interferometer that sorts the even part from the odd part](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_sorter.png)
+
+**Figure 2.** *Schematic of the parity-sorting interferometer (after Mukamel et al. and
+Smith et al.). A real one is folded into a loop so that both copies share one path.*
+
+Two things are worth noting for the model. Each run gives a single yes or no, never a
+fraction and never a negative number. And at a point where $`W = 0`$ the counters are not
+silent: they click equally often.
+
+### 3.2 A field of probabilities
+
+Ozorio de Almeida makes the half turns $`R_x`$ and the shifts of phase space the two basic
+operations, and finds their algebra: two half turns make a shift. He writes the
+projections $`P_\pm = \tfrac12(1 \pm R_x)`$, calls their mean values the probabilities of the two
+outcomes, and gets
+
+```math
+W = \frac{1}{\pi\hbar}\,(\mathrm{Pr}_+ - \mathrm{Pr}_-) ,
+```
+
+which is RP1, since $`1/\pi\hbar = 2/h`$. He describes $`W`$ as a "field of probabilities for
+parity decompositions". Of a superposition of two packets he notes, as in §1, that the value at
+the midpoint is the largest or the least possible, because the state is even or odd about it.
+
+That phrase is as near as this literature comes to the model of §5. The probabilities are
+there, at every point. What is missing is anything for them to be fractions *of*.
+
+### 3.3 Three warnings from the foundations
+
+**One sign for two particles.** For two particles the half turn acts on both at once, and
+
+```math
+W(X_1, P_1, X_2, P_2) = \Bigl(\frac{2}{h}\Bigr)^2\,\langle\Pi_{X_1P_1}\otimes\Pi_{X_2P_2}\rangle .
+```
+
+It is the *joint* parity that counts, the product of the two answers. Wang and co-workers prepared
+two cavities in a shared superposition. The parity of each cavity alone was random, while the joint
+parity was nearly certain (measured mean $`-0.81`$). So a sign belongs to the
+pair and not to either member. In this project's terms it belongs to the world and not to a
+particle, the conclusion reached for phase in step 25 (Proposition WC8).
+
+**Positive is not the same as classical.** Bell had argued that a state with $`W \ge 0`$ everywhere
+allows a local classical model for measurements of position and momentum. Banaszek and Wódkiewicz took such a state, a squeezed pair close to that
+of Einstein, Podolsky and Rosen, and let the two observers ask about parity, each at one of two
+points. The four mean values combine to $`2.19`$, above Bell's limit of 2. Part A6 repeats this with the
+chances of a joint yes: $`1`$, $`0.897`$, $`0.897`$ and $`0.698`$.
+
+**Negative means contextual.** Booth, Chabaud and Emeriau proved that, for two or more modes and for
+measurements of position, momentum and their combinations, a state fits a hidden-variable model that
+ignores the context of measurement exactly when its $`W`$ is integrable and nowhere negative. Parity itself lies outside
+their theorem, which is how it fits with the previous result.
+
+What this means for the model is said in §10.
+
+---
+
+## 4. Why a kick by $`Q`$ appears at $`Q/2`$
+
+On 17 November David asked why a potential $`\cos kx`$ moves the wave function
+$`\psi(p)`$ by whole steps $`Q = \hbar k`$, while $`W`$ changes at half a step. The parity reading answers
+this in one line.
+
+**Proposition RP2.** *A half turn about $`(X, P)`$ exchanges the momenta $`P + K`$ and $`P - K`$. So
+when a state holds two momenta $`Q`$ apart, their relation is recorded midway, and as $`X`$ varies the
+answer there alternates between yes and no with period $`2\pi\hbar/Q`$.*
+
+*Proof.* $`\Pi_{XP}`$ takes the plane wave of momentum $`P + K`$ to that of $`P - K`$ times
+$`e^{2iKX/\hbar}`$ (Lean: `halfTurn_planeWave`). With $`K = Q/2`$ the phase turns once as $`X`$ advances
+by $`2\pi\hbar/Q`$. $`\square`$
+
+![Two positions apart, and two momenta apart](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_midpoints.png)
+
+**Figure 3.** *The chance of a yes, over phase space. (a) The zero-gap state with $`\theta = \pi/2`$.
+(b) A packet in equal parts at rest and kicked by $`Q`$. The two pictures are the same thing, turned
+by a quarter.*
+
+- **Nobody has momentum $`Q/2`$.** For a packet with a small kicked part of amplitude $`c = 0.1`$, the
+  probability of a momentum near $`Q/2`$ is $`5\times10^{-14}`$, and near $`Q`$ it is $`0.0092 \approx c^2`$. But the
+  mean parity at $`Q/2`$ swings between $`+0.198`$ and $`-0.186`$, which is first order in $`c`$ (Part A3).
+- **That is why $`W`$ responds first at the half step.** The relation between the old and the new momentum
+  appears before the new momentum has any noticeable probability.
+- **It is the cross-term of signal analysis.** In the Wigner–Ville distribution of a signal, two
+  tones have an oscillating term midway between them. It is often called an artefact. Here it is the
+  definite answer to a definite question.
+
+---
+
+## 5. The model: worlds that answer yes or no
+
+*From here on, a proposal.*
+
+Royer's $`p_\pm`$ are chances. The model takes them to be *fractions of worlds*.
+
+**Definition RP3 (parity worlds).** *Phase space is filled evenly with worlds, at a density
+$`N_0 \times 2/h`$, where $`N_0`$ is a large number. Each world has a position, a momentum and a
+sign. Of the worlds near $`(X, P)`$, the fraction $`p_+(X, P)`$ says yes and $`p_-(X, P)`$ says no.
+With $`n_\pm`$ the densities of the two kinds per unit $`N_0`$,*
+
+```math
+n_\pm = \frac{2}{h}\,p_\pm = \frac12\Bigl(\frac{2}{h} \pm W\Bigr) ,\qquad
+n_+ - n_- = W ,\qquad n_+ + n_- = \frac{2}{h} .
+```
+
+*The probability of finding the particle in a region is the number of yes minus the number of no
+there, divided by $`N_0`$.*
+
+$`W`$ is then no longer a number of worlds that can go negative. It says how the worlds
+*answer*. $`W = 0`$ does not mean "nothing here". It means that opinion is evenly divided.
+
+A stadium is a fair picture. Every seat is taken, and everyone holds up a blue or an orange
+card. From a distance one sees an image. Grey areas are not empty; they are half blue and half
+orange.
+
+![The model](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_model.png)
+
+**Figure 4.** *(a) Three regions with equal numbers of worlds. (b) The elementary step: a "yes" world and
+a "no" world, neighbours in momentum at one position, exchange signs. (c) The two readings of §7.*
+
+**The question refers to the state, not to the world.** "Is the state unchanged by half a turn
+about *me*?" A sign is a relation between one world and all the others. It is not a private
+property like a charge.
+
+**Each world answers only its own question.** Parities about different points do not commute, so no single system has
+definite answers to all of them. The model does not need that. It needs only that the worlds at one
+point split in the proportion $`p_+ : p_-`$.
+
+---
+
+## 6. Interference without interaction
+
+When no force acts, the QLE says only that $`W`$ is carried along straight lines, so $`n_+`$ and
+$`n_-`$ are too. **Every world keeps its sign and moves at its own velocity $`P/m`$, and nothing else
+happens** (Remark RP4; in zero-gap terms, Proposition ZG6). Bill Page made this point about superpositions on
+10 November. What parity adds is what the stripes are.
+
+![David's zero-gap state, carried by worlds in straight lines](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_free.png)
+
+**Figure 5.** *The zero-gap state, sampled with 7.8 million worlds ($`N_0 = 10^5`$; time in units
+$`ma^2/\hbar`$). (a), (d) Fraction of worlds saying yes. (b), (e) The two counts. (c), (f) Their
+difference, and the exact density of Proposition ZG2. Dotted in (f): the same run with the worlds
+of the gap dealt half and half.*
+
+- **At $`t = 0`$ the gap holds as many worlds as anywhere else.** They answer in stripes. At any one
+  position the "yes" and the "no" stripes balance, so the probability there is zero.
+- **Then the stripes separate.** They lie at different momenta, so they travel different distances. By
+  $`t = 1.5`$ they are side by side in position, and *that* is the fringe pattern.
+- **Without the stripes there are no fringes.** If the worlds of the gap answer at random, the
+  two pulses spread and merely overlap. That is a mixture.
+- **The match is as good as counting allows.** The distance from the exact density is $`0.175`$, and
+  counting noise alone would give $`0.176`$ (Part B). Panels (b) and (e) show why it is noisy.
+
+So interference needs no wave travelling with the particle and no interaction between worlds. It
+needs a particular pattern of answers to begin with, and motion.
+
+---
+
+## 7. With a force: what becomes of the trajectory
+
+Classically a force $`-V'(X)`$ carries every world. Quantum mechanics adds a further current of
+net sign in momentum. Call it $`J_q`$. At a given position it is fixed by the potential and by the signs
+of the worlds there (step 30, IL1, less its classical part). It vanishes when the potential is at most
+quadratic. The QLE is
+
+```math
+\frac{\partial W}{\partial t} + \frac{P}{m}\frac{\partial W}{\partial X}
++ \frac{\partial}{\partial P}\bigl(-V'(X)\,W + J_q\bigr) = 0 .
+```
+
+**Proposition RP5 (two populations).** *Let half of $`J_q`$ be carried by "yes" worlds one way and half
+by "no" worlds the other way. Then*
+
+```math
+\frac{\partial n_\pm}{\partial t} + \frac{P}{m}\frac{\partial n_\pm}{\partial X}
++ \frac{\partial}{\partial P}\Bigl(-V'(X)\,n_\pm \pm \frac{J_q}{2}\Bigr) = 0 ,
+```
+
+*the difference of the two equations is the QLE, and the total stays at $`2/h`$ everywhere.*
+
+*Proof.* The two currents differ by $`-V'W + J_q`$ and add up to $`-V'(X)\,(2/h)`$, which does not
+depend on $`P`$ (Lean: `cur_diff`, `cur_sum`; Part A4). $`\square`$
+
+These equations say how many worlds of each kind go where. They do not say which. There are two
+natural choices.
+
+**Reading A: Newton's paths, changing signs.** Every world obeys Newton's law for ever. The quantum
+current consists of exchanges: a "yes" world and a "no" world, neighbours in momentum at one position,
+swap signs (Lean: `exchange_net`, `exchange_number`). In this reading nothing ever tunnels. A
+world stopped by a barrier hands its yes to a neighbour with enough momentum to cross.
+
+**Reading B: permanent signs, bent paths.** Each kind of world flows at its own velocity,
+
+```math
+\frac{dX}{dt} = \frac{P}{m} ,\qquad
+\frac{dP}{dt} = -V'(X) \pm \frac{J_q}{2n_\pm} = -V'(X) \pm \frac{J_q}{2/h \pm W} .
+```
+
+The last term is a quantum force that all the worlds at $`X`$ exert together, in opposite
+directions on "yes" and "no" worlds. This reading keeps a rule the ladder already has, that no event
+changes a world's sign (step 25, Proposition WC6). Reading A gives it up.
+
+**Proposition RP6 (the force is finite).** *The quantum force on a "yes" ("no") world is finite except where
+$`p_+`$ ($`p_-`$) is zero, that is, where the state is exactly odd (even) about that very point.*
+
+*Proof.* RP1 with the formula above (Lean: `force`, `dens_pos`). $`\square`$
+
+A special state can have such points: the centre of a Gaussian packet is one, for "no" worlds. The usual
+way to give $`W`$ trajectories is $`dP/dt = J/W`$ (Donoso and Martens 2001), which is infinite on whole
+curves, wherever $`W = 0`$. For that reason Oliva, Kakofengitis and Steuernagel (2018) conclude that
+anharmonic systems have no trajectories in phase space. There is no conflict. Their trajectories
+would belong to $`W`$. These belong to $`n_+`$ and $`n_-`$, which do not vanish where $`W`$ does.
+
+![The same four worlds in the two readings](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_tracks.png)
+
+**Figure 6.** *Four worlds meeting a barrier, the same four in both panels, chosen to show the
+effect. In (b) the two "yes" worlds cross although Newton would turn them back, and the two "no" worlds are
+held back although Newton would let them cross.*
+
+Among 4000 worlds followed from the region of the incoming packet (Part F):
+
+| | cross under Newton | cross in reading B |
+|---|---|---|
+| "yes" worlds (2809) | 25.2 % | 32.0 % |
+| "no" worlds (1191) | 32.6 % | 20.2 % |
+
+That is tunnelling in reading B: "yes" worlds are helped over and "no" worlds are hindered, and both
+raise the excess on the far side.
+
+**Remark RP7 (two of three).** *Of Newton's paths, permanent signs and quantum mechanics, one can
+have any two. All three hold together only when $`J_q = 0`$, for instance in free or harmonic
+motion.*
+
+So the trajectory does not disappear, but it is not unique either. More than that: some or all of the
+classical force can be moved from the motion into the push, and $`W`$ and the even filling stay the
+same. No observation picks out *the* path of a world, much as none picks out a gauge. This agrees
+with Proposition FL10 of step 27.
+
+---
+
+## 8. Do the simulations work?
+
+Both readings were run on step 30's two test problems. The push is counted from the worlds
+themselves in cells of phase space. Schrödinger's equation is used only to deal the first signs and to
+check the end result.
+
+![Results](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_results.png)
+
+**Figure 7.** *(a) A packet after meeting a barrier. (b) An anharmonic well: the purity
+$`2\pi\hbar\int W^2`$ relative to its exact value; a fall means lost interference. The lines for step 30's
+rule and for parent events, its predecessor, are taken from step 30 §7.4; all use cells
+$`0.25\times0.125`$. (c), (d) $`W`$ in that well after 24 time units, exact and simulated;
+only the oval region was filled with worlds.*
+
+**Barrier** (Part C). Exact transmission 0.4997, Newton alone 0.251.
+
+| | transmission | runs |
+|---|---|---|
+| B, classical force in flight | $`0.504 \pm 0.003`$ | 16 |
+| B, whole force by push | $`0.513 \pm 0.003`$ | 16 |
+| A, classical force in flight | $`0.484 \pm 0.006`$ | 8 |
+| A, whole force by exchange | $`0.495 \pm 0.006`$ | 8 |
+
+These use $`N_0 = 10^4`$ and cells $`0.25\times0.0625`$.
+
+**Anharmonic well** (Part D). Purity divided by its exact value.
+
+| | $`t = 6`$ | $`t = 12`$ | $`t = 24`$ |
+|---|---|---|---|
+| **B**, sine force by push | $`0.993 \pm 0.001`$ | $`0.998 \pm 0.001`$ | $`1.001 \pm 0.001`$ |
+| B, classical force in flight | $`1.004 \pm 0.002`$ | $`1.004 \pm 0.002`$ | $`1.003 \pm 0.002`$ |
+| A, classical force in flight | $`0.962 \pm 0.007`$ | $`0.875 \pm 0.008`$ | $`0.783 \pm 0.003`$ |
+| A, sine force by exchange | $`0.858 \pm 0.006`$ | $`0.754 \pm 0.006`$ | $`0.628 \pm 0.009`$ |
+| step 30's rule, from that note | 0.995 | 0.904 | 0.821 |
+
+Here $`N_0 = 2\times10^4`$, with 8 runs for B and 4 for A.
+
+- **Reading B keeps the interference.** Step 30's rule loses it because a positon and a negaton that
+  share a cell are removed, along with whatever $`W`$ does inside the cell (open item IL-SP1). In reading B nothing is
+  ever removed, and cells are used only for counting.
+- **Reading A does not.** Each exchange passes a sign to a partner chosen at random in the next
+  cell, which is a small random step.
+- **Purity alone could hide a wrong state,** so the overlap with the exact $`W`$ was measured too:
+  0.997 at $`t = 24`$ for B with the sine
+  force by push, and 0.974 with it in flight.
+
+- **The filling stays even.** After 24 time units the number of worlds per patch of phase space was still
+  uniform, to better than random counting would give.
+
+**Two faults, both real.**
+
+- **Noise.** One barrier run with $`N_0 = 10^4`$ has 830 000 worlds, and its transmission scatters by
+  about 0.013. Step 30's rule at $`N_0 = 10^5`$ uses about a fifth as many worlds and scatters by
+  about 0.001.
+- **Error at finite size.** Reading B divides by $`2/h \pm W`$, which is estimated by counting in cells.
+  With finite cells and finitely many worlds its mean is therefore not exact, while that of step 30's
+  rule is, apart from its cells.
+
+The barrier shows how large the error is. Part H runs reading B without any noise, by putting on each point of a
+regular lattice a "yes" world of weight $`p_+`$ and a "no" world of weight $`p_-`$. The exact transmission is
+0.4997.
+
+| cells | whole force by push | classical force in flight |
+|---|---|---|
+| $`0.25\times0.0625`$ | 0.5130 | 0.5048 |
+| $`0.125\times0.03125`$ | 0.5034 | 0.4930 |
+| $`0.0625\times0.015625`$ | 0.5007 | 0.4640 |
+
+**With the whole force in the push, the rule converges to the exact value.** The $`0.513`$ in the table of runs is
+its cell error and not a failure of the idea. **With the classical force in flight it does not converge here.** Its
+good value on the coarse cells is an accident, and finer cells make it worse. The likely cause is that
+the classical flow at the top of the barrier stretches the ensemble until the finer cells are too thinly sampled. That has not been
+shown (RP-SP2). So the freedom of §7 to share the force between motion and push holds for the equations, but not equally
+well for a finite simulation.
+
+With too few worlds a second error is added (Part E, coarse cells): at 5, 15 and 200 worlds per cell the first
+version gives $`0.536 \pm 0.005`$, $`0.525 \pm 0.003`$ and $`0.513 \pm 0.002`$, and the second
+$`0.479 \pm 0.004`$, $`0.506 \pm 0.003`$ and $`0.503 \pm 0.001`$.
+
+---
+
+## 9. How this relates to earlier models
+
+| | David's fixed sea | step 30 | this note |
+|---|---|---|---|
+| where $`W = 0`$ | positons at the level of the sea | empty | as many yes as no |
+| negatons | a fixed, uniform background | worlds that move | worlds that move |
+| the elementary step | a pair moves by joining an occupied cell; rate goes as a product of two occupancies | one unit steps between neighbouring cells | two worlds exchange signs, or paths bend |
+| rate linear in the net count | only for a deep sea | yes | yes in A; B divides by $`2/h \pm W`$ |
+| births and annihilations | none | on $`W = 0`$ | none |
+| level of the background | a free number $`B`$ | none | $`2/h`$, set by $`\hbar`$ |
+
+The first column is this note's reading of David Cyganski's August memo, slides and call of 10
+November. His observation that $`W + 2/h`$ is a non-negative solution of the QLE is the root of this
+model: $`W + 2/h = 2n_+`$. What is new here is that parity gives the background a
+meaning, that the negatons take part, and that both kinds have regular paths. Hall, Deckert and
+Wiseman (2014) also have permanent worlds with a force between them, but in ordinary space and without signs.
+A short search found no published model in which the even and odd populations have
+trajectories of their own.
+
+---
+
+## 10. What remains mysterious
+
+- **Why is probability an excess?** The rule "yes minus no" is a postulate. David's
+  objection to a sea of worlds that "don't count" is softened here, since background worlds take
+  part and answer the same question as all the others, but it is not removed.
+- **What is a world asked, and by whom?** The laboratory asks one question at one point, and one
+  system gives one answer. The model has every world hold its answer ready, whether or not anyone
+  asks. That is an addition to quantum mechanics.
+- **Does it explain Bell's inequality?** No. The four settings of §3.3 are four points of the
+  space of two particles, so they concern four different groups of worlds, and each group has the right
+  fraction of yes. Nothing contradicts the $`2.19`$. But a pair in the laboratory chooses its answer
+  after the settings are chosen, and the model has no account yet of how a measurement picks a world.
+- **Where does the push come from?** Its strength is still read from the potential
+  across a chord (IL-SP6).
+- **Not every pattern of answers is a quantum state.** The start has to be admissible, as in every model of this project.
+
+### Open items
+
+- **RP-SP1.** *The leanest background.* Most of the noise comes from worlds far from the state. How much
+  of phase space has to be filled?
+- **RP-SP2.** *The finite-size error of reading B.* Why does the version with the classical force in flight fail to
+  converge at the barrier? How does the error of the other version fall with cells and worlds, and is there an estimate of the
+  force that avoids cells?
+- **RP-SP3.** *Harder tests of reading B:* longer times, a double well, two slits, and step 30's rule at equal
+  cost.
+- **RP-SP4.** *More particles.* In $`n`$ dimensions the background has density $`(2/h)^n`$ and fills the
+  whole space, which is worse than step 30. Two particles on a line are the first test, with one sign per pair (§3.3).
+- **RP-SP5.** *An action for reading B.* Permanent worlds with a finite force are a natural setting for
+  the one sought in IL-SP5.
+- **RP-SP6.** *Measurement.* How does one yes or no in the laboratory relate to the worlds at that point?
+
+---
+
+## 11. Verification
+
+**Lean** (4.36.0, Mathlib v4.36.0): `lean/Wpmw/ParityWorlds.lean`, built with `lean_build` at commit
+`6174ed8` on 24 December 2026, status ok (log `20261224-095948-build-wpmw/build.out`). The axioms of the
+cited theorems are at most `propext`, `Classical.choice` and `Quot.sound` (run
+`20261224-100008-wpmw-parity-worlds-axioms`). What is proved is the algebra of RP1, RP2, RP5 and RP6. The
+integral over $`Y`$ in Royer's (4), the QLE itself and everything numerical are not formalised.
+
+**Demo.** `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_signs_as_parities.py`, on two
+cores (it needs `numba`). Parts A to F were run at commit `e04fd3a` and Part H at `284f9ad`; the changes
+in between do not touch the earlier parts. Part A is exact or by quadrature. Parts B to F are
+numerical, with fixed seeds, and Part H is numerical without chance; the errors are one standard error, by jackknife for the purity.
+
+```text
+=== Part A: exact checks ===
+  A1 p+ - p- against (h/2) W, and p+ + p- = 1, zero-gap state, 20 points: 3.0e-12
+  A2 zero-gap state (d = 2.2 a, phase theta) turned about a point:
+       theta = 0,    centre of the gap, P = 0       : p+ = 1.0000, p- = 0.0000
+       theta = pi,   centre of the gap, P = 0       : p+ = 0.0000, p- = 1.0000
+       theta = pi/2, centre of the gap, P = 0       : p+ = 0.5000, p- = 0.5000
+       theta = pi/2, centre of the gap, P = pi hbar/4d: p+ = 0.9899, p- = 0.0101
+       theta = pi/2, centre of one pulse            : p+ = 0.7500, p- = 0.2500
+       theta = pi/2, X = 5 a (nothing on either side): p+ = 0.5000, p- = 0.5000
+  A3 packet plus a copy of amplitude 0.1 kicked by Q = 6, turned about (X, Q/2):
+       Q X/pi = 0.0: p+ - p- = +0.1980, first order in c 2c exp(-X^2/2s^2) cos(QX) =
+           +0.1980
+       Q X/pi = 0.5: p+ - p- = +0.0000, first order in c 2c exp(-X^2/2s^2) cos(QX) =
+           +0.0000
+       Q X/pi = 1.0: p+ - p- = -0.1863, first order in c 2c exp(-X^2/2s^2) cos(QX) =
+           -0.1863
+       probability of a momentum near 0, Q/2, Q (+-0.6): 0.9540, 4.7e-14, 0.0092
+  A4 two fluids: current difference - (-V'W + Jq), current sum + V'B = 0 0
+     force on a yes world - [-V' + Jq/(B + W)], on a no world - [-V' - Jq/(B - W)] = 0 0
+  A5 one exchange of signs: net change (donor, receiver) = (-2, 2) , change in the
+      number of worlds = (0, 0)
+  A6 squeezed pair (r = 3), W > 0 everywhere: fractions of yes at the four joint
+      settings 1.0000, 0.8968, 0.8968, 0.6984
+     E1 + E2 + E3 - E4 = 2.1905  (local bound 2; 1 + 3/2^(4/3) = 2.1906)
+
+=== Part B: the zero-gap state, straight lines and fixed signs ===
+  7,826,574 worlds, N0 = 100000, |p| < 6 (probability beyond: 5.3e-04)
+  t = 0.0: L1 distance of (yes - no) from |psi|^2 = 0.203 (counting noise alone: 0.176);
+      at X = 0: 38325 yes, 38232 no; largest |psi|^2 in the gap: 0.000, counted 0.018
+  t = 1.5: L1 distance of (yes - no) from |psi|^2 = 0.175 (counting noise alone: 0.176);
+      at X = 0: 39595 yes, 36660 no; largest |psi|^2 in the gap: 0.208, counted 0.222
+
+=== Part C: a Gaussian barrier (height 0.75, width 0.5; t = 14) ===
+  exact transmission 0.4997; Newton alone 0.2507
+  B, classical force in flight  : T = 0.5040 +- 0.0032 (16 runs, spread of one 0.013);
+      worlds 83 N0; L1 of the mean density 0.153; floored 6e-07 of the kicks [267 s]
+  B, whole force by push        : T = 0.5128 +- 0.0031 (16 runs, spread of one 0.012);
+      worlds 83 N0; L1 of the mean density 0.129; floored 7e-07 of the kicks [197 s]
+  A, classical force in flight  : T = 0.4838 +- 0.0057 (8 runs, spread of one 0.016);
+      worlds 83 N0; L1 of the mean density 0.279; exchanges 45.3 N0, blocked 4.5% [43 s]
+  A, whole force by exchange    : T = 0.4946 +- 0.0056 (8 runs, spread of one 0.016);
+      worlds 83 N0; L1 of the mean density 0.243; exchanges 25.3 N0, blocked 6.0% [24 s]
+
+=== Part D: the anharmonic well (omega = 0.4, V1 = 0.5, k = 1), N0 = 2e4 ===
+  at t = 6, 12, 24
+  B, classical force in flight  : purity/exact 1.004 +- 0.002, 1.004 +- 0.002, 1.003 +-
+      0.002; overlap with exact 1.000, 0.992, 0.974 (8 runs, 40 N0 worlds) [253 s]
+      worlds per 0.5 x 0.25 patch at t = 24: mean 1.0002 of the start, spread 2.9%
+          (independent throws 3.5%)
+  B, whole force by push        : purity/exact 0.993 +- 0.001, 0.998 +- 0.001, 1.001 +-
+      0.001; overlap with exact 0.995, 0.997, 0.997 (8 runs, 40 N0 worlds) [170 s]
+      worlds per 0.5 x 0.25 patch at t = 24: mean 1.0000 of the start, spread 2.0%
+          (independent throws 3.5%)
+  A, classical force in flight  : purity/exact 0.962 +- 0.007, 0.875 +- 0.008, 0.783 +-
+      0.003; overlap with exact 0.978, 0.933, 0.867 (4 runs, 40 N0 worlds) [80 s]
+  A, whole force by exchange    : purity/exact 0.858 +- 0.006, 0.754 +- 0.006, 0.628 +-
+      0.009; overlap with exact 0.917, 0.846, 0.752 (4 runs, 40 N0 worlds) [24 s]
+
+=== Part E: the barrier with few worlds, reading B ===
+  cells 0.25 x 0.0625; exact 0.4997
+  classical force in flight:     5 worlds per cell, 60 runs: T = 0.4787 +- 0.0041 [111 s]
+  classical force in flight:    15 worlds per cell, 40 runs: T = 0.5064 +- 0.0029 [167 s]
+  classical force in flight:   199 worlds per cell, 12 runs: T = 0.5030 +- 0.0013 [780 s]
+  whole force by push      :     5 worlds per cell, 60 runs: T = 0.5355 +- 0.0052 [131 s]
+  whole force by push      :    15 worlds per cell, 40 runs: T = 0.5252 +- 0.0033 [166 s]
+  whole force by push      :   199 worlds per cell, 12 runs: T = 0.5130 +- 0.0021 [686 s]
+
+=== Part F: 4000 worlds followed through the barrier (N0 = 2e4, classical force in
+    flight) ===
+  yes worlds (2809): cross under Newton 25.2%, with permanent signs 32.0%; cross only
+      then: 191, only under Newton: 0
+  no  worlds (1191): cross under Newton 32.6%, with permanent signs 20.2%; cross only
+      then: 1, only under Newton: 149
+  reading A: exchanges per followed world, mean 5.2
+
+=== Part H: reading B at the barrier without noise (weighted lattice) ===
+  exact 0.4997; points per 0.25 x 0.0625 in brackets
+  whole force by push      : cells 0.25 x 0.0625 (6 x 6): T = 0.5129 [39 s]
+  whole force by push      : cells 0.25 x 0.0625 (12 x 12): T = 0.5130 [127 s]
+  whole force by push      : cells 0.125 x 0.03125 (6 x 6): T = 0.5049 [37 s]
+  whole force by push      : cells 0.125 x 0.03125 (12 x 12): T = 0.5034 [124 s]
+  whole force by push      : cells 0.0625 x 0.015625 (6 x 6): T = 0.5156 [106 s]
+  whole force by push      : cells 0.0625 x 0.015625 (12 x 12): T = 0.5007 [188 s]
+  classical force in flight: cells 0.25 x 0.0625 (6 x 6): T = 0.5031 [33 s]
+  classical force in flight: cells 0.25 x 0.0625 (12 x 12): T = 0.5048 [130 s]
+  classical force in flight: cells 0.125 x 0.03125 (6 x 6): T = 0.4874 [40 s]
+  classical force in flight: cells 0.125 x 0.03125 (12 x 12): T = 0.4930 [138 s]
+  classical force in flight: cells 0.0625 x 0.015625 (6 x 6): T = 0.4584 [110 s]
+  classical force in flight: cells 0.0625 x 0.015625 (12 x 12): T = 0.4640 [215 s]
+```
+
+"Classical force in flight" means that the whole classical force acts on every world as it moves, and only
+$`J_q`$ is pushed. "By push" (or "by exchange") means that the force of the barrier, or of the sine wave in
+the well, is carried entirely by the push. "Floored" counts the kicks where $`2/h \pm W`$ was below 2 per cent of
+$`2/h`$ and was raised to that.
+
+---
+
+## 12. Sources
+
+Full entries are in [`../../references/bibliography.md`](../../references/bibliography.md).
+
+- **Royer, A.** *Phys. Rev. A* **15**, 449 (1977). https://doi.org/10.1103/PhysRevA.15.449
+- Banaszek, K.; Wódkiewicz, K. *Phys. Rev. Lett.* **76**, 4344 (1996); *Phys. Rev. A* **58**, 4345
+  (1998), https://arxiv.org/abs/quant-ph/9806069
+- Banaszek, K.; Radzewicz, C.; Wódkiewicz, K.; Krasiński, J. S. *Phys. Rev. A* **60**, 674 (1999).
+  https://arxiv.org/abs/quant-ph/9903027
+- Bertet, P. et al. *Phys. Rev. Lett.* **89**, 200402 (2002).
+  https://doi.org/10.1103/PhysRevLett.89.200402
+- Booth, R. I.; Chabaud, U.; Emeriau, P.-E. *Phys. Rev. Lett.* **129**, 230401 (2022).
+  https://arxiv.org/abs/2111.13218
+- Donoso, A.; Martens, C. C. *Phys. Rev. Lett.* **87**, 223202 (2001).
+- Grossmann, A. *Commun. Math. Phys.* **48**, 191 (1976). https://doi.org/10.1007/BF01617867
+- Hall, M. J. W.; Deckert, D.-A.; Wiseman, H. M. *Phys. Rev. X* **4**, 041013 (2014).
+- Koczor, B.; vom Ende, F.; de Gosson, M.; Glaser, S. J.; Zeier, R. *Ann. Henri Poincaré* (2023).
+  https://arxiv.org/abs/1811.05872
+- Leibfried, D. et al. *Phys. Rev. Lett.* **77**, 4281 (1996); Leibfried, D.; Pfau, T.; Monroe, C.
+  "Shadows and Mirrors," *Physics Today*, April 1998, 23–28.
+- Lutterbach, L. G.; Davidovich, L. *Phys. Rev. Lett.* **78**, 2547 (1997).
+- Lvovsky, A. I.; Raymer, M. G. *Rev. Mod. Phys.* **81**, 299 (2009). A review that covers the
+  parity-sorting interferometer. https://arxiv.org/abs/quant-ph/0511044
+- Mukamel, E.; Banaszek, K.; Walmsley, I. A.; Dorrer, C. *Opt. Lett.* **28**, 1317 (2003).
+  https://arxiv.org/abs/quant-ph/0302126
+- Oliva, M.; Kakofengitis, D.; Steuernagel, O. *Physica A* **502**, 201 (2018).
+- Ozorio de Almeida, A. M. *Phys. Rep.* **295**, 265 (1998); "Entanglement in phase space" (2006),
+  https://arxiv.org/abs/quant-ph/0612029
+- Rundle, R. P.; Everitt, M. J. *Adv. Quantum Technol.* (2021). https://arxiv.org/abs/2102.11095
+- Smith, B. J. et al. *Opt. Lett.* **30**, 3365 (2005). https://arxiv.org/abs/quant-ph/0507142
+- Tilma, T. et al. *Phys. Rev. Lett.* **117**, 180401 (2016). https://arxiv.org/abs/1601.07772
+- Wang, C. et al. *Science* **352**, 1087 (2016). https://arxiv.org/abs/1601.05505

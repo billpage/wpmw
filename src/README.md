@@ -1500,9 +1500,9 @@ see that directory's README for the ladder itself.
   C, D: step 30's barrier and anharmonic well with exchanged signs (reading A)
   and with permanent signs (reading B). E: the bias of reading B when worlds
   are few. F: 4000 worlds followed through the barrier in both readings.
-  G: seven figures. Uses `wpmwlib/parity_worlds.py`, which needs `numba`
-  (`pip install numba`). Parts A, B and G take under a minute; C to F about
-  an hour on two cores (`--jobs N`, `--quick`).
+  H: reading B at the barrier without noise, by cell size. G: seven figures. Uses `wpmwlib/parity_worlds.py`, which needs `numba`
+  (`pip install numba`). Parts A, B and G take under a minute; C to F and H
+  about an hour and a quarter on two cores (`--jobs N`, `--quick`).
 
 - `demo_signed_local_kernel.py` — exact (SymPy) and spectral companion to
   `docs/supplement/poisson_kicks_and_pair_branching.md`, Parts A–E.  A: the
