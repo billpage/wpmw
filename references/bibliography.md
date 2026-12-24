@@ -863,6 +863,73 @@ under "Trajectory ensembles that sample rho(x) rather than W(x, p)".
   creation and redraws his figure.
 - Royer, A. — "Wigner function as the expectation value of a parity operator." *Phys.
   Rev. A* **15**, 449–450 (1977). The sign of W at a point as the sign of a mean parity
-  about it (open item IL-SP7). https://doi.org/10.1103/PhysRevA.15.449
+  about it (open item IL-SP7; summarised in the supplement `signs_as_parities.md` §2).
+  https://doi.org/10.1103/PhysRevA.15.449
 - Stueckelberg, E. C. G. — "Remarque à propos de la création de paires de particules en
   théorie de relativité." *Helv. Phys. Acta* **14**, 588–594 (1941).
+
+## Signs as parities: the Wigner function as a mean parity, and its measurement
+
+Supplement `docs/supplement/signs_as_parities.md`. Royer (1977) is listed under step 30,
+Banaszek and Wódkiewicz (1998) under negative probability.
+
+- Grossmann, A. — "Parity operator and quantization of delta-functions." *Commun. Math.
+  Phys.* **48**, 191–194 (1976). The same operators from Weyl quantisation; hence
+  "Grossmann–Royer operators". https://doi.org/10.1007/BF01617867
+- Royer, A. — "Measurement of the Wigner Function." *Phys. Rev. Lett.* **55**, 2745–2748
+  (1985). Kick, switch on a symmetric well, read whether the level is even or odd.
+  https://doi.org/10.1103/PhysRevLett.55.2745
+- Royer, A. — "Measurement of Quantum States and the Wigner Function." *Found. Phys.*
+  **19**, 3–32 (1989). The same at length, with a review of earlier proposals; p. 27 has
+  2/h + W as a two-slit count. https://doi.org/10.1007/BF00737764
+- Chountasis, S.; Vourdas, A. — *Phys. Rev. A* **58**, 848 (1998). Not read; cited for the
+  pure-state identity through the next but one.
+- Ozorio de Almeida, A. M.; Vallejos, R. O.; Saraceno, M. — "Pure state correlations:
+  chords in phase space." *J. Phys. A* **38**, 1473 (2005).
+  https://arxiv.org/abs/quant-ph/0410129
+- Saraceno, M.; Ozorio de Almeida, A. M. — "Representation of superoperators in double
+  phase space" (2015). https://arxiv.org/abs/1509.05286. Its (84): for a pure state, the square of W at a
+  point is an integral over pairs of opposite points.
+- Winkelmann, F.-R. et al. — "Direct measurement of the Wigner function of atoms in an
+  optical trap" (2022). https://arxiv.org/abs/2205.15248. A proposal with simulations.
+- Banaszek, K.; Wódkiewicz, K. — "Direct probing of quantum phase space by photon
+  counting." *Phys. Rev. Lett.* **76**, 4344–4347 (1996).
+- Leibfried, D.; Meekhof, D. M.; King, B. E.; Monroe, C.; Itano, W. M.; Wineland, D. J. —
+  "Experimental Determination of the Motional Quantum State of a Trapped Atom." *Phys.
+  Rev. Lett.* **77**, 4281 (1996).
+- Lutterbach, L. G.; Davidovich, L. — "Method for Direct Measurement of the Wigner Function
+  in Cavity QED and Ion Traps." *Phys. Rev. Lett.* **78**, 2547–2550 (1997).
+- Leibfried, D.; Pfau, T.; Monroe, C. — "Shadows and Mirrors: Reconstructing Quantum States
+  of Atom Motion." *Physics Today*, April 1998, 22–28. Royer's idea for a general reader.
+- Ozorio de Almeida, A. M. — "The Weyl representation in classical and quantum mechanics."
+  *Phys. Rep.* **295**, 265 (1998); "Entanglement in phase space" (2006),
+  https://arxiv.org/abs/quant-ph/0612029. W as a field of probabilities for parity
+  decompositions.
+- Banaszek, K.; Radzewicz, C.; Wódkiewicz, K.; Krasiński, J. S. — "Direct measurement of the
+  Wigner function by photon counting." *Phys. Rev. A* **60**, 674–677 (1999).
+  https://arxiv.org/abs/quant-ph/9903027
+- Bertet, P. et al. — "Direct Measurement of the Wigner Function of a One-Photon Fock State
+  in a Cavity." *Phys. Rev. Lett.* **89**, 200402 (2002).
+  https://doi.org/10.1103/PhysRevLett.89.200402
+- Mukamel, E.; Banaszek, K.; Walmsley, I. A.; Dorrer, C. — "Direct measurement of the spatial
+  Wigner function with area-integrated detection." *Opt. Lett.* **28**, 1317 (2003).
+  https://arxiv.org/abs/quant-ph/0302126. A beam interferes with its own turned image.
+- Smith, B. J.; Killett, B.; Raymer, M. G.; Walmsley, I. A.; Banaszek, K. — "Measurement of the
+  transverse spatial quantum state of light at the single-photon level." *Opt. Lett.* **30**,
+  3365 (2005). https://arxiv.org/abs/quant-ph/0507142
+- Lvovsky, A. I.; Raymer, M. G. — "Continuous-variable optical quantum-state tomography."
+  *Rev. Mod. Phys.* **81**, 299 (2009). https://arxiv.org/abs/quant-ph/0511044
+- Wang, C. et al. — "A Schrödinger cat living in two boxes." *Science* **352**, 1087 (2016).
+  https://arxiv.org/abs/1601.05505. Joint parity definite, each cavity's parity random.
+- Tilma, T.; Everitt, M. J.; Samson, J. H.; Munro, W. J.; Nemoto, K. — "Wigner Functions for
+  Arbitrary Quantum Systems." *Phys. Rev. Lett.* **117**, 180401 (2016).
+  https://arxiv.org/abs/1601.07772
+- Rundle, R. P.; Everitt, M. J. — "Overview of the phase space formulation of quantum
+  mechanics with application to quantum technologies" (2021).
+  https://arxiv.org/abs/2102.11095
+- Booth, R. I.; Chabaud, U.; Emeriau, P.-E. — "Contextuality and Wigner Negativity Are
+  Equivalent for Continuous-Variable Quantum Measurements." *Phys. Rev. Lett.* **129**,
+  230401 (2022). https://arxiv.org/abs/2111.13218
+- Koczor, B.; vom Ende, F.; de Gosson, M.; Glaser, S. J.; Zeier, R. — "Phase Spaces, Parity
+  Operators, and the Born–Jordan Distribution." *Ann. Henri Poincaré* (2023).
+  https://arxiv.org/abs/1811.05872

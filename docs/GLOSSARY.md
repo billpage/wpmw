@@ -1153,7 +1153,10 @@ a particle, a hole or a charge. The observable is $`n_+ - n_-`$, counted over
 [unpaired worlds](#unpaired-world). On the branch that starts at step 27, under
 line identity, the sign is the direction of time along a line of the
 [flux form](#flux-form) and changes at a [fold](#fold); see
-[identity rule](#identity-rule).
+[identity rule](#identity-rule). In the supplement
+[`signs_as_parities.md`](supplement/signs_as_parities.md), a proposal, the sign is
+a world's answer, yes or no, to the question whether the state is unchanged by
+half a turn of phase space about that world.
 
 - **Not to confuse with:** the second sense, from step 13's density-matrix
   ensemble E2, in which positon and negaton name the *ket and bra legs of a pair*
