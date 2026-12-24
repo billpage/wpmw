@@ -440,7 +440,7 @@ Saraceno (2005). Its reading in terms of worlds is this:
 
 - Pair every world with one at the opposite point about $`Z`$, and count pairs that agree minus pairs that disagree. Four times
   that number, divided by $`N_0`$, is $`(p_+ - p_-)^2`$ at $`Z`$. **How strongly the worlds at a place are of one mind is set by how well the
-  worlds on either side of it agree.**
+  worlds on either side of it agree.** Sampling 23 million pairs confirms the count (Part I5).
 - It gives the strength of the vote and not its direction.
 - It holds for pure states only. For an even mixture of the two pulses, opposite worlds about the middle of the gap still agree (0.48), while the
   vote there is evenly split (Part I4). So it is a test for purity that a set of worlds can be put to without a wave function.
@@ -705,16 +705,15 @@ trajectories of their own.
 ## 11. Verification
 
 **Lean** (4.36.0, Mathlib v4.36.0): `lean/Wpmw/ParityWorlds.lean`, built with `lean_build` at commit
-`6174ed8` on 24 December 2026, status ok (log `20261224-095948-build-wpmw/build.out`), and again at `8a5eb9e`, where only its comments
-differ (log `20261224-112747-build-wpmw/build.out`). The axioms of the
+`8fb8f85` on 24 December 2026, status ok (log `20261224-131928-build-wpmw/build.out`). The axioms of the
 cited theorems are at most `propext`, `Classical.choice` and `Quot.sound` (run
-`20261224-100008-wpmw-parity-worlds-axioms`). What is proved is the algebra of RP1, RP2, RP5, RP6 and RP8, the sum over levels of §2.5, and RP9 for matrices. The
+`20261224-131943-wpmw-parity-worlds-axioms-2`). What is proved is the algebra of RP1, RP2, RP5, RP6 and RP8, the sum over levels of §2.5, and RP9 for matrices. The
 integrals over $`Y`$, the completeness of the levels, the QLE itself and everything numerical are not formalised.
 
 **Demo.** `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_signs_as_parities.py`, on two
 cores (it needs `numba`). Parts A to F were run at commit `e04fd3a` and Part H at `284f9ad`; the changes
 in between do not touch the earlier parts. Part I was added after Royer's later papers were read. Part A is exact or by quadrature. Parts B to F are
-numerical, with fixed seeds, and Parts H and I are numerical without chance; the errors are one standard error, by jackknife for the purity.
+numerical, with fixed seeds, and Parts H and I are numerical without chance, except I5; the errors are one standard error, by jackknife for the purity.
 
 ```text
 === Part A: exact checks ===
@@ -830,6 +829,8 @@ numerical, with fixed seeds, and Parts H and I are numerical without chance; the
   I4 strength of the vote (p+ - p-)^2 at a point, and h int W(z) W(opposite z) dz about it:
      superposition             : 0.9600, 0.9600; 0.2500, 0.2500; 0.0869, 0.0869
      mixture of the two pulses : 0.0000, 0.4800; 0.2500, 0.2500; 0.0000, 0.0442
+  I5 superposition, 22,914,876 pairs of worlds opposite about (0, pi hbar/4d), N0 = 1e+06: 4
+       (agree - disagree)/N0 = 0.980 +- 0.019; (p+ - p-)^2 = 0.960
 ```
 
 "Classical force in flight" means that the whole classical force acts on every world as it moves, and only

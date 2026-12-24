@@ -499,6 +499,18 @@ def part_i():
                for a, b in ((0.0, np.pi / (4 * D)), (D, 0.0), (0.4, 1.1))]
         print(f"     {name:26s}: " + "; ".join(f"{u:.4f}, {w:.4f}" for u, w in row))
 
+    rng, n0, b, lx, lp = np.random.default_rng(2), 1e6, np.pi / (4 * D), 3.6, 10.0
+    left, pairs, net = rng.poisson(n0 / np.pi * 2 * lx * lp), 0, 0
+    while left > 0:                               # one world of each pair in x > 0, its partner opposite
+        m = min(left, 2_000_000)
+        u, w = rng.uniform(0, lx, m), rng.uniform(-lp, lp, m)
+        s1 = np.where(rng.random(m) < 0.5 * (1 + np.pi * wigner(u, b + w)), 1, -1)
+        s2 = np.where(rng.random(m) < 0.5 * (1 + np.pi * wigner(-u, b - w)), 1, -1)
+        net, pairs, left = net + int((s1 * s2).sum()), pairs + m, left - m
+    print(f"  I5 superposition, {pairs:,} pairs of worlds opposite about (0, pi hbar/4d), N0 = {n0:g}: "
+          f"4 (agree - disagree)/N0 = {4 * net / n0:.3f} +- {4 * pairs ** 0.5 / n0:.3f}; "
+          f"(p+ - p-)^2 = {(np.pi * float(wigner(0.0, b))) ** 2:.3f}")
+
 
 def style():
     plt.rcParams.update({

@@ -1493,15 +1493,17 @@ see that directory's README for the ladder itself.
   ![The sheared Wigner function, the density and a signed-world histogram](https://raw.githubusercontent.com/billpage/wpmw/output/figures/zero_gap_evolution.gif)
 
 - `demo_signs_as_parities.py` — companion to
-  `docs/supplement/signs_as_parities.md`, Parts A–G. A: Royer's identity, the
+  `docs/supplement/signs_as_parities.md`, Parts A–I. A: Royer's identity, the
   zero-gap state turned about points of its gap, the half step `Q/2`, the
   two-population split (SymPy) and the Bell combination of joint parities.
   B: the zero-gap state carried by worlds in straight lines with fixed signs.
   C, D: step 30's barrier and anharmonic well with exchanged signs (reading A)
   and with permanent signs (reading B). E: the bias of reading B when worlds
   are few. F: 4000 worlds followed through the barrier in both readings.
-  H: reading B at the barrier without noise, by cell size. G: seven figures. Uses `wpmwlib/parity_worlds.py`, which needs `numba`
-  (`pip install numba`). Parts A, B and G take under a minute; C to F and H
+  H: reading B at the barrier without noise, by cell size. I: Royer's 1985
+  experiment on the zero-gap state (levels of three wells, two slits, pairs of
+  opposite worlds). G: nine figures. Uses `wpmwlib/parity_worlds.py`, which needs `numba`
+  (`pip install numba`). Parts A, B, I and G take under a minute; C to F and H
   about an hour and a quarter on two cores (`--jobs N`, `--quick`).
 
 - `demo_signed_local_kernel.py` — exact (SymPy) and spectral companion to
