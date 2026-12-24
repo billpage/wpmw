@@ -728,7 +728,7 @@ Full entries are in [`../../references/bibliography.md`](../../references/biblio
 - Koczor, B.; vom Ende, F.; de Gosson, M.; Glaser, S. J.; Zeier, R. *Ann. Henri Poincaré* (2023).
   https://arxiv.org/abs/1811.05872
 - Leibfried, D. et al. *Phys. Rev. Lett.* **77**, 4281 (1996); Leibfried, D.; Pfau, T.; Monroe, C.
-  "Shadows and Mirrors," *Physics Today*, April 1998, 23–28.
+  "Shadows and Mirrors," *Physics Today*, April 1998, 22–28.
 - Lutterbach, L. G.; Davidovich, L. *Phys. Rev. Lett.* **78**, 2547 (1997).
 - Lvovsky, A. I.; Raymer, M. G. *Rev. Mod. Phys.* **81**, 299 (2009). A review that covers the
   parity-sorting interferometer. https://arxiv.org/abs/quant-ph/0511044

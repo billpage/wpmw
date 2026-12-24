@@ -886,7 +886,7 @@ Banaszek and Wódkiewicz (1998) under negative probability.
 - Lutterbach, L. G.; Davidovich, L. — "Method for Direct Measurement of the Wigner Function
   in Cavity QED and Ion Traps." *Phys. Rev. Lett.* **78**, 2547–2550 (1997).
 - Leibfried, D.; Pfau, T.; Monroe, C. — "Shadows and Mirrors: Reconstructing Quantum States
-  of Atom Motion." *Physics Today*, April 1998, 23–28. Royer's idea for a general reader.
+  of Atom Motion." *Physics Today*, April 1998, 22–28. Royer's idea for a general reader.
 - Ozorio de Almeida, A. M. — "The Weyl representation in classical and quantum mechanics."
   *Phys. Rep.* **295**, 265 (1998); "Entanglement in phase space" (2006),
   https://arxiv.org/abs/quant-ph/0612029. W as a field of probabilities for parity
