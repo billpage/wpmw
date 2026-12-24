@@ -20,9 +20,22 @@
     where `|W| < B`.
   * `exchange_net`, `exchange_number` (§7, reading A): one exchange of signs changes the net counts
     of donor and receiver by `-2` and `+2` and leaves the number of worlds alone.
+  * `royer_levels` (§2.5): if the orthonormal states `e n` are even for even `n` and odd
+    for odd `n`, the mean of `S` is the sum of the level probabilities with alternating
+    signs (Royer 1985; 1989, (64)), here for a state with finitely many levels.
+  * `half_period` (§2.5): half a period of a harmonic well multiplies level `n` by
+    `-i (-1)^n`, so it is the half turn, times `-i`.
+  * `two_slits_sum`, `two_slits_diff` (RP8): two amplitudes added and subtracted.
+  * `mirror_pairs` (RP9): for the rank-one matrix `ρ = u vᵀ`, `tr(ρ S ρ S) = (vᵀ S u)²`.
+    With `u = ψ`, `v = ψ*` and `S` the half turn, the left side is the overlap of the
+    state with its turned image and the right side the square of the mean parity.
 -/
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Orthonormal
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
@@ -235,5 +248,67 @@ theorem exchange_number (c : Cells) :
   constructor <;> ring
 
 end Exchange
+
+section Levels
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+
+/-- Royer 1985: the mean parity from the probabilities of the levels of a symmetric well. -/
+theorem royer_levels (S : E →ₗ[ℂ] E) (e : ℕ → E) (he : Orthonormal ℂ e)
+    (hS : ∀ n, S (e n) = ((-1 : ℂ) ^ n) • e n) (s : Finset ℕ) (c : ℕ → ℂ) :
+    (inner ℂ (∑ n ∈ s, c n • e n) (S (∑ n ∈ s, c n • e n))).re
+      = ∑ n ∈ s, (-1 : ℝ) ^ n * ‖c n‖ ^ 2 := by
+  have h1 : S (∑ n ∈ s, c n • e n) = ∑ n ∈ s, (c n * (-1 : ℂ) ^ n) • e n := by
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun n _ => ?_
+    rw [map_smul, hS, smul_smul]
+  rw [h1, he.inner_sum, Complex.re_sum]
+  refine Finset.sum_congr rfl fun n _ => ?_
+  have h2 : (starRingEnd ℂ) (c n) * (c n * (-1 : ℂ) ^ n)
+      = (((-1 : ℝ) ^ n * ‖c n‖ ^ 2 : ℝ) : ℂ) := by
+    rw [← mul_assoc, Complex.conj_mul']
+    push_cast
+    ring
+  rw [h2, Complex.ofReal_re]
+
+/-- Half a period of a harmonic well multiplies level `n` by `-i (-1)^n`. -/
+theorem half_period (n : ℕ) :
+    Complex.exp (-(I * Real.pi * (n + 1 / 2))) = -I * (-1 : ℂ) ^ n := by
+  have h : (-(I * Real.pi * (n + 1 / 2)) : ℂ) = -(Real.pi / 2 * I) + n * (-(Real.pi * I)) := by
+    ring
+  rw [h, Complex.exp_add, Complex.exp_nat_mul, Complex.exp_neg, Complex.exp_neg,
+    Complex.exp_pi_mul_I, Complex.exp_pi_div_two_mul_I, Complex.inv_I]
+  norm_num
+
+end Levels
+
+section Pairs
+
+theorem two_slits_sum (a b : ℂ) :
+    ‖a + b‖ ^ 2 / 2 + ‖a - b‖ ^ 2 / 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 := by
+  simp only [← Complex.normSq_eq_norm_sq, Complex.normSq_apply, Complex.add_re, Complex.add_im,
+    Complex.sub_re, Complex.sub_im]
+  ring
+
+theorem two_slits_diff (a b : ℂ) :
+    ‖a + b‖ ^ 2 / 2 - ‖a - b‖ ^ 2 / 2 = 2 * ((starRingEnd ℂ) a * b).re := by
+  simp only [← Complex.normSq_eq_norm_sq, Complex.normSq_apply, Complex.add_re, Complex.add_im,
+    Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.conj_re, Complex.conj_im]
+  ring
+
+open Matrix in
+/-- For a pure state the overlap with the turned image is the square of the mean parity. -/
+theorem mirror_pairs {ι R : Type*} [Fintype ι] [CommRing R] (u v : ι → R) (S : Matrix ι ι R) :
+    (vecMulVec u v * S * vecMulVec u v * S).trace = (v ⬝ᵥ S *ᵥ u) ^ 2 := by
+  have h1 : vecMulVec u v * S * vecMulVec u v = (v ⬝ᵥ S *ᵥ u) • vecMulVec u v := by
+    rw [Matrix.vecMulVec_mul, Matrix.vecMulVec_mul_vecMulVec, Matrix.dotProduct_mulVec]
+    ext i j
+    simp only [vecMulVec_apply, Pi.smul_apply, Matrix.smul_apply, smul_eq_mul]
+    ring
+  have h2 : (vecMulVec u v * S).trace = v ⬝ᵥ S *ᵥ u := by
+    rw [Matrix.vecMulVec_mul, Matrix.trace_vecMulVec, Matrix.dotProduct_mulVec, dotProduct_comm]
+  rw [h1, Matrix.smul_mul, Matrix.trace_smul, h2, smul_eq_mul, sq]
+
+end Pairs
 
 end Wpmw.ParityWorlds

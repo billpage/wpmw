@@ -876,8 +876,22 @@ Banaszek and Wódkiewicz (1998) under negative probability.
 - Grossmann, A. — "Parity operator and quantization of delta-functions." *Commun. Math.
   Phys.* **48**, 191–194 (1976). The same operators from Weyl quantisation; hence
   "Grossmann–Royer operators". https://doi.org/10.1007/BF01617867
-- Royer, A. — "Measurement of quantum states and the Wigner function." *Found. Phys.*
-  **19**, 3–32 (1989). Not read. https://doi.org/10.1007/BF00737764
+- Royer, A. — "Measurement of the Wigner Function." *Phys. Rev. Lett.* **55**, 2745–2748
+  (1985). Kick, switch on a symmetric well, read whether the level is even or odd.
+  https://doi.org/10.1103/PhysRevLett.55.2745
+- Royer, A. — "Measurement of Quantum States and the Wigner Function." *Found. Phys.*
+  **19**, 3–32 (1989). The same at length, with a review of earlier proposals; p. 27 has
+  2/h + W as a two-slit count. https://doi.org/10.1007/BF00737764
+- Chountasis, S.; Vourdas, A. — *Phys. Rev. A* **58**, 848 (1998). Not read; cited for the
+  pure-state identity through the next but one.
+- Ozorio de Almeida, A. M.; Vallejos, R. O.; Saraceno, M. — "Pure state correlations:
+  chords in phase space." *J. Phys. A* **38**, 1473 (2005).
+  https://arxiv.org/abs/quant-ph/0410129
+- Saraceno, M.; Ozorio de Almeida, A. M. — "Representation of superoperators in double
+  phase space" (2015). https://arxiv.org/abs/1509.05286. Its (84): for a pure state, the square of W at a
+  point is an integral over pairs of opposite points.
+- Winkelmann, F.-R. et al. — "Direct measurement of the Wigner function of atoms in an
+  optical trap" (2022). https://arxiv.org/abs/2205.15248. A proposal with simulations.
 - Banaszek, K.; Wódkiewicz, K. — "Direct probing of quantum phase space by photon
   counting." *Phys. Rev. Lett.* **76**, 4344–4347 (1996).
 - Leibfried, D.; Meekhof, D. M.; King, B. E.; Monroe, C.; Itano, W. M.; Wineland, D. J. —

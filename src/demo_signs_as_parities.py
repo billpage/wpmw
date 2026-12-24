@@ -15,9 +15,11 @@ Parts
   E  (sampling)  the barrier with few worlds: the bias of reading B.
   F  (sampling)  4000 worlds followed through the barrier in both readings.
   H  reading B at the barrier without noise: a weighted lattice of worlds, by cell size.
+  I  (quadrature, matrices)  Royer's 1985 experiment on the zero-gap state: the levels of
+     three symmetric wells; the half period; two slits; pairs of opposite worlds.
   G  figures (reads the .npz files that B, C, D and F wrote).
 
-Parts A, B and G take seconds; F a minute; C, D, E and H ten to thirty-five minutes each on
+Parts A, B, I and G take seconds; F a minute; C, D, E and H ten to thirty-five minutes each on
 two cores.
 
 Run:
@@ -431,6 +433,73 @@ def part_h(jobs, quick):
 
 
 # ---------------------------------------------------------------- Part G: figures
+# ---------------------------------------------------------------- Part I
+def well_levels(V, half=16.0, n=1601):
+    """Levels of p^2/2 + V on a grid (sinc functions, dense diagonalisation)."""
+    x = np.linspace(-half, half, n)
+    dx = x[1] - x[0]
+    d = np.arange(n)[:, None] - np.arange(n)[None, :]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        T = np.where(d == 0, np.pi ** 2 / 3, 2.0 * (-1.0) ** d / d ** 2.0) / (2 * dx * dx)
+    e, v = np.linalg.eigh(T + np.diag(V(x)))
+    return x, e, v
+
+
+def level_chances(well, psi, X, P):
+    """Royer's method 2: kick by -P, switch on the well with its bottom at X, read the level."""
+    x, _, v = well
+    return abs(v.T @ (np.exp(-1j * P * x) * psi(x + X) * np.sqrt(x[1] - x[0]))) ** 2
+
+
+def slit_pairs(psi, X, P, Y):
+    """Chances per half-separation Y >= 0 of the two-slit counts, plain and with a half-wave plate."""
+    a, b = np.exp(-1j * P * Y) * psi(X + Y), np.exp(1j * P * Y) * psi(X - Y)
+    return 0.5 * abs(a + b) ** 2, 0.5 * abs(a - b) ** 2
+
+
+def part_i():
+    banner("Part I: Royer's experiment on the zero-gap state")
+    wells = {"harmonic, omega = 1": well_levels(lambda x: 0.5 * x * x),
+             "harmonic, omega = 2": well_levels(lambda x: 2.0 * x * x),
+             "quartic, x^4/4": well_levels(lambda x: 0.25 * x ** 4)}
+    cases = (("theta = 0,    middle of the gap, P = 0       ", 0.0, 0.0, 0.0),
+             ("theta = pi/2, middle of the gap, P = pi hbar/4d", 0.0, np.pi / (4 * D), np.pi / 2),
+             ("theta = pi/2, centre of one pulse, P = 0      ", D, 0.0, np.pi / 2),
+             ("theta = pi/2, X = 0.4 a, P = 1.1 hbar/a       ", 0.4, 1.1, np.pi / 2))
+    print("  I1 chance of level 0, of an even level, of an odd level:")
+    for lab, X, P, th in cases:
+        print(f"     {lab}: (h/2) W = {np.pi * float(wigner(X, P, th)):+.4f}")
+        for name, w in wells.items():
+            q = level_chances(w, lambda u: psi_init(u, th), X, P)
+            print(f"         {name:20s}: {q[0]:.4f}, {q[::2].sum():.4f}, {q[1::2].sum():.4f}; "
+                  f"even - odd = {q[::2].sum() - q[1::2].sum():+.4f}")
+    x, e, v = wells["harmonic, omega = 1"]
+    f = psi_init(x) * np.sqrt(x[1] - x[0])
+    g = v @ (np.exp(-1j * np.pi * e) * (v.T @ f))
+    print(f"  I2 half a period of the harmonic well against -i times the half turn: {abs(g + 1j * f[::-1]).max():.0e}"
+          " (grid edge)")
+    Y = np.linspace(0, 8, 80001)
+    wt = np.full(Y.size, Y[1] - Y[0])
+    wt[[0, -1]] *= 0.5
+    err = 0.0
+    for lab, X, P, th in cases:
+        yes, no = (float((c * wt).sum()) for c in slit_pairs(lambda u: psi_init(u, th), X, P, Y))
+        W = np.pi * float(wigner(X, P, th))
+        err = max(err, abs(yes - (1 + W) / 2), abs(no - (1 - W) / 2))
+    print(f"  I3 two slits at X -+ Y seen at momentum P, summed over Y: distance from p+ and p- {err:.0e}")
+
+    X_, P_ = np.linspace(-4, 4, 801), np.linspace(-60, 60, 12001)
+    XX, PP = np.meshgrid(X_, P_, indexing="ij")
+    dA = (X_[1] - X_[0]) * (P_[1] - P_[0])
+    mixture = lambda x, p: 0.5 * (wigner0(x - D, p) + wigner0(x + D, p))
+    print("  I4 strength of the vote (p+ - p-)^2 at a point, and h int W(z) W(opposite z) dz about it:")
+    for name, W in (("superposition", wigner), ("mixture of the two pulses", mixture)):
+        A = W(XX, PP)
+        row = [((np.pi * float(W(a, b))) ** 2, 2 * np.pi * (A * W(2 * a - XX, 2 * b - PP)).sum() * dA)
+               for a, b in ((0.0, np.pi / (4 * D)), (D, 0.0), (0.4, 1.1))]
+        print(f"     {name:26s}: " + "; ".join(f"{u:.4f}, {w:.4f}" for u, w in row))
+
+
 def style():
     plt.rcParams.update({
         "font.size": 10, "axes.edgecolor": MUTED, "axes.labelcolor": INK, "text.color": INK,
@@ -471,6 +540,86 @@ def fig_mirror():
         r"half and half: $p_\pm=1/2$, $W=0$")
     ax[1].legend(frameon=False, fontsize=9, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.03))
     save_fig(fig, "signs_as_parities_mirror.png")
+
+
+def fig_well():
+    fig, ax = plt.subplots(1, 3, figsize=(13.5, 4.0), constrained_layout=True, width_ratios=(1, 1.1, 1.1))
+    a = ax[0]
+    u = np.linspace(-3.9, 3.9, 400)
+    a.plot(u, 0.5 * u * u, color=INK, lw=1.8)
+    for n in range(7):
+        r = np.sqrt(2 * n + 1)
+        c = NO if n % 2 else YES
+        a.plot([-r, r], [n + 0.5] * 2, color=c, lw=2.4, ls="--" if n % 2 else "-")
+        a.text(r + 0.25, n + 0.5, f"{n}  {'no' if n % 2 else 'yes'}", va="center", fontsize=9.5)
+    a.set(xlim=(-4.6, 5.4), ylim=(-0.6, 7.9), yticks=[], xticks=[0], xticklabels=["$X$"],
+          title="(a) Kick by $-P$, switch on a well at $X$,\nread the level")
+    a.spines["left"].set_visible(False)
+
+    a = ax[1]
+    w = well_levels(lambda x: 0.5 * x * x)
+    n = np.arange(24)
+    for th, sgn, col, lab in ((0.0, 1, YES, "pulses in phase: even levels only"),
+                              (np.pi, -1, NO, "opposite phase: odd levels only")):
+        q = level_chances(w, lambda z: psi_init(z, th), 0.0, 0.0)[:24]
+        a.bar(n, sgn * q, color=col, width=0.7)
+        a.text(23.5, sgn * 0.5, lab, ha="right", va="center", fontsize=9.5)
+    a.axhline(0, color=INK, lw=0.8)
+    a.set(xlabel="level $n$", ylabel="chance of the level", ylim=(-0.75, 0.75),
+          title="(b) The zero-gap state,\nabout the middle of the gap")
+    a.yaxis.set_major_formatter(lambda y, _: f"{abs(y):.1f}")
+
+    a = ax[2]
+    P = np.linspace(-5, 5, 401)
+    husimi = np.array([level_chances(w, lambda z: psi_init(z, 0.0), 0.0, p)[0] for p in P])
+    a.axhline(0, color=GRID, lw=1)
+    a.plot(P, np.pi * wigner(0.0, P, 0.0), color=YES, lw=2.2)
+    a.plot(P, husimi, color=INK, lw=1.8, ls="--")
+    a.text(1.0, 0.86, "all levels, even minus odd:\n$p_+-p_-=(h/2)\\,W$", color=INK, fontsize=9.5, va="center")
+    a.annotate("level 0 only:\nblurred, never negative", (-2.6, 0.0), (-4.9, -0.72), fontsize=9.5, va="center",
+               arrowprops=dict(arrowstyle="-", color=MUTED))
+    a.set(xlabel=r"momentum $P\,a/\hbar$, at the middle of the gap", ylim=(-1.05, 1.1),
+          title="(c) What the well records\nacross the gap")
+    save_fig(fig, "signs_as_parities_well.png")
+
+
+def fig_slits():
+    fig, ax = plt.subplots(1, 2, figsize=(12.5, 4.0), constrained_layout=True, width_ratios=(1.25, 1))
+    a = ax[0]
+    a.set(xlim=(0, 14), ylim=(-4.2, 4.4))
+    a.axis("off")
+    a.set_title("(a) Two slits, the same distance $Y$ either side of $X$")
+    a.text(0.1, 0, "state $\\psi$", va="center", fontsize=11)
+    for y in (-0.5, 0, 0.5):
+        a.add_patch(FancyArrowPatch((1.7, y), (3.0, y), arrowstyle="-|>", mutation_scale=11, color=INK, lw=1.3))
+    for lo, hi in ((-3.6, -2.0), (-1.6, 1.6), (2.0, 3.6)):
+        a.add_patch(Rectangle((4.0, lo), 0.22, hi - lo, fc=INK, ec="none"))
+    a.plot([3.4, 5.0], [0, 0], color=MUTED, ls=":", lw=1.2)
+    a.text(3.3, 0, "$X$", va="center", ha="right")
+    for y, t in ((1.8, "$X+Y$"), (-1.8, "$X-Y$")):
+        a.text(3.75, y, t, va="center", ha="right")
+        a.add_patch(FancyArrowPatch((4.35, y), (9.6, 0.12 * np.sign(y)), arrowstyle="-", color=MUTED, lw=1.4))
+    a.add_patch(Rectangle((4.55, -2.15), 0.3, 0.75, fc=NO, ec=INK, lw=0.8, alpha=0.85))
+    a.text(4.75, -2.95, "nothing, or a\nhalf-wave plate", ha="left", va="center", fontsize=9.5)
+    a.plot([9.9], [0], "s", color=INK, ms=11)
+    a.text(10.3, 0, "far detector in the\ndirection of momentum $P$", va="center", fontsize=9.5)
+    a.text(8.2, 2.7, "nothing in the way:  yes", color=INK, fontsize=10.5)
+    a.plot([7.7], [2.8], "o", color=YES, ms=9)
+    a.text(8.2, 1.9, "with the plate:  no", color=INK, fontsize=10.5)
+    a.plot([7.7], [2.0], "o", color=NO, ms=9)
+
+    a = ax[1]
+    Y = np.linspace(0, 6.2, 1500)
+    yes, no = slit_pairs(psi_init, D, 0.0, Y)
+    a.plot(Y, yes, color=YES, lw=2.4)
+    a.plot(Y, no, color=NO, lw=2.2, ls="--")
+    a.annotate("both slits on the same pulse:\nall yes", (0.4, 0.57), (1.2, 0.95), fontsize=9.5, va="center",
+               arrowprops=dict(arrowstyle="-", color=MUTED))
+    a.annotate("one slit on the far pulse,\nthe other on nothing:\nyes and no alike", (2 * D, 0.33), (3.1, 0.68),
+               fontsize=9.5, va="center", arrowprops=dict(arrowstyle="-", color=MUTED))
+    a.set(xlabel="half the distance between the slits, $Y/a$", ylabel="chance per unit $Y$", xlim=(0, 6.2), ylim=(-0.03, 1.4),
+          title="(b) About the centre of one pulse, $P=0$:\nyes 0.75, no 0.25 in all")
+    save_fig(fig, "signs_as_parities_slits.png")
 
 
 def fig_midpoints():
@@ -696,7 +845,7 @@ def fig_results():
 def part_g():
     banner("Part G: figures")
     style()
-    for f in (fig_mirror, fig_midpoints, fig_sorter, fig_model):
+    for f in (fig_mirror, fig_well, fig_slits, fig_midpoints, fig_sorter, fig_model):
         f()
     for f, need in ((fig_free, ["free"]), (fig_tracks, ["tracks"]), (fig_results, ["barrier", "well"])):
         if all(os.path.exists(output_path(f"signs_as_parities_{n}.npz")) for n in need):
@@ -707,7 +856,7 @@ def part_g():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("--parts", default="ABCDEFHG")
+    ap.add_argument("--parts", default="ABCDEFHIG")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
     ap.add_argument("--quick", action="store_true")
     a = ap.parse_args()
@@ -719,6 +868,7 @@ def main():
     if "E" in a.parts: part_e(a.jobs, a.quick)
     if "F" in a.parts: part_f(a.jobs)
     if "H" in a.parts: part_h(a.jobs, a.quick)
+    if "I" in a.parts: part_i()
     if "G" in a.parts: part_g()
     print(f"\n[{time.time() - t0:.0f} s]")
 

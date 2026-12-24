@@ -3,8 +3,8 @@
 **The Wigner function at a point of phase space is the chance that the state
 is even about that point, minus the chance that it is odd, times 2/h (Royer
 1977). Both chances lie between 0 and 1, so nothing negative is left except a
-difference. This note summarises Royer's paper and what later authors made of
-it, uses it to say what sits in the gap of D. Cyganski's zero-gap state and
+difference. This note summarises Royer's three papers and what later authors
+made of them, uses them to say what sits in the gap of D. Cyganski's zero-gap state and
 why a kick by Q shows up at Q/2, and then takes a step that none of those
 authors take: worlds fill phase space evenly, and each carries one answer,
 yes or no. The quantum Liouville equation then has two readings with nothing
@@ -27,12 +27,11 @@ follow from it in a line or two. Sections 5 to 8 are a proposal by Claude (Decem
 2026), tested on two problems with one particle on a line. It has not been adopted
 as part of the WPMW ontology. That is Bill Page's decision.
 
-**What was read.** Royer's paper, in full. Of the later work, the open versions, in
-part or through extracts. Of Grossmann's paper the abstract only, and of Royer's own
-later papers (1985, 1989) only the titles and citations. The statements about other
-authors here are this note's reading of them.
+**What was read.** Royer's three papers (1977, 1985, 1989), in full. Of the later work by
+others, the open versions, in part or through extracts, and of Grossmann's paper the
+abstract only. The statements about other authors here are this note's reading of them.
 
-**Labels** RP1 to RP7 and open items RP-SP1 to RP-SP6 belong to this supplement.
+**Labels** RP1 to RP9 (RP8 and RP9 appear in §2.6 and §5) and open items RP-SP1 to RP-SP6 belong to this supplement.
 **Corrects nothing** in the ladder.
 
 **Words used.** Only these, each explained where it first matters.
@@ -85,9 +84,9 @@ about the point, $`p_-`$ odd, and $`\theta`$ the relative phase:
 
 ---
 
-## 2. Royer (1977)
+## 2. Royer (1977, 1985, 1989)
 
-A. Royer, "Wigner function as the expectation value of a parity operator," *Phys. Rev. A*
+Sections 2.1 to 2.4 follow the first paper: A. Royer, "Wigner function as the expectation value of a parity operator," *Phys. Rev. A*
 **15**, 449–450. Two pages. The equation numbers below are his. He writes $`r, p`$ for the
 point and $`f(r, p)`$ for the function. Here they are $`X, P`$ and $`W`$.
 
@@ -171,21 +170,106 @@ space, including both cases of equality (`royer_difference`, `royer_sum`, `royer
 `royer_upper_iff`, `royer_lower_iff`), and so is the step from the half turn to Wigner's
 integrand (`halfTurn_wigner`). $`\square`$
 
-### 2.4 What the paper does not say
+### 2.4 What the first paper does not say
 
 - It calls $`\lVert\psi^\pm\rVert^2`$ squared norms, not probabilities. That word is a
   short step, and others took it (§3).
 - It does not discuss negative values. They need no discussion once (22) is seen: "odd" is
   then more likely than "even".
-- It has nothing on measurement, on how $`W`$ changes in time, or on more than one
-  particle.
+- It has nothing on how $`W`$ changes in time, or on more than one particle.
+- It does not say how to measure $`W`$. He came back to that eight years later.
 - Worlds do not appear in it.
+
+### 2.5 The experiment (1985)
+
+"Measurement of the Wigner Function," *Phys. Rev. Lett.* **55**, 2745–2748. The longer paper of
+1989 (*Found. Phys.* **19**, 3–32) repeats the argument and reviews earlier proposals.
+
+**What can be measured.** Not the state of one particle, because one measurement tells too little and
+spoils the rest. What can be measured is the state that a given *procedure* prepares, by repeating it
+many times.
+
+**The classical recipe.** How often is a particle at position $`X`$ with momentum $`P`$?
+
+1. Give it a sudden kick $`-P`$.
+2. At once, switch on a potential well with its bottom at $`X`$.
+3. If the particle now lies at rest at the bottom, it was at $`(X, P)`$. A charged one would show it by not
+   radiating.
+
+**What the recipe gives in quantum mechanics.** The chance of finding the particle in the lowest level
+of the well. As a function of $`(X, P)`$ this is a true probability, but a blurred one: a smoothed
+$`W`$, known as Husimi's function when the well is harmonic. Royer imagines a classical physicist
+who believes in a sharp distribution behind the blur and calculates it. He gets $`W`$, and
+finds "to his dismay" that it is negative in places.
+
+**The complete experiment.** Read *which* level the particle is in, not only whether it is the lowest. The levels
+of a symmetric well are even and odd in turn, so the level answers the question of §2.2:
+
+```math
+W(X, P) = \frac{2}{h}\sum_n (-1)^n\,q_n ,
+```
+
+with $`q_n`$ the chance of level $`n`$ after the kick (1989, (64); Lean for finitely many levels: `royer_levels`).
+*An even level is a yes, an odd level a no.* Nothing has to be unblurred.
+
+![Royer's experiment on the zero-gap state](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_well.png)
+
+**Figure 2.** *Royer's experiment on David's zero-gap state, calculated. (a) The levels of the well. (b) The chance of
+each level when the well stands in the middle of the gap ($`P = 0`$), for the two phases $`\theta = 0`$ (up) and
+$`\theta = \pi`$ (down). (c) The same for $`\theta = 0`$ and any $`P`$: all levels against the lowest one alone.*
+
+- **Any symmetric well will do,** as he points out. Two harmonic wells and a quartic one give very different chances
+  for each level, and the same chances of yes and no to four digits (Part I1).
+- **The blurred function misses the stripes.** In the middle of the gap the lowest level is found less than 2 per cent of the time.
+- **A harmonic well does the turning itself.** In half a period everything in it goes to the opposite point, and the
+  wave function becomes $`-i\,\Pi_{X}\psi`$ (Lean: `half_period`; Part I2). So the half turn is not only a mathematical
+  operation. It is what happens if one waits.
+
+**What he says it means.** $`W`$ and the blurred function each have half of what a classical distribution has.
+$`W`$ is sharp, but it is not a probability of being in any state. The blurred one is a probability, but it is not
+sharp. He adds a warning that matters in §10: to be *found* in a state does not mean having been in it before.
+
+### 2.6 Two slits (1989)
+
+One remark in the longer paper bears directly on this project. Royer mentions another way to measure $`W`$, and leaves it
+for the simpler one above. Let the particle pass two narrow slits at equal distances either side of $`X`$, and measure its
+momentum. The count at momentum $`P`$, added over all distances between the slits, is proportional to
+
+```math
+\frac{1}{\pi\hbar} + W(X, P) \;=\; \frac{2}{h} + W(X, P)
+```
+
+(his p. 27, where the momentum is printed as $`-p`$; with his own (44) and (53) it should be $`+p`$). This is the non-negative
+combination on which David's model rests (§9). Here it is the count of an experiment, so it *cannot* be negative. With $`Y`$ for the
+half-distance, the same calculation gives both chances separately.
+
+**Proposition RP8 (yes and no as two-slit counts).** *Let $`a = e^{-iPY/\hbar}\psi(X + Y)`$ and
+$`b = e^{iPY/\hbar}\psi(X - Y)`$ be the amplitudes that reach a distant detector in the direction of $`P`$ from slits at
+$`X \pm Y`$. Then*
+
+```math
+p_+ = \int_0^\infty dY\;\tfrac12\lvert a + b\rvert^2 ,\qquad
+p_- = \int_0^\infty dY\;\tfrac12\lvert a - b\rvert^2 .
+```
+
+*Proof.* The sum of the two integrands is $`\lvert\psi(X + Y)\rvert^2 + \lvert\psi(X - Y)\rvert^2`$, and its integral is 1. The
+difference is $`2\,\mathrm{Re}(b^* a)`$ (Lean: `two_slits_sum`, `two_slits_diff`). It is even in $`Y`$ and is
+the integrand of Wigner's formula plus its conjugate, so its integral is $`\tfrac h2 W`$. RP1 does the rest. $`\square`$
+
+So *yes* is what a pair of slits passes with nothing in the way, and *no* is what it passes with a half-wave plate behind one of
+them. Wigner's half-chord $`Y`$ is half the distance between the slits.
+
+![Yes and no as two-slit counts](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_slits.png)
+
+**Figure 3.** *(a) The arrangement. (b) What each distance contributes for the zero-gap state, about the centre of one pulse. Narrow
+pairs have both slits on that pulse, in phase, and say yes. Wide pairs have one slit on the other pulse and the other on nothing,
+and are undecided. In all, 0.75 and 0.25, as in the table of §1.*
 
 ---
 
 ## 3. What others made of it
 
-Royer's identity was first a remark, then a way to measure. The works used here, by subject:
+Measurements in the spirit of Royer's proposal were made from 1996 on, by several routes. The works used here, by subject:
 
 | who | what they did | what it adds here |
 |---|---|---|
@@ -193,8 +277,9 @@ Royer's identity was first a remark, then a way to measure. The works used here,
 | Leibfried et al. 1996, 1998 | measured $`W`$ of a trapped ion; explained it to a general audience with mirrors | the clearest popular account; a negative value was measured |
 | Banaszek & Wódkiewicz 1996; Banaszek et al. 1999 | measured $`W`$ of light point by point: shift the state, count photons, compare even with odd counts | each point of $`W`$ is an experiment of its own |
 | Lutterbach & Davidovich 1997; Bertet et al. 2002 | the same for a microwave field in a cavity, one atom reading the parity | one atom, one answer: yes or no |
-| Mukamel et al. 2003; Smith et al. 2005 | an interferometer that turns a beam over and recombines it with itself | a machine that sorts even from odd (figure 2) |
+| Mukamel et al. 2003; Smith et al. 2005 | an interferometer that turns a beam over and recombines it with itself | a machine that sorts even from odd (figure 4) |
 | Ozorio de Almeida 1998, 2006 | built phase-space mechanics on half turns and shifts | states the reading of §5 almost in words |
+| Winkelmann et al. 2022 | worked out, in simulations, a direct measurement for single atoms in a light trap: shift the trap in position and velocity, then map even and odd levels to two internal states | the closest to Royer's own recipe |
 | Tilma et al. 2016; Rundle & Everitt 2021 | extended "mean of a displaced parity" to spins and to any quantum system | the idea is not special to position and momentum |
 | Koczor et al. 2023 | described other phase-space functions by other parity operators | $`W`$ is the one built on the plain half turn |
 | Banaszek & Wódkiewicz 1998 | Bell's inequality with parities at chosen points | §3.3 |
@@ -203,15 +288,9 @@ Royer's identity was first a remark, then a way to measure. The works used here,
 
 ### 3.1 It is measured, one answer at a time
 
-The laboratory methods share one plan. Shift the state so that the chosen point sits at the
-origin, then ask for its parity. For a harmonic oscillator the parity is that of the number
-of quanta, so an even count is a yes and an odd count a no:
-
-```math
-W(X, P) = \frac{2}{h}\sum_n (-1)^n\,q_n ,
-```
-
-where $`q_n`$ is the probability of $`n`$ quanta in the shifted state. Banaszek and
+The laboratory methods share Royer's plan. Shift the state so that the chosen point sits at the
+origin, then ask for its parity. For light in one mode, or an ion in a trap, the level $`n`$ of §2.5 is the
+number of quanta, so an even count is a yes and an odd count a no. Banaszek and
 co-workers scanned 800 points this way with 8000 counting intervals at each. Leibfried and
 co-workers used about 24 million preparations for one state of the ion. For that state, the
 first excited one, the mirror image about the origin is the state reversed, so $`W`$ is
@@ -223,7 +302,7 @@ other. The difference of the two counts is $`W`$.
 
 ![An interferometer that sorts the even part from the odd part](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_sorter.png)
 
-**Figure 2.** *Schematic of the parity-sorting interferometer (after Mukamel et al. and
+**Figure 4.** *Schematic of the parity-sorting interferometer (after Mukamel et al. and
 Smith et al.). A real one is folded into a loop so that both copies share one path.*
 
 Two things are worth noting for the model. Each run gives a single yes or no, never a
@@ -293,7 +372,7 @@ by $`2\pi\hbar/Q`$. $`\square`$
 
 ![Two positions apart, and two momenta apart](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_midpoints.png)
 
-**Figure 3.** *The chance of a yes, over phase space. (a) The zero-gap state with $`\theta = \pi/2`$.
+**Figure 5.** *The chance of a yes, over phase space. (a) The zero-gap state with $`\theta = \pi/2`$.
 (b) A packet in equal parts at rest and kicked by $`Q`$. The two pictures are the same thing, turned
 by a quarter.*
 
@@ -336,12 +415,35 @@ orange.
 
 ![The model](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_model.png)
 
-**Figure 4.** *(a) Three regions with equal numbers of worlds. (b) The elementary step: a "yes" world and
+**Figure 6.** *(a) Three regions with equal numbers of worlds. (b) The elementary step: a "yes" world and
 a "no" world, neighbours in momentum at one position, exchange signs. (c) The two readings of §7.*
 
 **The question refers to the state, not to the world.** "Is the state unchanged by half a turn
 about *me*?" A sign is a relation between one world and all the others. It is not a private
 property like a charge.
+
+For a pure state that relation can be written with worlds alone.
+
+**Proposition RP9 (opposite worlds).** *Let the state be pure. For any point $`Z`$ of phase space, write $`z'`$ for the point opposite
+$`z`$ about $`Z`$. Then*
+
+```math
+\bigl(p_+(Z) - p_-(Z)\bigr)^2 \;=\; h\int W(z)\,W(z')\,dz .
+```
+
+*Proof.* The right side is $`\mathrm{tr}(\rho\,\Pi_Z\,\rho\,\Pi_Z)`$, because an overlap of two states is $`h`$ times the integral of the
+product of their $`W`$'s. For $`\rho = |\psi\rangle\langle\psi|`$ it equals $`\langle\Pi_Z\rangle^2`$ (Lean, for matrices: `mirror_pairs`), and
+RP1 gives the left side. $`\square`$
+
+The identity is known. Saraceno and Ozorio de Almeida (2015) have it as their (84), and credit it to Chountasis and Vourdas (1998) and to Ozorio de Almeida, Vallejos and
+Saraceno (2005). Its reading in terms of worlds is this:
+
+- Pair every world with one at the opposite point about $`Z`$, and count pairs that agree minus pairs that disagree. Four times
+  that number, divided by $`N_0`$, is $`(p_+ - p_-)^2`$ at $`Z`$. **How strongly the worlds at a place are of one mind is set by how well the
+  worlds on either side of it agree.**
+- It gives the strength of the vote and not its direction.
+- It holds for pure states only. For an even mixture of the two pulses, opposite worlds about the middle of the gap still agree (0.48), while the
+  vote there is evenly split (Part I4). So it is a test for purity that a set of worlds can be put to without a wave function.
 
 **Each world answers only its own question.** Parities about different points do not commute, so no single system has
 definite answers to all of them. The model does not need that. It needs only that the worlds at one
@@ -358,7 +460,7 @@ happens** (Remark RP4; in zero-gap terms, Proposition ZG6). Bill Page made this 
 
 ![David's zero-gap state, carried by worlds in straight lines](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_free.png)
 
-**Figure 5.** *The zero-gap state, sampled with 7.8 million worlds ($`N_0 = 10^5`$; time in units
+**Figure 7.** *The zero-gap state, sampled with 7.8 million worlds ($`N_0 = 10^5`$; time in units
 $`ma^2/\hbar`$). (a), (d) Fraction of worlds saying yes. (b), (e) The two counts. (c), (f) Their
 difference, and the exact density of Proposition ZG2. Dotted in (f): the same run with the worlds
 of the gap dealt half and half.*
@@ -434,7 +536,7 @@ would belong to $`W`$. These belong to $`n_+`$ and $`n_-`$, which do not vanish 
 
 ![The same four worlds in the two readings](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_tracks.png)
 
-**Figure 6.** *Four worlds meeting a barrier, the same four in both panels, chosen to show the
+**Figure 8.** *Four worlds meeting a barrier, the same four in both panels, chosen to show the
 effect. In (b) the two "yes" worlds cross although Newton would turn them back, and the two "no" worlds are
 held back although Newton would let them cross.*
 
@@ -467,7 +569,7 @@ check the end result.
 
 ![Results](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_results.png)
 
-**Figure 7.** *(a) A packet after meeting a barrier. (b) An anharmonic well: the purity
+**Figure 9.** *(a) A packet after meeting a barrier. (b) An anharmonic well: the purity
 $`2\pi\hbar\int W^2`$ relative to its exact value; a fall means lost interference. The lines for step 30's
 rule and for parent events, its predecessor, are taken from step 30 §7.4; all use cells
 $`0.25\times0.125`$. (c), (d) $`W`$ in that well after 24 time units, exact and simulated;
@@ -555,7 +657,7 @@ The three models differ mainly in what they put where $`W = 0`$.
 
 The first column is this note's reading of David Cyganski's August memo, slides and call of 10
 November. His observation that $`W + 2/h`$ is a non-negative solution of the QLE is the root of this
-model: $`W + 2/h = 2n_+`$. What is new here is that parity gives the background a
+model: $`W + 2/h = 2n_+`$. Royer came upon the same sum in 1989, as a two-slit count (§2.6). What is new here is that parity gives the background a
 meaning, that the negatons take part, and that both kinds have regular paths. Hall, Deckert and
 Wiseman (2014) also have permanent worlds with a force between them, but in ordinary space and without signs.
 A short search found no published model in which the even and odd populations have
@@ -570,7 +672,8 @@ trajectories of their own.
   part and answer the same question as all the others, but it is not removed.
 - **What is a world asked, and by whom?** The laboratory asks one question at one point, and one
   system gives one answer. The model has every world hold its answer ready, whether or not anyone
-  asks. That is an addition to quantum mechanics.
+  asks. That is an addition to quantum mechanics, and Royer would not have made it: for him the outcome does not tell what
+  was there before (§2.5).
 - **Does it explain Bell's inequality?** No. The four settings of §3.3 are four points of the
   space of two particles, so they concern four different groups of worlds, and each group has the right
   fraction of yes. Nothing contradicts the $`2.19`$. But a pair in the laboratory chooses its answer
@@ -592,7 +695,10 @@ trajectories of their own.
   whole space, which is worse than step 30. Two particles on a line are the first test, with one sign per pair (§3.3).
 - **RP-SP5.** *An action for reading B.* Permanent worlds with a finite force are a natural setting for
   the one sought in IL-SP5.
-- **RP-SP6.** *Measurement.* How does one yes or no in the laboratory relate to the worlds at that point?
+- **RP-SP6.** *Measurement.* How does one yes or no in the laboratory relate to the worlds at that point? Royer's experiment (§2.5) is the
+  case to work out. The kick moves all worlds alike. In a harmonic well they then circle $`(X, P)`$ with their signs fixed, since there is no quantum force. The
+  chance of level $`n`$ is an excess of yes over no, weighted by the $`W`$ of that level. But no world *has* a level, so the model does not yet say what
+  happens in a single run that ends in level 3.
 
 ---
 
@@ -602,13 +708,13 @@ trajectories of their own.
 `6174ed8` on 24 December 2026, status ok (log `20261224-095948-build-wpmw/build.out`), and again at `8a5eb9e`, where only its comments
 differ (log `20261224-112747-build-wpmw/build.out`). The axioms of the
 cited theorems are at most `propext`, `Classical.choice` and `Quot.sound` (run
-`20261224-100008-wpmw-parity-worlds-axioms`). What is proved is the algebra of RP1, RP2, RP5 and RP6. The
-integral over $`Y`$ in Royer's (4), the QLE itself and everything numerical are not formalised.
+`20261224-100008-wpmw-parity-worlds-axioms`). What is proved is the algebra of RP1, RP2, RP5, RP6 and RP8, the sum over levels of §2.5, and RP9 for matrices. The
+integrals over $`Y`$, the completeness of the levels, the QLE itself and everything numerical are not formalised.
 
 **Demo.** `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_signs_as_parities.py`, on two
 cores (it needs `numba`). Parts A to F were run at commit `e04fd3a` and Part H at `284f9ad`; the changes
-in between do not touch the earlier parts. Part A is exact or by quadrature. Parts B to F are
-numerical, with fixed seeds, and Part H is numerical without chance; the errors are one standard error, by jackknife for the purity.
+in between do not touch the earlier parts. Part I was added after Royer's later papers were read. Part A is exact or by quadrature. Parts B to F are
+numerical, with fixed seeds, and Parts H and I are numerical without chance; the errors are one standard error, by jackknife for the purity.
 
 ```text
 === Part A: exact checks ===
@@ -700,6 +806,30 @@ numerical, with fixed seeds, and Part H is numerical without chance; the errors 
   classical force in flight: cells 0.125 x 0.03125 (12 x 12): T = 0.4930 [138 s]
   classical force in flight: cells 0.0625 x 0.015625 (6 x 6): T = 0.4584 [110 s]
   classical force in flight: cells 0.0625 x 0.015625 (12 x 12): T = 0.4640 [215 s]
+
+=== Part I: Royer's experiment on the zero-gap state ===
+  I1 chance of level 0, of an even level, of an odd level:
+     theta = 0,    middle of the gap, P = 0       : (h/2) W = +1.0000
+         harmonic, omega = 1 : 0.0185, 1.0000, 0.0000; even - odd = +1.0000
+         harmonic, omega = 2 : 0.0008, 1.0000, 0.0000; even - odd = +1.0000
+         quartic, x^4/4      : 0.0076, 1.0000, 0.0000; even - odd = +1.0000
+     theta = pi/2, middle of the gap, P = pi hbar/4d: (h/2) W = +0.9798
+         harmonic, omega = 1 : 0.0181, 0.9899, 0.0101; even - odd = +0.9798
+         harmonic, omega = 2 : 0.0007, 0.9899, 0.0101; even - odd = +0.9798
+         quartic, x^4/4      : 0.0074, 0.9899, 0.0101; even - odd = +0.9798
+     theta = pi/2, centre of one pulse, P = 0      : (h/2) W = +0.5000
+         harmonic, omega = 1 : 0.3320, 0.7500, 0.2500; even - odd = +0.5000
+         harmonic, omega = 2 : 0.4187, 0.7500, 0.2500; even - odd = +0.5000
+         quartic, x^4/4      : 0.3345, 0.7500, 0.2500; even - odd = +0.5000
+     theta = pi/2, X = 0.4 a, P = 1.1 hbar/a       : (h/2) W = -0.2949
+         harmonic, omega = 1 : 0.0110, 0.3526, 0.6474; even - odd = -0.2949
+         harmonic, omega = 2 : 0.0021, 0.3526, 0.6474; even - odd = -0.2949
+         quartic, x^4/4      : 0.0100, 0.3526, 0.6474; even - odd = -0.2949
+  I2 half a period of the harmonic well against -i times the half turn: 3e-04 (grid edge)
+  I3 two slits at X -+ Y seen at momentum P, summed over Y: distance from p+ and p- 3e-16
+  I4 strength of the vote (p+ - p-)^2 at a point, and h int W(z) W(opposite z) dz about it:
+     superposition             : 0.9600, 0.9600; 0.2500, 0.2500; 0.0869, 0.0869
+     mixture of the two pulses : 0.0000, 0.4800; 0.2500, 0.2500; 0.0000, 0.0442
 ```
 
 "Classical force in flight" means that the whole classical force acts on every world as it moves, and only
@@ -713,7 +843,8 @@ $`2/h`$ and was raised to that.
 
 Full entries are in [`../../references/bibliography.md`](../../references/bibliography.md).
 
-- **Royer, A.** *Phys. Rev. A* **15**, 449 (1977). https://doi.org/10.1103/PhysRevA.15.449
+- **Royer, A.** *Phys. Rev. A* **15**, 449 (1977), https://doi.org/10.1103/PhysRevA.15.449; *Phys. Rev. Lett.* **55**, 2745
+  (1985), https://doi.org/10.1103/PhysRevLett.55.2745; *Found. Phys.* **19**, 3 (1989), https://doi.org/10.1007/BF00737764
 - Banaszek, K.; Wódkiewicz, K. *Phys. Rev. Lett.* **76**, 4344 (1996); *Phys. Rev. A* **58**, 4345
   (1998), https://arxiv.org/abs/quant-ph/9806069
 - Banaszek, K.; Radzewicz, C.; Wódkiewicz, K.; Krasiński, J. S. *Phys. Rev. A* **60**, 674 (1999).
@@ -722,6 +853,7 @@ Full entries are in [`../../references/bibliography.md`](../../references/biblio
   https://doi.org/10.1103/PhysRevLett.89.200402
 - Booth, R. I.; Chabaud, U.; Emeriau, P.-E. *Phys. Rev. Lett.* **129**, 230401 (2022).
   https://arxiv.org/abs/2111.13218
+- Chountasis, S.; Vourdas, A. *Phys. Rev. A* **58**, 848 (1998). Cited through Saraceno and Ozorio de Almeida.
 - Donoso, A.; Martens, C. C. *Phys. Rev. Lett.* **87**, 223202 (2001).
 - Grossmann, A. *Commun. Math. Phys.* **48**, 191 (1976). https://doi.org/10.1007/BF01617867
 - Hall, M. J. W.; Deckert, D.-A.; Wiseman, H. M. *Phys. Rev. X* **4**, 041013 (2014).
@@ -737,7 +869,12 @@ Full entries are in [`../../references/bibliography.md`](../../references/biblio
 - Oliva, M.; Kakofengitis, D.; Steuernagel, O. *Physica A* **502**, 201 (2018).
 - Ozorio de Almeida, A. M. *Phys. Rep.* **295**, 265 (1998); "Entanglement in phase space" (2006),
   https://arxiv.org/abs/quant-ph/0612029
+- Ozorio de Almeida, A. M.; Vallejos, R. O.; Saraceno, M. *J. Phys. A* **38**, 1473 (2005). https://arxiv.org/abs/quant-ph/0410129
 - Rundle, R. P.; Everitt, M. J. *Adv. Quantum Technol.* (2021). https://arxiv.org/abs/2102.11095
+- Saraceno, M.; Ozorio de Almeida, A. M. "Representation of superoperators in double phase space" (2015).
+  https://arxiv.org/abs/1509.05286
 - Smith, B. J. et al. *Opt. Lett.* **30**, 3365 (2005). https://arxiv.org/abs/quant-ph/0507142
 - Tilma, T. et al. *Phys. Rev. Lett.* **117**, 180401 (2016). https://arxiv.org/abs/1601.07772
 - Wang, C. et al. *Science* **352**, 1087 (2016). https://arxiv.org/abs/1601.05505
+- Winkelmann, F.-R. et al. "Direct measurement of the Wigner function of atoms in an optical trap" (2022).
+  https://arxiv.org/abs/2205.15248

@@ -62,7 +62,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | HJ | supplement/jordan_lifting_and_pair_chemistry.md (HJ1–HJ5) | "Hahn–Jordan". Not H (Holland supplement) or J (emission and absorption supplement). |
 | CA | supplement/chord_action.md (CA0–CA7) | "Chord action". Restates WC7; not the channel or cell symbols of the demos. |
 | ZG | supplement/zero_gap_superposition.md (ZG0–ZG8) | "Zero gap". A worked example for V1 and R2; no new postulate. |
-| RP | supplement/signs_as_parities.md (RP1–RP7) | "Royer parity". RP1, RP2 are established physics; RP3 to RP7 develop IL-SP7, a proposal. Not R (representation cost supplement) or P. |
+| RP | supplement/signs_as_parities.md (RP1–RP9) | "Royer parity". RP1, RP2, RP8 and RP9 are established physics; RP3 to RP7 develop IL-SP7, a proposal. Not R (representation cost supplement) or P. |
 | Thm 1–4, Lem 0–5, Prop 1–3, Cor 4.x | steps 4 and 5 | Numbered without a letter; later notes cite them as 'Theorem 4', 'Lemma 4', 'Proposition 3'. |
 | F, H, J, T, W | supplement: four_action_foundations (F1–F4), holland_two_fluid_correspondence (H1–H7), emission_and_absorption (J1–J2), takabayasi_1954_stochastic_picture (T-series), limkumnerd_weighted_paths (W1–W5) | Cited from the analysis notes; see §9. |
 

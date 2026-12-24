@@ -60,3 +60,8 @@ import Wpmw
 #print axioms Wpmw.ParityWorlds.force
 #print axioms Wpmw.ParityWorlds.exchange_net
 #print axioms Wpmw.ParityWorlds.exchange_number
+#print axioms Wpmw.ParityWorlds.royer_levels
+#print axioms Wpmw.ParityWorlds.half_period
+#print axioms Wpmw.ParityWorlds.two_slits_sum
+#print axioms Wpmw.ParityWorlds.two_slits_diff
+#print axioms Wpmw.ParityWorlds.mirror_pairs
