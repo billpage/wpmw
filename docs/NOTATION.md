@@ -365,6 +365,19 @@ All from [`analysis/flux_lines_and_identity.md`](analysis/flux_lines_and_identit
 | $`s`$ (chord) | position along a chord, $`s\in[-1, 1]`$ | FL12 | — | `s` |
 | (L), (T), (P) | identity rules: line, time-monotone segment, persistent | FL9 | — | — |
 
+### 2.9a Lines, their parameters and the push (steps 28 to 30)
+
+| symbol | meaning | defined | Python | Lean |
+|---|---|---|---|---|
+| $`s`$ (line) | flux parameter of a world's line, $`dt/ds = W`$; not a time, unit time × position × momentum | [`analysis/interacting_lines.md`](analysis/interacting_lines.md) §2; FL4 | — | — |
+| $`\tau`$ (path time) | laboratory time spent along a line, every piece counted positive, $`dt/d\tau = \sigma`$, $`d\tau = \lvert W\rvert\thinspace ds`$ | LT2; [`analysis/interacting_lines.md`](analysis/interacting_lines.md) §2 | `tau` | — |
+| $`\sigma`$ (direction) | direction in time of a piece or crossing, $`+1`$ a positon, $`-1`$ a negaton | LT2 | `sg` | `σ` |
+| $`\xi`$ (half-width) | half-width in momentum of a world's push; half the momentum moved by a parent event | [`analysis/interacting_lines.md`](analysis/interacting_lines.md) §1 | `r * hp` | `r` (in cells) |
+| $`\Theta_V(X, \xi)`$ | strength of the push, from the whole potential; $`\Theta(X, Q)`$ is what is left when the classical force is taken out | [`analysis/interacting_lines.md`](analysis/interacting_lines.md) §1 | `strength` | `θ` |
+| $`N_\xi(X, P)`$ | straddle count, $`\int_{P-\xi}^{P+\xi}W\thinspace dP'`$ | [`analysis/interacting_lines.md`](analysis/interacting_lines.md) §1 | — | `straddle` |
+| $`\Omega_C`$ | flux form built from the density of the worlds themselves | IL2 | — | — |
+| $`h_x`$, $`h_p`$ | cells of the rule IL4 | IL4 | `hx`, `hp` | — |
+
 ### 2.10 Test potentials and their parameters
 
 | symbol | meaning | defined | Python | Lean |
@@ -418,7 +431,7 @@ which sense in its notation paragraph. New notes should avoid adding senses.
 | $`J`$ | (1) phase-space current; (2) pair-collision flux; (3) a coupling in [`supplement/what_the_reach_is.md`](supplement/what_the_reach_is.md) | — |
 | $`R`$ | (1) chord-action residual $`R(X, Y)`$; (2) total rate $`R(x)`$; (3) removed moment $`\mathbf R`$; (4) $`R_{\mathrm{sink}}`$ | argument and typeface |
 | $`\Gamma`$ | (1) mode rate $`\Gamma_q`$; (2) total rate (D); (3) a plane wave $`e^{i\kappa x}`$ in [`analysis/open_position_space.md`](analysis/open_position_space.md) §6 | subscript |
-| $`\Theta`$ | (1) quantum kernel $`\Theta(X, Q)`$; (2) Heaviside step | arguments |
+| $`\Theta`$ | (1) quantum kernel $`\Theta(X, Q)`$, without the classical force; (2) Heaviside step; (3) $`\Theta_V(X, \xi)`$, with it | arguments; subscript $`V`$ |
 | $`C`$ | (1) beat contrast; (2) $`C(X, Y)`$; (3) integrator phases in code | argument |
 | $`Z`$ | (1) order parameter; (2) Coulomb charge | — |
 | $`\varepsilon`$ | (1) species sign; (2) Coulomb softening | (2) is a length |
@@ -428,7 +441,7 @@ which sense in its notation paragraph. New notes should avoid adding senses.
 | $`\chi`$ | (1) relative wavefunction; (2) third member of a beat's class; (3) $`\chi_Q`$ | subscript |
 | $`\rho`$ | (1) density matrix; (2) padding ratio $`N_0/\lvert E\rvert`$ | — |
 | $`\beta`$ | (1) sea size in units of $`B_W`$; (2) an Eckart parameter | — |
-| $`s`$ | (1) conjugate variable; (2) position along a chord; (3) row density $`s_n`$ | (3) has a row index |
+| $`s`$ | (1) conjugate variable; (2) position along a chord; (3) row density $`s_n`$; (4) flux parameter of a line; (5) depth of the sea of hairpins (step 29) | (3) has a row index; (4) appears as $`d/ds`$ on the branch of step 27 |
 | $`d`$ | (1) spatial dimension; (2) exterior derivative; (3) a separation in [`analysis/sea_phase_reference.md`](analysis/sea_phase_reference.md) | — |
 | $`n`$ | (1) momentum row; (2) $`\dim Q`$ | — |
 | $`m`$ | (1) mass; (2) position index; (3) net count in PC3 | — |

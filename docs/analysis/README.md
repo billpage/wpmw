@@ -19,6 +19,38 @@ Newest first: the most recent step is at the top, and the list runs back to
 step 1 at the bottom. To follow the argument from its beginning, read from the
 bottom up. Each note states in its §0 what it inherits and what it retracts.
 
+- **30.** **[`interacting_lines.md`](interacting_lines.md)** \
+  Fourth note of the branch of step 27. Takes the density that a turning line
+  needs from the other worlds, by counting them, instead of from a solved field,
+  the future or a sea (step 29). Written to be read on its own: §1 defines `W`, a
+  world, the line parameter `s`, the path time `tau` and a fold in terms of time,
+  position and momentum. **Definition IL0** records two premises of the owner:
+  worlds push each other in momentum, and a fold is one world turning in time.
+  **Proposition IL1** (Lean): the momentum current at `P` is the push strength
+  `Theta_V(X, xi)`, fixed by the potential, times the net number of worlds at the
+  same position within `xi` of `P`; so the worlds that turn a line are the parents
+  of step 28. **Definition IL2**: equations of motion, `dt/ds = W`,
+  `dX/ds = (P/m) W`, `dP/ds = sum Theta_V N_xi`, or `i_v Omega_C = 0` with the flux
+  form built from the worlds themselves. **Proposition IL3**: if no world has an
+  end inside the interval, `W` obeys the quantum Liouville equation. **Definition
+  IL4**: a rule for finitely many worlds, in which a unit of flux is a world
+  stepping to the next momentum cell, or two worlds vanishing, or, if there is no
+  world to move, a pair born. **Proposition IL5** (Lean): the mean obeys the lattice
+  equation, each cell keeps one sign, the population is the least one its net
+  counts allow, and a pair is born only where there is nothing to move.
+  **Proposition IL6**: why step 2's no-go lemma and Theorem RL3 do not apply, and
+  the rule as the one-step form of David Cyganski's four actions (Lean). Measured:
+  on step 29's model the births are the exact number of folds (1.111 against 1.110
+  per initial world; parent events make 9.5) with no sea; on step 28's run they
+  come down to 0.215 against an exact 0.189 (parents 2.1), at a median `abs(W)` of
+  0.017 of its maximum (parents 0.46), and the lines join into exactly `N0` worlds
+  that carry probability; a Gaussian barrier transmits 0.488 and 0.494 at two cell
+  sizes against 0.500 exact and 0.250 classical.
+  Relaxes, in this branch, postulate (S)'s ban on momentum steps (S6). Open: the
+  decoherence made by cancelling in cells (IL-SP1), a rule without cells (IL-SP2),
+  standard results (IL-SP3), two particles (IL-SP4), an action (IL-SP5), why
+  worlds push with this strength (IL-SP6) and whether a world's sign is a parity
+  (IL-SP7).
 - **29.** **[`rate_law_in_tau.md`](rate_law_in_tau.md)** \
   Third note of the branch of step 27, and a tutorial step. Takes up LT-SP1:
   can the turns of a directed world follow a rate law in `tau` that is local, or
@@ -1055,7 +1087,8 @@ late section. In ascending step order: `src/demo_four_rule_equivalence.py`,
 `src/demo_compensated_ontology.py`,
 `src/demo_stochastic_ledger.py`,
 `src/demo_soft_core_coulomb.py`, `src/demo_world_clocks.py`,
-`src/demo_three_worlds.py`, `src/demo_population_control.py`. All
+`src/demo_three_worlds.py`, `src/demo_population_control.py`,
+`src/demo_interacting_lines.py`. All
 non-trivial claims in these notes are verified numerically before inclusion.
 
 ## Related

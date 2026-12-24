@@ -280,6 +280,11 @@ from what is at its own point. This is an argument, not a theorem: it covers
 rules built from one-body rates and two-body encounters, and does not exclude
 more elaborate many-body rules.
 
+*Added 23 December 2026.* Step 30 ([`interacting_lines.md`](interacting_lines.md))
+finds such a rule, and with it a fourth place: the other worlds themselves,
+counted at the same time and position. It needs no sea, and reproduces the model of
+§1 with the exact number of folds. RL1, RL2, RL3 and RL5 stand.
+
 ---
 
 ## 6. A sea of hairpins

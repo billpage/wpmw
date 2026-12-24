@@ -821,7 +821,9 @@ $`\tau`$ rather than in laboratory time.
   [`../supplement/world_crossings.md`](../supplement/world_crossings.md)), so the
   rule would have to launch worlds and keep them consistent. This is FL-SP2 for
   discrete events, and the question behind slides 12, 13 and 28. Taken up
-  in step 29, [`rate_law_in_tau.md`](rate_law_in_tau.md).
+  in step 29, [`rate_law_in_tau.md`](rate_law_in_tau.md). Step 30
+  ([`interacting_lines.md`](interacting_lines.md)) finds that the statistics do not
+  need it, because the worlds there interact at equal laboratory time.
 - **LT-SP2.** Turns at parents only: with the absorptive realisation of
   [`../supplement/emission_and_absorption.md`](../supplement/emission_and_absorption.md)
   for the maxima of $`t`$ in place of cell cancellation, is every turn a

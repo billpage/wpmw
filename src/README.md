@@ -48,6 +48,12 @@ imported by the scripts here.
   annihilation of opposite
   signs at synchronisation times, either keeping survivors in place or
   shifting them to preserve each cell's signed first moments.
+- `wpmwlib/interacting_lines.py` — `InteractingLines`, an ensemble whose worlds
+  push each other in momentum (step 30, Definition IL4): the flux through each
+  momentum face is counted from the worlds that straddle it and realised by steps,
+  annihilations and births. Any flight, any set of half-widths and strengths;
+  folds can be logged and the run joined into directed worlds. Used by
+  `demo_interacting_lines.py`.
 - `wpmwlib/sinspawn.py` — vectorized version of the signed-particle
   algorithm of Cyganski's 2020 notebook `WignerParticlesSinSpawnV1` (SI units,
   electron, `U = q_e V2 x^2 + Vp sin(q x)`), used by
@@ -1387,6 +1393,24 @@ see that directory's README for the ladder itself.
   [`../lean/Wpmw/RateLaw.lean`](../lean/Wpmw/RateLaw.lean).
 
   ![A rate law in tau](https://raw.githubusercontent.com/billpage/wpmw/output/figures/rate_law_in_tau.png)
+
+- `demo_interacting_lines.py` — companion to
+  `docs/analysis/interacting_lines.md` (step 30): worlds that push each other in
+  momentum. Part A (SymPy, exact): the push strength of a sine wave, the straddle
+  form of the current and its classical limit, the parabola of a fold, the lattice
+  identities and the four-action flux. Part B: step 29's model with no sea, 16
+  seeds. Part C: step 28's run against the exact nodal flux of
+  `demo_flux_lines.py` and against parent events; where pairs are born; the join
+  into directed worlds. Part D: tunnelling through a Gaussian barrier. Part E: the
+  overlap of two ensembles at long times, by cell. Part F draws three figures.
+  About an hour in all, 22 minutes of it Part E; `--quick` uses fewer seeds and
+  cases, and
+  `--parts A` runs the exact checks alone. The engine is
+  `wpmwlib/interacting_lines.py`. The lattice statements are proved in
+  [`../lean/Wpmw/InteractingLines.lean`](../lean/Wpmw/InteractingLines.lean);
+  `interacting_lines_theta.mpl` (Maple) checks the push strength of the barrier.
+
+  ![Interacting lines](https://raw.githubusercontent.com/billpage/wpmw/output/figures/interacting_lines.png)
 
 - `demo_world_crossings.py` — companion to
   `docs/supplement/world_crossings.md`: crossings of worlds in configuration

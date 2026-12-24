@@ -57,6 +57,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | FL | step 27 (FL0–FL14) | "Flux lines". First note of the branch that follows the time-reversed reading of David Cyganski's slides. Not the Fokker–Planck abbreviation xFP. |
 | LT | step 28 (LT1–LT7) | "Lines that turn". Second note of the branch of step 27, and a tutorial step. Not L of step 22. |
 | RL | step 29 (RL0–RL5) | "Rate law". Third note of the branch of step 27. Not R of step 6, nor L of step 22. |
+| IL | step 30 (IL0–IL6) | "Interacting lines". Fourth note of the branch of step 27. Not I of step 12, nor L of step 22. |
 | CX | supplement/world_crossings.md (CX1–CX6) | "Crossing". Cited from step 26 (PC-SP4); see §9. |
 | HJ | supplement/jordan_lifting_and_pair_chemistry.md (HJ1–HJ5) | "Hahn–Jordan". Not H (Holland supplement) or J (emission and absorption supplement). |
 | CA | supplement/chord_action.md (CA0–CA7) | "Chord action". Restates WC7; not the channel or cell symbols of the demos. |
@@ -70,7 +71,7 @@ Open-item ID series, all of the form `<note prefix><suffix><n>`. The suffixes `S
 
 | Suffix | Where used |
 |---|---|
-| -SP | G-SP (step 17), S-SP (16), N-SP (18), Y-SP (20), M-SP (21), L-SP (22), Q-SP (23), V-SP (24), WC-SP (25), PC-SP (26), FL-SP (27), LT-SP (28), RL-SP (29); supplement: CX-SP, J-SP, H-SP, W-SP, R-SP, HJ-SP, CA-SP, ZG-SP |
+| -SP | G-SP (step 17), S-SP (16), N-SP (18), Y-SP (20), M-SP (21), L-SP (22), Q-SP (23), V-SP (24), WC-SP (25), PC-SP (26), FL-SP (27), LT-SP (28), RL-SP (29), IL-SP (30); supplement: CX-SP, J-SP, H-SP, W-SP, R-SP, HJ-SP, CA-SP, ZG-SP |
 | -LS | K-LS (step 15), Z-LS (step 19) |
 | CLS | step 14 |
 | CLA | docs/algorithm/compensated_liouville_algorithm.md |
@@ -182,7 +183,15 @@ Kept apart from the results because a postulate is what everything else assumes,
 
 | ID | § | Says | Standing |
 |---|---|---|---|
-| [Def RL0](rate_law_in_tau.md#6-a-sea-of-hairpins) | 6 | A hairpin: a directed world running forward and back along the same piece of trajectory (an aligned sea pair read in sigma); W-null and inert as a catalyst. A sea of depth s has s hairpins per cell. | December 2026 |
+| [Def RL0](rate_law_in_tau.md#6-a-sea-of-hairpins) | 6 | A hairpin: a directed world running forward and back along the same piece of trajectory (an aligned sea pair read in sigma); W-null and inert as a catalyst. A sea of depth s has s hairpins per cell. | December 2026; not needed in step 30 |
+
+### Step 30 — [Interacting lines](interacting_lines.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Def IL0](interacting_lines.md#4-the-push-and-the-equations-of-motion) | 4 | The branch's premises: (a) at equal time and position, a world pushes in momentum the worlds within its chord, with strength Theta_V(X, xi) and the sign of the pushing crossing; (b) a fold is one world turning in time (rule (L) of FL9). | the owner's decisions, 23 December 2026; for this branch only |
+| [Def IL2](interacting_lines.md#4-the-push-and-the-equations-of-motion) | 4 | Equations of motion: dt/ds = W, dX/ds = (P/m) W, dP/ds = sum Theta_V N_xi, with W and the straddle counts N_xi counted from all worlds at the same t; i_v Omega_C = 0 for the flux form built from the worlds. | December 2026 |
+| [Def IL4](interacting_lines.md#5-the-rule-for-finitely-many-worlds) | 5 | The rule for finitely many worlds: units cross momentum faces at the rate N0 h_x abs(J_P); each is a positon's step, a negaton's step back, a pair vanishing, or, if there is nothing to move, a pair born. | December 2026; a numerical realisation of IL2 while it needs cells (IL-SP2) |
 
 ## 4. Results by note
 
@@ -573,6 +582,15 @@ No labelled results. See the note's own sections.
 | [Prop LT6](lines_that_turn_in_time.md#13-addendum-a-turn-as-a-moving-mirror) | 13 | Per unit parent weight the full kernel's turns move the mean momentum at −grad V and the mean kinetic energy at −v'.grad V = −dV/dt along the flight; the compensated kernel's at neither; Delta T varies turn by turn; along a line of step 27 dH/ds = (P/m) J^Q_P. | mean = v'.(mean transfer) proved in Lean (mean_energy); first moments exact (SymPy, Moyal series to hbar^6); measured: +0.320 from events, −0.315 in flight, cosine basin |
 | [Prop LT7](lines_that_turn_in_time.md#13-addendum-a-turn-as-a-moving-mirror) | 13 | Pair potential V(x1 − x2): every turn and every line conserves P1 + P2 exactly; Delta T = Delta P1.(v1' − v2'), Galilean invariant, equal in the mean to −dV(r)/dt. | proved in Lean (pair_force_cancel, two_body_energy, rel_velocity_boost); kernel support exact (SymPy); measured: P1 + P2 unchanged to 12 digits |
 
+### Step 30 — [Interacting lines](interacting_lines.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Prop IL1](interacting_lines.md#4-the-push-and-the-equations-of-motion) | 4 | The momentum current at P is the push strength Theta_V(X, xi) times the net number of worlds at X within xi of P, summed over half-widths; for slowly varying W it is −V' W + (hbar²/24) V''' d_P² W. FL5(d) read from the side of the world that is pushed. | proved in Lean (straddle_deriv, flux_divergence, commit fb12904); transform and limit exact (SymPy; Gaussian in Maple) |
+| [Prop IL3](interacting_lines.md#4-the-push-and-the-equations-of-motion) | 4 | If a continuum of worlds obeys IL2 and none has an end inside 0 < t < T, W satisfies the QLE. | proof in the note |
+| [Prop IL5](interacting_lines.md#5-the-rule-for-finitely-many-worlds) | 5 | The four realisations of a crossing change the net counts alike and the expected counts obey the lattice QLE at any population; each cell keeps one sign and the population is the least its net counts allow; a pair is born iff the donor has no positon and the receiver no negaton. | proved in Lean (cross_net, cross_single, cross_minimal, cross_birth, flux_divergence, commit fb12904), except linearity of the expectation; measured: births equal the exact fold flux on step 29's model |
+| [Prop IL6](interacting_lines.md#6-why-the-no-go-results-do-not-apply) | 6 | The rule meets neither RL3's hypothesis (a rate fixed by a world's own position) nor step 2's (degree two or more); for one mode its flux between neighbouring cells, −kappa (W_k + W_(k+1)), is the net flux of the four actions. | (b) proved in Lean (four_actions_flux, commit fb12904) |
+
 ### Step 29 — [A rate law in τ](rate_law_in_tau.md)
 
 | ID | § | Says | Standing |
@@ -580,7 +598,7 @@ No labelled results. See the note's own sections.
 | [Prop RL1](rate_law_in_tau.md#2-the-flux-the-turns-must-carry) | 2 | The QLE quantum term is the momentum divergence of chord transfers Phi(P'+xi -> P'-xi) = Theta(X, xi) W(P'): linear in W at the midpoint, with no factor for the density at the departure point; by LT3(b) the turns must carry it. | exact (SymPy, lattice single mode) |
 | [Prop RL2](rate_law_in_tau.md#4-read-backward-a-history-needs-a-density) | 4 | Read in tau, a backward piece of a history generated in laboratory time meets its turn with Kolmogorov's hazard h = b/n_- (event density over backward-piece density); on the lattice h = gamma [n+(j-1) + n-(j+1)]/n-(j), which depends on the state. | exact (Kolmogorov reversal; SymPy); measured: Monte Carlo in tau reproduces W to noise |
 | [Thm RL3](rate_law_in_tau.md#3-one-rate-per-world-cannot-carry-it) | 3 | No one-body jump rule, with any generators for forward and backward pieces, reproduces the single-mode term: closure forces G+ = A, G- = -A, and A, odd with zero diagonal, is not a generator with either sign. The one-body complement of step 2's no-go lemma. | proved in Lean (Wpmw.RateLaw.no_one_body_rule, commit 5168754, 9 Dec 2026) |
-| [Prop RL4](rate_law_in_tau.md#5-where-the-missing-information-can-live) | 5 | A turn rate in tau needs the backward-piece density at the turn; it can come from a solved density (mean-field), the future (a two-time problem) or a reservoir of pinned density (a local two-body rule). | argument; covers one-body rates and two-body encounters only |
+| [Prop RL4](rate_law_in_tau.md#5-where-the-missing-information-can-live) | 5 | A turn rate in tau needs the backward-piece density at the turn; it can come from a solved density (mean-field), the future (a two-time problem) or a reservoir of pinned density (a local two-body rule). | argument; covers one-body rates and two-body encounters only; step 30 adds a fourth source, the other worlds counted (Prop IL1) |
 | [Prop RL5](rate_law_in_tau.md#6-a-sea-of-hairpins) | 6 | Against a sea of hairpins of depth s: mass action (rate Theta/s per pair) has the local hazard Theta c/s and error (H - s)/s; catalyst-initiated (rate Theta per unpaired world) is exact iff the depth exceeds the deepest deficit, but its hazard Theta c/H needs the actual count. | exact flux formulas (SymPy); measured: mass-action error slope -1.03 in d, catalyst-initiated exact above d* = 0.29 |
 
 ## 5. No-go and negative results
@@ -669,6 +687,7 @@ What each note corrected in an earlier statement, most of which the earlier stat
 | Step 24 | step 23 §9.4(g) ("depth is no observable") and Q-SP2 | Holds for every rule that does not read the sea; under a floor, depth is observable below λ* (mean field) and below about ln(C/δ) for an integer sea. Q-SP2 answered: supply becomes limiting below λ*, which grows with time in a bound anharmonic system. [§9](sea_depletion.md#9-corrections). |
 | Step 24 (second addendum) | step 23 Props Q3, Q7 (deficits stay in their rows, not refilled), Q4 and §§8–9 | Describe (S′) as first stated; under the amendment (pair collisions) deficits relax and the depth the floor needs stops growing (V10). Q4's tagged crossings and the readings of §§8–9 ran with pairs keeping their rows; not re-measured (V-SP8). [§9](sea_depletion.md#9-corrections). |
 | Step 24 (third addendum) | its own §4.3 (4π row of the reach table), §0 and V10(d) ("every case run"), §6.1 ("short in all three") | The 4π row ran at Δt = 0.02, about 5 per cent off (0.426, not 0.446, emissive with collisions; §8.1). "Every case run" holds at the default reach; at 4π in the well uniform collisions fail (V11). The physical density is short for two coupled particles only under (S′) unamended (V14). [§9](sea_depletion.md#9-corrections). |
+| Step 30 | step 29 Prop RL4 (three places for the density a turn needs) | A fourth: the ensemble of worlds itself, counted (Prop IL1, Def IL4). RL4 had said it did not exclude many-body rules. The aim of LT-SP1, a rate law in tau, is not needed for the statistics: worlds interact at equal t. [§0](interacting_lines.md#0-what-this-note-asks-settles-and-leaves-open). |
 | Step 25 (amendment) | ORIENTATION §2.3 and the glossary (world-particle = world); the word *body* in all notes | A world-particle is one particle in one world, not the world; the two coincide only for one particle, so no one-particle result changes. *Body* is retired: *unpaired world* in the ledger sense, *particle* in steps 21 and 24 (Def WC0, WC-SP1). |
 
 ## 7. Open items
@@ -981,7 +1000,7 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 | ID | Question | Status | Related |
 |---|---|---|---|
 | [FL-SP1](flux_lines_and_identity.md#9-open-items) | In more than one dimension, what singles out the chord-mean current besides its realisation by straight segments? Decides whether rule (L) is canonical for several particles. | answered: Thm FL12 (Lean); why a gradient is physical stays open | Prop FL5, Thm FL12 |
-| [FL-SP2](flux_lines_and_identity.md#9-open-items) | Can WPMW's events be realised with their folds concentrated on the nodes, and can a line be made to turn only where a world of the other direction passes (David Cyganski's readings (2), (4))? | taken up for discrete events in step 28: the vertex is the parent (Prop LT3); the rate law is LT-SP1 | Prop FL10; PC-SP4 |
+| [FL-SP2](flux_lines_and_identity.md#9-open-items) | Can WPMW's events be realised with their folds concentrated on the nodes, and can a line be made to turn only where a world of the other direction passes (David Cyganski's readings (2), (4))? | first half answered in step 30, numerically: the rule of IL4 bears pairs on the nodes, at the exact fold flux in step 29's model; the vertex is the set of worlds whose chords cover the point (Prop IL1). Step 28 took it up for discrete events (Prop LT3) | Prop FL10; PC-SP4 |
 | [FL-SP3](flux_lines_and_identity.md#9-open-items) | Omega_W = d alpha locally, alpha linear in W: is alpha the bilinear action of CA-SP2? | answered for n = 1: alpha_W = G dt − F dx (Prop FL13), an action for the lines of a given state, not for the state (Prop FL14); CA-SP2 open; n ≥ 2 has no 1-form primitive | CA-SP2 |
 | [FL-SP4](flux_lines_and_identity.md#9-open-items) | Two particles: does the fold flux in relative coordinates account for V5? | open | Prop V5 |
 
@@ -989,7 +1008,7 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 
 | ID | Question | Status | Related |
 |---|---|---|---|
-| [LT-SP1](lines_that_turn_in_time.md#10-open-items) | A rate law in tau: can a directed world's turns be drawn while following it in tau, from quantities local to it and its parent, consistently over the whole interval? | taken up in step 29: not necessarily mean-field, but not one-body (Thm RL3); read in tau a turn needs a density, local only against a pinned sea (Props RL2, RL4, RL5) | FL-SP2; CX3; Drummond–Reid |
+| [LT-SP1](lines_that_turn_in_time.md#10-open-items) | A rate law in tau: can a directed world's turns be drawn while following it in tau, from quantities local to it and its parent, consistently over the whole interval? | step 30: not needed for the statistics, since worlds interact at equal t (Def IL2). Step 29: not necessarily mean-field, but not one-body (Thm RL3); read in tau a turn needs a density, local only against a pinned sea (Props RL2, RL4, RL5) | FL-SP2; CX3; Drummond–Reid |
 | [LT-SP2](lines_that_turn_in_time.md#10-open-items) | With the absorptive realisation for the maxima of t in place of cell cancellation, is every turn a reflection at a parent? | open | Prop LT3; J1, J2 |
 | [LT-SP3](lines_that_turn_in_time.md#10-open-items) | An energy ledger per turn: can a reservoir such as step 29's sea of hairpins hold the imbalance v'.Delta P turn by turn, without changing W, so that energy is conserved at every turn? | open | Props LT5–LT7; RL-SP3 |
 
@@ -1000,6 +1019,18 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 | [RL-SP1](rate_law_in_tau.md#9-open-items) | With catalysed absorption added at matching mass-action rates, is every piece's hazard in tau local to order 1/s, and how does the sea's departure from its depth scale? | open | Prop RL5; J1, J2 |
 | [RL-SP2](rate_law_in_tau.md#9-open-items) | With streaming in x (step 28's model, then the Pöschl–Teller well), does the 1/s law of the mass-action sea survive? | open | Prop RL5 |
 | [RL-SP3](rate_law_in_tau.md#9-open-items) | Is the sea of hairpins the ladder's sea of aligned pairs under (S′), and what fixes its depth s? | open (an ontological decision) | Def RL0; Prop V3; Q-SP2 |
+
+### Step 30 — [Interacting lines](interacting_lines.md#10-open-items)
+
+| ID | Question | Status | Related |
+|---|---|---|---|
+| [IL-SP1](interacting_lines.md#10-open-items) | Does a joining rule that keeps a cell's first moments (K1), in place of contact recombination, hold the purity at long times (1 per cent at t = 12, 3 per cent at t = 24)? | open; decides whether the rule can serve as a simulation method | Props PC2, PC6, WC10 |
+| [IL-SP2](interacting_lines.md#10-open-items) | A rule without cells: pushes between nearest neighbours in momentum, and what replaces the joining after the flight. | open | Def IL4; PC-SP4 |
+| [IL-SP3](interacting_lines.md#10-open-items) | Standard results: Eckart transmission, double-well splitting, Pöschl–Teller revivals, two slits, each at two cell sizes. | open | steps 15, 24 |
+| [IL-SP4](interacting_lines.md#10-open-items) | Two particles on a line with a pair potential: entanglement against a known case, and the number of worlds needed. | open | M5, V5, LT7; FL-SP4 |
+| [IL-SP5](interacting_lines.md#10-open-items) | An action for the ensemble whose extremals are IL2. | open | CA-SP2; FL14 |
+| [IL-SP6](interacting_lines.md#10-open-items) | Can the push strength be derived from a relation between worlds, such as their clocks, instead of being read from V? | open | CA3; steps 20 to 23 |
+| [IL-SP7](interacting_lines.md#10-open-items) | Is the sign of a world a parity (Royer 1977), and a push an exchange of signs in a phase space filled at density 2/h? No births and no turns; the background returns. | open; a proposal, not adopted and not simulated; it would replace both premises of IL0 | Def IL0; Prop FL10; step 16 §2 (W as a mean parity) |
 
 ## 8. Defects found in demos
 

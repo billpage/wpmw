@@ -829,7 +829,11 @@ Part C: field lines of Omega through birth points (PT well)
   the line rule's minimality (compare PC-SP4). The other side of the same
   question is the vertex of §4.1: whether a line can be made to turn only
   where a world of the other direction passes, as in readings (2) and (4) of
-  David Cyganski's slides.
+  David Cyganski's slides. **The first question is answered** in step 30
+  ([`interacting_lines.md`](interacting_lines.md)), numerically: when the worlds push
+  each other from cell to cell in momentum, pairs are born on the nodes. What turns a
+  line there is every world at the same position whose chord covers the point
+  (Proposition IL1), whichever way it runs.
 - **FL-SP3.** $`\Omega_W`$ is closed, so locally $`\Omega_W = d\alpha`$ with
   $`\alpha`$ linear in $`W`$. Is $`\alpha`$ related to the bilinear action that
   CA-SP2 asks for?

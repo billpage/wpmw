@@ -547,7 +547,8 @@ along a parameter $`\tau`$ that always increases. Between events it moves
 classically, by Hamilton's equations for $`K = \sigma(H + p_t)`$; at an event it
 is reflected about the parent's momentum, $`P \mapsto 2P' - P`$, with
 $`\sigma`$ kept (a kink) or flipped (a birth or an annihilation). A piece with
-$`\sigma = -1`$ is a negaton read as a positon running backward.
+$`\sigma = -1`$ is a negaton read as a positon running backward. In step 30 a directed
+world is the whole line, pushed in momentum by the other worlds.
 
 - **Defined:** [`lines_that_turn_in_time.md` §8](analysis/lines_that_turn_in_time.md#8-a-world-with-a-direction-equations-of-motion),
   Definition LT2, Propositions LT3 and LT4.
@@ -634,7 +635,9 @@ forward in time where $`W > 0`$ and backward where $`W < 0`$.
 A point where a line of the [flux form](#flux-form) turns in time, on the nodal
 set $`W = 0`$. Read forward in time, a fold at a minimum of $`t`$ is the birth
 of a positon and a negaton at one point, and a fold at a maximum their
-annihilation (Proposition FL7).
+annihilation (Proposition FL7). Step 30 takes a fold as one world turning in time, by
+the owner's decision for that branch (Definition IL0), and says why it turns
+([§4.1](analysis/interacting_lines.md#41-why-a-world-turns)).
 
 - **Defined:** [`flux_lines_and_identity.md` §3](analysis/flux_lines_and_identity.md#3-folds-where-lines-turn-in-time).
 - **Not to confuse with:** the fold of a reach's window (step 11b, the
@@ -769,6 +772,21 @@ passing the reader.
 - **In several particles:** the bank belongs to a [bond](#bond) of the world,
   not to a world-particle; a bank per world-particle realises a different generator
   ([`world_clocks.md` §7.2](analysis/world_clocks.md#72-what-q11-becomes)).
+
+### interacting lines
+
+The model of step 30: [directed worlds](#directed-world) that push each other in
+momentum. A world is pushed at its own time and position by the net number of
+worlds whose momentum chord covers its momentum ([straddle count](#straddle-count)),
+and turns in time only on $`W = 0`$: a pair is born where the push finds no world to carry
+it, and vanishes where a positon is pushed into a negaton. No [sea](#sea) is needed.
+
+- **Defined:** [`interacting_lines.md` §§4, 5](analysis/interacting_lines.md#4-the-push-and-the-equations-of-motion),
+  Definitions IL0, IL2 and IL4.
+- **Not to confuse with:** the [interworld coupling](#interworld-coupling) $`U`$ of step 12,
+  a potential difference across a ket–bra pair; and the many-interacting-worlds model of
+  Hall, Deckert and Wiseman, whose worlds repel in configuration space.
+
 
 ### interworld coupling
 
@@ -1310,6 +1328,15 @@ universal law; any sink forces $`f < 1/2`$.
 
 - **Defined:** [`ORIENTATION.md` §8](../ORIENTATION.md#8-the-ledger-and-why-it-is-invisible);
   [`stochastic_ledger.md` §4](analysis/stochastic_ledger.md#4-theorem-n3-the-sum-rule-and-what-it-corrects).
+
+### straddle count
+
+The net number of worlds at one time and position whose momentum lies within
+$`\xi`$ of a given momentum $`P`$, $`N_\xi = \int_{P-\xi}^{P+\xi}W\,dP'`$: the worlds
+whose momentum chord covers $`P`$. The momentum current is the push strength
+$`\Theta_V`$ times this count (Proposition IL1).
+
+- **Defined:** [`interacting_lines.md` §1](analysis/interacting_lines.md#1-symbols-and-words-from-the-start).
 
 ### streaming postulates (S), (S′)
 
