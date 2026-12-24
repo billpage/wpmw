@@ -125,6 +125,10 @@ _HEADER_INCLUDES = r"""
 \usepackage[normalem]{ulem}
 \let\st\sout
 \usepackage{amssymb}
+% Figures stay where the source puts them. A floating figure on the same page as a
+% longtable makes LaTeX misjudge the page length, and text runs off the bottom.
+\usepackage{float}
+\floatplacement{figure}{H}
 \IfFileExists{newunicodechar.sty}{%
   \usepackage{newunicodechar}%
   \newunicodechar{✓}{\ensuremath{\checkmark}}%
