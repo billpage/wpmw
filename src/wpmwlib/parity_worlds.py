@@ -110,6 +110,26 @@ def _deposit(x, p, sg, net, xl, pl, hx, hp):
 
 
 @njit(cache=True, fastmath=True)
+def _deposit_weighted(x, p, wt, net, xl, pl, hx, hp):
+    """As _deposit, with a signed weight per world instead of its sign."""
+    nx, n_p = net.shape
+    net[:] = 0.0
+    for i in range(x.size):
+        a = (x[i] - xl) / hx - 0.5
+        b = (p[i] - pl) / hp - 0.5
+        ia = int(np.floor(a))
+        ib = int(np.floor(b))
+        if ia < 0 or ia + 1 >= nx or ib < 0 or ib + 1 >= n_p:
+            continue
+        u = a - ia
+        v = b - ib
+        net[ia, ib] += wt[i] * (1 - u) * (1 - v)
+        net[ia, ib + 1] += wt[i] * (1 - u) * v
+        net[ia + 1, ib] += wt[i] * u * (1 - v)
+        net[ia + 1, ib + 1] += wt[i] * u * v
+
+
+@njit(cache=True, fastmath=True)
 def _kick(x, p0, pe, out, sg, tau, net, J, n0, xl, pl, hx, hp, floor):
     """out = p0 + tau s Jq/(2 n_s), fields interpolated at (x, pe). Returns the number of
     kicks and of those where n_s was raised to `floor` of its largest value."""
@@ -216,6 +236,17 @@ def _exchange(x, p, sg, dt, G, J, xl, pl, hx, hp):
     return done, blocked
 
 
+def lattice(piW, x_max, p_max, dx, dp):
+    """A start without noise for reading B: at each point of a regular lattice a yes world of
+    weight p_+ and a no world of weight p_-. Returns x, p, sign, signed weight, n0."""
+    gx = np.arange(-x_max + dx / 2, x_max, dx)
+    gp = np.arange(-p_max + dp / 2, p_max, dp)
+    x, p = (a.ravel() for a in np.meshgrid(gx, gp, indexing="ij"))
+    yes = np.clip(0.5 * (1 + piW(x, p)), 0, 1)
+    one = np.ones(x.size, np.int8)
+    return (np.r_[x, x], np.r_[p, p], np.r_[one, -one], np.r_[yes, yes - 1], np.pi / (dx * dp))
+
+
 def fill(rng, piW, inside, xe, pe, n0):
     """Worlds at density n0/pi over the cells (xe, pe) where inside(x, p); signs with
     p_+ = (1 + piW(x, p))/2. The number per cell is its mean rounded at random, and the
@@ -239,14 +270,15 @@ class ParityWorlds:
     applied in flight; `kernel` is flux_kernel(...) of what is left."""
 
     def __init__(self, x, p, sg, n0, flight, kernel, box, cell, reading, period=0.0,
-                 floor=0.02, seed=0):
+                 floor=0.02, seed=0, weight=None):
         self.x, self.p, self.sg = x.copy(), p.copy(), sg.astype(np.int8).copy()
         self.n0, self.flight, self.G, self.reading = n0, tuple(map(float, flight)), kernel, reading
         self.xl, self.pl = box[0][0], box[1][0]
         self.hx, self.hp = cell
         self.shape = (round((box[0][1] - self.xl) / self.hx), round((box[1][1] - self.pl) / self.hp))
         assert kernel.shape == (self.shape[0], 2 * self.shape[1])
-        self.period, self.floor = period, floor
+        self.period, self.floor, self.weight = period, floor, weight
+        assert weight is None or reading == "B"
         self.count = np.zeros(2)            # A: exchanges, blocked;  B: kicks, floored
         _seed(seed)
 
@@ -264,7 +296,10 @@ class ParityWorlds:
             else:                                            # midpoint rule
                 pe = self.p
                 for tau, out in ((0.5 * dt, half), (dt, new)):
-                    _deposit(self.x, pe, self.sg, net, *geo)
+                    if self.weight is None:
+                        _deposit(self.x, pe, self.sg, net, *geo)
+                    else:
+                        _deposit_weighted(self.x, pe, self.weight, net, *geo)
                     _fluxes(net, self.G, J)
                     cnt = _kick(self.x, self.p, pe, out, self.sg, tau, net, J, self.n0, *geo,
                                 self.floor)

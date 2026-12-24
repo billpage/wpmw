@@ -14,9 +14,11 @@ Parts
   D  (sampling)  the anharmonic well of step 28 to t = 24: purity and overlap.
   E  (sampling)  the barrier with few worlds: the bias of reading B.
   F  (sampling)  4000 worlds followed through the barrier in both readings.
+  H  reading B at the barrier without noise: a weighted lattice of worlds, by cell size.
   G  figures (reads the .npz files that B, C, D and F wrote).
 
-Parts A and G take seconds; B a minute; C, D and E ten to thirty minutes each on two cores.
+Parts A, B and G take seconds; F a minute; C, D, E and H ten to thirty-five minutes each on
+two cores.
 
 Run:
     WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_signs_as_parities.py --parts AB
@@ -38,7 +40,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Ellipse, FancyArrowPatch, Rectangle
 
 from wpmwlib.wpmw_utils import docs_path, output_path
-from wpmwlib.parity_worlds import ParityWorlds, fill, flux_kernel
+from wpmwlib.parity_worlds import ParityWorlds, fill, flux_kernel, lattice
 from demo_zero_gap_superposition import (A_HALF, D, THETA, phi0_sq, psi0, psi_exact, psi_init,
                                          wigner, wigner0)
 
@@ -403,6 +405,31 @@ def part_f(jobs):
              A=A.astype(np.float32), B=B.astype(np.float32))
 
 
+def smooth_run(args):
+    in_flight, cell, m = args
+    t0 = time.time()
+    b0, w, L, s = BAR["b0"], BAR["w"], BAR["L"], BAR["s"]
+    V = lambda x: b0 * np.exp(-x * x / (2 * w * w))
+    dV = lambda x: -x / (w * w) * V(x)
+    box = ((-L, L), (-3.0, 3.0))
+    xe, pe = (np.arange(b[0], b[1] + 1e-9, h) for b, h in zip(box, cell))
+    G = flux_kernel(V, dV, 0.5 * (xe[1:] + xe[:-1]), len(pe) - 1, cell[1], 20.0 if in_flight else 0.0, in_flight)
+    piW = lambda x, p: np.exp(-(x - BAR["x0"]) ** 2 / (2 * s * s) - 2 * s * s * (p - BAR["p0"]) ** 2)
+    x, p, sg, wt, n0 = lattice(piW, L, 2.5, 0.25 / m, 0.0625 / m)
+    run = ParityWorlds(x, p, sg, n0, (0, 0, 1, b0 if in_flight else 0, w), G, box, cell, "B", period=L, weight=wt)
+    run.run(BAR["t"], 0.02)
+    return wt[run.x > 0].sum() / n0, time.time() - t0
+
+
+def part_h(jobs, quick):
+    banner("Part H: reading B at the barrier without noise (weighted lattice)")
+    print(f"  exact {barrier_exact()[0]:.4f}; points per 0.25 x 0.0625 in brackets")
+    todo = [(fl, (0.25 / k, 0.0625 / k), m) for fl in (False, True) for k in (1, 2, 4) for m in ((6,) if quick else (6, 12))]
+    for (fl, cell, m), (T, sec) in zip(todo, pool_map(smooth_run, todo, jobs)):
+        print(f"  {'classical force in flight' if fl else 'whole force by push      '}: cells {cell[0]:g} x {cell[1]:g} "
+              f"({m} x {m}): T = {T:.4f} [{sec:.0f} s]")
+
+
 # ---------------------------------------------------------------- Part G: figures
 def style():
     plt.rcParams.update({
@@ -582,7 +609,7 @@ def fig_free():
         a.stairs(baseline=None, values=yes - no, edges=be, color=YES, lw=2, label="yes minus no")
         if r:
             a.stairs(baseline=None, values=z[f"mix{t:g}"], edges=be, color=MUTED, lw=1.3, ls=":", label="worlds of the gap\ndealt half and half")
-        a.set(xlim=(-X_VIEW, X_VIEW), ylim=(-0.06, 0.75) if r == 0 else (-0.04, 0.42), xlabel="position $X/a$",
+        a.set(xlim=(-X_VIEW, X_VIEW), ylim=(-0.06, 0.95) if r == 0 else (-0.04, 0.42), xlabel="position $X/a$",
               title=("(c)" if r == 0 else "(f)") + " The excess is the probability")
         a.grid(color=GRID, lw=0.7)
         a.legend(frameon=False, fontsize=8.5, loc="upper right")
@@ -680,7 +707,7 @@ def part_g():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("--parts", default="ABCDEFG")
+    ap.add_argument("--parts", default="ABCDEFHG")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
     ap.add_argument("--quick", action="store_true")
     a = ap.parse_args()
@@ -691,6 +718,7 @@ def main():
     if "D" in a.parts: part_d(a.jobs, a.quick)
     if "E" in a.parts: part_e(a.jobs, a.quick)
     if "F" in a.parts: part_f(a.jobs)
+    if "H" in a.parts: part_h(a.jobs, a.quick)
     if "G" in a.parts: part_g()
     print(f"\n[{time.time() - t0:.0f} s]")
 
