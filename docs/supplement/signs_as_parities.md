@@ -222,7 +222,7 @@ $`\theta = \pi`$ (down). (c) The same for $`\theta = 0`$ and any $`P`$: all leve
   for each level, and the same chances of yes and no to four digits (Part I1).
 - **The blurred function misses the stripes.** In the middle of the gap the lowest level is found less than 2 per cent of the time.
 - **A harmonic well does the turning itself.** In half a period everything in it goes to the opposite point, and the
-  wave function becomes $`-i\,\Pi_{X}\psi`$ (Lean: `half_period`; Part I2). So the half turn is not only a mathematical
+  wave function becomes $`-i\,\Pi_{X0}\psi`$, the half turn about $`(X, 0)`$ (Lean: `half_period`; Part I2). So the half turn is not only a mathematical
   operation. It is what happens if one waits.
 
 **What he says it means.** $`W`$ and the blurred function each have half of what a classical distribution has.
@@ -239,8 +239,8 @@ momentum. The count at momentum $`P`$, added over all distances between the slit
 \frac{1}{\pi\hbar} + W(X, P) \;=\; \frac{2}{h} + W(X, P)
 ```
 
-(his p. 27, where the momentum is printed as $`-p`$; with his own (44) and (53) it should be $`+p`$). This is the non-negative
-combination on which David's model rests (§9). Here it is the count of an experiment, so it *cannot* be negative. With $`Y`$ for the
+(his p. 27, where the momentum is printed as $`-p`$; with his own (44) and (53) it should be $`+p`$). This is the
+combination that David pointed out as a non-negative solution of the QLE (§9). Here it is the count of an experiment, so it *cannot* be negative. With $`Y`$ for the
 half-distance, the same calculation gives both chances separately.
 
 **Proposition RP8 (yes and no as two-slit counts).** *Let $`a = e^{-iPY/\hbar}\psi(X + Y)`$ and
