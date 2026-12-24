@@ -185,6 +185,8 @@ integrand (`halfTurn_wigner`). $`\square`$
 
 ## 3. What others made of it
 
+Royer's identity was first a remark, then a way to measure. The works used here, by subject:
+
 | who | what they did | what it adds here |
 |---|---|---|
 | Grossmann 1976 | found the same operators in the same year, from the mathematics of quantisation: the half turn is what a spike at one point of phase space becomes | the name *Grossmann–Royer operators* |
@@ -540,6 +542,8 @@ $`0.479 \pm 0.004`$, $`0.506 \pm 0.003`$ and $`0.503 \pm 0.001`$.
 
 ## 9. How this relates to earlier models
 
+The three models differ mainly in what they put where $`W = 0`$.
+
 | | David's fixed sea | step 30 | this note |
 |---|---|---|---|
 | where $`W = 0`$ | positons at the level of the sea | empty | as many yes as no |
@@ -595,7 +599,8 @@ trajectories of their own.
 ## 11. Verification
 
 **Lean** (4.36.0, Mathlib v4.36.0): `lean/Wpmw/ParityWorlds.lean`, built with `lean_build` at commit
-`6174ed8` on 24 December 2026, status ok (log `20261224-095948-build-wpmw/build.out`). The axioms of the
+`6174ed8` on 24 December 2026, status ok (log `20261224-095948-build-wpmw/build.out`), and again at `8a5eb9e`, where only its comments
+differ (log `20261224-112747-build-wpmw/build.out`). The axioms of the
 cited theorems are at most `propext`, `Classical.choice` and `Quot.sound` (run
 `20261224-100008-wpmw-parity-worlds-axioms`). What is proved is the algebra of RP1, RP2, RP5 and RP6. The
 integral over $`Y`$ in Royer's (4), the QLE itself and everything numerical are not formalised.
