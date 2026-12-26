@@ -12,7 +12,7 @@ One CSV row per case, written when it is done; cases already in the file are ski
 stopped run can be started again.
 
   WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/study_parity_worlds_bias.py --sets T
-  (T: timing; 1, 2: the sets; S: summary; --jobs N)
+  (T: timing; 1, 2: the sets; 3: smaller steps, an extension of set 1; S: summary; --jobs N)
 """
 from __future__ import annotations
 
@@ -125,6 +125,14 @@ def set2():
     return c
 
 
+def set3():
+    """Added after set 1: smaller steps with the classical force in flight, and a shorter reach."""
+    m, f = (HX / 2, HP / 2), (HX / 4, HP / 4)
+    return ([(1, FLIGHT, *f, 0.0025, 20.0, 12, 0), (1, FLIGHT, *m, 0.005, 20.0, 24, 0)]
+            + [(1, FLIGHT, *m, dt, 20.0, 12, 0) for dt in (0.0025, 0.005, 0.01)]
+            + [(1, FLIGHT, *f, dt, 10.0, 12, 0) for dt in (0.01, 0.02)])
+
+
 def timing(jobs):
     for c in ((1, PUSH, HX, HP, DT, 0.0, 6, 0), (1, PUSH, HX, HP, DT, 0.0, 6, 0), (2, PUSH, HX, HP, DT, 0.0, 10000, 1),
               (2, PUSH, HX, HP, DT, 0.0, 10000, 1), (2, PUSH, HX / 2, HP / 2, DT, 0.0, 10000, 1)):
@@ -167,7 +175,7 @@ def summary(path):
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser()
-    a.add_argument("--sets", default="12S")
+    a.add_argument("--sets", default="123S")
     a.add_argument("--jobs", type=int, default=os.cpu_count())
     a = a.parse_args()
     path = str(output_path("parity_worlds_bias.csv"))
@@ -178,6 +186,8 @@ if __name__ == "__main__":
         sweep(set1(), min(a.jobs, 6), path)
     if "2" in a.sets:
         sweep(set2(), a.jobs, path)
+    if "3" in a.sets:
+        sweep(set3(), min(a.jobs, 7), path)
     if "S" in a.sets:
         summary(path)
     print(f"[{time.time() - t0:.0f} s]")
