@@ -1506,6 +1506,15 @@ see that directory's README for the ladder itself.
   (`pip install numba`). Parts A, B, I and G take under a minute; C to F and H
   about an hour and a quarter on two cores (`--jobs N`, `--quick`).
 
+- `study_parity_worlds_bias.py` — the error of reading B at the barrier
+  (`docs/supplement/signs_as_parities.md` §8, RP-SP2) by time step, cell and
+  number of worlds, with a fit. A long run: about 20 hours of one thread
+  altogether, restartable, one CSV row per case.
+
+- `study_double_well.py` — reading B over two tunnelling periods in a double
+  well (the same §8, RP10, RP-SP3 and RP-SP7), by depth of the background,
+  cell and number of worlds. A long run, restartable, one file per run.
+
 - `demo_signed_local_kernel.py` — exact (SymPy) and spectral companion to
   `docs/supplement/poisson_kicks_and_pair_branching.md`, Parts A–E.  A: the
   Kramers–Moyal targets `M_{2s+1} = (-1)^{s+1} (hbar/2)^{2s} V^{(2s+1)}`,
