@@ -10,8 +10,11 @@ authors take: worlds fill phase space evenly, and each carries one answer,
 yes or no. The quantum Liouville equation then has two readings with nothing
 born, destroyed or turned in time. In one, worlds follow Newton's paths and
 exchange signs. In the other, signs are permanent and a finite quantum force
-bends the paths. Simulations of the second keep the interference that the
-interacting lines of step 30 lose. The price is a full and noisy background.**
+bends the paths. Over short times, simulations of the second keep the interference
+that the interacting lines of step 30 lose. Over several tunnelling times in a
+double well they fail, because an uneven filling grows more uneven, unless the
+background is made deeper than Royer's 2/h. The price is a full, noisy and
+perhaps deeper background.**
 
 ---
 
@@ -24,14 +27,14 @@ the idea is open item IL-SP7. Companion demo:
 
 **Two parts of different standing.** Sections 1 to 4 are established physics, or
 follow from it in a line or two. Sections 5 to 8 are a proposal by Claude (December
-2026), tested on two problems with one particle on a line. It has not been adopted
+2026), tested on three problems with one particle on a line; the third shows a limit (§8). It has not been adopted
 as part of the WPMW ontology. That is Bill Page's decision.
 
 **What was read.** Royer's three papers (1977, 1985, 1989), in full. Of the later work by
 others, the open versions, in part or through extracts, and of Grossmann's paper the
 abstract only. The statements about other authors here are this note's reading of them.
 
-**Labels** RP1 to RP9 (RP8 and RP9 appear in §2.6 and §5) and open items RP-SP1 to RP-SP6 belong to this supplement.
+**Labels** RP1 to RP10 (RP8 and RP9 appear in §2.6 and §5, RP10 in §8) and open items RP-SP1 to RP-SP6 belong to this supplement.
 **Corrects nothing** in the ladder.
 
 **Words used.** Only these, each explained where it first matters.
@@ -607,7 +610,7 @@ Here $`N_0 = 2\times10^4`$, with 8 runs for B and 4 for A.
   0.997 at $`t = 24`$ for B with the sine
   force by push, and 0.974 with it in flight.
 
-- **The filling stays even.** After 24 time units the number of worlds per patch of phase space was still
+- **The filling stays even, for this long.** After 24 time units the number of worlds per patch of phase space was still
   uniform, to better than random counting would give.
 
 **Two faults, both real.**
@@ -619,26 +622,69 @@ Here $`N_0 = 2\times10^4`$, with 8 runs for B and 4 for A.
   With finite cells and finitely many worlds its mean is therefore not exact, while that of step 30's
   rule is, apart from its cells.
 
-The barrier shows how large the error is. Part H runs reading B without any noise, by putting on each point of a
-regular lattice a "yes" world of weight $`p_+`$ and a "no" world of weight $`p_-`$. The exact transmission is
+### The error at finite size
+
+A separate study (`src/study_parity_worlds_bias.py`) measured this error at the barrier for reading B. Part of it runs without any noise, by putting on
+each point of a regular lattice a "yes" world of weight $`p_+`$ and a "no" world of weight $`p_-`$. The exact transmission is
 0.4997.
 
 | cells | whole force by push | classical force in flight |
 |---|---|---|
-| $`0.25\times0.0625`$ | 0.5130 | 0.5048 |
+| $`0.25\times0.0625`$ | 0.5130 | 0.5051 |
 | $`0.125\times0.03125`$ | 0.5034 | 0.4930 |
-| $`0.0625\times0.015625`$ | 0.5007 | 0.4640 |
+| $`0.0625\times0.015625`$ | 0.5007 | 0.4983 |
 
-**With the whole force in the push, the rule converges to the exact value.** The $`0.513`$ in the table of runs is
-its cell error and not a failure of the idea. **With the classical force in flight it does not converge here.** Its
-good value on the coarse cells is an accident, and finer cells make it worse. The likely cause is that
-the classical flow at the top of the barrier stretches the ensemble until the finer cells are too thinly sampled. That has not been
-shown (RP-SP2). So the freedom of §7 to share the force between motion and push holds for the equations, but not equally
-well for a finite simulation.
+**Whole force by push.** The error has two parts, and both can be removed by extrapolation.
 
-With too few worlds a second error is added (Part E, coarse cells): at 5, 15 and 200 worlds per cell the first
-version gives $`0.536 \pm 0.005`$, $`0.525 \pm 0.003`$ and $`0.513 \pm 0.002`$, and the second
-$`0.479 \pm 0.004`$, $`0.506 \pm 0.003`$ and $`0.503 \pm 0.001`$.
+- *Cells.* It falls nearly as the square of the cell width. The time step has no effect (0.5129 to 0.5130 for steps from 0.04 to 0.005).
+- *Few worlds.* With random worlds there is an extra error that depends only on the number $`n`$ of worlds per cell. It falls as
+  $`n^{-1.03 \pm 0.06}`$, the same for two cell sizes, and is about 0.027 at $`n = 5`$ and 0.003 to 0.004 at $`n = 40`$.
+
+With $`s`$ the cell area in units of the coarse cell, 2352 runs with random worlds fit $`T = T_0 + 0.012\,s + 0.14/n`$, and give
+$`T_0 = 0.5008 \pm 0.0008`$. The noise-free runs give 0.4998. *More worlds at fixed cells would settle at 0.513, not at 0.4997.*
+
+**Classical force in flight.** The table has each value at a step small enough to matter no more. On the finest cells that takes a step of 0.005 or less: at 0.02 the
+result is 0.4625. An earlier version of this section gave such a number (0.4640) as a sign that this version gets worse with finer cells. That was an error of the time step. The error
+does shrink on the finest cells, but it changes sign on the way, so it cannot be extrapolated from these three.
+
+### A limit: the double well
+
+The barrier and the well above were followed for short times. A harder test (`src/study_double_well.py`) puts a packet at the bottom of the left well of
+$`V = \tfrac12\omega^2x^2 + b\,e^{-x^2/2w^2}`$, with $`\omega = 0.8`$, $`b = 3`$, $`w = 0.6`$, and follows it for two tunnelling periods of 59.8. The exact chance
+of finding it on the right swings between 0.02 and 0.97. Under Newton's law it stays below 0.14.
+
+**Reading B, as defined in §5, fails this test.** It is right for about half a period. Then the filling becomes uneven, $`\lvert W\rvert`$ exceeds $`2/h`$ in places, and at the end the
+packet is in the wrong well. The reason can be seen in the equations.
+
+**Proposition RP10 (an uneven filling).** *Let the worlds have density $`B + \sigma`$ instead of $`B = 2/h`$, so that $`n_\pm = \tfrac12(B + \sigma \pm W)`$, while the force on them is that of
+RP6, $`\pm J_q/(B \pm W)`$. Then*
+
+```math
+\text{net current} = J_q\Bigl(1 + \frac{B\,\sigma}{B^2 - W^2}\Bigr) ,\qquad
+\frac{\partial\sigma}{\partial t} + (\text{classical flow}) = \frac{\partial}{\partial P}\Bigl[\frac{J_q\,W}{B^2 - W^2}\,\sigma\Bigr] .
+```
+
+*Proof.* Multiply densities by forces and add or subtract (Lean: `uneven_net`, `uneven_sum`). $`\square`$
+
+So $`\sigma = 0`$ is a solution, but nothing restores it. An unevenness is carried along and squeezed together, and most strongly where $`\lvert W\rvert`$ is close to
+$`B`$. A packet at rest in a well is at that limit all the time. Four times as many lattice points only delay the failure.
+
+**A deeper background helps.** Let the worlds fill phase space at $`\nu\cdot 2/h`$, with a fraction $`\tfrac12(1 + \tfrac{h}{2}W/\nu)`$ of yes. Then $`B`$ is replaced by $`\nu B`$ above, and $`W`$ never comes near it. Without noise, on cells
+$`0.125\times0.1`$:
+
+| depth $`\nu`$ | rms error of the chance on the right, two periods | the same, 4 times the lattice points |
+|---|---|---|
+| 1 (Royer) | 0.28 | 0.30 |
+| 1.5 | 0.096 | |
+| 2 | 0.026 | 0.018 |
+| 4 | 0.016 | 0.016 |
+| 8 | 0.017 | |
+
+- The run at depth 1 is chaotic: a repeat on another machine gave 0.36. At depth 2 and 4 the two machines agree to four digits.
+- **Depth 2 is not a complete cure.** With cells half as wide and the same worlds in all, it fails again (0.26). Whether more worlds per cell mend that is being tested (RP-SP7).
+- **It costs part of the reading.** At depth 2 only half of the worlds answer Royer's question, and the rest in effect toss a coin. Royer's $`2/h`$ is the least background
+  with non-negative counts, and here it proves too shallow. This is the question of the depth of the sea again (step 24). Whether a deeper background is acceptable is Bill Page's decision.
+- Counting $`n_\pm`$ from the worlds, in place of $`\tfrac12(2/h \pm W)`$, does not cure depth 1 (0.47).
 
 ---
 
@@ -653,7 +699,7 @@ The three models differ mainly in what they put where $`W = 0`$.
 | the elementary step | a pair moves by joining an occupied cell; rate goes as a product of two occupancies | one unit steps between neighbouring cells | two worlds exchange signs, or paths bend |
 | rate linear in the net count | only for a deep sea | yes | yes in A; B divides by $`2/h \pm W`$ |
 | births and annihilations | none | on $`W = 0`$ | none |
-| level of the background | a free number $`B`$ | none | $`2/h`$, set by $`\hbar`$ |
+| level of the background | a free number $`B`$ | none | $`2/h`$, set by $`\hbar`$, but too shallow for long times (§8) |
 
 The first column is this note's reading of David Cyganski's August memo, slides and call of 10
 November. His observation that $`W + 2/h`$ is a non-negative solution of the QLE is the root of this
@@ -686,11 +732,9 @@ trajectories of their own.
 
 - **RP-SP1.** *The leanest background.* Most of the noise comes from worlds far from the state. How much
   of phase space has to be filled?
-- **RP-SP2.** *The finite-size error of reading B.* Why does the version with the classical force in flight fail to
-  converge at the barrier? How does the error of the other version fall with cells and worlds, and is there an estimate of the
-  force that avoids cells?
-- **RP-SP3.** *Harder tests of reading B:* longer times, a double well, two slits, and step 30's rule at equal
-  cost.
+- **RP-SP2.** *The finite-size error of reading B.* Settled for the whole force by push (§8): the square of the cell width plus one over the number of worlds
+  per cell. Open: why the error of the other version changes sign with the cells, and whether there is an estimate of the force that avoids cells.
+- **RP-SP3.** *Harder tests of reading B.* The double well is done without noise (§8) and shows the limit of RP10. Open: the same with random worlds, two slits, and step 30's rule at equal cost.
 - **RP-SP4.** *More particles.* In $`n`$ dimensions the background has density $`(2/h)^n`$ and fills the
   whole space, which is worse than step 30. Two particles on a line are the first test, with one sign per pair (§3.3).
 - **RP-SP5.** *An action for reading B.* Permanent worlds with a finite force are a natural setting for
@@ -699,6 +743,8 @@ trajectories of their own.
   case to work out. The kick moves all worlds alike. In a harmonic well they then circle $`(X, P)`$ with their signs fixed, since there is no quantum force. The
   chance of level $`n`$ is an excess of yes over no, weighted by the $`W`$ of that level. But no world *has* a level, so the model does not yet say what
   happens in a single run that ends in level 3.
+- **RP-SP7.** *A stable filling.* What keeps the filling even? RP10 shows that reading B has no restoring force. Is there a rule that has one at depth 1? If not, how deep must the background
+  be, and does depth 2 hold when cells become fine at a fixed number of worlds per cell?
 
 ---
 
@@ -710,10 +756,13 @@ cited theorems are at most `propext`, `Classical.choice` and `Quot.sound` (run
 `20261224-131943-wpmw-parity-worlds-axioms-2`). What is proved is the algebra of RP1, RP2, RP5, RP6 and RP8, the sum over levels of §2.5, and RP9 for matrices. The
 integrals over $`Y`$, the completeness of the levels, the QLE itself and everything numerical are not formalised.
 
+RP10 was added on 26 December: build at commit `cebd229`, status ok (log `20261226-153102-build-wpmw/build.out`), axioms of `uneven_net` and `uneven_sum` as above (run
+`20261226-153131-wpmw-uneven-axioms`).
+
 **Demo.** `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_signs_as_parities.py`, on two
 cores (it needs `numba`). Parts A to F were run at commit `e04fd3a` and Part H at `284f9ad`; the changes
 in between do not touch the earlier parts. Part I was added after Royer's later papers were read. Part A is exact or by quadrature. Parts B to F are
-numerical, with fixed seeds, and Parts H and I are numerical without chance, except I5; the errors are one standard error, by jackknife for the purity.
+numerical, with fixed seeds, and Parts H and I are numerical without chance, except I5; the errors are one standard error, by jackknife for the purity. In Part H the last line, 0.4640, is an error of the time step (§8).
 
 ```text
 === Part A: exact checks ===
@@ -837,6 +886,65 @@ numerical, with fixed seeds, and Parts H and I are numerical without chance, exc
 $`J_q`$ is pushed. "By push" (or "by exchange") means that the force of the barrier, or of the sine wave in
 the well, is carried entirely by the push. "Floored" counts the kicks where $`2/h \pm W`$ was below 2 per cent of
 $`2/h`$ and was raised to that.
+
+**The two studies of §8** ran on Bill Page's server (i7-6800K, 12 threads) on 26 December 2026, in double precision, as background jobs from pinned commits.
+
+*Error at finite size:* `src/study_parity_worlds_bias.py`, jobs `20261226-122111-parity-bias-study` (`27bfe3d`) and `20261226-142356-parity-bias-study-3` (`e782e13`), 2392
+runs with seeds 0, 1, 2, ... Summary printed at `cebd229` (part):
+
+```text
+  exact 0.4997
+  Set 1, no noise: push, hx, hp, dt, reach, lattice: T, T - exact
+    remainder 0.25    0.0625    0.005  20    12: 0.5051 +0.0053
+    remainder 0.125   0.03125   0.0025 20    12: 0.4930 -0.0068
+    remainder 0.0625  0.015625  0.02   20    12: 0.4625 -0.0372
+    remainder 0.0625  0.015625  0.01   20    12: 0.4940 -0.0057
+    remainder 0.0625  0.015625  0.005  20    12: 0.4981 -0.0016
+    remainder 0.0625  0.015625  0.0025 20    12: 0.4983 -0.0014
+    whole     0.25    0.0625    0.04   0     12: 0.5129 +0.0132
+    whole     0.25    0.0625    0.02   0     12: 0.5130 +0.0133
+    whole     0.25    0.0625    0.005  0     12: 0.5130 +0.0133
+    whole     0.125   0.03125   0.02   0     12: 0.5034 +0.0036
+    whole     0.0625  0.015625  0.02   0     12: 0.5007 +0.0010
+  Set 2, random worlds: hx, hp, N0, worlds per cell, runs: mean T, minus the noise-free
+      value; spread of one run
+    0.25   0.0625     1000     5.0  960: 0.5399 +- 0.0013, +0.0266; 0.0408
+    0.25   0.0625     2000     9.9  480: 0.5262 +- 0.0012, +0.0129; 0.0273
+    0.25   0.0625     4000    19.9  240: 0.5182 +- 0.0012, +0.0049; 0.0186
+    0.25   0.0625     8000    39.8  120: 0.5175 +- 0.0012, +0.0042; 0.0129
+    0.25   0.0625    16000    79.6   60: 0.5131 +- 0.0016, -0.0002; 0.0121
+    0.25   0.0625    32000   159.2   36: 0.5133 +- 0.0013, +0.0000; 0.0076
+    0.125  0.03125    4000     5.0  240: 0.5311 +- 0.0012, +0.0276; 0.0183
+    0.125  0.03125    8000     9.9  120: 0.5172 +- 0.0011, +0.0137; 0.0123
+    0.125  0.03125   16000    19.9   60: 0.5112 +- 0.0010, +0.0076; 0.0078
+    0.125  0.03125   32000    39.8   36: 0.5068 +- 0.0009, +0.0032; 0.0052
+  fit to set 2, T = T0 + a s + c/n (s: cell area, coarse = 1; n: worlds per cell):
+      T0 = 0.5008 +- 0.0008, a = 0.0117 +- 0.0010, c = 0.1361 +- 0.0056; chi2 = 3.8 for 7
+  excess over the noise-free value = c n^-a: c = 0.141 +- 0.016, a = 1.03 +- 0.06
+  noise-free, cells to zero as the square of the width: 0.4998 from the two finest
+```
+
+*Double well:* `src/study_double_well.py --sets XDS`, job `20261226-145411-double-well-depth` (`ea0ee36`); the 0.36 and 0.26 are from runs of the same script in Claude's workspace. Summary (part; "even" is
+the force of RP6, "counted" uses the counted $`n_\pm`$):
+
+```text
+  wells at x = -+1.359, barrier 2.178 above them; packet width 0.371
+  levels above the bottom [0.749  0.854  2.0484 2.4397], weights [0.442  0.4435 0.0018
+      0.0424]; tunnelling period 59.81
+  P(x > 0): exact between 0.019 and 0.972; Newton between 0.019 and 0.137
+  rms error of P over 0 < t < 120, cells 0.125 x 0.1, dt 0.02
+    even, depth 1, lattice 6 x 6: 0.2837, to t = 60 0.0992
+    even, depth 1.5, lattice 6 x 6: 0.0958, to t = 60 0.0307
+    even, depth 2, lattice 6 x 6: 0.0255, to t = 60 0.0126
+    even, depth 4, lattice 6 x 6: 0.0164, to t = 60 0.0087
+    even, depth 8, lattice 6 x 6: 0.0165, to t = 60 0.0101
+    counted, depth 1, lattice 6 x 6: 0.4651, to t = 60 0.4814
+    counted, depth 2, lattice 6 x 6: 0.0396, to t = 60 0.0122
+    counted, depth 4, lattice 6 x 6: 0.0161, to t = 60 0.0095
+    even, depth 1, lattice 12 x 12: 0.3010, to t = 60 0.0560
+    even, depth 2, lattice 12 x 12: 0.0184, to t = 60 0.0114
+    even, depth 4, lattice 12 x 12: 0.0156, to t = 60 0.0085
+```
 
 ---
 

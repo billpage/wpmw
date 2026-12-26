@@ -164,6 +164,64 @@ def _kick(x, p0, pe, out, sg, tau, net, J, n0, xl, pl, hx, hp, floor):
     return kicks, floored
 
 
+@njit(cache=True, fastmath=True)
+def _deposit_both(x, p, sg, wt, yes, no, xl, pl, hx, hp):
+    """Yes and no worlds counted apart (weights |wt| if wt is not empty)."""
+    nx, n_p = yes.shape
+    yes[:] = 0.0
+    no[:] = 0.0
+    weighted = wt.size > 0
+    for i in range(x.size):
+        a = (x[i] - xl) / hx - 0.5
+        b = (p[i] - pl) / hp - 0.5
+        ia = int(np.floor(a))
+        ib = int(np.floor(b))
+        if ia < 0 or ia + 1 >= nx or ib < 0 or ib + 1 >= n_p:
+            continue
+        u = a - ia
+        v = b - ib
+        g = abs(wt[i]) if weighted else 1.0
+        A = yes if sg[i] > 0 else no
+        A[ia, ib] += g * (1 - u) * (1 - v)
+        A[ia, ib + 1] += g * (1 - u) * v
+        A[ia + 1, ib] += g * u * (1 - v)
+        A[ia + 1, ib + 1] += g * u * v
+
+
+@njit(cache=True, fastmath=True)
+def _kick_counted(x, p0, pe, out, sg, tau, yes, no, J, n0, xl, pl, hx, hp, floor):
+    """As _kick, with n_s counted from the worlds of sign s instead of (1/pi + s W)/2."""
+    nx, n_p = yes.shape
+    cell = n0 * hx * hp
+    kicks = floored = 0
+    for i in range(x.size):
+        out[i] = p0[i]
+        a = (x[i] - xl) / hx - 0.5
+        c = (pe[i] - pl) / hp
+        b = c - 0.5
+        ia = int(np.floor(a))
+        ib = int(np.floor(b))
+        kf = int(np.floor(c))
+        if ia < 0 or ia + 1 >= nx or ib < 0 or ib + 1 >= n_p or kf + 1 >= n_p:
+            continue
+        u = a - ia
+        v = b - ib
+        r = c - kf
+        jq = ((1 - u) * ((1 - r) * J[ia, kf] + r * J[ia, kf + 1])
+              + u * ((1 - r) * J[ia + 1, kf] + r * J[ia + 1, kf + 1])) / (n0 * hx)
+        if jq == 0.0:
+            continue
+        A = yes if sg[i] > 0 else no
+        two_n = 2 * ((1 - u) * ((1 - v) * A[ia, ib] + v * A[ia, ib + 1])
+                     + u * ((1 - v) * A[ia + 1, ib] + v * A[ia + 1, ib + 1])) / cell
+        kicks += 1
+        if two_n < floor / np.pi:
+            two_n = floor / np.pi
+            floored += 1
+        out[i] = p0[i] + tau * sg[i] * jq / two_n
+    return kicks, floored
+
+
 @njit(cache=True)
 def _seed(s):
     np.random.seed(s)
@@ -267,10 +325,13 @@ def fill(rng, piW, inside, xe, pe, n0):
 
 class ParityWorlds:
     """Evolve worlds (x, p, sign). `flight` = (om2, v1, k, b0, w) is the classical force
-    applied in flight; `kernel` is flux_kernel(...) of what is left."""
+    applied in flight; `kernel` is flux_kernel(...) of what is left. In reading B the force
+    needs n_s: density = "even" takes (1/pi + s W)/2, which assumes that the worlds still fill
+    phase space evenly; "counted" counts the worlds of sign s, so that the yes and the no flux
+    cancel in the sum whether they do or not."""
 
     def __init__(self, x, p, sg, n0, flight, kernel, box, cell, reading, period=0.0,
-                 floor=0.02, seed=0, weight=None):
+                 floor=0.02, seed=0, weight=None, density="even"):
         self.x, self.p, self.sg = x.copy(), p.copy(), sg.astype(np.int8).copy()
         self.n0, self.flight, self.G, self.reading = n0, tuple(map(float, flight)), kernel, reading
         self.xl, self.pl = box[0][0], box[1][0]
@@ -279,6 +340,8 @@ class ParityWorlds:
         assert kernel.shape == (self.shape[0], 2 * self.shape[1])
         self.period, self.floor, self.weight = period, floor, weight
         assert weight is None or reading == "B"
+        assert density in ("even", "counted")
+        self.density = density
         self.count = np.zeros(2)            # A: exchanges, blocked;  B: kicks, floored
         _seed(seed)
 
@@ -289,6 +352,9 @@ class ParityWorlds:
         net, J = np.zeros(self.shape), np.zeros(self.shape)
         half, new = np.empty_like(self.p), np.empty_like(self.p)
         geo = (self.xl, self.pl, self.hx, self.hp)
+        counted = self.density == "counted"
+        yes, no = np.zeros(self.shape), np.zeros(self.shape)
+        wt = np.empty(0) if self.weight is None else self.weight
         for it in range(n):
             _flight(self.x, self.p, 0.5 * dt, *self.flight, self.period)
             if self.reading == "A":
@@ -296,13 +362,20 @@ class ParityWorlds:
             else:                                            # midpoint rule
                 pe = self.p
                 for tau, out in ((0.5 * dt, half), (dt, new)):
-                    if self.weight is None:
+                    if counted:
+                        _deposit_both(self.x, pe, self.sg, wt, yes, no, *geo)
+                        net[:] = yes - no
+                    elif self.weight is None:
                         _deposit(self.x, pe, self.sg, net, *geo)
                     else:
                         _deposit_weighted(self.x, pe, self.weight, net, *geo)
                     _fluxes(net, self.G, J)
-                    cnt = _kick(self.x, self.p, pe, out, self.sg, tau, net, J, self.n0, *geo,
-                                self.floor)
+                    if counted:
+                        cnt = _kick_counted(self.x, self.p, pe, out, self.sg, tau, yes, no, J, self.n0,
+                                            *geo, self.floor)
+                    else:
+                        cnt = _kick(self.x, self.p, pe, out, self.sg, tau, net, J, self.n0, *geo,
+                                    self.floor)
                     pe = half
                 self.count += cnt
                 self.p[:] = new

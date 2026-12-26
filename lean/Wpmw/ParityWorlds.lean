@@ -26,6 +26,9 @@
   * `half_period` (§2.5): half a period of a harmonic well multiplies level `n` by
     `-i (-1)^n`, so it is the half turn, times `-i`.
   * `two_slits_sum`, `two_slits_diff` (RP8): two amplitudes added and subtracted.
+  * `uneven_net`, `uneven_sum` (RP10): if the filling is `B + σ` in place of `B` while the forces
+    are those for an even filling, the net current is `J (1 + B σ/(B² - W²))` and the total
+    current is `-J W σ/(B² - W²)`.
   * `mirror_pairs` (RP9): for the rank-one matrix `ρ = u vᵀ`, `tr(ρ S ρ S) = (vᵀ S u)²`.
     With `u = ψ`, `v = ψ*` and `S` the half turn, the left side is the overlap of the
     state with its turned image and the right side the square of the mean parity.
@@ -248,6 +251,28 @@ theorem exchange_number (c : Cells) :
   constructor <;> ring
 
 end Exchange
+
+section Uneven
+
+/-- Net current when the filling is uneven by `σ` and the forces assume that it is even. -/
+theorem uneven_net (B W σ J : ℝ) (h1 : B + W ≠ 0) (h2 : B - W ≠ 0) :
+    (B + σ + W) / 2 * (J / (B + W)) - (B + σ - W) / 2 * (-(J / (B - W)))
+      = J * (1 + B * σ / (B ^ 2 - W ^ 2)) := by
+  have h3 : B ^ 2 - W ^ 2 = (B + W) * (B - W) := by ring
+  rw [h3]
+  field_simp
+  ring
+
+/-- Total current in the same case: it vanishes only for an even filling (or `J W = 0`). -/
+theorem uneven_sum (B W σ J : ℝ) (h1 : B + W ≠ 0) (h2 : B - W ≠ 0) :
+    (B + σ + W) / 2 * (J / (B + W)) + (B + σ - W) / 2 * (-(J / (B - W)))
+      = -(J * W * σ / (B ^ 2 - W ^ 2)) := by
+  have h3 : B ^ 2 - W ^ 2 = (B + W) * (B - W) := by ring
+  rw [h3]
+  field_simp
+  ring
+
+end Uneven
 
 section Levels
 
