@@ -171,6 +171,25 @@ def summary(path):
         base = ref.get((hx, hp), (0, np.nan))[1]
         print(f"    {float(hx):<6g} {float(hp):<8g} {n0:6d} {n0 / np.pi * float(hx) * float(hp):7.1f} {T.size:4d}: {T.mean():.4f} +- "
               f"{T.std(ddof=1) / T.size ** .5:.4f}, {T.mean() - base:+.4f}; {T.std(ddof=1):.4f}")
+    if len(groups) < 6:
+        return
+    K = sorted(groups)
+    m = np.array([np.mean(groups[k]) for k in K])
+    e = np.array([np.std(groups[k], ddof=1) / len(groups[k]) ** .5 for k in K])
+    s = np.array([float(k[0]) * float(k[1]) / (HX * HP) for k in K])
+    n = np.array([k[2] / np.pi * float(k[0]) * float(k[1]) for k in K])
+    A = np.column_stack([np.ones_like(m), s, 1 / n]) / e[:, None]
+    C = np.linalg.inv(A.T @ A)
+    c = C @ A.T @ (m / e)
+    d = [f"{a:.4f} +- {b:.4f}" for a, b in zip(c, np.sqrt(np.diag(C)))]
+    print(f"  fit to set 2, T = T0 + a s + c/n (s: cell area, coarse = 1; n: worlds per cell): T0 = {d[0]}, a = {d[1]}, "
+          f"c = {d[2]}; chi2 = {((A @ c - m / e) ** 2).sum():.1f} for {len(m) - 3}")
+    x = np.array([m[i] - ref[(k[0], k[1])][1] for i, k in enumerate(K)])
+    from scipy.optimize import curve_fit
+    p, Cp = curve_fit(lambda n, c, a: c * n ** -a, n, x, p0=(0.13, 1.0), sigma=e, absolute_sigma=True)
+    print(f"  excess over the noise-free value = c n^-a: c = {p[0]:.3f} +- {Cp[0, 0] ** .5:.3f}, a = {p[1]:.2f} +- {Cp[1, 1] ** .5:.2f}")
+    f = lambda k: ref[(str(HX / k), str(HP / k))][1]
+    print(f"  noise-free, cells to zero as the square of the width: {(4 * f(4) - f(2)) / 3:.4f} from the two finest")
 
 
 if __name__ == "__main__":

@@ -65,3 +65,5 @@ import Wpmw
 #print axioms Wpmw.ParityWorlds.two_slits_sum
 #print axioms Wpmw.ParityWorlds.two_slits_diff
 #print axioms Wpmw.ParityWorlds.mirror_pairs
+#print axioms Wpmw.ParityWorlds.uneven_net
+#print axioms Wpmw.ParityWorlds.uneven_sum
