@@ -123,15 +123,24 @@ def set_d():
 
 
 def set_n():
-    return []
+    """Step, cells and worlds per cell at depth 2 and 4. Cells F with lattice 12 have as many points
+    per cell as cells C with lattice 6."""
+    c = [("lattice", "B", r, 2, *C, 0.05, 6, 0) for r in ("even", "counted")]
+    c += [("lattice", "B", r, 2, *F, 0.05, m, 0) for r in ("even", "counted") for m in (6, 12)]
+    c += [("lattice", "B", "counted", 2, *C, 0.05, 12, 0), ("lattice", "B", "counted", 2, *F, 0.05, 18, 0)]
+    return c + [("lattice", "B", "counted", 4, *F, 0.05, 12, 0)]
 
 
 def set_1():
-    return []
+    c = []
+    for rule, nu, sizes in (("even", 1, ((20000, 12),)), ("even", 2, ((10000, 24), (20000, 24), (40000, 16))),
+                            ("counted", 2, ((10000, 24), (20000, 24), (40000, 16))), ("counted", 4, ((10000, 24), (20000, 16)))):
+        c += [("worlds", "B", rule, nu, *C, 0.05, n0, s) for n0, k in sizes for s in range(k)]
+    return c
 
 
 def set_2():
-    return []
+    return [("worlds", "A", "even", 1, *C, 0.02, 20000, s) for s in range(8)]
 
 
 def newton(n=400_000):
