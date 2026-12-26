@@ -1,5 +1,5 @@
 r"""
-Reading B in a double well (docs/supplement/signs_as_parities.md, open item RP-SP3).
+Readings A and B in a double well (docs/supplement/signs_as_parities.md, open item RP-SP3).
 hbar = m = 1. V(x) = om^2 x^2/2 + b0 exp(-x^2/2w^2): a trap with a barrier in the middle. A
 packet starts in the left well and tunnels to and fro. The trap force acts in flight (it has no
 quantum part); the whole force of the barrier is carried by the push, counted from the worlds.
@@ -8,8 +8,9 @@ One .npz per run, written when it is done; runs already there are skipped.
 
   WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/study_double_well.py --sets N1S --jobs 12
   X: exact solution and Newton; D: no noise (weighted lattice), by depth of the background and
-  rule for the density; N: no noise, by cell, step and lattice; T: timing; 1: random worlds, reading B; 2: random worlds, reading A; S: summary;
-  M: P(x > 0) by time to a table; F: figure from that table
+  rule for the density; N: no noise, by cell, step and lattice; T: timing; 1: random worlds,
+  reading B; 2: random worlds, reading A; S: summary; M: errors of P(x > 0) over all times;
+  G: three runs of each kind for the figure (minutes); F: the figure
 """
 from __future__ import annotations
 
@@ -210,30 +211,21 @@ def summary():
         print(" " * 38 + " ".join(f"{a:+7.4f}" for a in np.sqrt((k - 1) / k * ((jk - jk.mean(0)) ** 2).sum(0))), flush=True)
 
 
-SHOWN = (("B1", ("worlds", "B", "even", 1, *C, 0.05, 20000)), ("B2", ("worlds", "B", "even", 2, *C, 0.05, 40000)),
+SHOWN = (("B1", ("worlds", "B", "even", 1, *C, 0.05, 20000)), ("B2", ("worlds", "B", "even", 2, *C, 0.05, 20000)),
          ("A", ("worlds", "A", "even", 1, *C, 0.02, 20000)))
 
 
 def part_m():
-    """Table for the figure; also the largest error of the mean over all 240 times, and its rms."""
-    z = np.load(output_path("double_well_exact.npz"))
-    cols, head = [TIMES, z["right"], z["newton"]], ["t", "exact", "newton"]
+    """Error of the mean of P(x > 0) over all 240 times."""
+    right = np.load(output_path("double_well_exact.npz"))["right"]
     groups = {}
     for c in set_1() + set_2():
         if os.path.exists(name(c)):
             groups.setdefault(c[:8], []).append(load(c)[0])
     for g, R in groups.items():
-        d = np.mean(R, 0) - z["right"]
-        print(f"  {g[1]}, {g[2]}, depth {g[3]:g}, N0 {g[7]}, {g[3] * g[7]} worlds per 2/h, {len(R)} runs: "
+        d = np.mean(R, 0) - right
+        print(f"  {g[1]}, {g[2]}, depth {g[3]:g}, N0 {g[7]}, N0 x depth {g[3] * g[7]:g}, {len(R)} runs: "
               f"error of the mean of P: rms {np.sqrt((d ** 2).mean()):.4f}, largest {abs(d).max():.4f}")
-    for lab, g in SHOWN:
-        R = np.array(groups[g])
-        cols += [R.mean(0), R.std(0, ddof=1)] + ([R[0], R[1], R[2]] if lab == "B1" else [])
-        head += [lab, lab + "_sd"] + (["B1_0", "B1_1", "B1_2"] if lab == "B1" else [])
-    with open(output_path("double_well_series.csv"), "w") as f:
-        f.write(",".join(head) + "\n")
-        for row in zip(*cols):
-            f.write(",".join(f"{v:.4g}" for v in row) + "\n")
 
 
 def part_f():
@@ -242,30 +234,29 @@ def part_f():
     import matplotlib.pyplot as plt
     from demo_signs_as_parities import GRID, INK, MUTED, NO, YES, save_fig, style
     style()
-    d = np.genfromtxt(output_path("double_well_series.csv"), delimiter=",", names=True)
+    z = np.load(output_path("double_well_exact.npz"))
+    run = {lab: [load((*g, s))[0] for s in range(3)] for lab, g in SHOWN}
+    d = dict(t=TIMES, exact=z["right"], newton=z["newton"], A=np.mean(run["A"], 0))
     fig, ax = plt.subplots(1, 2, figsize=(13.0, 4.2), constrained_layout=True, sharey=True)
     for a in ax:
         a.axhline(0, color=GRID, lw=1)
         a.axhline(1, color=GRID, lw=1)
         a.plot(d["t"], d["exact"], color=INK, lw=3.4, alpha=0.28)
-        a.set(xlabel="time", xlim=(0, 120), ylim=(-0.3, 1.45))
+        a.set(xlabel="time", xlim=(0, 120), ylim=(-0.5, 1.75))
     a = ax[0]
     for k in range(3):
-        a.plot(d["t"], d[f"B1_{k}"], color=NO, lw=1.2, alpha=0.8, ls=("-", "--", ":")[k])
-    a.plot(d["t"], d["B2"], color=YES, lw=1.8)
+        a.plot(TIMES, run["B1"][k], color=NO, lw=1.2, alpha=0.85, ls=("-", "--", ":")[k])
+        a.plot(TIMES, run["B2"][k], color=YES, lw=1.3)
     a.set(ylabel="chance of being in the right well", title="(a) Reading B: permanent signs, bent paths")
-    a.text(3, 1.3, "depth 1, three runs", color=INK, fontsize=9.5)
-    a.plot([26, 32], [1.32] * 2, color=NO, lw=1.6)
-    a.text(38, 1.3, "depth 2, mean of 16", color=INK, fontsize=9.5)
-    a.plot([62, 68], [1.32] * 2, color=YES, lw=2)
-    a.text(74, 1.3, "exact", color=INK, fontsize=9.5)
-    a.plot([85, 91], [1.32] * 2, color=INK, lw=3.4, alpha=0.28)
+    for x, c, w, al, lab in ((3, NO, 1.6, 1, "depth 1, three runs"), (45, YES, 2, 1, "depth 2, three runs"), (87, INK, 3.4, 0.28, "exact")):
+        a.plot([x, x + 6], [1.6] * 2, color=c, lw=w, alpha=al)
+        a.text(x + 8, 1.6, lab, color=INK, fontsize=9.5, va="center")
     a = ax[1]
     a.plot(d["t"], d["A"], color=NO, lw=1.8)
     a.plot(d["t"], d["newton"], color=MUTED, lw=1.5, ls="--")
     a.set_title("(b) Reading A: Newton's paths, signs exchanged")
-    a.text(119, 0.57, "reading A, mean of 8", ha="right", color=INK, fontsize=9.5)
-    a.text(119, 0.10, "Newton alone", ha="right", va="bottom", color=INK, fontsize=9.5)
+    a.text(48, 0.6, "reading A, mean of 3", color=INK, fontsize=9.5)
+    a.text(3, -0.14, "Newton alone", color=INK, fontsize=9.5)
     save_fig(fig, "signs_as_parities_double_well.png")
 
 
@@ -291,6 +282,8 @@ if __name__ == "__main__":
         sweep(set_2(), a.jobs)
     if "S" in a.sets:
         summary()
+    if "G" in a.sets:
+        sweep([(*g, s) for _, g in SHOWN for s in range(3)], a.jobs)
     if "M" in a.sets:
         part_m()
     if "F" in a.sets:
