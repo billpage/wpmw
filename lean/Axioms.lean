@@ -67,3 +67,6 @@ import Wpmw
 #print axioms Wpmw.ParityWorlds.mirror_pairs
 #print axioms Wpmw.ParityWorlds.uneven_net
 #print axioms Wpmw.ParityWorlds.uneven_sum
+#print axioms Wpmw.ParityWorlds.push_conserves
+#print axioms Wpmw.ParityWorlds.flips_track
+#print axioms Wpmw.ParityWorlds.remainder_le_half
