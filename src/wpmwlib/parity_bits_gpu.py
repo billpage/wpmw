@@ -12,7 +12,7 @@ import time
 
 import numpy as np
 
-KERNELS = r"""
+HEAD = r"""
 typedef unsigned long long u64; typedef long long i64;
 #define FP 20
 __device__ inline u64 mix(u64 seed, u64 t, u64 w, u64 j) {
@@ -20,7 +20,9 @@ __device__ inline u64 mix(u64 seed, u64 t, u64 w, u64 j) {
   z = (z ^ (z >> 30))*0xBF58476D1CE4E5B9ull; z = (z ^ (z >> 27))*0x94D049BB133111EBull;
   return z ^ (z >> 31);
 }
-extern "C" __global__ void push(const u64* B, u64* C, i64* r, const int* h, const u64* seed, int t) {
+"""
+
+PUSH = r"""extern "C" __global__ void push(const u64* B, u64* C, i64* r, const int* h, const u64* seed, int t) {
   __shared__ short N[NP]; __shared__ short2 g[2*NP]; __shared__ i64 z[NP];
 #if ACTS
   __shared__ i64 rest[NP];
@@ -59,7 +61,42 @@ extern "C" __global__ void push(const u64* B, u64* C, i64* r, const int* h, cons
   }
   r[i] = a; C[i] = v ^ m;
 }
-extern "C" __global__ void drift(const u64* C, u64* B, const i64* r, i64* R, i64 n) {
+"""
+
+PUSH_TWO = r"""__device__ inline u64 pick(u64 c, u64 first, int k) {
+  u64 x = c & first; if (!x) x = c;
+  u64 y = x & (~0ull << k); if (!y) y = x;
+  return y & (~y + 1);
+}
+extern "C" __global__ void push(const u64* B, u64* C, const u64* D, u64* F, const int* h, const u64* seed, int t) {
+  __shared__ short N[NP]; __shared__ short2 g[2*NP]; __shared__ i64 E[NP];
+  const int w = blockIdx.x % NW, run = blockIdx.x / NW, j = threadIdx.x, K = 1 << LK, Q = FP - LK;
+  const i64 i = ((i64)run*NP + j)*NW + w;
+  u64 b = B[i], d = D[i];
+  N[j] = K*(64 - 2*__popcll(b)) + 64 - 2*__popcll(d);
+  for (int q = j; q < 2*NP; q += NP) { int a = h[(i64)w*2*NP + q]; g[q] = make_short2(a >> 12, a & 4095); }
+  __syncthreads();
+  int hi = 0, lo = 0;
+  #pragma unroll 8
+  for (int k = 0; k < NP; k++) { short2 a = g[NP - j + k]; int n = N[k]; hi += (int)a.x*n; lo += (int)a.y*n; }
+  const i64 me = ((((i64)hi*4096 + lo) >> LK) + (i64)(mix(seed[run], t, w, j + NP) >> (64 - Q))) >> Q;
+  E[j] = me;
+  __syncthreads();
+  const i64 e = me - E[j + 1 == NP ? 0 : j + 1];
+  if (e) {
+    const int top = EARLY ? 32 + K : 65, low = EARLY ? 32 - K : -1, k = (int)(mix(seed[run], t, w, j) & 63);
+    const int m = 64 - __popcll(d); i64 M = m + e; int p = k;
+    while (M >= top && b) { b ^= pick(b, LEAN ? ~d : ~0ull, p); M -= K; p = (p + 27) & 63; }
+    while (M <= low && ~b) { b ^= pick(~b, LEAN ? d : ~0ull, p); M += K; p = (p + 27) & 63; }
+    if (M > 64) M = 64; else if (M < 0) M = 0;
+    const int up = M > m; int n = up ? (int)M - m : m - (int)M; p = (k + 11) & 63;
+    for (; n; n--) { d ^= pick(up ? d : ~d, ~0ull, p); p = (p + 27) & 63; }
+  }
+  C[i] = b; F[i] = d;
+}
+"""
+
+DRIFT = r"""extern "C" __global__ void drift(const u64* C, u64* B, const i64* r, i64* R, i64 n) {
   const i64 i = (i64)blockIdx.x*blockDim.x + threadIdx.x; if (i >= n) return;
   const int w = i % NW; const i64 row = i / NW; const int j = row % NP;
   int s = (j - NP/2) % (64*NW); if (s < 0) s += 64*NW;
@@ -83,7 +120,7 @@ class GpuRuns:
         s = self.states[0]
         assert s.rule == 0 and s.n_p <= 1024 and abs(s.h).max() < 2 ** 27
         assert all(np.array_equal(q.h, s.h) and (q.t, q.acts, q.carried) == (s.t, s.acts, s.carried) for q in self.states)
-        mod = cp.RawModule(code=KERNELS, options=(f"-DNP={s.n_p}", f"-DNW={s.n_w}", f"-DACTS={int(s.acts)}",
+        mod = cp.RawModule(code=HEAD + PUSH + DRIFT, options=(f"-DNP={s.n_p}", f"-DNW={s.n_w}", f"-DACTS={int(s.acts)}",
                                                   f"-DCARRIED={int(s.carried)}"))
         self.push, self.drift = mod.get_function("push"), mod.get_function("drift")
         self.B = cp.asarray(np.concatenate([q.B for q in self.states]))
@@ -112,3 +149,47 @@ class GpuRuns:
             rows = slice(i * s.n_p, (i + 1) * s.n_p)
             s.B, s.r, s.t = B[rows].copy(), r[rows].copy(), self.t
         return self.states
+
+
+class GpuTwoBits:
+    """The same for states of the class TwoBits."""
+
+    def __init__(self, states):
+        import cupy as cp
+        self.cp, self.states = cp, list(states)
+        s = self.states[0]
+        like = lambda q: (q.t, q.K, q.early, q.lean)
+        assert s.n_p <= 192 and abs(s.h).max() < 2 ** 23    # so that the sums fit an int
+        assert all(np.array_equal(q.h, s.h) and like(q) == like(s) for q in self.states)
+        mod = cp.RawModule(code=HEAD + PUSH_TWO + DRIFT, options=(
+            f"-DNP={s.n_p}", f"-DNW={s.n_w}", f"-DLK={s.lk}", f"-DEARLY={int(s.early)}", f"-DLEAN={int(s.lean)}", "-DCARRIED=0"))
+        self.push, self.drift = mod.get_function("push"), mod.get_function("drift")
+        self.B, self.D = (cp.asarray(np.concatenate([getattr(q, k) for q in self.states])) for k in "BD")
+        self.C, self.F, self.none = cp.empty_like(self.B), cp.empty_like(self.B), cp.zeros(1, cp.int64)
+        self.h, self.seed, self.t = cp.asarray(s.h), cp.asarray(np.array([q.seed for q in self.states], np.uint64)), s.t
+
+    def run(self, steps):
+        s, n = self.states[0], self.B.size
+        wait = self.cp.cuda.Device().synchronize
+        columns, words = ((len(self.states) * s.n_w,), (s.n_p,)), (((n + 255) // 256,), (256,))
+        wait()
+        t0 = time.time()
+        for t in range(self.t, self.t + steps):
+            self.push(*columns, (self.B, self.C, self.D, self.F, self.h, self.seed, np.int32(t)))
+            self.drift(*words, (self.C, self.B, self.none, self.none, np.int64(n)))
+            self.drift(*words, (self.F, self.D, self.none, self.none, np.int64(n)))
+        wait()
+        self.t += steps
+        return time.time() - t0
+
+    def fetch(self):
+        B, D = self.cp.asnumpy(self.B), self.cp.asnumpy(self.D)
+        for i, s in enumerate(self.states):
+            rows = slice(i * s.n_p, (i + 1) * s.n_p)
+            s.B, s.D, s.t = B[rows].copy(), D[rows].copy(), self.t
+        return self.states
+
+
+def gpu_runs(states):
+    """GpuRuns or GpuTwoBits, whichever the states need."""
+    return (GpuTwoBits if hasattr(states[0], "D") else GpuRuns)(states)

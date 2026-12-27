@@ -247,3 +247,112 @@ class ParityBits:
         d = 0.5 * self.p * self.dt
         n, q = _right(self.B, self.r, np.searchsorted(self.x, d), np.searchsorted(self.xc, d, side="right"))
         return (n + 2 * q / 2 ** FP) / self.n0
+
+
+# ---------------------------------------------------------------- two bits for each world
+@njit(cache=True, inline="always")
+def _pick(c, first, k):
+    """One set bit of c, from place k on; bits that are also in first come first."""
+    x = c & first
+    if x == 0:
+        x = c
+    y = x & (~np.uint64(0) << k)
+    if y == 0:
+        y = x
+    return y & (~y + np.uint64(1))
+
+
+@njit(cache=True, parallel=True)
+def _push_two(B, D, h, lk, early, lean, seed, t, tally):
+    n_p, n_w = B.shape
+    full, zero, on = ~np.uint64(0), np.uint64(0), np.uint64(27)
+    K, Q = 1 << lk, FP - lk
+    top, low = (32 + K, 32 - K) if early else (65, -1)
+    for w in prange(n_w):
+        a = np.empty(n_p, np.int64)                         # votes in units of a small answer
+        E = np.empty(n_p + 1, np.int64)
+        for j in range(n_p):
+            a[j] = K * (64 - 2 * _popcount(B[j, w])) + 64 - 2 * _popcount(D[j, w])
+        hw = h[w]
+        for f in range(n_p):
+            s = np.int64(0)
+            row = hw[n_p - f:2 * n_p - f]
+            for j in range(n_p):
+                s += np.int64(row[j]) * a[j]
+            E[f] = ((s >> lk) + np.int64(_mix(seed, t, w, f + n_p) >> np.uint64(64 - Q))) >> Q
+        E[n_p] = E[0]
+        big = lost = 0
+        for j in range(n_p):
+            if E[j] == E[j + 1]:
+                continue
+            b, d = B[j, w], D[j, w]
+            m = 64 - _popcount(d)                           # small yeses now, and wanted
+            M = m + E[j] - E[j + 1]
+            k = _mix(seed, t, w, j) & np.uint64(63)
+            i = k
+            while M >= top and b != 0:                      # a no becomes a yes, paid with K small ones
+                b ^= _pick(b, ~d if lean else full, i)
+                M -= K
+                big += 1
+                i = (i + on) & np.uint64(63)
+            while M <= low and b != full:
+                b ^= _pick(~b, d if lean else full, i)
+                M += K
+                big += 1
+                i = (i + on) & np.uint64(63)
+            if M > 64:
+                lost += M - 64
+                M = 64
+            elif M < 0:
+                lost -= M
+                M = 0
+            i = (k + np.uint64(11)) & np.uint64(63)
+            for _ in range(abs(M - m)):
+                d ^= _pick(d if M > m else ~d, full, i)
+                i = (i + on) & np.uint64(63)
+            B[j, w], D[j, w] = b, d
+        tally[w, 0] += big
+        tally[w, 1] += lost
+
+
+class TwoBits(ParityBits):
+    """Every world has a large answer (B, worth 1) and a small one (D, worth 1/K, its leaning). Both drift
+    with it and both make the flow (section 13.8). The flow through each face is rounded at random to whole
+    small flips. K small flips are traded for a large one: trade = "paid", as soon as the small answers of a word
+    are K flips away from balance, or "late", when they are used up. first = "leaning": the worlds
+    that already lean the new way flip first, or "any". K is a power of 2, at most 32."""
+
+    def __init__(self, V, piW, hp, dt, n_p, half, seed=0, deal="halftone", K=8, trade="paid", first="leaning"):
+        super().__init__(V, piW, hp, dt, n_p, half, seed=seed, deal=deal)
+        self.K, self.lk, self.early, self.lean = K, int(np.log2(K)), trade == "paid", first == "leaning"
+        assert 1 << self.lk == K and 1 <= K <= 32
+        side = np.random.default_rng([seed, 1]).integers(0, 2, n_p)
+        self.D = np.empty_like(self.B)                      # balanced: every other world leans to yes
+        self.D[:] = np.array([0x5555555555555555, 0xAAAAAAAAAAAAAAAA], np.uint64)[side][:, None]
+
+    def run(self, steps):
+        for _ in range(steps):
+            _push_two(self.B, self.D, self.h, self.lk, self.early, self.lean, self.seed, self.t, self.tally)
+            _drift(self.B, self.C)
+            self.B, self.C = self.C, self.B
+            _drift(self.D, self.C)
+            self.D, self.C = self.C, self.D
+            self.t += 1
+
+    def _of(self, read):
+        """read() for the large answers plus 1/K of read() for the small ones."""
+        big = read()
+        self.B, self.D = self.D, self.B
+        small = read()
+        self.B, self.D = self.D, self.B
+        return big + small / self.K
+
+    def total(self):
+        """The conserved integer, in units of a small answer (if nothing was lost)."""
+        return int(round(self.K * self._of(lambda: int(self.votes().sum()))))
+
+    def hist(self, xe):
+        return self._of(lambda: ParityBits.hist(self, xe))
+
+    def right(self):
+        return self._of(lambda: ParityBits.right(self))
