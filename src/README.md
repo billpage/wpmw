@@ -1493,7 +1493,8 @@ see that directory's README for the ladder itself.
   ![The sheared Wigner function, the density and a signed-world histogram](https://raw.githubusercontent.com/billpage/wpmw/output/figures/zero_gap_evolution.gif)
 
 - `demo_signs_as_parities.py` — companion to
-  `docs/supplement/signs_as_parities.md`, Parts A–I. A: Royer's identity, the
+  `docs/supplement/signs_as_parities.md` (Parts A and I) and to step 31,
+  `docs/analysis/leaning_worlds.md` (the rest: worlds at free positions). A: Royer's identity, the
   zero-gap state turned about points of its gap, the half step `Q/2`, the
   two-population split (SymPy) and the Bell combination of joint parities.
   B: the zero-gap state carried by worlds in straight lines with fixed signs.
@@ -1507,17 +1508,17 @@ see that directory's README for the ladder itself.
   about an hour and a quarter on two cores (`--jobs N`, `--quick`).
 
 - `study_parity_worlds_bias.py` — the error of reading B at the barrier
-  (`docs/supplement/signs_as_parities.md` §8, RP-SP2) by time step, cell and
+  (step 31, `docs/analysis/leaning_worlds.md` §7.1) by time step, cell and
   number of worlds, with a fit. A long run: about 20 hours of one thread
   altogether, restartable, one CSV row per case.
 
-- `study_double_well.py` — reading B over two tunnelling periods in a double
-  well (the same §8, RP10, RP-SP3 and RP-SP7), by depth of the background,
+- `study_double_well.py` — both readings over two tunnelling periods in a double
+  well (step 31 §§6.2 and 7.2, LW11 and LW-SP7), by depth of the background,
   cell and number of worlds. A long run, restartable, one file per run.
 
-- `demo_parity_bits.py` — companion to §13 of
-  `docs/supplement/signs_as_parities.md` (RP11 to RP16), Parts A–J: the parity
-  model with one bit per world. A: the push against the exact propagator, and
+- `demo_parity_bits.py` — companion to step 31,
+  `docs/analysis/leaning_worlds.md` (LW3 to LW7), Parts A–J: worlds on a
+  lattice that answer yes or no, with one bit per world. A: the push against the exact propagator, and
   the conserved integer. B: one column of the barrier run, step by step.
   C, D: the barrier and the anharmonic well, by lattice; the same without
   remainders, and with a real number per site. E: a control, reading A with

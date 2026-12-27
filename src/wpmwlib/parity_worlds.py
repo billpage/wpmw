@@ -1,6 +1,6 @@
 r"""
-Worlds that fill phase space evenly, each with a sign (supplement
-docs/supplement/signs_as_parities.md, labels RP). One particle on a line, hbar = m = 1.
+Worlds that fill phase space evenly at free positions, each with a sign (step 31,
+docs/analysis/leaning_worlds.md, sections 6.2 and 7). One particle on a line, hbar = m = 1.
 
 The worlds have density N0 (2/h) = N0/pi everywhere. A world's sign is +1 ("yes") with
 probability p_+ = (1 + pi W)/2, so that (number of yes - number of no)/N0 is W.

@@ -2,7 +2,7 @@
 r"""
 Worlds as bits: the parity model with one bit per world, and what it says about reading A.
 
-Companion to section 13 of docs/supplement/signs_as_parities.md (labels RP11 to RP16).
+Companion to step 31, docs/analysis/leaning_worlds.md, sections 3 to 6 (labels LW3 to LW7).
 hbar = m = 1. Needs numba; Part G needs CuPy and a CUDA GPU, and is skipped without them;
 Part I is faster with them.
 
@@ -147,7 +147,7 @@ def barrier_run(a):
 
 
 def part_c(jobs, quick):
-    banner("Part C: the barrier of section 8 (t = 14)")
+    banner("Part C: the barrier (t = 14)")
     print(f"  exact transmission {barrier_exact()[0]:.4f}")
     S = 3 if quick else 16
     cases = [(0.0625, 0.02, "halftone", "remainder"), (0.0625, 0.01, "halftone", "remainder"),
@@ -234,7 +234,7 @@ def report(H, R):
 
 
 def part_d(jobs, quick):
-    banner("Part D: the anharmonic well of section 8, at t = 6, 12, 24, 48")
+    banner("Part D: the anharmonic well, at t = 6, 12, 24, 48")
     x, f = well_psi()
     out = {}
     lattices = [(0.125, 0.02), (0.125, 0.01), (0.0625, 0.02), (0.0625, 0.01)]
@@ -311,7 +311,7 @@ def double_run(a):
 
 
 def part_f(jobs, quick):
-    banner("Part F: the double well of section 8, two tunnelling periods, background 2/h")
+    banner("Part F: the double well, two tunnelling periods, background 2/h")
     right = dw.exact()[0]
     out = {"t": dw.TIMES, "exact": right}
     cases = [(0.125, 0.02), (0.125, 0.01), (0.0625, 0.02), (0.0625, 0.01), (0.0625, 0.005)]

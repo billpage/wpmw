@@ -1,6 +1,6 @@
 r"""
-The parity model of docs/supplement/signs_as_parities.md as an array of bits (section 13,
-labels RP11 to RP16). One particle on a line, hbar = m = 1.
+The model of step 31, docs/analysis/leaning_worlds.md, as an array of bits (sections 3 to 5,
+labels LW3 to LW7). One particle on a line, hbar = m = 1.
 
 Every site of a lattice in phase space holds one world, and one bit holds its answer:
 0 = yes (even, sign +1), 1 = no (odd, sign -1). A row has one momentum p_j = j hp. Along a row
@@ -178,7 +178,7 @@ class ParityBits:
     rule: "remainder" (the model), "random" (no remainder: the flow through each face is rounded to
     whole flips at random), "dropped" (rounded to the nearest and the rest forgotten).
     acts: the flow is made by N + 2 r in place of N. carried: remainders drift with the worlds in place of
-    staying with the place. Both are False in the model of section 13.1 and are tested in 13.7.
+    staying with the place. Both are False in Definition LW3 and are tested in section 4.
     The stored bits are half a drift ahead: the world at site x has position x - p dt/2."""
 
     def __init__(self, V, piW, hp, dt, n_p, half, seed=0, deal="halftone", rule="remainder",
@@ -331,7 +331,7 @@ def _push_two(B, D, h, lk, trade, lean, seed, t, tally):
 
 class TwoBits(ParityBits):
     """Every world has a large answer (B, worth 1) and a small one (D, worth 1/K, its leaning). Both drift
-    with it and both make the flow (section 13.8). The flow through each face is rounded at random to whole
+    with it and both make the flow (Definition LW6). The flow through each face is rounded at random to whole
     small flips. K small flips are traded for a large one: trade = "paid", as soon as the small answers of a word
     are K flips away from balance, or "late", when they are used up. With K = 2 the four values of a world
     are evenly spaced, and trade = "ladder" lets a world step up or down for itself, without a trade in the
