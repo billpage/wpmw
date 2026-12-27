@@ -61,7 +61,7 @@ def _mix(seed, t, w, j):
 
 
 @njit(cache=True, parallel=True)
-def _push(B, r, h, rule, seed, t, tally):
+def _push(B, r, h, rule, acts, seed, t, tally):
     n_p, n_w = B.shape
     one = np.uint64(1)
     full = ~np.uint64(0)
@@ -77,6 +77,11 @@ def _push(B, r, h, rule, seed, t, tally):
             row = hw[n_p - f:2 * n_p - f]
             for j in range(n_p):
                 s += np.int64(row[j]) * N[j]
+            if acts:                                        # the remainders count as votes too: N + 2 r
+                q = np.int64(0)
+                for j in range(n_p):
+                    q += np.int64(row[j]) * r[j, w]
+                s += q >> (FP - 1)
             if rule == 1:                                   # whole flips through each face, at random
                 s = ((s + np.int64(_mix(seed, t, w, f + n_p) >> np.uint64(64 - FP))) >> FP) << FP
             z[f] = s
@@ -126,6 +131,35 @@ def _drift(B, C):
 
 
 @njit(cache=True)
+def _carry(r, R):
+    """Drift of remainders that travel with the worlds: each of the 64 worlds of a word takes an equal
+    share along, and what leaves one word enters the next, so that the sum is kept exactly."""
+    n_p, n_w = r.shape
+    for j in range(n_p):
+        s = (j - n_p // 2) % (64 * n_w)
+        q, b = s // 64, s % 64
+        for w in range(n_w):
+            a = (w - q) % n_w
+            c = (a - 1) % n_w
+            R[j, w] = r[j, a] - ((r[j, a] * b) >> 6) + ((r[j, c] * b) >> 6)
+
+
+@njit(cache=True)
+def _right(B, r, first, words):
+    """Yes minus no from site first[j] on in each row; remainders from word words[j] on."""
+    n = q = 0
+    for j in range(B.shape[0]):
+        w0, b = first[j] // 64, np.uint64(first[j] % 64)
+        if w0 < B.shape[1]:
+            n += (64 - np.int64(b)) - 2 * _popcount(B[j, w0] >> b)
+        for w in range(w0 + 1, B.shape[1]):
+            n += 64 - 2 * _popcount(B[j, w])
+        for w in range(words[j], B.shape[1]):
+            q += r[j, w]
+    return n, q
+
+
+@njit(cache=True)
 def _halftone(odd, u, eta, out):
     """Error diffusion along each row: the running error carries what has not been dealt yet."""
     for j in range(odd.shape[0]):
@@ -142,9 +176,12 @@ class ParityBits:
     Sites fill |x| < about half, p_j = (j - n_p/2) hp. deal: "halftone" or "independent".
     rule: "remainder" (the model), "random" (no remainder: the flow through each face is rounded to
     whole flips at random), "dropped" (rounded to the nearest and the rest forgotten).
+    acts: the flow is made by N + 2 r in place of N. carried: remainders drift with the worlds in place of
+    staying with the place. Both are False in the model of section 13.1 and are tested in 13.7.
     The stored bits are half a drift ahead: the world at site x has position x - p dt/2."""
 
-    def __init__(self, V, piW, hp, dt, n_p, half, seed=0, deal="halftone", rule="remainder"):
+    def __init__(self, V, piW, hp, dt, n_p, half, seed=0, deal="halftone", rule="remainder",
+                 acts=False, carried=False):
         assert n_p % 2 == 0
         self.hp, self.dt, self.hx = hp, dt, hp * dt
         self.n_p, self.n_w = n_p, 2 * round(half / (64 * self.hx))
@@ -167,14 +204,19 @@ class ParityBits:
         self.B = np.packbits(b, axis=1, bitorder="little").view(np.uint64).copy()
         self.r = np.zeros(self.B.shape, np.int64)
         self.C = np.empty_like(self.B)
+        self.acts, self.carried = acts, carried
         self.rule, self.seed, self.t = RULES[rule], np.uint64(seed + 1), 0
         self.tally = np.zeros((self.n_w, 2), np.int64)      # flips made; flips refused (word full)
 
     def run(self, steps):
         for _ in range(steps):
-            _push(self.B, self.r, self.h, self.rule, self.seed, self.t, self.tally)
+            _push(self.B, self.r, self.h, self.rule, self.acts, self.seed, self.t, self.tally)
             _drift(self.B, self.C)
             self.B, self.C = self.C, self.B
+            if self.carried:
+                R = np.empty_like(self.r)
+                _carry(self.r, R)
+                self.r = R
             self.t += 1
 
     def signs(self):
@@ -202,9 +244,6 @@ class ParityBits:
 
     def right(self):
         """The chance of x > 0."""
-        s, n = self.signs(), 0.0
-        for j, p in enumerate(self.p):
-            d = 0.5 * p * self.dt
-            n += s[j, np.searchsorted(self.x - d, 0.0):].sum(dtype=np.int64)
-            n += 2 * self.r[j, self.xc - d > 0].sum() / 2 ** FP
-        return n / self.n0
+        d = 0.5 * self.p * self.dt
+        n, q = _right(self.B, self.r, np.searchsorted(self.x, d), np.searchsorted(self.xc, d, side="right"))
+        return (n + 2 * q / 2 ** FP) / self.n0

@@ -3,7 +3,8 @@ r"""
 Worlds as bits: the parity model with one bit per world, and what it says about reading A.
 
 Companion to section 13 of docs/supplement/signs_as_parities.md (labels RP11 to RP13).
-hbar = m = 1. Needs numba; Part G needs CuPy and a CUDA GPU, and is skipped without them.
+hbar = m = 1. Needs numba; Part G needs CuPy and a CUDA GPU, and is skipped without them;
+Part I is faster with them.
 
 Parts
   A  (exact to rounding)  the push against the exact propagator of the potential term; the
@@ -16,6 +17,8 @@ Parts
   F  (seeds)  the double well of study_double_well.py over two tunnelling periods.
   G  the same step on a GPU: equality of the bits, and speed.
   H  figures (reads the .npz files that B, D, E and F wrote).
+  I  (seeds)  what the remainder is: whether it makes the flow, and whether it stays with the place or
+     drifts with the worlds. Four rules on the barrier, the well and the double well. Uses a GPU if there is one.
 
 Run:
     WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_parity_bits.py --parts AB
@@ -324,28 +327,101 @@ def part_f(jobs, quick):
 
 
 # ---------------------------------------------------------------- Part G
-def part_g():
-    banner("Part G: the same step on a GPU")
+def gpu():
+    """The class that runs states on a GPU, or None without CuPy or a device."""
     try:
         import cupy as cp
-        from wpmwlib.parity_bits_gpu import run_gpu
-        name = cp.cuda.runtime.getDeviceProperties(0)["name"].decode()
-    except Exception as e:                                  # no CuPy, or no device
-        print(f"  skipped: {type(e).__name__}")
+        cp.cuda.runtime.getDeviceProperties(0)
+        from wpmwlib.parity_bits_gpu import GpuRuns
+        return GpuRuns
+    except Exception as e:
+        print(f"  no GPU: {type(e).__name__}")
+
+
+def part_g():
+    banner("Part G: the same step on a GPU")
+    Runs = gpu()
+    if Runs is None:
         return
-    print(" ", name)
-    run_gpu(barrier(), 20)                                  # compiles
-    barrier().run(20)
-    cases = (("barrier", barrier, 700), ("well", lambda: well(0.125, 0.02), 1200), ("well, fine", lambda: well(0.0625, 0.01), 2400))
-    for lab, make, steps in cases:
-        a, b = make(), make()
-        sec = run_gpu(a, steps)
+    import cupy as cp
+    print(" ", cp.cuda.runtime.getDeviceProperties(0)["name"].decode(), "against", os.cpu_count(), "threads")
+    barrier().run(20)                                       # compiles
+    Runs([barrier()]).run(20)
+    fine = lambda seed=0, **k: ParityBits(dw.full, dw.piW, 0.0625, 0.005, 192, dw.XM, seed=seed, **k)
+    cases = (("barrier", barrier, 700, 1), ("well, fine", lambda seed=0: well(0.0625, 0.01, seed=seed), 2400, 1),
+             ("double well, finest", fine, 2400, 1), ("64 barriers", barrier, 700, 64),
+             ("barrier, r acts", lambda seed=0: barrier(seed=seed, acts=True), 700, 1),
+             ("barrier, r acts and is carried", lambda seed=0: barrier(seed=seed, acts=True, carried=True), 700, 1))
+    for lab, make, steps, n in cases:
+        a, b = [make(seed=i) for i in range(n)], [make(seed=i) for i in range(n)]
+        runs = Runs(a)
+        sec = runs.run(steps)
+        runs.fetch()
         t0 = time.time()
-        b.run(steps)
-        print(f"  {lab}: {steps} steps, GPU {sec:.2f} s ({a.B.size * 64 * steps / sec:.1e} worlds x steps per s), CPU {time.time() - t0:.2f} s; "
-              f"bits equal {np.array_equal(a.B, b.B)}, remainders equal {np.array_equal(a.r, b.r)}", flush=True)
-    s = barrier()
-    print(f"  64 barriers at once ({64 * s.B.nbytes / 1e6:.0f} MB of bits): {run_gpu(s, 700, 64):.1f} s")
+        for q in b:
+            q.run(steps)
+        cpu = time.time() - t0
+        same = [all(np.array_equal(getattr(x, k), getattr(y, k)) for x, y in zip(a, b)) for k in "Br"]
+        print(f"  {lab}: {steps} steps, GPU {sec:.3f} s ({n * a[0].B.size * 64 * steps / sec:.1e} worlds x steps per s), "
+              f"CPU {cpu:.2f} s, {cpu / sec:.0f} times; bits equal {same[0]}, remainders equal {same[1]}", flush=True)
+
+
+# ---------------------------------------------------------------- Part I
+RULES_R = (("silent, stays (the model)", {}), ("acts, stays", dict(acts=True)),
+           ("silent, carried", dict(carried=True)), ("acts, carried", dict(acts=True, carried=True)))
+
+
+def advance(make, seeds, stops, read, Runs):
+    """read(state) for every seed (first axis) at every number of steps in stops."""
+    states = [make(seed=i) for i in range(seeds)]
+    if Runs is None:
+        out = []
+        for s in states:
+            out.append([(s.run(n - s.t), read(s))[1] for n in stops])
+        return np.array(out)
+    runs, out = Runs(states), []
+    for n in stops:
+        runs.run(n - runs.t)
+        out.append([read(s) for s in runs.fetch()])
+    return np.array(out).swapaxes(0, 1)
+
+
+def real_right(s, piW, steps):
+    """The chance of x > 0 with a real number at each site, same lattice and push."""
+    A = np.array([piW(s.x - 0.5 * p * s.dt, p) for p in s.p])
+    h = np.ascontiguousarray(s.g[:, (-np.arange(2 * s.n_p)) % s.n_p])
+    for _ in range(steps):
+        _real_push(A, h)
+        A = np.array([np.roll(a, j - s.n_p // 2) for j, a in enumerate(A)])
+    return sum(a[s.x - 0.5 * p * s.dt > 0].sum() for p, a in zip(s.p, A)) / s.n0
+
+
+def part_i(quick):
+    banner("Part I: does the remainder act, and does it travel?")
+    Runs = gpu()
+    S = 3 if quick else 16
+    for hp, dt in ((0.0625, 0.02),) if quick else ((0.125, 0.02), (0.0625, 0.02), (0.0625, 0.01)):
+        s = barrier(hp, dt)
+        print(f"  barrier, {size(s)}, {S} runs; exact 0.4997, with real numbers on this lattice {real_right(s, W_BAR, round(BAR['t'] / dt)):.4f}")
+        for lab, k in RULES_R:
+            T = advance(lambda seed: barrier(hp, dt, seed=seed, **k), S, [round(BAR["t"] / dt)], lambda q: q.right(), Runs)[:, 0]
+            print(f"     {lab:26s} T = {T.mean():.4f} +- {T.std(ddof=1) / S ** 0.5:.4f}, one run scatters by {T.std(ddof=1):.4f}", flush=True)
+    x, f = well_psi()
+    for hp, dt in ((0.125, 0.02),) if quick else ((0.125, 0.02), (0.125, 0.01), (0.0625, 0.01)):
+        R = np.array([wigner_cells(x, f[t], XE, well_edges(hp)) for t in T_WELL])
+        print(f"  well, {size(well(hp, dt))}, {S} runs, t = 6, 12, 24, 48")
+        for lab, k in RULES_R:
+            print(f"     {lab}")
+            report(advance(lambda seed: well(hp, dt, seed=seed, **k), S, [round(t / dt) for t in T_WELL],
+                           lambda q: pair_rows(q.hist(XE), hp), Runs), R)
+    right = dw.exact()[0]
+    for hp, dt in ((0.125, 0.02),) if quick else ((0.125, 0.02), (0.125, 0.01), (0.0625, 0.01), (0.0625, 0.005)):
+        make = lambda seed, **k: ParityBits(dw.full, dw.piW, hp, dt, round(12 / hp), dw.XM, seed=seed, **k)
+        print(f"  double well, {size(make(0))}, {S} runs")
+        for lab, k in RULES_R:
+            P = advance(lambda seed: make(seed, **k), S, [round(t / dt) for t in dw.TIMES], lambda q: q.right(), Runs)
+            m, e = mean_err(np.sqrt(((P - right) ** 2).mean(1)))
+            print(f"     {lab:26s} rms error {m:.4f} +- {e:.4f}, of the mean of the runs {np.sqrt(((P.mean(0) - right) ** 2).mean()):.4f}", flush=True)
 
 
 # ---------------------------------------------------------------- figures
@@ -440,7 +516,7 @@ def part_h():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("--parts", default="ABCDEFGH")
+    ap.add_argument("--parts", default="ABCDEFGIH")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
     ap.add_argument("--quick", action="store_true")
     a = ap.parse_args()
@@ -452,6 +528,7 @@ def main():
     if "E" in a.parts: part_e(a.jobs, a.quick)
     if "F" in a.parts: part_f(a.jobs, a.quick)
     if "G" in a.parts: part_g()
+    if "I" in a.parts: part_i(a.quick)
     if "H" in a.parts: part_h()
     print(f"\n[{time.time() - t0:.0f} s]")
 

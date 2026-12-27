@@ -32,6 +32,8 @@
   * `push_conserves`, `flips_track`, `remainder_le_half` (RP12): the push on words of bits
     conserves votes plus twice the remainders; the flips made follow the gains up to the change
     of the remainder; and a remainder after rounding is at most one half.
+  * `flips_invisible` (RP14): if votes plus twice the remainders make the flow, these totals do not
+    depend on which flips are made.
   * `mirror_pairs` (RP9): for the rank-one matrix `ρ = u vᵀ`, `tr(ρ S ρ S) = (vᵀ S u)²`.
     With `u = ψ`, `v = ψ*` and `S` the half turn, the left side is the overlap of the
     state with its turned image and the right side the square of the mean parity.
@@ -352,6 +354,13 @@ theorem push_conserves {n : ℕ} [NeZero n] (N r z e : ZMod n → ℝ) :
       = (N j + 2 * r j) + 2 * (z j - z (j + 1)) := fun j => by ring
   simp only [h2, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_sub_distrib, h, sub_self,
     mul_zero, add_zero]
+
+/-- If the flow is made by the totals `N + 2 r`, through any function `z` of them, then the totals after a
+push do not depend on the numbers of flips `e`. -/
+theorem flips_invisible {n : ℕ} (z : (ZMod n → ℝ) → ZMod n → ℝ) (N r e : ZMod n → ℝ) (j : ZMod n) :
+    let a := fun i => N i + 2 * r i
+    (N j + 2 * e j) + 2 * (r j + (z a j - z a (j + 1)) - e j) = a j + 2 * (z a j - z a (j + 1)) := by
+  intro a; simp only [a]; ring
 
 /-- The flips made in a word follow the gains received, up to the change of the remainder. -/
 theorem flips_track (a e r : ℕ → ℝ) (h : ∀ t, r (t + 1) = r t + a t - e t) (T : ℕ) :
