@@ -29,15 +29,20 @@
   * `uneven_net`, `uneven_sum` (RP10): if the filling is `B + σ` in place of `B` while the forces
     are those for an even filling, the net current is `J (1 + B σ/(B² - W²))` and the total
     current is `-J W σ/(B² - W²)`.
+  * `push_conserves`, `flips_track`, `remainder_le_half` (RP12): the push on words of bits
+    conserves votes plus twice the remainders; the flips made follow the gains up to the change
+    of the remainder; and a remainder after rounding is at most one half.
   * `mirror_pairs` (RP9): for the rank-one matrix `ρ = u vᵀ`, `tr(ρ S ρ S) = (vᵀ S u)²`.
     With `u = ψ`, `v = ψ*` and `S` the half turn, the left side is the overlap of the
     state with its turned image and the right side the square of the mean parity.
 -/
+import Mathlib.Algebra.Order.Round
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Orthonormal
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Matrix.Mul
+import Mathlib.Data.ZMod.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -335,5 +340,29 @@ theorem mirror_pairs {ι R : Type*} [Fintype ι] [CommRing R] (u v : ι → R) (
   rw [h1, Matrix.smul_mul, Matrix.trace_smul, h2, smul_eq_mul, sq]
 
 end Pairs
+
+section Bits
+
+/-- A column of words on a ring of `n` rows, with votes `N` and remainders `r`. Whatever the flow `z`
+through the faces and whatever numbers of flips `e` are made, `Σ (N + 2 r)` does not change. -/
+theorem push_conserves {n : ℕ} [NeZero n] (N r z e : ZMod n → ℝ) :
+    ∑ j, ((N j + 2 * e j) + 2 * (r j + (z j - z (j + 1)) - e j)) = ∑ j, (N j + 2 * r j) := by
+  have h : ∑ j, z (j + 1) = ∑ j, z j := Equiv.sum_comp (Equiv.addRight (1 : ZMod n)) z
+  have h2 : ∀ j, (N j + 2 * e j) + 2 * (r j + (z j - z (j + 1)) - e j)
+      = (N j + 2 * r j) + 2 * (z j - z (j + 1)) := fun j => by ring
+  simp only [h2, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_sub_distrib, h, sub_self,
+    mul_zero, add_zero]
+
+/-- The flips made in a word follow the gains received, up to the change of the remainder. -/
+theorem flips_track (a e r : ℕ → ℝ) (h : ∀ t, r (t + 1) = r t + a t - e t) (T : ℕ) :
+    ∑ t ∈ Finset.range T, e t = ∑ t ∈ Finset.range T, a t + r 0 - r T := by
+  induction T with
+  | zero => simp
+  | succ T ih => rw [Finset.sum_range_succ, Finset.sum_range_succ, ih, h T]; ring
+
+/-- After rounding to the nearest number of flips the remainder is at most one half. -/
+theorem remainder_le_half (q : ℝ) : |q - round q| ≤ 1 / 2 := abs_sub_round q
+
+end Bits
 
 end Wpmw.ParityWorlds
