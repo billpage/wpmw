@@ -14,9 +14,7 @@ bends the paths. Over short times, simulations of the second keep the interferen
 that the interacting lines of step 30 lose. Over several tunnelling times in a
 double well they fail, because an uneven filling grows more uneven, unless the
 background is made deeper than Royer's 2/h. The price is a full, noisy and
-perhaps deeper background. An addendum (§13) gives each world a site on a lattice and
-one bit. It corrects what this note said of the first reading, whose loss of interference
-was an error of the cells, and it follows the double well at Royer's 2/h.**
+perhaps deeper background.**
 
 ---
 
@@ -37,8 +35,11 @@ as part of the WPMW ontology. That is Bill Page's decision.
 others, the open versions, in part or through extracts, and of Grossmann's paper the
 abstract only. The statements about other authors here are this note's reading of them.
 
-**Labels** RP1 to RP13 (RP8 and RP9 appear in §2.6 and §5, RP10 in §8, RP11 to RP13 in §13) and open items RP-SP1 to RP-SP8 belong to this supplement.
+**Labels** RP1 to RP13 (RP8 and RP9 appear in §2.6 and §5, RP10 in §8, RP11 to RP13 in §13) and open items RP-SP1 to RP-SP8 (RP-SP8 in §13.5) belong to this supplement.
 **Corrects nothing** in the ladder.
+
+**Addendum.** §13 gives each world a site on a lattice and one bit. It corrects what §8 says of reading A, whose loss of interference was an error of
+the cells, and it follows the double well at Royer's $`2/h`$, where reading B needs a deeper background.
 
 **Words used.** Only these, each explained where it first matters.
 
@@ -673,6 +674,8 @@ RP6, $`\pm J_q/(B \pm W)`$. Then*
 So $`\sigma = 0`$ is a solution, but nothing restores it. An unevenness is carried along and squeezed together, and most strongly where $`\lvert W\rvert`$ is close to
 $`B`$. A packet at rest in a well is at that limit all the time. Four times as many lattice points only delay the failure.
 
+*Added on 26 December 2026:* this limit belongs to reading B. With one world on each site of a lattice, depth 1 is enough (§13.4).
+
 **A deeper background helps.** Let the worlds fill phase space at $`\nu\cdot 2/h`$, with a fraction $`\tfrac12(1 + \tfrac{h}{2}W/\nu)`$ of yes. Then $`B`$ is replaced by $`\nu B`$ above, and $`W`$ never comes near it. Without noise, on cells
 $`0.125\times0.1`$:
 
@@ -686,7 +689,6 @@ $`0.125\times0.1`$:
 
 - The run at depth 1 is chaotic: a repeat on another machine gave 0.36. At depth 2 and 4 the two machines agree to four digits.
 - **Depth 2 is not a complete cure.** With cells half as wide and the same worlds in all, it fails again (0.26). Whether more worlds per cell mend that is being tested (RP-SP7).
-- *Added on 26 December 2026:* this limit belongs to reading B. With one world on each site of a lattice, depth 1 is enough (§13.4).
 - **It costs part of the reading.** At depth 2 only half of the worlds answer Royer's question, and the rest in effect toss a coin. Royer's $`2/h`$ is the least background
   with non-negative counts, and here it proves too shallow. This is the question of the depth of the sea again (step 24). Whether a deeper background is acceptable is Bill Page's decision.
 - Counting $`n_\pm`$ from the worlds, in place of $`\tfrac12(2/h \pm W)`$, does not cure depth 1 (0.47).
@@ -749,10 +751,7 @@ trajectories of their own.
   chance of level $`n`$ is an excess of yes over no, weighted by the $`W`$ of that level. But no world *has* a level, so the model does not yet say what
   happens in a single run that ends in level 3.
 - **RP-SP7.** *A stable filling.* What keeps the filling even? RP10 shows that reading B has no restoring force. Is there a rule that has one at depth 1? If not, how deep must the background
-  be, and does depth 2 hold when cells become fine at a fixed number of worlds per cell? *Answered in part (§13.4):* a rule that changes answers and never moves a world
-  in momentum keeps the filling even at depth 1. For permanent signs the question stays open.
-- **RP-SP8.** *Which world changes its mind?* The push of §13 fixes how many worlds of a word flip, and a pseudo-random choice picks them. If every world has a definite
-  answer, what decides? And is the remainder part of the state of the worlds, or only of the simulation?
+  be, and does depth 2 hold when cells become fine at a fixed number of worlds per cell?
 
 ---
 
@@ -1028,11 +1027,11 @@ g(u) \approx -\frac{\Delta t}{4\hbar\,n}\sum_{k}\frac{V(X + Y_k) - V(X - Y_k)}{\
 
 The program uses the expression that is exact for a step of any length (Part A1). The *whole* force is in the push. If $`V`$ is at most quadratic the difference is
 $`2Y_kV'(X)`$, and the push only shifts the pattern of votes by $`-V'(X)\Delta t`$, as Newton would (A2). What is quantum mechanical is the reach: at a barrier, rows far from
-the face count too (figure 10b).
+the face count too (figure 13.1b).
 
 ![A column of words, the weights, and a remainder](https://raw.githubusercontent.com/billpage/wpmw/output/figures/parity_bits_push.png)
 
-**Figure 10.** *The barrier of §8 at $`t = 7`$, position $`x = -0.52`$. (a) Rows near $`p = 1`$. (b) The weights $`g`$, each curve divided by its largest value. (c) The
+**Figure 13.1.** *The barrier of §8 at $`t = 7`$, position $`x = -0.52`$. (a) Rows near $`p = 1`$. (b) The weights $`g`$, each curve divided by its largest value. (c) The
 remainder of the marked word.*
 
 **The remainder is a debt.** At the barrier no word gains more than 0.12 of a flip in a step (Part B). Leap years work the same way: a quarter of a day is owed each year, and
@@ -1050,7 +1049,7 @@ Note that yes minus no *alone* is not conserved exactly. The remainders belong t
 
 ![The well at t = 24 from the bits](https://raw.githubusercontent.com/billpage/wpmw/output/figures/parity_bits_well.png)
 
-**Figure 11.** *The anharmonic well of §8 at $`t = 24`$. (a) Counted from the bits of one run (0.77 MB). (b) Exact. (c) The bits themselves.*
+**Figure 13.2.** *The anharmonic well of §8 at $`t = 24`$. (a) Counted from the bits of one run (0.77 MB). (b) Exact. (c) The bits themselves.*
 
 **Barrier** (Part C, 16 runs each). The exact transmission is 0.4997.
 
@@ -1093,14 +1092,14 @@ and the number of worlds (Part E, 4 runs each):
 
 **So the loss is an error of the cells.** More worlds do not reduce it. Smaller cells do, by about a third for each halving. The cause named in §8 is right: a sign goes to a partner at a random place in the
 next cell. But that is a fault of the simulation. The conclusion "reading A does not keep the interference" was wrong. That the loss goes all the way to zero with
-free positions has not been shown.
+free positions has not been shown. The same error is to be expected in every run of reading A with free positions and cells, the double well included.
 
 On the lattice a sign cannot land at a wrong momentum. It can still land at a wrong place within its word, and this is what remains: the last loss shrinks with the width of the word. With a real number at each site in place of a bit,
 on the same lattices, nothing is lost up to $`t = 48`$ (the ratio is 1.016 to 1.032, an error of the grid).
 
 ![Purity by cell, and the double well](https://raw.githubusercontent.com/billpage/wpmw/output/figures/parity_bits_results.png)
 
-**Figure 12.** *(a) The two tables above. (b) The double well of §8.*
+**Figure 13.3.** *(a) The two tables above. (b) The double well of §8.*
 
 ### 13.4 The double well at Royer's depth
 
@@ -1126,7 +1125,9 @@ answers, passes the test that permanent signs with a smooth force fail.
 
 What remains open or costly:
 
-- **Which world flips?** The rule says how many, not which (RP-SP8).
+- **RP-SP7, in part.** A rule that keeps the filling even at depth 1 exists: answers change, and no world moves in momentum. For permanent signs with a smooth force the question stays open.
+- **RP-SP8.** *Which world changes its mind?* The rule says how many worlds of a word flip, and a pseudo-random choice picks them. If every world has a definite answer, what decides? And is
+  the remainder part of the state of the worlds, or only of the simulation?
 - **A flip depends on a whole column at once,** over all momenta. That is the reach of the quantum term of the QLE, and no reading removes it.
 - **Only one particle on a line, in three problems.** For two particles the array is squared, about $`10^{13}`$ bits at the resolution of the barrier run.
 - **A lattice in momentum needs care.** Here the rows form a ring, so that nothing piles up at the largest momentum.
