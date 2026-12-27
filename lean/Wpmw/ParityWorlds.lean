@@ -1,5 +1,6 @@
 /-
-  Signs as parities: supplement docs/supplement/signs_as_parities.md (labels RP).
+  Signs as parities: supplement docs/supplement/signs_as_parities.md (labels RP), and step 31,
+  docs/analysis/leaning_worlds.md (labels LW).
 
   * `royer_difference`, `royer_sum`, `royer_bound`, `royer_upper_iff`, `royer_lower_iff`
     (RP1): equations (22) to (24) of A. Royer, Phys. Rev. A 15, 449 (1977), for any
@@ -13,12 +14,12 @@
     RP2): the half turn about `(X, P)` on wave functions; done twice it is the identity;
     at `x = X - Y` the integrand of its mean is the integrand of Wigner's formula; and it
     exchanges the plane waves of momentum `P + K` and `P - K`.
-  * `dens_sum`, `dens_diff`, `dens_pos`, `cur_sum`, `cur_diff`, `force` (RP5, RP6): the two
+  * `dens_sum`, `dens_diff`, `dens_pos`, `cur_sum`, `cur_diff`, `force` (LW8, LW9): the two
     populations `(B ± W)/2`; their currents add to one that does not depend on `P`, and
     differ by the current of the quantum Liouville equation; the force on a world of
     sign `s` is the classical one plus `s Jq/(B + s W)`; both populations are positive
     where `|W| < B`.
-  * `exchange_net`, `exchange_number` (§7, reading A): one exchange of signs changes the net counts
+  * `exchange_net`, `exchange_number` (step 31 §6.2): one exchange of signs changes the net counts
     of donor and receiver by `-2` and `+2` and leaves the number of worlds alone.
   * `royer_levels` (§2.5): if the orthonormal states `e n` are even for even `n` and odd
     for odd `n`, the mean of `S` is the sum of the level probabilities with alternating
@@ -26,15 +27,15 @@
   * `half_period` (§2.5): half a period of a harmonic well multiplies level `n` by
     `-i (-1)^n`, so it is the half turn, times `-i`.
   * `two_slits_sum`, `two_slits_diff` (RP8): two amplitudes added and subtracted.
-  * `uneven_net`, `uneven_sum` (RP10): if the filling is `B + σ` in place of `B` while the forces
+  * `uneven_net`, `uneven_sum` (LW11): if the filling is `B + σ` in place of `B` while the forces
     are those for an even filling, the net current is `J (1 + B σ/(B² - W²))` and the total
     current is `-J W σ/(B² - W²)`.
-  * `push_conserves`, `flips_track`, `remainder_le_half` (RP12): the push on words of bits
+  * `push_conserves`, `flips_track`, `remainder_le_half` (LW4): the push on words of bits
     conserves votes plus twice the remainders; the flips made follow the gains up to the change
     of the remainder; and a remainder after rounding is at most one half.
-  * `flips_invisible` (RP14): if votes plus twice the remainders make the flow, these totals do not
+  * `flips_invisible` (LW5): if votes plus twice the remainders make the flow, these totals do not
     depend on which flips are made.
-  * `rung_stepUp`, `answer_changes` (RP16): on the ladder of four values a step up adds one to the value of
+  * `rung_stepUp`, `answer_changes` (LW7): on the ladder of four values a step up adds one to the value of
     a world, and changes its answer exactly when it leans the new way.
   * `mirror_pairs` (RP9): for the rank-one matrix `ρ = u vᵀ`, `tr(ρ S ρ S) = (vᵀ S u)²`.
     With `u = ψ`, `v = ψ*` and `S` the half turn, the left side is the overlap of the

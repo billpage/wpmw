@@ -1,6 +1,6 @@
 r"""
-Where the bias of reading B comes from (docs/supplement/signs_as_parities.md, open item
-RP-SP2). Transmission of step 30's Gaussian barrier, hbar = m = 1.
+Where the bias of reading B comes from (step 31, docs/analysis/leaning_worlds.md,
+section 7.1). Transmission of step 30's Gaussian barrier, hbar = m = 1.
 
   Set 1  no noise: a weighted lattice in place of random worlds. Varies, one at a time, the
          time step, the cell in position, the cell in momentum, and the lattice.

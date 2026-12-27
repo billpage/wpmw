@@ -58,11 +58,12 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | LT | step 28 (LT1–LT7) | "Lines that turn". Second note of the branch of step 27, and a tutorial step. Not L of step 22. |
 | RL | step 29 (RL0–RL5) | "Rate law". Third note of the branch of step 27. Not R of step 6, nor L of step 22. |
 | IL | step 30 (IL0–IL6) | "Interacting lines". Fourth note of the branch of step 27. Not I of step 12, nor L of step 22. |
+| LW | step 31 (LW1–LW12) | "Leaning worlds". First note of the branch that starts from Royer's parity. Not L of step 22. |
 | CX | supplement/world_crossings.md (CX1–CX6) | "Crossing". Cited from step 26 (PC-SP4); see §9. |
 | HJ | supplement/jordan_lifting_and_pair_chemistry.md (HJ1–HJ5) | "Hahn–Jordan". Not H (Holland supplement) or J (emission and absorption supplement). |
 | CA | supplement/chord_action.md (CA0–CA7) | "Chord action". Restates WC7; not the channel or cell symbols of the demos. |
 | ZG | supplement/zero_gap_superposition.md (ZG0–ZG8) | "Zero gap". A worked example for V1 and R2; no new postulate. |
-| RP | supplement/signs_as_parities.md (RP1–RP16) | "Royer parity". RP1, RP2, RP8 and RP9 are established physics; RP3 to RP7 develop IL-SP7, a proposal, and RP10 shows a limit of it; RP11 to RP16 put it on a lattice with one or two bits per world. Not R (representation cost supplement) or P. |
+| RP | supplement/signs_as_parities.md (RP1, RP2, RP8, RP9) | "Royer parity". Established physics. RP3 to RP7, RP10 to RP16 and RP-SP1 to RP-SP8 are retired; step 31 §12 lists their LW labels. |
 | Thm 1–4, Lem 0–5, Prop 1–3, Cor 4.x | steps 4 and 5 | Numbered without a letter; later notes cite them as 'Theorem 4', 'Lemma 4', 'Proposition 3'. |
 | F, H, J, T, W | supplement: four_action_foundations (F1–F4), holland_two_fluid_correspondence (H1–H7), emission_and_absorption (J1–J2), takabayasi_1954_stochastic_picture (T-series), limkumnerd_weighted_paths (W1–W5) | Cited from the analysis notes; see §9. |
 
@@ -193,6 +194,14 @@ Kept apart from the results because a postulate is what everything else assumes,
 | [Def IL0](interacting_lines.md#4-the-push-and-the-equations-of-motion) | 4 | The branch's premises: (a) at equal time and position, a world pushes in momentum the worlds within its chord, with strength Theta_V(X, xi) and the sign of the pushing crossing; (b) a fold is one world turning in time (rule (L) of FL9). | the owner's decisions, 23 December 2026; for this branch only |
 | [Def IL2](interacting_lines.md#4-the-push-and-the-equations-of-motion) | 4 | Equations of motion: dt/ds = W, dX/ds = (P/m) W, dP/ds = sum Theta_V N_xi, with W and the straddle counts N_xi counted from all worlds at the same t; i_v Omega_C = 0 for the flux form built from the worlds. | December 2026 |
 | [Def IL4](interacting_lines.md#5-the-rule-for-finitely-many-worlds) | 5 | The rule for finitely many worlds: units cross momentum faces at the rate N0 h_x abs(J_P); each is a positon's step, a negaton's step back, a pair vanishing, or, if there is nothing to move, a pair born. | December 2026; a numerical realisation of IL2 while it needs cells (IL-SP2) |
+
+### Step 31 — [Leaning worlds](leaning_worlds.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Def LW1](leaning_worlds.md#1-worlds-that-answer) | 1 | Worlds fill phase space evenly at density N0 × 2/h; each answers yes (positon) or no (negaton) to whether the state is unchanged by half a turn about it; the fraction p_± of RP1 says yes, no; probability is yes minus no over N0. | a proposal, not adopted; would replace IL0 |
+| [Def LW3](leaning_worlds.md#3-the-rule-drift-and-push) | 3 | One world per lattice site. A step: every word of 64 worlds votes, a flow through each momentum face is a weighted sum of the votes of the whole column, each word changes answers by what it gains, keeping the remainder; then row j drifts by j sites. | a proposal; relaxes WC6 in this branch |
+| [Def LW6](leaning_worlds.md#5-leaning) | 5 | Each world has a large answer s = ±1 and a small one c = ±1, its leaning; its value s + c/K makes the flow; no other remainder. | a proposal; which rule for the leanings is LW-SP2 |
 
 ## 4. Results by note
 
@@ -583,6 +592,17 @@ No labelled results. See the note's own sections.
 | [Prop LT6](lines_that_turn_in_time.md#13-addendum-a-turn-as-a-moving-mirror) | 13 | Per unit parent weight the full kernel's turns move the mean momentum at −grad V and the mean kinetic energy at −v'.grad V = −dV/dt along the flight; the compensated kernel's at neither; Delta T varies turn by turn; along a line of step 27 dH/ds = (P/m) J^Q_P. | mean = v'.(mean transfer) proved in Lean (mean_energy); first moments exact (SymPy, Moyal series to hbar^6); measured: +0.320 from events, −0.315 in flight, cosine basin |
 | [Prop LT7](lines_that_turn_in_time.md#13-addendum-a-turn-as-a-moving-mirror) | 13 | Pair potential V(x1 − x2): every turn and every line conserves P1 + P2 exactly; Delta T = Delta P1.(v1' − v2'), Galilean invariant, equal in the mean to −dV(r)/dt. | proved in Lean (pair_force_cancel, two_body_energy, rel_velocity_boost); kernel support exact (SymPy); measured: P1 + P2 unchanged to 12 digits |
 
+### Step 31 — [Leaning worlds](leaning_worlds.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Prop LW4](leaning_worlds.md#3-the-rule-drift-and-push) | 3 | A push keeps one world at every site and conserves the sum of votes plus twice the remainders in each column; the changes made in a word follow its gains to within one, as long as no word is full. | (b), (c) proved in Lean (push_conserves, flips_track, remainder_le_half, commit 7b94f11) |
+| [Prop LW5](leaning_worlds.md#4-what-is-owed-and-to-whom) | 4 | If votes plus twice the remainders make the flow, a push changes these totals in a way that does not depend on which answers change. | proved in Lean (flips_invisible, commit 4fb728c) |
+| [Prop LW7](leaning_worlds.md#5-leaning) | 5 | With a leaning worth half an answer a world has four evenly spaced values; a step up adds 1 and changes the answer iff the world says no and leans to yes. | proved in Lean (rung_stepUp, answer_changes, commit 32c5414) |
+| [Prop LW8](leaning_worlds.md#7-the-alternative-permanent-answers) | 7 | Half the quantum current carried by yes worlds one way and half by no worlds the other gives the QLE as the difference and keeps the total at 2/h. | proved in Lean (cur_diff, cur_sum, commit 8fb8f85) |
+| [Prop LW9](leaning_worlds.md#7-the-alternative-permanent-answers) | 7 | With permanent answers the quantum force on a world is finite except where the state is exactly even or odd about that point. | proved in Lean (force, dens_pos, commit 8fb8f85) |
+| [Prop LW11](leaning_worlds.md#72-for-long-times-its-filling-fails) | 7.2 | Under the force of LW9 an uneven filling is carried along and squeezed, and nothing restores it. | proved in Lean (uneven_net, uneven_sum, commit cebd229); measured: permanent answers fail in a double well at depth 1 and hold for two periods at depth 2 |
+
 ### Step 30 — [Interacting lines](interacting_lines.md)
 
 | ID | § | Says | Standing |
@@ -689,6 +709,7 @@ What each note corrected in an earlier statement, most of which the earlier stat
 | Step 24 (second addendum) | step 23 Props Q3, Q7 (deficits stay in their rows, not refilled), Q4 and §§8–9 | Describe (S′) as first stated; under the amendment (pair collisions) deficits relax and the depth the floor needs stops growing (V10). Q4's tagged crossings and the readings of §§8–9 ran with pairs keeping their rows; not re-measured (V-SP8). [§9](sea_depletion.md#9-corrections). |
 | Step 24 (third addendum) | its own §4.3 (4π row of the reach table), §0 and V10(d) ("every case run"), §6.1 ("short in all three") | The 4π row ran at Δt = 0.02, about 5 per cent off (0.426, not 0.446, emissive with collisions; §8.1). "Every case run" holds at the default reach; at 4π in the well uniform collisions fail (V11). The physical density is short for two coupled particles only under (S′) unamended (V14). [§9](sea_depletion.md#9-corrections). |
 | Step 30 | step 29 Prop RL4 (three places for the density a turn needs) | A fourth: the ensemble of worlds itself, counted (Prop IL1, Def IL4). RL4 had said it did not exclude many-body rules. The aim of LT-SP1, a rate law in tau, is not needed for the statistics: worlds interact at equal t. [§0](interacting_lines.md#0-what-this-note-asks-settles-and-leaves-open). |
+| Step 31 | its own earlier form in the supplement `signs_as_parities.md` (labels RP3 to RP7, RP10 to RP16, RP-SP1 to RP-SP8) | Labels retired and replaced. "Changing answers lose interference" was an error of the cells; "the double well needs a deeper background" holds for permanent answers only. [§12](leaning_worlds.md#12-how-the-conclusions-changed). |
 | Step 25 (amendment) | ORIENTATION §2.3 and the glossary (world-particle = world); the word *body* in all notes | A world-particle is one particle in one world, not the world; the two coincide only for one particle, so no one-particle result changes. *Body* is retired: *unpaired world* in the ledger sense, *particle* in steps 21 and 24 (Def WC0, WC-SP1). |
 
 ## 7. Open items
@@ -1031,7 +1052,20 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 | [IL-SP4](interacting_lines.md#10-open-items) | Two particles on a line with a pair potential: entanglement against a known case, and the number of worlds needed. | open | M5, V5, LT7; FL-SP4 |
 | [IL-SP5](interacting_lines.md#10-open-items) | An action for the ensemble whose extremals are IL2. | open | CA-SP2; FL14 |
 | [IL-SP6](interacting_lines.md#10-open-items) | Can the push strength be derived from a relation between worlds, such as their clocks, instead of being read from V? | open | CA3; steps 20 to 23 |
-| [IL-SP7](interacting_lines.md#10-open-items) | Is the sign of a world a parity (Royer 1977), and a push an exchange of signs in a phase space filled at density 2/h? No births and no turns; the background returns. | open; a proposal, not adopted; developed and simulated in the supplement [`signs_as_parities.md`](../supplement/signs_as_parities.md) (RP1 to RP16); it would replace both premises of IL0 | Def IL0; Prop FL10; step 16 §2 (W as a mean parity) |
+| [IL-SP7](interacting_lines.md#10-open-items) | Is the sign of a world a parity (Royer 1977), and a push an exchange of signs in a phase space filled at density 2/h? No births and no turns; the background returns. | developed and simulated in step 31 ([`leaning_worlds.md`](leaning_worlds.md)), a proposal, not adopted; it would replace both premises of IL0 | Def IL0; Prop FL10; step 16 §2 (W as a mean parity) |
+
+### Step 31 — [Leaning worlds](leaning_worlds.md#11-open-items)
+
+| ID | Question | Status | Related |
+|---|---|---|---|
+| [LW-SP1](leaning_worlds.md#11-open-items) | Several worlds of a word lean the new way: what decides which of them changes, and how the flow is rounded? | open; now a pseudo-random choice | Defs LW3, LW6 |
+| [LW-SP2](leaning_worlds.md#11-open-items) | What is a leaning: a position in a potential, a degree of certainty, or a count? Ladder, or trade in the word? | open (an ontological decision); a rule with relaxation would test the first | Def LW6; Prop LW7 |
+| [LW-SP3](leaning_worlds.md#11-open-items) | Does the noise on the ladder level off at long times, and why does it fail if any world may step? | open | Prop LW7 |
+| [LW-SP4](leaning_worlds.md#11-open-items) | How much of phase space has to be filled? | open | Def LW1; step 24 |
+| [LW-SP5](leaning_worlds.md#11-open-items) | More particles: the background has density (2/h)^n and there is one sign per configuration. | open | WC8; IL-SP4 |
+| [LW-SP6](leaning_worlds.md#11-open-items) | Harder tests of both readings: two slits, more wells, step 30's rule at equal cost. | open | IL-SP3 |
+| [LW-SP7](leaning_worlds.md#11-open-items) | Permanent answers: a restoring force for the filling at depth 1, the reason for a depth, the counted force on fine cells, an action. | open | Prop LW11; IL-SP5 |
+| [LW-SP8](leaning_worlds.md#11-open-items) | How does one yes or no in the laboratory relate to the worlds at that point (Royer's experiment)? | open | supplement signs_as_parities §2.5 |
 
 ## 8. Defects found in demos
 

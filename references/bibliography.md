@@ -870,9 +870,13 @@ under "Trajectory ensembles that sample rho(x) rather than W(x, p)".
 
 ## Signs as parities: the Wigner function as a mean parity, and its measurement
 
-Supplement `docs/supplement/signs_as_parities.md`. Royer (1977) is listed under step 30,
+Supplement `docs/supplement/signs_as_parities.md`, and step 31, `docs/analysis/leaning_worlds.md`.
+Royer (1977) is listed under step 30,
 Banaszek and Wódkiewicz (1998) under negative probability.
 
+- Gottwald, S. — "Many-Valued Logic." *Stanford Encyclopedia of Philosophy*.
+  https://plato.stanford.edu/entries/logic-manyvalued/. The evenly spaced truth values of
+  Łukasiewicz's systems and the four values of Belnap's, compared with leaning in step 31 §9.
 - Grossmann, A. — "Parity operator and quantization of delta-functions." *Commun. Math.
   Phys.* **48**, 191–194 (1976). The same operators from Weyl quantisation; hence
   "Grossmann–Royer operators". https://doi.org/10.1007/BF01617867

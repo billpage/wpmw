@@ -918,6 +918,19 @@ reading of David Cyganski's slides.
   position-pair ladder of step 9, not to the ladder of notes. See
   [μ](#mu-the-two).
 
+### leaning
+
+On the branch that starts at step 31, a proposal: the small answer of a
+[world](#world-carrier), a second bit beside its large answer, yes or no. It counts for a
+fraction of an answer in the flow that changes answers, and it drifts with the world. On the
+*ladder* a leaning is worth half an answer, so that a world has the four values
+$`\pm\tfrac12, \pm\tfrac32`$, and its answer changes only when it already leans the new way.
+
+- **Defined:** [`leaning_worlds.md` §5](analysis/leaning_worlds.md#5-leaning), Definition LW6
+  and Proposition LW7.
+- **Not to confuse with:** the ladder of notes; and the remainder of Definition LW3, which 64
+  worlds share.
+
 ### ledger
 
 The census of world-particles, per cell: $`n_+`$ unpaired positons, $`n_-`$
@@ -1153,10 +1166,11 @@ a particle, a hole or a charge. The observable is $`n_+ - n_-`$, counted over
 [unpaired worlds](#unpaired-world). On the branch that starts at step 27, under
 line identity, the sign is the direction of time along a line of the
 [flux form](#flux-form) and changes at a [fold](#fold); see
-[identity rule](#identity-rule). In the supplement
-[`signs_as_parities.md`](supplement/signs_as_parities.md), a proposal, the sign is
+[identity rule](#identity-rule). On the branch that starts at step 31
+([`leaning_worlds.md`](analysis/leaning_worlds.md)), a proposal, the sign is
 a world's answer, yes or no, to the question whether the state is unchanged by
-half a turn of phase space about that world.
+half a turn of phase space about that world, and it can change (see
+[leaning](#leaning)).
 
 - **Not to confuse with:** the second sense, from step 13's density-matrix
   ensemble E2, in which positon and negaton name the *ket and bra legs of a pair*

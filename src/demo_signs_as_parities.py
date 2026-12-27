@@ -2,7 +2,9 @@
 r"""
 Signs as parities: Royer's reading of the Wigner function, and worlds that answer yes or no.
 
-Companion to docs/supplement/signs_as_parities.md (labels RP). hbar = m = 1. Needs numba.
+Companion to docs/supplement/signs_as_parities.md (labels RP; Parts A and I) and to step 31,
+docs/analysis/leaning_worlds.md, sections 2, 6.2 and 7 (labels LW; Part A4, A5 and Parts B to H).
+hbar = m = 1. Needs numba.
 
 Parts
   A  (SymPy, quadrature)  Royer's identity W = (2/h)(p_+ - p_-) at random points; the

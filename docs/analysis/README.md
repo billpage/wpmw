@@ -19,6 +19,37 @@ Newest first: the most recent step is at the top, and the list runs back to
 step 1 at the bottom. To follow the argument from its beginning, read from the
 bottom up. Each note states in its §0 what it inherits and what it retracts.
 
+- **31.** **[`leaning_worlds.md`](leaning_worlds.md)** \
+  First note of a new branch, which starts from Royer's reading of the Wigner
+  function (supplement `signs_as_parities.md`): `W` at a point is `2/h` times the
+  chance that the state is even about that point minus the chance that it is odd.
+  A proposal, not adopted. It develops IL-SP7 and would replace both premises of
+  step 30: a push acts in opposite senses on the two kinds of world, and nothing
+  turns in time. **Definition LW1**: worlds fill phase space evenly, and each
+  answers yes (a positon) or no (a negaton); `W` is the excess of yes. Free
+  interference needs only straight lines and fixed answers (Remark LW2).
+  **Definition LW3**: one world for each site of a lattice; momentum rows drift by
+  whole sites, and a push changes answers, by a flow that every row of a column
+  takes part in. **Proposition LW4** (Lean): the filling stays even by
+  construction, and yes minus no is conserved together with the part of a change
+  still owed, the remainder. The remainder can belong to the worlds if it both
+  pushes and travels with them; it then counts as a fraction of an answer
+  (**Proposition LW5**, Lean). **Definition LW6** gives each world a second bit,
+  its leaning. **Proposition LW7** (Lean): if a leaning is worth half an answer, a
+  world has four evenly spaced values and counts for itself, and its answer
+  changes only when it already leans the new way. Measured, one particle on a
+  line: a Gaussian barrier transmits 0.4998(1) with remainders and 0.4984(9) on
+  the ladder (exact 0.4997); the purity in step 28's well, which step 30 loses, is
+  kept to `t = 48`; two tunnelling periods of a double well are followed with rms
+  errors of 0.0077 and 0.0130, or 0.0064 when words of 64 worlds trade small
+  answers of 1/8. On the ladder this works only if leaning worlds change first.
+  The alternative, permanent answers and bent paths (**Propositions LW8, LW9**,
+  Lean), keeps the purity too but fails in the double well at Royer's `2/h`,
+  because nothing restores its filling (**Proposition LW11**, Lean); a background
+  twice as deep suffices there. Relaxes, in this branch, the rule that a world's
+  sign is permanent (WC6). Open: which leaning world changes, and what a leaning
+  is (LW-SP1, LW-SP2), long times (LW-SP3), more particles (LW-SP5) and what a
+  measurement does (LW-SP8).
 - **30.** **[`interacting_lines.md`](interacting_lines.md)** \
   Fourth note of the branch of step 27. Takes the density that a turning line
   needs from the other worlds, by counting them, instead of from a solved field,

@@ -1,5 +1,5 @@
 r"""
-Readings A and B in a double well (docs/supplement/signs_as_parities.md, open item RP-SP3).
+Readings A and B in a double well (step 31, docs/analysis/leaning_worlds.md, sections 6.2 and 7.2).
 hbar = m = 1. V(x) = om^2 x^2/2 + b0 exp(-x^2/2w^2): a trap with a barrier in the middle. A
 packet starts in the left well and tunnels to and fro. The trap force acts in flight (it has no
 quantum part); the whole force of the barrier is carried by the push, counted from the worlds.

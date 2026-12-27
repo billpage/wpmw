@@ -820,10 +820,9 @@ have made only a short search.
   read from $`V`$?
 - **IL-SP7.** Is the sign of a world a *parity*, and a push an *exchange* of signs? This is
   a proposal by Claude (23 December 2026), not adopted. It would replace both premises of
-  IL0, which is for the owner to decide. Outline below; developed and simulated on
-  24 December 2026 in
-  [`signs_as_parities.md`](../supplement/signs_as_parities.md), which also finds a second
-  reading, with permanent signs.
+  IL0, which is for the owner to decide. Outline below; developed and simulated in
+  step 31 ([`leaning_worlds.md`](leaning_worlds.md)), which starts a branch of its own and also
+  finds a second reading, with permanent signs.
 
 **On IL-SP7.** *The sign.* For a normalised state $`W(X, P) = \frac{2}{h}\langle\Pi_{XP}\rangle`$,
 where $`\Pi_{XP}`$ is reflection about the point $`(X, P)`$, with eigenvalues $`\pm1`$
