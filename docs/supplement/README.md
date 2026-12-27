@@ -430,7 +430,10 @@ are defined in the [glossary](../GLOSSARY.md).
   (Proposition RP12). It corrects §8 on the first reading, whose loss of purity
   was an error of the cells, and it follows the double well for two periods at
   depth `2/h`, because the filling cannot become uneven. The bits do not
-  distinguish the two readings (Remark RP13). Demo: `src/demo_parity_bits.py`.
+  distinguish the two readings (Remark RP13). §13.7 asks whether the remainder
+  belongs to the worlds: it can, if it both pushes and travels with them, and
+  it then counts as a fraction of an answer (Proposition RP14). Demo:
+  `src/demo_parity_bits.py`.
 - **[`figures/`](figures/)** — Figures cited by
   [`phase_space_crystal_lattice_supplement.md`](phase_space_crystal_lattice_supplement.md), reproduced from Cyganski's
   *Wigner Collisions Diagram* Sozi presentation. Figures *generated* by

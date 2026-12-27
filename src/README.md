@@ -1516,16 +1516,17 @@ see that directory's README for the ladder itself.
   cell and number of worlds. A long run, restartable, one file per run.
 
 - `demo_parity_bits.py` — companion to §13 of
-  `docs/supplement/signs_as_parities.md` (RP11 to RP13), Parts A–H: the parity
+  `docs/supplement/signs_as_parities.md` (RP11 to RP14), Parts A–I: the parity
   model with one bit per world. A: the push against the exact propagator, and
   the conserved integer. B: one column of the barrier run, step by step.
   C, D: the barrier and the anharmonic well, by lattice; the same without
   remainders, and with a real number per site. E: a control, reading A with
   worlds at free positions, by size of cell. F: the double well over two
   tunnelling periods. G: the same step on a GPU, bit for bit (skipped without
-  CuPy). H: three figures. Uses `wpmwlib/parity_bits.py` (needs `numba`) and
-  `wpmwlib/parity_bits_gpu.py`. All parts take 24 minutes on 12 threads, most of
-  it E and F; `--quick` takes about four minutes on two.
+  CuPy). H: three figures. I: whether the remainder makes the flow, and whether it
+  travels with the worlds (nine minutes on a GPU). Uses `wpmwlib/parity_bits.py` (needs `numba`) and
+  `wpmwlib/parity_bits_gpu.py`. Parts A–H take 24 minutes on 12 threads, most of
+  it E and F; `--quick --parts ABCDEFGH` takes about four minutes on two.
 
 - `demo_signed_local_kernel.py` — exact (SymPy) and spectral companion to
   `docs/supplement/poisson_kicks_and_pair_branching.md`, Parts A–E.  A: the

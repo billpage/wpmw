@@ -2,7 +2,7 @@
 r"""
 Worlds as bits: the parity model with one bit per world, and what it says about reading A.
 
-Companion to section 13 of docs/supplement/signs_as_parities.md (labels RP11 to RP13).
+Companion to section 13 of docs/supplement/signs_as_parities.md (labels RP11 to RP14).
 hbar = m = 1. Needs numba; Part G needs CuPy and a CUDA GPU, and is skipped without them;
 Part I is faster with them.
 
