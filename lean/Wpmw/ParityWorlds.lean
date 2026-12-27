@@ -34,6 +34,8 @@
     of the remainder; and a remainder after rounding is at most one half.
   * `flips_invisible` (RP14): if votes plus twice the remainders make the flow, these totals do not
     depend on which flips are made.
+  * `rung_stepUp`, `answer_changes` (RP16): on the ladder of four values a step up adds one to the value of
+    a world, and changes its answer exactly when it leans the new way.
   * `mirror_pairs` (RP9): for the rank-one matrix `ρ = u vᵀ`, `tr(ρ S ρ S) = (vᵀ S u)²`.
     With `u = ψ`, `v = ψ*` and `S` the half turn, the left side is the overlap of the
     state with its turned image and the right side the square of the mean parity.
@@ -361,6 +363,23 @@ theorem flips_invisible {n : ℕ} (z : (ZMod n → ℝ) → ZMod n → ℝ) (N r
     let a := fun i => N i + 2 * r i
     (N j + 2 * e j) + 2 * (r j + (z a j - z a (j + 1)) - e j) = a j + 2 * (z a j - z a (j + 1)) := by
   intro a; simp only [a]; ring
+
+/-- The value of a world with a large answer `s` and a small answer `c` worth one half (`true` is yes). -/
+def rung (s c : Bool) : ℚ := (if s then 1 else -1) + (if c then 1 else -1) / 2
+
+/-- One step up: the small answer changes, and the large one changes with it if the world already leans to
+yes. This is adding one in binary. -/
+def stepUp (s c : Bool) : Bool × Bool := (s || c, !c)
+
+/-- A step up adds exactly one to the value of a world, unless it is on the last rung. -/
+theorem rung_stepUp (s c : Bool) (h : (s && c) = false) :
+    rung (stepUp s c).1 (stepUp s c).2 = rung s c + 1 := by
+  cases s <;> cases c <;> simp_all [rung, stepUp] <;> norm_num
+
+/-- The large answer changes exactly when a world that says no and leans to yes steps up. -/
+theorem answer_changes (s c : Bool) (h : (s && c) = false) :
+    (stepUp s c).1 ≠ s ↔ (s = false ∧ c = true) := by
+  cases s <;> cases c <;> simp_all [stepUp]
 
 /-- The flips made in a word follow the gains received, up to the change of the remainder. -/
 theorem flips_track (a e r : ℕ → ℝ) (h : ∀ t, r (t + 1) = r t + a t - e t) (T : ℕ) :
