@@ -27,6 +27,7 @@ except ImportError as exc:                                  # pragma: no cover
 
 FP = 20                                                     # flips are counted in units of 2^-FP
 RULES = {"remainder": 0, "random": 1, "dropped": 2}
+TRADES = {"late": 0, "paid": 1, "ladder": 2}
 
 
 def weights(V, xc, n_p, hp, dt, small_step=False):
@@ -263,11 +264,11 @@ def _pick(c, first, k):
 
 
 @njit(cache=True, parallel=True)
-def _push_two(B, D, h, lk, early, lean, seed, t, tally):
+def _push_two(B, D, h, lk, trade, lean, seed, t, tally):
     n_p, n_w = B.shape
     full, zero, on = ~np.uint64(0), np.uint64(0), np.uint64(27)
     K, Q = 1 << lk, FP - lk
-    top, low = (32 + K, 32 - K) if early else (65, -1)
+    top, low = (32 + K, 32 - K) if trade == 1 else (65, -1)
     for w in prange(n_w):
         a = np.empty(n_p, np.int64)                         # votes in units of a small answer
         E = np.empty(n_p + 1, np.int64)
@@ -290,6 +291,19 @@ def _push_two(B, D, h, lk, early, lean, seed, t, tally):
             M = m + E[j] - E[j + 1]
             k = _mix(seed, t, w, j) & np.uint64(63)
             i = k
+            if trade == 2:                                  # steps on the ladder: each world counts for itself
+                for _ in range(abs(M - m)):
+                    c = (b | d) if M > m else ~(b & d)      # not yet on the last rung
+                    if c == 0:
+                        lost += 1
+                        continue
+                    x = _pick(c, (b & ~d if M > m else ~b & d) if lean else full, i)
+                    b ^= x & (~d if M > m else d)           # the carry: a world that leans the new way changes its answer
+                    d ^= x
+                    i = (i + on) & np.uint64(63)
+                    big += 1
+                B[j, w], D[j, w] = b, d
+                continue
             while M >= top and b != 0:                      # a no becomes a yes, paid with K small ones
                 b ^= _pick(b, ~d if lean else full, i)
                 M -= K
@@ -319,20 +333,22 @@ class TwoBits(ParityBits):
     """Every world has a large answer (B, worth 1) and a small one (D, worth 1/K, its leaning). Both drift
     with it and both make the flow (section 13.8). The flow through each face is rounded at random to whole
     small flips. K small flips are traded for a large one: trade = "paid", as soon as the small answers of a word
-    are K flips away from balance, or "late", when they are used up. first = "leaning": the worlds
-    that already lean the new way flip first, or "any". K is a power of 2, at most 32."""
+    are K flips away from balance, or "late", when they are used up. With K = 2 the four values of a world
+    are evenly spaced, and trade = "ladder" lets a world step up or down for itself, without a trade in the
+    word (the tally then counts steps). first = "leaning": the worlds that already lean the new way
+    change their answers first, or "any". K is a power of 2, at most 32."""
 
     def __init__(self, V, piW, hp, dt, n_p, half, seed=0, deal="halftone", K=8, trade="paid", first="leaning"):
         super().__init__(V, piW, hp, dt, n_p, half, seed=seed, deal=deal)
-        self.K, self.lk, self.early, self.lean = K, int(np.log2(K)), trade == "paid", first == "leaning"
-        assert 1 << self.lk == K and 1 <= K <= 32
+        self.K, self.lk, self.trade, self.lean = K, int(np.log2(K)), TRADES[trade], first == "leaning"
+        assert 1 << self.lk == K and 1 <= K <= 32 and (K == 2 or trade != "ladder")
         side = np.random.default_rng([seed, 1]).integers(0, 2, n_p)
         self.D = np.empty_like(self.B)                      # balanced: every other world leans to yes
         self.D[:] = np.array([0x5555555555555555, 0xAAAAAAAAAAAAAAAA], np.uint64)[side][:, None]
 
     def run(self, steps):
         for _ in range(steps):
-            _push_two(self.B, self.D, self.h, self.lk, self.early, self.lean, self.seed, self.t, self.tally)
+            _push_two(self.B, self.D, self.h, self.lk, self.trade, self.lean, self.seed, self.t, self.tally)
             _drift(self.B, self.C)
             self.B, self.C = self.C, self.B
             _drift(self.D, self.C)

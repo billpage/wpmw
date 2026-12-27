@@ -84,13 +84,22 @@ extern "C" __global__ void push(const u64* B, u64* C, const u64* D, u64* F, cons
   __syncthreads();
   const i64 e = me - E[j + 1 == NP ? 0 : j + 1];
   if (e) {
-    const int top = EARLY ? 32 + K : 65, low = EARLY ? 32 - K : -1, k = (int)(mix(seed[run], t, w, j) & 63);
+    const int top = TRADE == 1 ? 32 + K : 65, low = TRADE == 1 ? 32 - K : -1, k = (int)(mix(seed[run], t, w, j) & 63);
     const int m = 64 - __popcll(d); i64 M = m + e; int p = k;
+#if TRADE == 2
+    const int up = e > 0;
+    for (i64 n = up ? e : -e; n; n--) {
+      const u64 c = up ? b | d : ~(b & d); if (!c) break;
+      const u64 x = pick(c, LEAN ? (up ? b & ~d : ~b & d) : ~0ull, p);
+      b ^= x & (up ? ~d : d); d ^= x; p = (p + 27) & 63;
+    }
+#else
     while (M >= top && b) { b ^= pick(b, LEAN ? ~d : ~0ull, p); M -= K; p = (p + 27) & 63; }
     while (M <= low && ~b) { b ^= pick(~b, LEAN ? d : ~0ull, p); M += K; p = (p + 27) & 63; }
     if (M > 64) M = 64; else if (M < 0) M = 0;
     const int up = M > m; int n = up ? (int)M - m : m - (int)M; p = (k + 11) & 63;
     for (; n; n--) { d ^= pick(up ? d : ~d, ~0ull, p); p = (p + 27) & 63; }
+#endif
   }
   C[i] = b; F[i] = d;
 }
@@ -158,11 +167,11 @@ class GpuTwoBits:
         import cupy as cp
         self.cp, self.states = cp, list(states)
         s = self.states[0]
-        like = lambda q: (q.t, q.K, q.early, q.lean)
+        like = lambda q: (q.t, q.K, q.trade, q.lean)
         assert s.n_p <= 192 and abs(s.h).max() < 2 ** 23    # so that the sums fit an int
         assert all(np.array_equal(q.h, s.h) and like(q) == like(s) for q in self.states)
         mod = cp.RawModule(code=HEAD + PUSH_TWO + DRIFT, options=(
-            f"-DNP={s.n_p}", f"-DNW={s.n_w}", f"-DLK={s.lk}", f"-DEARLY={int(s.early)}", f"-DLEAN={int(s.lean)}", "-DCARRIED=0"))
+            f"-DNP={s.n_p}", f"-DNW={s.n_w}", f"-DLK={s.lk}", f"-DTRADE={s.trade}", f"-DLEAN={int(s.lean)}", "-DCARRIED=0"))
         self.push, self.drift = mod.get_function("push"), mod.get_function("drift")
         self.B, self.D = (cp.asarray(np.concatenate([getattr(q, k) for q in self.states])) for k in "BD")
         self.C, self.F, self.none = cp.empty_like(self.B), cp.empty_like(self.B), cp.zeros(1, cp.int64)
