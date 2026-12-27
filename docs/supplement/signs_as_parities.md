@@ -706,8 +706,8 @@ At depth 4 the counted force gives 0.010 on the finer cells with 72 worlds in ea
 ![The double well](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_double_well.png)
 
 **Figure 10.** *The chance of being in the right well, with random worlds ($`N_0 = 2\times10^4`$). (a) Reading B at depth 1 leaves the exact curve after half a period and then gives values
-that no probability can have. At depth 2 it follows the curve for two periods. (b) Reading A with worlds at free positions, on the same cells. The interference is lost, and by §13.3 this is to be expected from the cells and is
-not a property of the reading; on a lattice it follows the curve (figure 13.3b).*
+that no probability can have. At depth 2 it follows the curve for two periods. (b) Reading A with worlds at free positions, on the same cells. The interference is lost. The loss
+shrinks with the cells (§13.3) and is not a property of the reading; on a lattice it follows the curve (figure 13.3b).*
 
 **Random worlds in reading B.** Cells $`0.125\times0.1`$, 180 runs, of which 108 are in the table. The first two columns of errors are for the mean of the runs, over all times. An overlap or purity of 1 is exact.
 
@@ -722,7 +722,7 @@ not a property of the reading; on a lattice it follows the curve (figure 13.3b).
 
 - **At depth 2 or more, permanent signs with bent paths reproduce two full periods of tunnelling,** with noise and with the push counted from the worlds. The errors shrink as worlds are added.
 - **A deeper background is not a waste of worlds.** With the counted force, depth 4 at $`N_0 = 20\,000`$ has as many worlds as depth 2 at 40 000, and about half the error.
-- **Reading A,** in the same program with free positions, gave an error of 0.22 and a purity of 0.20 (8 runs, $`N_0 = 20\,000`$). Smaller cells were not tried here. On a lattice the error is 0.0077 at best, at depth 1 (§13.4).
+- **Reading A,** in the same program with free positions, gave an error of 0.22 and a purity of 0.20 (8 runs, $`N_0 = 20\,000`$). The error falls to 0.11 on cells a quarter as wide (§13.3). On a lattice the error is 0.0077 at best, at depth 1 (§13.4).
 - So the double well does not force a deeper background on the parity model. It asks for one only if signs are permanent and paths are smooth.
 
 ---
@@ -1012,6 +1012,30 @@ at `f1bd0f3`. Summary (part):
     A, even, depth 1, N0 20000, 8 runs: rms 0.2225, largest 0.4422
 ```
 
+*Double well, reading A by size of cell* (the table of §13.3): jobs `20261227-104016-double-well-reading-a` (`--sets X3SM` at `b90a4d4`, 46 minutes) and `20261227-113718-double-well-reading-a-steps` (`--sets X4SM` at
+`9cf14f5`, 2 h 25 min). Summary (part; every line has 80 worlds per cell but the third, which has 318):
+
+```text
+  error of the mean of P over 0 < t < 120
+    cells 0.25 x 0.2, dt 0.02, N0 5000, 4 runs: rms 0.2659, largest 0.4764
+    cells 0.125 x 0.1, dt 0.02, N0 20000, 4 runs: rms 0.2197, largest 0.4513
+    cells 0.125 x 0.1, dt 0.02, N0 80000, 4 runs: rms 0.2241, largest 0.4291
+    cells 0.125 x 0.1, dt 0.01, N0 20000, 4 runs: rms 0.2255, largest 0.4407
+    cells 0.125 x 0.1, dt 0.005, N0 20000, 4 runs: rms 0.2226, largest 0.4479
+    cells 0.0625 x 0.05, dt 0.02, N0 80000, 4 runs: rms 0.1714, largest 0.3721
+    cells 0.0625 x 0.05, dt 0.01, N0 80000, 4 runs: rms 0.1646, largest 0.3572
+    cells 0.0625 x 0.05, dt 0.005, N0 80000, 4 runs: rms 0.1634, largest 0.3609
+    cells 0.03125 x 0.025, dt 0.02, N0 320000, 4 runs: rms 0.1514, largest 0.3033
+    cells 0.03125 x 0.025, dt 0.01, N0 320000, 3 runs: rms 0.1195, largest 0.2727
+    cells 0.03125 x 0.025, dt 0.005, N0 320000, 3 runs: rms 0.1093, largest 0.2544
+  purity / exact at t = 15, 30, 45, 60, 75, 90, 105, 120
+    0.25 x 0.2, dt 0.02:      0.4281 0.2239 0.1622 0.1964 0.1744 0.1577 0.1426 0.1532
+    0.125 x 0.1, dt 0.005:    0.5707 0.3853 0.3051 0.2543 0.2323 0.2072 0.2088 0.1955
+    0.0625 x 0.05, dt 0.005:  0.7223 0.5628 0.4674 0.3890 0.3462 0.3105 0.2880 0.2650
+    0.03125 x 0.025, dt 0.01: 0.7964 0.6790 0.6018 0.5270 0.4796 0.4375 0.4049 0.3749
+    0.03125 x 0.025, dt 0.005: 0.8352 0.7158 0.6304 0.5494 0.4979 0.4488 0.4199 0.3793
+```
+
 A lattice of 6 x 6 is counted per $`0.125\times0.1`$ and for each sign. Figure 10 shows three runs of each kind repeated in Claude's workspace (`--sets XGF`).
 
 ---
@@ -1155,14 +1179,30 @@ and the number of worlds (Part E, 4 runs each):
 
 **So the loss is an error of the cells.** More worlds do not reduce it. Smaller cells do, by about a third for each halving. The cause named in §8 is right: a sign goes to a partner at a random place in the
 next cell. But that is a fault of the simulation. The conclusion "reading A does not keep the interference" was wrong. That the loss goes all the way to zero with
-free positions has not been shown. The same error is to be expected in every run of reading A with free positions and cells, the double well included.
+free positions has not been shown.
+
+**The same in the double well** (added on 27 December 2026). The packet of §8, two tunnelling periods, worlds at free positions, 80 in each cell, so that only the size of the cells changes (`src/study_double_well.py`, sets 3 and 4):
+
+| cells | runs | purity at $`t = 15`$ | at $`t = 60`$ | at $`t = 120`$ | rms error of the chance on the right |
+|---|---|---|---|---|---|
+| $`0.25\times0.2`$ | 4 | $`0.43 \pm 0.04`$ | $`0.20 \pm 0.03`$ | $`0.15 \pm 0.02`$ | 0.27 |
+| $`0.125\times0.1`$ (figure 10) | 4 | $`0.571 \pm 0.015`$ | $`0.254 \pm 0.013`$ | $`0.196 \pm 0.014`$ | 0.22 |
+| $`0.0625\times0.05`$ | 4 | $`0.722 \pm 0.002`$ | $`0.389 \pm 0.005`$ | $`0.265 \pm 0.003`$ | 0.16 |
+| $`0.03125\times0.025`$ | 3 | $`0.835 \pm 0.002`$ | $`0.549 \pm 0.002`$ | $`0.379 \pm 0.009`$ | 0.11 |
+
+- **The loss shrinks with every halving of the cells, but recovery is not reached.** Two periods is a long time, and even the finest cells lose most of the purity by the end. At $`t = 15`$ the logarithm of the purity falls by 42 to 45 per cent for each of the last two
+  halvings, close to the half that a loss proportional to the width would give.
+- **More worlds do not help.** Four times as many on the second row give 0.224 in place of 0.220 at the same step.
+- **The step must shrink with the cells.** A cell cannot exchange more worlds than it holds, so the steepest force must move less than a cell of momentum in one step. The table has a step of 0.005, except for 0.02 in the first row; the force then moves at most 0.6
+  of a cell. At a step of 0.02 it moves 2.4 of the finest cells, and the error there is 0.15 in place of 0.11.
+- **Free positions are an expensive way to compute this.** The finest cells took 11 million worlds and more than two hours for each run, and reach 0.11. The lattice of §13.4 with 0.07 MB of bits reaches 0.053.
 
 On the lattice a sign cannot land at a wrong momentum. It can still land at a wrong place within its word, and this is what remains: the last loss shrinks with the width of the word. With a real number at each site in place of a bit,
 on the same lattices, nothing is lost up to $`t = 48`$ (the ratio is 1.016 to 1.032, an error of the grid).
 
 ![Purity by cell, and the double well](https://raw.githubusercontent.com/billpage/wpmw/output/figures/parity_bits_results.png)
 
-**Figure 13.3.** *(a) The two tables above. (b) The double well of §8.*
+**Figure 13.3.** *(a) The first two tables of this section. (b) The double well of §8.*
 
 ### 13.4 The double well at Royer's depth
 
