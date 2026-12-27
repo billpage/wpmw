@@ -35,7 +35,7 @@ as part of the WPMW ontology. That is Bill Page's decision.
 others, the open versions, in part or through extracts, and of Grossmann's paper the
 abstract only. The statements about other authors here are this note's reading of them.
 
-**Labels** RP1 to RP13 (RP8 and RP9 appear in §2.6 and §5, RP10 in §8, RP11 to RP13 in §13) and open items RP-SP1 to RP-SP8 (RP-SP8 in §13.5) belong to this supplement.
+**Labels** RP1 to RP16 (RP8 and RP9 appear in §2.6 and §5, RP10 in §8, RP11 to RP16 in §13) and open items RP-SP1 to RP-SP8 (RP-SP8 in §13.5) belong to this supplement.
 **Corrects nothing** in the ladder.
 
 **Addendum.** §13 gives each world a site on a lattice and one bit. It corrects what §8 says of reading A, whose loss of interference was an error of
@@ -1097,7 +1097,7 @@ the face count too (figure 13.1b).
 remainder of the marked word.*
 
 **The remainder is a debt.** In the column of figure 13.1 no word gains more than 0.12 of a flip in that step (Part B). Leap years work the same way: a quarter of a day is owed each year, and
-a whole day is inserted when enough is owed.
+a whole day is inserted when enough is owed. In this rule the debt belongs to the *place*: the worlds drift on and leave it behind. §13.7 tries other rules.
 
 **Proposition RP12 (what a push keeps).** *(a) The number of worlds at a site is always one. (b) In each column $`\sum_j (N_j + 2r_j)`$ does not change. (c) The flips made in a word
 up to any time equal the gains it received, up to the change of its remainder, which is at most one flip as long as no word is full.*
@@ -1127,8 +1127,9 @@ Note that yes minus no *alone* is not conserved exactly. The remainders belong t
 - *A memory is not strictly needed.* Whole flips drawn at random with the right mean also give the barrier, with ten times the scatter.
 - *The low noise is a technique.* It comes from the even start, not from the model.
 
-**On a GPU** each word can be updated independently. The same integer arithmetic on a GTX 980 Ti gives the same bits as on the processor (Part G), at $`6\times10^9`$ worlds times steps per
-second, about as fast as all twelve threads of that machine's processor. The sum over rows has not been optimised.
+**On a GPU** each word can be updated independently. The same integer arithmetic on a GTX 980 Ti gives the same bits as on the processor (Part G), at about $`10^{11}`$ worlds times steps per
+second. That is about 20 times as fast as all twelve threads of that machine's processor: 2400 steps of the finest double well take 0.22 s. *Corrected on 27 December 2026:* the first version of the program gave the same bits, but it
+started 256 times too many threads and read each column from slow memory once for every row, so that it was about 25 times slower.
 
 ### 13.3 The correction: reading A does keep the interference
 
@@ -1189,7 +1190,7 @@ What remains open or costly:
 
 - **RP-SP7, in part.** A rule that keeps the filling even at depth 1 exists: answers change, and no world moves in momentum. For permanent signs with a smooth force the question stays open.
 - **RP-SP8.** *Which world changes its mind?* The rule says how many worlds of a word flip, and a pseudo-random choice picks them. If every world has a definite answer, what decides? And is
-  the remainder part of the state of the worlds, or only of the simulation?
+  the remainder part of the state of the worlds, or only of the simulation? §13.7 and §13.8 take up both questions.
 - **A flip depends on a whole column at once,** over all momenta. That is the reach of the quantum term of the QLE, and no reading removes it.
 - **Only one particle on a line, in three problems.** For two particles the array is squared, about $`10^{13}`$ bits at the resolution of the barrier run.
 - **A lattice in momentum needs care.** Here the rows form a ring, so that nothing piles up at the largest momentum.
@@ -1200,7 +1201,8 @@ What remains open or costly:
 `remainder_le_half` are at most `propext`, `Classical.choice` and `Quot.sound` (run `20261226-183359-wpmw-parity-bits-axioms`). They cover the bookkeeping of RP12 and nothing numerical.
 
 **Demo.** `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_parity_bits.py`, all parts, on Bill Page's server at commit `7b94f11`, job `20261226-183342-parity-bits-demo`, 24 minutes on 12 threads. Seeds are fixed.
-Times, and most rows of Part B, are left out below. Part A is exact to rounding. The rest is numerical, with one standard error, by jackknife for the purity. Later commits change only the wording of labels ("with particles" in Part E now reads "with worlds at free positions").
+Times, and most rows of Part B, are left out below. Part A is exact to rounding. The rest is numerical, with one standard error, by jackknife for the purity. The times in Part G are
+those of the slow first version (§13.2). Later commits change only the wording of labels ("with particles" in Part E now reads "with worlds at free positions").
 
 ```text
 === Part A: exact checks ===
@@ -1311,3 +1313,216 @@ Times, and most rows of Part B, are left out below. Part A is exact to rounding.
 ```
 
 "T" is the transmission. "Flips refused" counts flips that were due when a word had no bit left to flip; they stay in the remainder.
+
+### 13.7 Does the remainder belong to the worlds? (27 December 2026)
+
+Bill Page suspects that the remainder belongs to the worlds in some way, perhaps as a potential energy or a pressure. In the rule of §13.1 it does not: it is *silent*, because the
+flow is made by the votes $`N`$ alone, and it *stays* at its place while the worlds drift past. Both can be changed, which gives four rules.
+
+- **It acts:** the flow is made by $`N_j + 2r_j`$, so that the remainders push on other words as votes do.
+- **It is carried:** at each drift every world takes $`1/64`$ of the remainder of its word along.
+
+Every rule conserves $`\sum(N + 2r)`$ exactly. Part I runs all four, 16 runs each. "Finest" is $`h_p = 0.0625`$ with $`\Delta t = 0.01`$ for the well and $`0.005`$ for the double well.
+
+| the remainder | barrier, $`h_p, \Delta t`$ = 0.125, 0.02 | 0.0625, 0.02 | 0.0625, 0.01 | well: purity at $`t = 48`$, finest | double well: rms error, finest |
+|---|---|---|---|---|---|
+| is silent and stays (§13.1) | $`0.5003 \pm 0.0004`$ | $`0.5006 \pm 0.0002`$ | $`0.4998 \pm 0.0001`$ | $`0.988 \pm 0.001`$ | $`0.0079 \pm 0.0002`$ |
+| acts and stays | $`0.4975 \pm 0.0007`$ | $`0.4974 \pm 0.0002`$ | $`0.4971 \pm 0.0001`$ | $`0.991 \pm 0.001`$ | $`0.0083 \pm 0.0001`$ |
+| is silent and is carried | $`0.4977 \pm 0.0004`$ | $`0.4986 \pm 0.0002`$ | $`0.4984 \pm 0.0001`$ | $`1.055 \pm 0.001`$ | $`0.0111 \pm 0.0001`$ |
+| acts and is carried | $`0.4978 \pm 0.0004`$ | $`0.4990 \pm 0.0001`$ | $`0.4994 \pm 0.0001`$ | $`0.992 \pm 0.001`$ | $`0.0077 \pm 0.0001`$ |
+| *a real number at each site* | 0.4992 | 0.4997 | 0.4997 | 1.016 | |
+
+The exact values are 0.4997, 1 and 0.
+
+**Both or neither.** The two half-way rules have an error at the barrier that finer lattices do not remove, and the third row also gains purity that it should not have. The first and the last rule approach the exact values,
+and these tests do not choose between them: the first is closer at the barrier, and the last is slightly better in the well. A plausible reason, not proved, is that a remainder that acts but stays pushes from a place its worlds have left, and
+one that travels in silence is missing from the force where its worlds now are.
+
+So the remainder *can* belong to the worlds, if it does so completely. What it then is, follows from a line of algebra.
+
+**Proposition RP14 (when the remainder acts, the flips do not).** *Let the flow be made by the totals $`a_j = N_j + 2r_j`$. Then a push changes $`a_j`$ to $`a_j + 2(z_j - z_{j+1})`$, whichever flips are made.*
+
+*Proof.* A flip adds 2 to $`N_j`$ and takes 1 from $`r_j`$ (Lean: `flips_invisible`). $`\square`$
+
+- **It is a fraction of an answer.** The remainder counts in the same way as a vote and in the same units. Nothing in the rule makes it an energy or a pressure of another kind.
+- **The answers then lose part of their role.** The push sees only the totals, which are not whole numbers. The bits still matter in the drift, where a world moves whole and a remainder moves in shares.
+- **It is not yet a property of one world.** The program averages the share over the 64 worlds of a word at every step. §13.8 removes this.
+
+So there are two consistent pictures: a silent debt that belongs to a place, or a fraction of an answer that worlds carry and that acts. Which to adopt is Bill Page's decision (RP-SP8).
+
+**Verification.** Lean: `lean_build` of `Wpmw.ParityWorlds` at `4fb728c` on 27 December 2026, status ok (log `20261227-112214-build-wpmw/build.out`). `flips_invisible` uses at most `propext`,
+`Classical.choice` and `Quot.sound` (run `20261227-112246-wpmw-flips-invisible-axioms`). Numbers: `src/demo_parity_bits.py --parts AGI` at `4fb728c`, job `20261227-112214-parity-bits-remainder`, 9 minutes on the GTX 980 Ti; numerical, with one standard error.
+Part A repeats the output of §13.6. The rule of §13.1 gives the same bits as before the change of program (one barrier run). Summary (part):
+
+```text
+=== Part G: the same step on a GPU ===
+  NVIDIA GeForce GTX 980 Ti against 12 threads
+  barrier: 700 steps, GPU 0.026 s (1.1e+11 worlds x steps per s), CPU 0.48 s, 18 times; bits equal
+      True, remainders equal True
+  well, fine: 2400 steps, GPU 0.153 s (9.6e+10 worlds x steps per s), CPU 3.28 s, 21 times; bits
+      equal True, remainders equal True
+  double well, finest: 2400 steps, GPU 0.224 s (9.2e+10 worlds x steps per s), CPU 5.15 s, 23 times;
+      bits equal True, remainders equal True
+  64 barriers: 700 steps, GPU 0.991 s (1.8e+11 worlds x steps per s), CPU 23.36 s, 24 times; bits
+      equal True, remainders equal True
+  barrier, r acts: 700 steps, GPU 0.045 s (6.3e+10 worlds x steps per s), CPU 0.58 s, 13 times; bits
+      equal True, remainders equal True
+  barrier, r acts and is carried: 700 steps, GPU 0.045 s (6.2e+10 worlds x steps per s), CPU 1.48 s,
+      33 times; bits equal True, remainders equal True
+
+=== Part I: does the remainder act, and does it travel? ===
+  barrier, hp 0.125, dt 0.02: 48 x 324 words, 0.12 MB of bits, N0 10053, 16 runs; exact 0.4997, with
+      real numbers on this lattice 0.4992
+     silent, stays (the model)  T = 0.5003 +- 0.0004, one run scatters by 0.0016
+     acts, stays                T = 0.4975 +- 0.0007, one run scatters by 0.0026
+     silent, carried            T = 0.4977 +- 0.0004, one run scatters by 0.0016
+     acts, carried              T = 0.4978 +- 0.0004, one run scatters by 0.0016
+  barrier, hp 0.0625, dt 0.02: 96 x 650 words, 0.50 MB of bits, N0 40212, 16 runs; exact 0.4997,
+      with real numbers on this lattice 0.4997
+     silent, stays (the model)  T = 0.5006 +- 0.0002, one run scatters by 0.0008
+     acts, stays                T = 0.4974 +- 0.0002, one run scatters by 0.0008
+     silent, carried            T = 0.4986 +- 0.0002, one run scatters by 0.0006
+     acts, carried              T = 0.4990 +- 0.0001, one run scatters by 0.0006
+  barrier, hp 0.0625, dt 0.01: 96 x 1300 words, 1.00 MB of bits, N0 80425, 16 runs; exact 0.4997,
+      with real numbers on this lattice 0.4997
+     silent, stays (the model)  T = 0.4998 +- 0.0001, one run scatters by 0.0004
+     acts, stays                T = 0.4971 +- 0.0001, one run scatters by 0.0004
+     silent, carried            T = 0.4984 +- 0.0001, one run scatters by 0.0003
+     acts, carried              T = 0.4994 +- 0.0001, one run scatters by 0.0002
+  well, hp 0.0625, dt 0.01: 160 x 600 words, 0.77 MB of bits, N0 80425, 16 runs, t = 6, 12, 24, 48
+     silent, stays (the model)
+     purity / exact   1.004 +- 0.000  1.002 +- 0.001  1.000 +- 0.001  0.988 +- 0.001
+     overlap / exact  1.002 +- 0.000  1.000 +- 0.000  0.999 +- 0.000  0.993 +- 0.001
+     acts, stays
+     purity / exact   1.003 +- 0.000  1.005 +- 0.001  1.002 +- 0.001  0.991 +- 0.001
+     overlap / exact  1.001 +- 0.000  1.003 +- 0.000  1.001 +- 0.000  0.995 +- 0.000
+     silent, carried
+     purity / exact   1.012 +- 0.000  1.017 +- 0.001  1.027 +- 0.001  1.055 +- 0.001
+     overlap / exact  1.006 +- 0.000  1.008 +- 0.000  1.013 +- 0.000  1.026 +- 0.001
+     acts, carried
+     purity / exact   1.004 +- 0.000  1.006 +- 0.001  1.003 +- 0.001  0.992 +- 0.001
+     overlap / exact  1.002 +- 0.000  1.003 +- 0.000  1.001 +- 0.000  0.995 +- 0.000
+  double well, hp 0.0625, dt 0.005: 192 x 700 words, 1.08 MB of bits, N0 160850, 16 runs
+     silent, stays (the model)  rms error 0.0079 +- 0.0002, of the mean of the runs 0.0027
+     acts, stays                rms error 0.0083 +- 0.0001, of the mean of the runs 0.0027
+     silent, carried            rms error 0.0111 +- 0.0001, of the mean of the runs 0.0078
+     acts, carried              rms error 0.0077 +- 0.0001, of the mean of the runs 0.0021
+```
+
+### 13.8 A large and a small answer for each world (27 December 2026)
+
+Bill Page leans towards the second picture of §13.7, and asked whether a world can have its own remainder with only one more bit. It can. No storage is added: the shared remainder already takes one 64-bit number for each word of 64 worlds.
+
+**Definition RP15 (two bits).** *Each world has a large answer $`s = \pm1`$ and a small one $`c = \pm1`$, its* leaning. *Its value is $`v = s + c/K`$, with $`K`$ a power of 2. Both bits drift with the world, and the
+sum of the values in a word makes the flow, as votes do in RP11. The flow through each face is rounded at random to whole changes of a small answer. There is no other remainder.*
+
+What happens when leanings add up? Two kinds of rule were tried.
+
+- **Trade in the word.** $`K`$ small changes are exchanged for one change of a large answer, like coins for a note. The trade is made *late*, when all 64 small answers are used up, or *when paid*, as soon as the small answers of the word are
+  $`K`$ changes away from balance.
+- **The ladder.** With $`K = 2`$ the four values are $`-\tfrac32, -\tfrac12, +\tfrac12, +\tfrac32`$, evenly spaced (figure 13.4a). A world can then step up or down *for itself*, and no trade is needed.
+
+**Proposition RP16 (the ladder).** *A step up changes the small answer, and it changes the large one if and only if the world says no and leans to yes. It adds exactly 1 to $`v`$. The step down is the mirror image.*
+
+*Proof.* This is adding one in binary; there are three cases (Lean: `rung_stepUp`, `answer_changes`). $`\square`$
+
+One choice is left: which worlds of a word take the steps that are due. It can be *any* world, or *leaning worlds first*: for steps up, those that say no and lean to yes.
+
+![The ladder, and the double well by rule](https://raw.githubusercontent.com/billpage/wpmw/output/figures/parity_bits_two.png)
+
+**Figure 13.4.** *(a) The ladder. (b) The double well of §8 at depth $`2/h`$, 16 runs for each point.*
+
+The finest lattice, with words 0.02 wide (Part J, 16 runs; the "shared remainder" acts and is carried, as in the last row of §13.7):
+
+| rule | barrier (exact 0.4997) | scatter of one run | well: purity at $`t = 48`$ | double well: rms error |
+|---|---|---|---|---|
+| one bit, shared remainder | $`0.4996 \pm 0.0001`$ | 0.0002 | $`1.011 \pm 0.001`$ | $`0.0077 \pm 0.0001`$ |
+| 1/32, traded late | $`0.4996 \pm 0.0001`$ | 0.0005 | $`0.950 \pm 0.001`$ | $`0.0299 \pm 0.0001`$ |
+| 1/8, traded late | $`0.4996 \pm 0.0003`$ | 0.0012 | $`1.001 \pm 0.001`$ | $`0.0064 \pm 0.0001`$ |
+| 1/8, traded when paid | $`0.4999 \pm 0.0003`$ | 0.0013 | $`1.005 \pm 0.001`$ | $`0.0121 \pm 0.0002`$ |
+| 1/8, when paid, leaning first | $`0.4998 \pm 0.0003`$ | 0.0012 | $`1.006 \pm 0.001`$ | $`0.0101 \pm 0.0001`$ |
+| ladder, any world | $`0.4985 \pm 0.0008`$ | 0.0033 | $`0.943 \pm 0.004`$ | $`0.0387 \pm 0.0004`$ |
+| **ladder, leaning first** | $`0.4984 \pm 0.0009`$ | 0.0036 | $`1.007 \pm 0.002`$ | $`0.0130 \pm 0.0003`$ |
+
+- **One more bit is enough.** With a small answer of 1/8, traded late, two bits do as well as the shared remainder, and slightly better in the double well.
+- **On the ladder the leaning decides.** With any world, the error in the double well *grows* on the finest lattice (0.0163 to 0.0387) and interference is lost. With leaning worlds first it falls at each refinement (0.036, 0.016, 0.013).
+- **Where words trade, the leaning matters little.** With the late trade it could hardly matter at all, because by then all worlds of the word lean the same way.
+- **The smaller bit is not the better one.** At 1/32 the purity stays about five per cent low on every lattice tried, and the error in the double well hardly falls.
+
+*Why "any world" fails* is only partly understood. In a separate check (one run each, to $`t = 20`$, in Claude's workspace) the noise in the empty part of phase space grew faster with any world, to 15.0 against 10.8 out of 96 per word, and more steps were lost because a word was on its
+last rung, 557 against 32. In both cases the noise was still growing, so much longer times need a test.
+
+**What it costs.** One run of the ladder scatters by 0.004 at the barrier, more than ten times as much as with the shared remainder, because the flow is rounded to half answers.
+
+**Why not a whole number of bits more?** If each world had a private remainder without rounding, a real number, its value would change only by the gains, and the gains depend only on the values (RP14). The answers would then influence nothing, and each world would in
+effect carry a value of $`W`$. That is the row "a real number at each site" of §13.7: an ordinary calculation with a wave function. With one coarse bit more, the answers still do most of the work.
+
+**What it says about RP-SP8.** The remainder *can* be a property of a single world: which way it leans. And the choice of the world that changes its mind is no longer arbitrary: it is one that already leans the new way. What remains arbitrary is the choice among several
+that do, which is still pseudo-random, and the rounding of the flow. The ladder is the version closest to Bill Page's idea. The late trade is the more accurate one. Neither has been adopted.
+
+**Verification.** Lean: `lean_build` of `Wpmw.ParityWorlds` at `32c5414` on 27 December 2026, status ok (log `20261227-124952-build-wpmw/build.out`). `rung_stepUp` uses at most `propext`, `Classical.choice` and `Quot.sound`, and `answer_changes` only `propext`
+(run `20261227-125005-wpmw-ladder-axioms`). Numbers: `src/demo_parity_bits.py --parts GJ` at `32c5414`, job `20261227-124952-parity-two-bits`, 24 minutes on the GTX 980 Ti; numerical, with one standard error. An error printed as 0.0000 is below 0.00005.
+Times are left out, since other work ran on the machine. Summary (part):
+
+```text
+=== Part G: the same step on a GPU ===
+  NVIDIA GeForce GTX 980 Ti against 12 threads
+  well, two bits, 1/8, traded late: bits equal True, small answers equal True
+  well, two bits, 1/8, traded when paid: bits equal True, small answers equal True
+  well, two bits, 1/8, paid, leaning first: bits equal True, small answers equal True
+  well, two bits, ladder, any world: bits equal True, small answers equal True
+  well, two bits, ladder, leaning first: bits equal True, small answers equal True
+
+=== Part J: a large and a small answer for each world ===
+  hp 0.125, dt 0.01, word 0.08 wide, 16 runs.  Barrier: T (one run scatters by).  Well: purity /
+      exact at t = 24, 48; overlap / exact at 48.  Double well: rms error; share of worlds whose two
+      answers agree at t = 120
+     one bit, shared remainder  T 0.4992 +- 0.0002 (0.0008);  1.002 +- 0.003  0.978 +- 0.004;  0.989
+         +- 0.001;  0.0260 +- 0.0005
+     1/32, traded late          T 0.4991 +- 0.0003 (0.0013);  0.962 +- 0.002  0.943 +- 0.003;  0.971
+         +- 0.001;  0.0394 +- 0.0003;  0.50
+     1/8, traded late           T 0.4986 +- 0.0010 (0.0039);  0.999 +- 0.001  0.933 +- 0.002;  0.964
+         +- 0.001;  0.0212 +- 0.0004;  0.49
+     1/8, traded when paid      T 0.4996 +- 0.0010 (0.0038);  1.004 +- 0.003  0.978 +- 0.004;  0.988
+         +- 0.002;  0.0292 +- 0.0005;  0.50
+     1/8, paid, leaning first   T 0.4980 +- 0.0010 (0.0039);  0.999 +- 0.003  0.961 +- 0.005;  0.979
+         +- 0.002;  0.0283 +- 0.0004;  0.61
+     ladder, any world          T 0.4952 +- 0.0022 (0.0088);  1.006 +- 0.008  0.990 +- 0.015;  0.996
+         +- 0.004;  0.0425 +- 0.0011;  0.55
+     ladder, leaning first      T 0.4945 +- 0.0017 (0.0068);  1.002 +- 0.004  0.938 +- 0.007;  0.965
+         +- 0.004;  0.0360 +- 0.0013;  0.74
+  hp 0.0625, dt 0.01, word 0.04 wide, 16 runs.  Barrier: T (one run scatters by).  Well: purity /
+      exact at t = 24, 48; overlap / exact at 48.  Double well: rms error; share of worlds whose two
+      answers agree at t = 120
+     one bit, shared remainder  T 0.4994 +- 0.0001 (0.0002);  1.003 +- 0.001  0.992 +- 0.001;  0.995
+         +- 0.000;  0.0123 +- 0.0002
+     1/32, traded late          T 0.4995 +- 0.0001 (0.0004);  0.956 +- 0.001  0.948 +- 0.001;  0.973
+         +- 0.000;  0.0321 +- 0.0002;  0.51
+     1/8, traded late           T 0.4990 +- 0.0003 (0.0012);  1.004 +- 0.001  0.986 +- 0.001;  0.992
+         +- 0.000;  0.0094 +- 0.0001;  0.50
+     1/8, traded when paid      T 0.4992 +- 0.0003 (0.0012);  1.002 +- 0.001  0.993 +- 0.001;  0.996
+         +- 0.001;  0.0141 +- 0.0002;  0.50
+     1/8, paid, leaning first   T 0.4991 +- 0.0003 (0.0012);  1.002 +- 0.001  0.987 +- 0.001;  0.993
+         +- 0.000;  0.0138 +- 0.0002;  0.71
+     ladder, any world          T 0.4978 +- 0.0010 (0.0040);  1.004 +- 0.002  1.007 +- 0.003;  1.003
+         +- 0.001;  0.0163 +- 0.0004;  0.53
+     ladder, leaning first      T 0.4967 +- 0.0011 (0.0043);  1.004 +- 0.001  0.989 +- 0.002;  0.994
+         +- 0.001;  0.0156 +- 0.0003;  0.76
+  hp 0.0625, dt 0.005, word 0.02 wide, 16 runs.  Barrier: T (one run scatters by).  Well: purity /
+      exact at t = 24, 48; overlap / exact at 48.  Double well: rms error; share of worlds whose two
+      answers agree at t = 120
+     one bit, shared remainder  T 0.4996 +- 0.0000 (0.0002);  1.009 +- 0.000  1.011 +- 0.001;  1.005
+         +- 0.000;  0.0077 +- 0.0001
+     1/32, traded late          T 0.4996 +- 0.0001 (0.0005);  0.953 +- 0.001  0.950 +- 0.001;  0.974
+         +- 0.000;  0.0299 +- 0.0001;  0.50
+     1/8, traded late           T 0.4996 +- 0.0003 (0.0012);  1.006 +- 0.000  1.001 +- 0.001;  1.000
+         +- 0.000;  0.0064 +- 0.0001;  0.50
+     1/8, traded when paid      T 0.4999 +- 0.0003 (0.0013);  1.002 +- 0.001  1.005 +- 0.001;  1.002
+         +- 0.000;  0.0121 +- 0.0002;  0.50
+     1/8, paid, leaning first   T 0.4998 +- 0.0003 (0.0012);  1.005 +- 0.001  1.006 +- 0.001;  1.003
+         +- 0.000;  0.0101 +- 0.0001;  0.62
+     ladder, any world          T 0.4985 +- 0.0008 (0.0033);  0.971 +- 0.003  0.943 +- 0.004;  0.971
+         +- 0.001;  0.0387 +- 0.0004;  0.55
+     ladder, leaning first      T 0.4984 +- 0.0009 (0.0036);  1.007 +- 0.001  1.007 +- 0.002;  1.004
+         +- 0.001;  0.0130 +- 0.0003;  0.74
+```

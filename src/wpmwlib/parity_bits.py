@@ -1,6 +1,6 @@
 r"""
 The parity model of docs/supplement/signs_as_parities.md as an array of bits (section 13,
-labels RP11 to RP13). One particle on a line, hbar = m = 1.
+labels RP11 to RP16). One particle on a line, hbar = m = 1.
 
 Every site of a lattice in phase space holds one world, and one bit holds its answer:
 0 = yes (even, sign +1), 1 = no (odd, sign -1). A row has one momentum p_j = j hp. Along a row
@@ -27,6 +27,7 @@ except ImportError as exc:                                  # pragma: no cover
 
 FP = 20                                                     # flips are counted in units of 2^-FP
 RULES = {"remainder": 0, "random": 1, "dropped": 2}
+TRADES = {"late": 0, "paid": 1, "ladder": 2}
 
 
 def weights(V, xc, n_p, hp, dt, small_step=False):
@@ -61,7 +62,7 @@ def _mix(seed, t, w, j):
 
 
 @njit(cache=True, parallel=True)
-def _push(B, r, h, rule, seed, t, tally):
+def _push(B, r, h, rule, acts, seed, t, tally):
     n_p, n_w = B.shape
     one = np.uint64(1)
     full = ~np.uint64(0)
@@ -77,6 +78,11 @@ def _push(B, r, h, rule, seed, t, tally):
             row = hw[n_p - f:2 * n_p - f]
             for j in range(n_p):
                 s += np.int64(row[j]) * N[j]
+            if acts:                                        # the remainders count as votes too: N + 2 r
+                q = np.int64(0)
+                for j in range(n_p):
+                    q += np.int64(row[j]) * r[j, w]
+                s += q >> (FP - 1)
             if rule == 1:                                   # whole flips through each face, at random
                 s = ((s + np.int64(_mix(seed, t, w, f + n_p) >> np.uint64(64 - FP))) >> FP) << FP
             z[f] = s
@@ -126,6 +132,35 @@ def _drift(B, C):
 
 
 @njit(cache=True)
+def _carry(r, R):
+    """Drift of remainders that travel with the worlds: each of the 64 worlds of a word takes an equal
+    share along, and what leaves one word enters the next, so that the sum is kept exactly."""
+    n_p, n_w = r.shape
+    for j in range(n_p):
+        s = (j - n_p // 2) % (64 * n_w)
+        q, b = s // 64, s % 64
+        for w in range(n_w):
+            a = (w - q) % n_w
+            c = (a - 1) % n_w
+            R[j, w] = r[j, a] - ((r[j, a] * b) >> 6) + ((r[j, c] * b) >> 6)
+
+
+@njit(cache=True)
+def _right(B, r, first, words):
+    """Yes minus no from site first[j] on in each row; remainders from word words[j] on."""
+    n = q = 0
+    for j in range(B.shape[0]):
+        w0, b = first[j] // 64, np.uint64(first[j] % 64)
+        if w0 < B.shape[1]:
+            n += (64 - np.int64(b)) - 2 * _popcount(B[j, w0] >> b)
+        for w in range(w0 + 1, B.shape[1]):
+            n += 64 - 2 * _popcount(B[j, w])
+        for w in range(words[j], B.shape[1]):
+            q += r[j, w]
+    return n, q
+
+
+@njit(cache=True)
 def _halftone(odd, u, eta, out):
     """Error diffusion along each row: the running error carries what has not been dealt yet."""
     for j in range(odd.shape[0]):
@@ -142,9 +177,12 @@ class ParityBits:
     Sites fill |x| < about half, p_j = (j - n_p/2) hp. deal: "halftone" or "independent".
     rule: "remainder" (the model), "random" (no remainder: the flow through each face is rounded to
     whole flips at random), "dropped" (rounded to the nearest and the rest forgotten).
+    acts: the flow is made by N + 2 r in place of N. carried: remainders drift with the worlds in place of
+    staying with the place. Both are False in the model of section 13.1 and are tested in 13.7.
     The stored bits are half a drift ahead: the world at site x has position x - p dt/2."""
 
-    def __init__(self, V, piW, hp, dt, n_p, half, seed=0, deal="halftone", rule="remainder"):
+    def __init__(self, V, piW, hp, dt, n_p, half, seed=0, deal="halftone", rule="remainder",
+                 acts=False, carried=False):
         assert n_p % 2 == 0
         self.hp, self.dt, self.hx = hp, dt, hp * dt
         self.n_p, self.n_w = n_p, 2 * round(half / (64 * self.hx))
@@ -167,14 +205,19 @@ class ParityBits:
         self.B = np.packbits(b, axis=1, bitorder="little").view(np.uint64).copy()
         self.r = np.zeros(self.B.shape, np.int64)
         self.C = np.empty_like(self.B)
+        self.acts, self.carried = acts, carried
         self.rule, self.seed, self.t = RULES[rule], np.uint64(seed + 1), 0
         self.tally = np.zeros((self.n_w, 2), np.int64)      # flips made; flips refused (word full)
 
     def run(self, steps):
         for _ in range(steps):
-            _push(self.B, self.r, self.h, self.rule, self.seed, self.t, self.tally)
+            _push(self.B, self.r, self.h, self.rule, self.acts, self.seed, self.t, self.tally)
             _drift(self.B, self.C)
             self.B, self.C = self.C, self.B
+            if self.carried:
+                R = np.empty_like(self.r)
+                _carry(self.r, R)
+                self.r = R
             self.t += 1
 
     def signs(self):
@@ -202,9 +245,130 @@ class ParityBits:
 
     def right(self):
         """The chance of x > 0."""
-        s, n = self.signs(), 0.0
-        for j, p in enumerate(self.p):
-            d = 0.5 * p * self.dt
-            n += s[j, np.searchsorted(self.x - d, 0.0):].sum(dtype=np.int64)
-            n += 2 * self.r[j, self.xc - d > 0].sum() / 2 ** FP
-        return n / self.n0
+        d = 0.5 * self.p * self.dt
+        n, q = _right(self.B, self.r, np.searchsorted(self.x, d), np.searchsorted(self.xc, d, side="right"))
+        return (n + 2 * q / 2 ** FP) / self.n0
+
+
+# ---------------------------------------------------------------- two bits for each world
+@njit(cache=True, inline="always")
+def _pick(c, first, k):
+    """One set bit of c, from place k on; bits that are also in first come first."""
+    x = c & first
+    if x == 0:
+        x = c
+    y = x & (~np.uint64(0) << k)
+    if y == 0:
+        y = x
+    return y & (~y + np.uint64(1))
+
+
+@njit(cache=True, parallel=True)
+def _push_two(B, D, h, lk, trade, lean, seed, t, tally):
+    n_p, n_w = B.shape
+    full, zero, on = ~np.uint64(0), np.uint64(0), np.uint64(27)
+    K, Q = 1 << lk, FP - lk
+    top, low = (32 + K, 32 - K) if trade == 1 else (65, -1)
+    for w in prange(n_w):
+        a = np.empty(n_p, np.int64)                         # votes in units of a small answer
+        E = np.empty(n_p + 1, np.int64)
+        for j in range(n_p):
+            a[j] = K * (64 - 2 * _popcount(B[j, w])) + 64 - 2 * _popcount(D[j, w])
+        hw = h[w]
+        for f in range(n_p):
+            s = np.int64(0)
+            row = hw[n_p - f:2 * n_p - f]
+            for j in range(n_p):
+                s += np.int64(row[j]) * a[j]
+            E[f] = ((s >> lk) + np.int64(_mix(seed, t, w, f + n_p) >> np.uint64(64 - Q))) >> Q
+        E[n_p] = E[0]
+        big = lost = 0
+        for j in range(n_p):
+            if E[j] == E[j + 1]:
+                continue
+            b, d = B[j, w], D[j, w]
+            m = 64 - _popcount(d)                           # small yeses now, and wanted
+            M = m + E[j] - E[j + 1]
+            k = _mix(seed, t, w, j) & np.uint64(63)
+            i = k
+            if trade == 2:                                  # steps on the ladder: each world counts for itself
+                for _ in range(abs(M - m)):
+                    c = (b | d) if M > m else ~(b & d)      # not yet on the last rung
+                    if c == 0:
+                        lost += 1
+                        continue
+                    x = _pick(c, (b & ~d if M > m else ~b & d) if lean else full, i)
+                    b ^= x & (~d if M > m else d)           # the carry: a world that leans the new way changes its answer
+                    d ^= x
+                    i = (i + on) & np.uint64(63)
+                    big += 1
+                B[j, w], D[j, w] = b, d
+                continue
+            while M >= top and b != 0:                      # a no becomes a yes, paid with K small ones
+                b ^= _pick(b, ~d if lean else full, i)
+                M -= K
+                big += 1
+                i = (i + on) & np.uint64(63)
+            while M <= low and b != full:
+                b ^= _pick(~b, d if lean else full, i)
+                M += K
+                big += 1
+                i = (i + on) & np.uint64(63)
+            if M > 64:
+                lost += M - 64
+                M = 64
+            elif M < 0:
+                lost -= M
+                M = 0
+            i = (k + np.uint64(11)) & np.uint64(63)
+            for _ in range(abs(M - m)):
+                d ^= _pick(d if M > m else ~d, full, i)
+                i = (i + on) & np.uint64(63)
+            B[j, w], D[j, w] = b, d
+        tally[w, 0] += big
+        tally[w, 1] += lost
+
+
+class TwoBits(ParityBits):
+    """Every world has a large answer (B, worth 1) and a small one (D, worth 1/K, its leaning). Both drift
+    with it and both make the flow (section 13.8). The flow through each face is rounded at random to whole
+    small flips. K small flips are traded for a large one: trade = "paid", as soon as the small answers of a word
+    are K flips away from balance, or "late", when they are used up. With K = 2 the four values of a world
+    are evenly spaced, and trade = "ladder" lets a world step up or down for itself, without a trade in the
+    word (the tally then counts steps). first = "leaning": the worlds that already lean the new way
+    change their answers first, or "any". K is a power of 2, at most 32."""
+
+    def __init__(self, V, piW, hp, dt, n_p, half, seed=0, deal="halftone", K=8, trade="paid", first="leaning"):
+        super().__init__(V, piW, hp, dt, n_p, half, seed=seed, deal=deal)
+        self.K, self.lk, self.trade, self.lean = K, int(np.log2(K)), TRADES[trade], first == "leaning"
+        assert 1 << self.lk == K and 1 <= K <= 32 and (K == 2 or trade != "ladder")
+        side = np.random.default_rng([seed, 1]).integers(0, 2, n_p)
+        self.D = np.empty_like(self.B)                      # balanced: every other world leans to yes
+        self.D[:] = np.array([0x5555555555555555, 0xAAAAAAAAAAAAAAAA], np.uint64)[side][:, None]
+
+    def run(self, steps):
+        for _ in range(steps):
+            _push_two(self.B, self.D, self.h, self.lk, self.trade, self.lean, self.seed, self.t, self.tally)
+            _drift(self.B, self.C)
+            self.B, self.C = self.C, self.B
+            _drift(self.D, self.C)
+            self.D, self.C = self.C, self.D
+            self.t += 1
+
+    def _of(self, read):
+        """read() for the large answers plus 1/K of read() for the small ones."""
+        big = read()
+        self.B, self.D = self.D, self.B
+        small = read()
+        self.B, self.D = self.D, self.B
+        return big + small / self.K
+
+    def total(self):
+        """The conserved integer, in units of a small answer (if nothing was lost)."""
+        return int(round(self.K * self._of(lambda: int(self.votes().sum()))))
+
+    def hist(self, xe):
+        return self._of(lambda: ParityBits.hist(self, xe))
+
+    def right(self):
+        return self._of(lambda: ParityBits.right(self))

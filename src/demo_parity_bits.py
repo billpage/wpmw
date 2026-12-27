@@ -2,8 +2,9 @@
 r"""
 Worlds as bits: the parity model with one bit per world, and what it says about reading A.
 
-Companion to section 13 of docs/supplement/signs_as_parities.md (labels RP11 to RP13).
-hbar = m = 1. Needs numba; Part G needs CuPy and a CUDA GPU, and is skipped without them.
+Companion to section 13 of docs/supplement/signs_as_parities.md (labels RP11 to RP16).
+hbar = m = 1. Needs numba; Part G needs CuPy and a CUDA GPU, and is skipped without them;
+Part I is faster with them.
 
 Parts
   A  (exact to rounding)  the push against the exact propagator of the potential term; the
@@ -16,6 +17,10 @@ Parts
   F  (seeds)  the double well of study_double_well.py over two tunnelling periods.
   G  the same step on a GPU: equality of the bits, and speed.
   H  figures (reads the .npz files that B, D, E and F wrote).
+  I  (seeds)  what the remainder is: whether it makes the flow, and whether it stays with the place or
+     drifts with the worlds. Four rules on the barrier, the well and the double well. Uses a GPU if there is one.
+  J  (seeds)  two bits for each world, a large and a small answer, in place of a shared remainder: by the size
+     of the small answer, by the moment of the trade, and on a ladder where each world counts for itself.
 
 Run:
     WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_parity_bits.py --parts AB
@@ -39,7 +44,7 @@ from numba import njit, set_num_threads
 import study_double_well as dw
 from demo_signs_as_parities import (BAR, CMAP, GRID, INK, MUTED, NO, WELL, YES, banner, barrier_exact,
                                     save_fig, schroedinger, style, wigner_cells)
-from wpmwlib.parity_bits import FP, ParityBits, weights
+from wpmwlib.parity_bits import FP, ParityBits, TwoBits, weights
 from wpmwlib.parity_worlds import ParityWorlds, fill, flux_kernel
 from wpmwlib.wpmw_utils import output_path
 
@@ -324,28 +329,103 @@ def part_f(jobs, quick):
 
 
 # ---------------------------------------------------------------- Part G
-def part_g():
-    banner("Part G: the same step on a GPU")
+def gpu():
+    """The function that puts states on a GPU, or None without CuPy or a device."""
     try:
         import cupy as cp
-        from wpmwlib.parity_bits_gpu import run_gpu
-        name = cp.cuda.runtime.getDeviceProperties(0)["name"].decode()
-    except Exception as e:                                  # no CuPy, or no device
-        print(f"  skipped: {type(e).__name__}")
+        cp.cuda.runtime.getDeviceProperties(0)
+        from wpmwlib.parity_bits_gpu import gpu_runs
+        return gpu_runs
+    except Exception as e:
+        print(f"  no GPU: {type(e).__name__}")
+
+
+def part_g():
+    banner("Part G: the same step on a GPU")
+    Runs = gpu()
+    if Runs is None:
         return
-    print(" ", name)
-    run_gpu(barrier(), 20)                                  # compiles
-    barrier().run(20)
-    cases = (("barrier", barrier, 700), ("well", lambda: well(0.125, 0.02), 1200), ("well, fine", lambda: well(0.0625, 0.01), 2400))
-    for lab, make, steps in cases:
-        a, b = make(), make()
-        sec = run_gpu(a, steps)
+    import cupy as cp
+    print(" ", cp.cuda.runtime.getDeviceProperties(0)["name"].decode(), "against", os.cpu_count(), "threads")
+    barrier().run(20)                                       # compiles
+    Runs([barrier()]).run(20)
+    fine = lambda seed=0, **k: ParityBits(dw.full, dw.piW, 0.0625, 0.005, 192, dw.XM, seed=seed, **k)
+    cases = (("barrier", barrier, 700, 1), ("well, fine", lambda seed=0: well(0.0625, 0.01, seed=seed), 2400, 1),
+             ("double well, finest", fine, 2400, 1), ("64 barriers", barrier, 700, 64),
+             ("barrier, r acts", lambda seed=0: barrier(seed=seed, acts=True), 700, 1),
+             ("barrier, r acts and is carried", lambda seed=0: barrier(seed=seed, acts=True, carried=True), 700, 1),
+             *((f"well, two bits, {lab}", lambda seed=0, k=k: TwoBits(V_WELL, W_WELL, 0.125, 0.01, 80, 12.0, seed=seed, **k), 1200, 1)
+               for lab, k in LADDER[2:]))
+    for lab, make, steps, n in cases:
+        a, b = [make(seed=i) for i in range(n)], [make(seed=i) for i in range(n)]
+        runs = Runs(a)
+        sec = runs.run(steps)
+        runs.fetch()
         t0 = time.time()
-        b.run(steps)
-        print(f"  {lab}: {steps} steps, GPU {sec:.2f} s ({a.B.size * 64 * steps / sec:.1e} worlds x steps per s), CPU {time.time() - t0:.2f} s; "
-              f"bits equal {np.array_equal(a.B, b.B)}, remainders equal {np.array_equal(a.r, b.r)}", flush=True)
-    s = barrier()
-    print(f"  64 barriers at once ({64 * s.B.nbytes / 1e6:.0f} MB of bits): {run_gpu(s, 700, 64):.1f} s")
+        for q in b:
+            q.run(steps)
+        cpu = time.time() - t0
+        same = [all(np.array_equal(getattr(x, k), getattr(y, k)) for x, y in zip(a, b)) for k in ("BD" if hasattr(b[0], "D") else "Br")]
+        print(f"  {lab}: {steps} steps, GPU {sec:.3f} s ({n * a[0].B.size * 64 * steps / sec:.1e} worlds x steps per s), "
+              f"CPU {cpu:.2f} s, {cpu / sec:.0f} times; bits equal {same[0]}, {'small answers' if hasattr(b[0], 'D') else 'remainders'} equal {same[1]}", flush=True)
+
+
+# ---------------------------------------------------------------- Part I
+RULES_R = (("silent, stays (the model)", {}), ("acts, stays", dict(acts=True)),
+           ("silent, carried", dict(carried=True)), ("acts, carried", dict(acts=True, carried=True)))
+
+
+def advance(make, seeds, stops, read, Runs):
+    """read(state) for every seed (first axis) at every number of steps in stops."""
+    states = [make(seed=i) for i in range(seeds)]
+    if Runs is None:
+        out = []
+        for s in states:
+            out.append([(s.run(n - s.t), read(s))[1] for n in stops])
+        return np.array(out)
+    runs, out = Runs(states), []
+    for n in stops:
+        runs.run(n - runs.t)
+        out.append([read(s) for s in runs.fetch()])
+    return np.array(out).swapaxes(0, 1)
+
+
+def real_right(s, piW, steps):
+    """The chance of x > 0 with a real number at each site, same lattice and push."""
+    A = np.array([piW(s.x - 0.5 * p * s.dt, p) for p in s.p])
+    h = np.ascontiguousarray(s.g[:, (-np.arange(2 * s.n_p)) % s.n_p])
+    for _ in range(steps):
+        _real_push(A, h)
+        A = np.array([np.roll(a, j - s.n_p // 2) for j, a in enumerate(A)])
+    return sum(a[s.x - 0.5 * p * s.dt > 0].sum() for p, a in zip(s.p, A)) / s.n0
+
+
+def part_i(quick):
+    banner("Part I: does the remainder act, and does it travel?")
+    Runs = gpu()
+    S = 3 if quick else 16
+    for hp, dt in ((0.0625, 0.02),) if quick else ((0.125, 0.02), (0.0625, 0.02), (0.0625, 0.01)):
+        s = barrier(hp, dt)
+        print(f"  barrier, {size(s)}, {S} runs; exact 0.4997, with real numbers on this lattice {real_right(s, W_BAR, round(BAR['t'] / dt)):.4f}")
+        for lab, k in RULES_R:
+            T = advance(lambda seed: barrier(hp, dt, seed=seed, **k), S, [round(BAR["t"] / dt)], lambda q: q.right(), Runs)[:, 0]
+            print(f"     {lab:26s} T = {T.mean():.4f} +- {T.std(ddof=1) / S ** 0.5:.4f}, one run scatters by {T.std(ddof=1):.4f}", flush=True)
+    x, f = well_psi()
+    for hp, dt in ((0.125, 0.02),) if quick else ((0.125, 0.02), (0.125, 0.01), (0.0625, 0.01)):
+        R = np.array([wigner_cells(x, f[t], XE, well_edges(hp)) for t in T_WELL])
+        print(f"  well, {size(well(hp, dt))}, {S} runs, t = 6, 12, 24, 48")
+        for lab, k in RULES_R:
+            print(f"     {lab}")
+            report(advance(lambda seed: well(hp, dt, seed=seed, **k), S, [round(t / dt) for t in T_WELL],
+                           lambda q: pair_rows(q.hist(XE), hp), Runs), R)
+    right = dw.exact()[0]
+    for hp, dt in ((0.125, 0.02),) if quick else ((0.125, 0.02), (0.125, 0.01), (0.0625, 0.01), (0.0625, 0.005)):
+        make = lambda seed, **k: ParityBits(dw.full, dw.piW, hp, dt, round(12 / hp), dw.XM, seed=seed, **k)
+        print(f"  double well, {size(make(0))}, {S} runs")
+        for lab, k in RULES_R:
+            P = advance(lambda seed: make(seed, **k), S, [round(t / dt) for t in dw.TIMES], lambda q: q.right(), Runs)
+            m, e = mean_err(np.sqrt(((P - right) ** 2).mean(1)))
+            print(f"     {lab:26s} rms error {m:.4f} +- {e:.4f}, of the mean of the runs {np.sqrt(((P.mean(0) - right) ** 2).mean()):.4f}", flush=True)
 
 
 # ---------------------------------------------------------------- figures
@@ -428,10 +508,85 @@ def fig_results():
     save_fig(fig, "parity_bits_results.png")
 
 
+LADDER = (("one bit, shared remainder", None), ("1/32, traded late", dict(K=32, trade="late", first="any")),
+          ("1/8, traded late", dict(K=8, trade="late", first="any")), ("1/8, traded when paid", dict(K=8, trade="paid", first="any")),
+          ("1/8, paid, leaning first", dict(K=8, trade="paid", first="leaning")),
+          ("ladder, any world", dict(K=2, trade="ladder", first="any")), ("ladder, leaning first", dict(K=2, trade="ladder", first="leaning")))
+
+
+def outer(s):
+    """The share of worlds whose large and small answers agree."""
+    return np.bitwise_count(~(s.B ^ s.D)).sum() / (64 * s.B.size)
+
+
+def part_j(quick):
+    banner("Part J: a large and a small answer for each world")
+    Runs = gpu()
+    S, out = 3 if quick else 16, {}
+    x, f = well_psi()
+    right = dw.exact()[0]
+    for hp, dt in ((0.125, 0.02),) if quick else ((0.125, 0.01), (0.0625, 0.01), (0.0625, 0.005)):
+        print(f"  hp {hp:g}, dt {dt:g}, word {64 * hp * dt:g} wide, {S} runs.  Barrier: T (one run scatters by).  Well: purity / exact at t = 24, 48;"
+              " overlap / exact at 48.  Double well: rms error; share of worlds whose two answers agree at t = 120")
+        R = np.array([wigner_cells(x, f[t], XE, well_edges(hp)) for t in T_WELL])
+        for lab, k in LADDER:
+            t0 = time.time()
+            kind = (lambda *a, **q: ParityBits(*a, acts=True, carried=True, **q)) if k is None else (lambda *a, **q: TwoBits(*a, **k, **q))
+            T = advance(lambda seed: kind(V_BAR, W_BAR, hp, dt, round(6 / hp), BAR["L"], seed=seed), S, [round(BAR["t"] / dt)],
+                        lambda q: q.right(), Runs)[:, 0]
+            H = advance(lambda seed: kind(V_WELL, W_WELL, hp, dt, round(10 / hp), 12.0, seed=seed), S, [round(t / dt) for t in T_WELL],
+                        lambda q: pair_rows(q.hist(XE), hp), Runs)
+            share = []
+            def read(q):
+                if k is not None and q.t == round(dw.TIMES[-1] / dt):
+                    share.append(outer(q))
+                return q.right()
+            P = advance(lambda seed: kind(dw.full, dw.piW, hp, dt, round(12 / hp), dw.XM, seed=seed), S,
+                        [round(t / dt) for t in dw.TIMES], read, Runs)
+            p24, p48 = purity(H[:, 2], R[2]), purity(H[:, 3], R[3])
+            o, eo = mean_err((H[:, 3] * R[3]).sum((1, 2)) / (R[3] ** 2).sum())
+            m, e = mean_err(np.sqrt(((P - right) ** 2).mean(1)))
+            out[f"{lab}|{hp}|{dt}"] = (m, e)
+            print(f"     {lab:26s} T {T.mean():.4f} +- {T.std(ddof=1) / S ** 0.5:.4f} ({T.std(ddof=1):.4f});  {p24[0]:.3f} +- {p24[1]:.3f}  "
+                  f"{p48[0]:.3f} +- {p48[1]:.3f};  {o:.3f} +- {eo:.3f};  {m:.4f} +- {e:.4f}"
+                  + (f";  {np.mean(share):.2f}" if share else "") + f"  [{time.time() - t0:.0f} s]", flush=True)
+    np.savez(output_path("parity_bits_two.npz"), **out)
+
+
+def fig_two():
+    d = np.load(output_path("parity_bits_two.npz"))
+    fig, ax = plt.subplots(1, 2, figsize=(13.5, 4.4), constrained_layout=True, width_ratios=(1, 1.25))
+    a = ax[0]
+    rungs = ((-1.5, "no, leaning no"), (-0.5, "no, leaning yes"), (0.5, "yes, leaning no"), (1.5, "yes, leaning yes"))
+    for v, lab in rungs:
+        a.plot((0, 1), (v, v), color=YES if v > 0 else NO, lw=5, solid_capstyle="round")
+        a.text(-0.08, v, f"{v:+.1f}".replace("-", "\u2212"), ha="right", va="center", color=INK, fontsize=12)
+        a.text(1.08, v, lab, va="center", color=INK, fontsize=11)
+    for v in (-1, 0, 1):
+        big = v == 0
+        a.annotate("", (0.5, v + 0.4), (0.5, v - 0.4), arrowprops=dict(arrowstyle="<->", color=INK, lw=2.6 if big else 1.1))
+    a.text(0.56, 0, "here the answer changes", va="center", color=INK, fontsize=10)
+    a.set(xlim=(-0.5, 2.1), ylim=(-2, 2), title="(a) The ladder: four values of one world")
+    a.axis("off")
+    a = ax[1]
+    looks = {"one bit, shared remainder": (MUTED, "s", "--"), "1/8, traded late": (MUTED, "o", "-"),
+             "ladder, any world": (NO, "D", "-"), "ladder, leaning first": (YES, "o", "-")}
+    for lab, (col, mk, ls) in looks.items():
+        q = np.array([(64 * float(k.split("|")[1]) * float(k.split("|")[2]), *d[k]) for k in d.files if k.startswith(lab + "|")])
+        q = q[np.argsort(q[:, 0])]
+        a.errorbar(q[:, 0], q[:, 1], q[:, 2], color=col, marker=mk, ls=ls, ms=6, lw=1.8, capsize=3, label=lab)
+    a.set(xscale="log", ylim=(0, None), xlabel="width of a word", ylabel="rms error of the chance on the right",
+          title="(b) The double well over two tunnelling periods")
+    a.set_xticks([0.02, 0.04, 0.08], ["0.02", "0.04", "0.08"])
+    a.minorticks_off()
+    a.legend(frameon=False, fontsize=9.5)
+    save_fig(fig, "parity_bits_two.png")
+
+
 def part_h():
     banner("Part H: figures")
     style()
-    for f, need in ((fig_push, ["push"]), (fig_bits, ["well"]), (fig_results, ["well", "control", "double_well"])):
+    for f, need in ((fig_push, ["push"]), (fig_bits, ["well"]), (fig_results, ["well", "control", "double_well"]), (fig_two, ["two"])):
         if all(os.path.exists(output_path(f"parity_bits_{n}.npz")) for n in need):
             f()
         else:
@@ -440,7 +595,7 @@ def part_h():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("--parts", default="ABCDEFGH")
+    ap.add_argument("--parts", default="ABCDEFGIJH")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
     ap.add_argument("--quick", action="store_true")
     a = ap.parse_args()
@@ -452,6 +607,8 @@ def main():
     if "E" in a.parts: part_e(a.jobs, a.quick)
     if "F" in a.parts: part_f(a.jobs, a.quick)
     if "G" in a.parts: part_g()
+    if "I" in a.parts: part_i(a.quick)
+    if "J" in a.parts: part_j(a.quick)
     if "H" in a.parts: part_h()
     print(f"\n[{time.time() - t0:.0f} s]")
 

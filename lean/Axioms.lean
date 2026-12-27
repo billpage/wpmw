@@ -70,3 +70,6 @@ import Wpmw
 #print axioms Wpmw.ParityWorlds.push_conserves
 #print axioms Wpmw.ParityWorlds.flips_track
 #print axioms Wpmw.ParityWorlds.remainder_le_half
+#print axioms Wpmw.ParityWorlds.flips_invisible
+#print axioms Wpmw.ParityWorlds.rung_stepUp
+#print axioms Wpmw.ParityWorlds.answer_changes
