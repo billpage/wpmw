@@ -12,7 +12,7 @@ Parts
   C  (seeds)  step 30's barrier: transmission, by step; without the remainder; by the way the first bits are dealt.
   D  (seeds)  the anharmonic well to t = 48: purity and overlap by lattice, with bits and with a
      real number at each site.
-  E  (sampling)  a control: reading A with particles, engine of parity_worlds.py unchanged, by cell size.
+  E  (sampling)  a control: reading A with worlds at free positions, engine of parity_worlds.py unchanged, by cell size.
   F  (seeds)  the double well of study_double_well.py over two tunnelling periods.
   G  the same step on a GPU: equality of the bits, and speed.
   H  figures (reads the .npz files that B, D, E and F wrote).
@@ -258,7 +258,7 @@ def part_d(jobs, quick):
 
 
 # ---------------------------------------------------------------- Part E
-def particle_run(a):
+def free_run(a):
     """Reading A of parity_worlds.py in the well, sine force by exchange, as in Part D of
     demo_signs_as_parities.py but for the size of the cells."""
     hx, hp, n0, seed = a
@@ -279,14 +279,14 @@ def particle_run(a):
 
 
 def part_e(jobs, quick):
-    banner("Part E: reading A with particles in the same well, by size of cell (t = 6, 12, 24)")
+    banner("Part E: reading A with worlds at free positions in the same well, by size of cell (t = 6, 12, 24)")
     x, f = well_psi()
     R = np.array([wigner_cells(x, f[t], XE, np.arange(-5, 5.001, 0.125)) for t in T_WELL[:3]])
     out = {}
     cases = [(0.25, 0.125, 2e4), (0.25, 0.125, 8e4), (0.125, 0.0625, 8e4), (0.0625, 0.03125, 3.2e5)]
     for hx, hp, n0 in cases[:1] if quick else cases:
         t0 = time.time()
-        res = pool_map(particle_run, [(hx, hp, n0, 4000 + i) for i in range(3 if quick else 4)], jobs)
+        res = pool_map(free_run, [(hx, hp, n0, 4000 + i) for i in range(3 if quick else 4)], jobs)
         c = np.mean([r[1] for r in res], 0)
         print(f"  cells {hx:g} x {hp:g}, N0 = {n0:.0f}, {n0 / np.pi * hx * hp:.0f} worlds per cell; exchanges {c[0]:.0f} N0, "
               f"blocked {c[1] / c.sum():.1%} [{time.time() - t0:.0f} s]")
@@ -408,9 +408,9 @@ def fig_results():
     a.axhline(1, color=INK, lw=1)
     for key, col, mk, ls, lab in (("pur_halftone_0.0625_0.01", YES, "o", "-", "bits, words 0.04 wide"),
                                   ("pur_halftone_0.125_0.02", YES, "s", "--", "bits, words 0.16 wide"),
-                                  ("pur_0.0625_320000", NO, "^", "-", r"particles, cells $0.0625\times0.03125$"),
-                                  ("pur_0.125_80000", NO, "D", "--", r"particles, cells $0.125\times0.0625$"),
-                                  ("pur_0.25_80000", NO, "v", ":", r"particles, cells $0.25\times0.125$")):
+                                  ("pur_0.0625_320000", NO, "^", "-", r"free positions, cells $0.0625\times0.03125$"),
+                                  ("pur_0.125_80000", NO, "D", "--", r"free positions, cells $0.125\times0.0625$"),
+                                  ("pur_0.25_80000", NO, "v", ":", r"free positions, cells $0.25\times0.125$")):
         d = w if key in w.files else c
         if key in d.files:
             q = d[key][:3]

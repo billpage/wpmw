@@ -1515,6 +1515,18 @@ see that directory's README for the ladder itself.
   well (the same §8, RP10, RP-SP3 and RP-SP7), by depth of the background,
   cell and number of worlds. A long run, restartable, one file per run.
 
+- `demo_parity_bits.py` — companion to §13 of
+  `docs/supplement/signs_as_parities.md` (RP11 to RP13), Parts A–H: the parity
+  model with one bit per world. A: the push against the exact propagator, and
+  the conserved integer. B: one column of the barrier run, step by step.
+  C, D: the barrier and the anharmonic well, by lattice; the same without
+  remainders, and with a real number per site. E: a control, reading A with
+  worlds at free positions, by size of cell. F: the double well over two
+  tunnelling periods. G: the same step on a GPU, bit for bit (skipped without
+  CuPy). H: three figures. Uses `wpmwlib/parity_bits.py` (needs `numba`) and
+  `wpmwlib/parity_bits_gpu.py`. All parts take 24 minutes on 12 threads, most of
+  it E and F; `--quick` takes about four minutes on two.
+
 - `demo_signed_local_kernel.py` — exact (SymPy) and spectral companion to
   `docs/supplement/poisson_kicks_and_pair_branching.md`, Parts A–E.  A: the
   Kramers–Moyal targets `M_{2s+1} = (-1)^{s+1} (hbar/2)^{2s} V^{(2s+1)}`,
