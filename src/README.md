@@ -1516,15 +1516,16 @@ see that directory's README for the ladder itself.
   cell and number of worlds. A long run, restartable, one file per run.
 
 - `demo_parity_bits.py` — companion to §13 of
-  `docs/supplement/signs_as_parities.md` (RP11 to RP14), Parts A–I: the parity
+  `docs/supplement/signs_as_parities.md` (RP11 to RP16), Parts A–J: the parity
   model with one bit per world. A: the push against the exact propagator, and
   the conserved integer. B: one column of the barrier run, step by step.
   C, D: the barrier and the anharmonic well, by lattice; the same without
   remainders, and with a real number per site. E: a control, reading A with
   worlds at free positions, by size of cell. F: the double well over two
   tunnelling periods. G: the same step on a GPU, bit for bit (skipped without
-  CuPy). H: three figures. I: whether the remainder makes the flow, and whether it
-  travels with the worlds (nine minutes on a GPU). Uses `wpmwlib/parity_bits.py` (needs `numba`) and
+  CuPy). H: four figures. I: whether the remainder makes the flow, and whether it
+  travels with the worlds (nine minutes on a GPU). J: two bits for each world, a
+  large and a small answer, in place of the remainder (24 minutes on a GPU). Uses `wpmwlib/parity_bits.py` (needs `numba`) and
   `wpmwlib/parity_bits_gpu.py`. Parts A–H take 24 minutes on 12 threads, most of
   it E and F; `--quick --parts ABCDEFGH` takes about four minutes on two.
 

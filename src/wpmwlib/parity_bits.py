@@ -1,6 +1,6 @@
 r"""
 The parity model of docs/supplement/signs_as_parities.md as an array of bits (section 13,
-labels RP11 to RP14). One particle on a line, hbar = m = 1.
+labels RP11 to RP16). One particle on a line, hbar = m = 1.
 
 Every site of a lattice in phase space holds one world, and one bit holds its answer:
 0 = yes (even, sign +1), 1 = no (odd, sign -1). A row has one momentum p_j = j hp. Along a row
