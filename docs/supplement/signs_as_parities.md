@@ -10,11 +10,11 @@ authors take: worlds fill phase space evenly, and each carries one answer,
 yes or no. The quantum Liouville equation then has two readings with nothing
 born, destroyed or turned in time. In one, worlds follow Newton's paths and
 exchange signs. In the other, signs are permanent and a finite quantum force
-bends the paths. Over short times, simulations of the second keep the interference
-that the interacting lines of step 30 lose. Over several tunnelling times in a
-double well they fail, because an uneven filling grows more uneven, unless the
-background is made deeper than Royer's 2/h. The price is a full, noisy and
-perhaps deeper background.**
+bends the paths. Both can keep the interference that the interacting lines of
+step 30 lose, the first when each world has a site on a lattice (§13). In a double
+well the first then follows two full tunnelling periods at Royer's 2/h. The
+second fails there after half a period, because nothing keeps its filling even,
+unless the background is about twice as deep. The price of both is a background that fills all of phase space.**
 
 ---
 
@@ -28,7 +28,7 @@ of §8 and in §13 (`src/demo_parity_bits.py`).
 
 **Two parts of different standing.** Sections 1 to 4 are established physics, or
 follow from it in a line or two. Sections 5 to 8, and 13, are a proposal by Claude (December
-2026), tested on three problems with one particle on a line; the third shows a limit (§8). It has not been adopted
+2026), tested on three problems with one particle on a line; the third shows a limit of one of its two readings (§8). It has not been adopted
 as part of the WPMW ontology. That is Bill Page's decision.
 
 **What was read.** Royer's three papers (1977, 1985, 1989), in full. Of the later work by
@@ -652,7 +652,7 @@ $`T_0 = 0.5008 \pm 0.0008`$. The noise-free runs give 0.4998. *More worlds at fi
 result is 0.4625. An earlier version of this section gave such a number (0.4640) as a sign that this version gets worse with finer cells. That was an error of the time step. The error
 does shrink on the finest cells, but it changes sign on the way, so it cannot be extrapolated from these three.
 
-### A limit: the double well
+### A limit of reading B: the double well
 
 The barrier and the well above were followed for short times. A harder test (`src/study_double_well.py`) puts a packet at the bottom of the left well of
 $`V = \tfrac12\omega^2x^2 + b\,e^{-x^2/2w^2}`$, with $`\omega = 0.8`$, $`b = 3`$, $`w = 0.6`$, and follows it for two tunnelling periods of 59.8. The exact chance
@@ -674,9 +674,9 @@ RP6, $`\pm J_q/(B \pm W)`$. Then*
 So $`\sigma = 0`$ is a solution, but nothing restores it. An unevenness is carried along and squeezed together, and most strongly where $`\lvert W\rvert`$ is close to
 $`B`$. A packet at rest in a well is at that limit all the time. Four times as many lattice points only delay the failure.
 
-*Added on 26 December 2026:* this limit belongs to reading B. With one world on each site of a lattice, depth 1 is enough (§13.4).
+*This limit belongs to reading B.* With one world on each site of a lattice, and answers that change, depth 1 is enough (§13.4). The rest of this section asks what permanent signs with smooth paths need.
 
-**A deeper background helps.** Let the worlds fill phase space at $`\nu\cdot 2/h`$, with a fraction $`\tfrac12(1 + \tfrac{h}{2}W/\nu)`$ of yes. Then $`B`$ is replaced by $`\nu B`$ above, and $`W`$ never comes near it. Without noise, on cells
+**A deeper background helps reading B.** Let the worlds fill phase space at $`\nu\cdot 2/h`$, with a fraction $`\tfrac12(1 + \tfrac{h}{2}W/\nu)`$ of yes. Then $`B`$ is replaced by $`\nu B`$ above, and $`W`$ never comes near it. Without noise, on cells
 $`0.125\times0.1`$:
 
 | depth $`\nu`$ | rms error of the chance on the right, two periods | the same, 4 times the lattice points |
@@ -688,10 +688,42 @@ $`0.125\times0.1`$:
 | 8 | 0.017 | |
 
 - The run at depth 1 is chaotic: a repeat on another machine gave 0.36. At depth 2 and 4 the two machines agree to four digits.
-- **Depth 2 is not a complete cure.** With cells half as wide and the same worlds in all, it fails again (0.26). Whether more worlds per cell mend that is being tested (RP-SP7).
 - **It costs part of the reading.** At depth 2 only half of the worlds answer Royer's question, and the rest in effect toss a coin. Royer's $`2/h`$ is the least background
-  with non-negative counts, and here it proves too shallow. This is the question of the depth of the sea again (step 24). Whether a deeper background is acceptable is Bill Page's decision.
+  with non-negative counts, and for reading B it proves too shallow. This is the question of the depth of the sea again (step 24), but only for those who want permanent signs with smooth paths. That choice is Bill Page's.
 - Counting $`n_\pm`$ from the worlds, in place of $`\tfrac12(2/h \pm W)`$, does not cure depth 1 (0.47).
+
+**Finer cells.** At depth 2 the force of RP6 holds when the cells are made finer, if there are enough worlds in each. The counted force does not. Without noise, rms error over two periods:
+
+| cells | worlds per cell | force of RP6 | counted $`n_\pm`$ |
+|---|---|---|---|
+| $`0.125\times0.1`$ | 72 | 0.022 | 0.025 |
+| $`0.0625\times0.05`$ | 18 | 0.043 | 0.24 |
+| $`0.0625\times0.05`$ | 72 | **0.012** | 0.14 |
+| $`0.0625\times0.05`$ | 162 | | 0.091 |
+
+At depth 4 the counted force gives 0.010 on the finer cells with 72 worlds in each. *An earlier version of this section said that depth 2 fails again on finer cells. That was the counted force only.*
+
+![The double well](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_double_well.png)
+
+**Figure 10.** *The chance of being in the right well, with random worlds ($`N_0 = 2\times10^4`$). (a) Reading B at depth 1 leaves the exact curve after half a period and then gives values
+that no probability can have. At depth 2 it follows the curve for two periods. (b) Reading A with worlds at free positions, on the same cells. The interference is lost, and by §13.3 this is to be expected from the cells and is
+not a property of the reading; on a lattice it follows the curve (figure 13.3b).*
+
+**Random worlds in reading B.** Cells $`0.125\times0.1`$, 180 runs, of which 108 are in the table. The first two columns of errors are for the mean of the runs, over all times. An overlap or purity of 1 is exact.
+
+| depth, force | $`N_0`$ | runs | rms error | largest error | overlap at $`t = 120`$ | purity at $`t = 120`$ |
+|---|---|---|---|---|---|---|
+| 1, RP6 | 20 000 | 12 | 0.24 | 0.78 | 0.54 | $`5 \pm 3`$ |
+| 2, RP6 | 10 000 | 24 | 0.028 | 0.089 | 0.868 | $`0.836 \pm 0.008`$ |
+| 2, RP6 | 40 000 | 16 | 0.016 | 0.049 | 0.916 | $`0.916 \pm 0.004`$ |
+| 2, counted | 10 000 | 24 | 0.065 | 0.17 | 0.920 | $`0.980 \pm 0.006`$ |
+| 2, counted | 40 000 | 16 | 0.021 | 0.074 | 0.985 | $`1.013 \pm 0.002`$ |
+| 4, counted | 20 000 | 16 | 0.012 | 0.040 | 0.987 | $`1.008 \pm 0.004`$ |
+
+- **At depth 2 or more, permanent signs with bent paths reproduce two full periods of tunnelling,** with noise and with the push counted from the worlds. The errors shrink as worlds are added.
+- **A deeper background is not a waste of worlds.** With the counted force, depth 4 at $`N_0 = 20\,000`$ has as many worlds as depth 2 at 40 000, and about half the error.
+- **Reading A,** in the same program with free positions, gave an error of 0.22 and a purity of 0.20 (8 runs, $`N_0 = 20\,000`$). Smaller cells were not tried here. On a lattice the error is 0.0077 at best, at depth 1 (§13.4).
+- So the double well does not force a deeper background on the parity model. It asks for one only if signs are permanent and paths are smooth.
 
 ---
 
@@ -741,7 +773,7 @@ trajectories of their own.
   of phase space has to be filled?
 - **RP-SP2.** *The finite-size error of reading B.* Settled for the whole force by push (§8): the square of the cell width plus one over the number of worlds
   per cell. Open: why the error of the other version changes sign with the cells, and whether there is an estimate of the force that avoids cells.
-- **RP-SP3.** *Harder tests of reading B.* The double well is done without noise (§8) and shows the limit of RP10. Open: the same with random worlds, two slits, and step 30's rule at equal cost.
+- **RP-SP3.** *Harder tests of reading B.* The double well is done (§8). It shows the limit of RP10 at depth 1, and two periods of tunnelling at depth 2 and more. For reading A on a lattice see §13.4. Open: two slits, still longer times, and step 30's rule at equal cost.
 - **RP-SP4.** *More particles.* In $`n`$ dimensions the background has density $`(2/h)^n`$ and fills the
   whole space, which is worse than step 30. Two particles on a line are the first test, with one sign per pair (§3.3).
 - **RP-SP5.** *An action for reading B.* Permanent worlds with a finite force are a natural setting for
@@ -750,8 +782,8 @@ trajectories of their own.
   case to work out. The kick moves all worlds alike. In a harmonic well they then circle $`(X, P)`$ with their signs fixed, since there is no quantum force. The
   chance of level $`n`$ is an excess of yes over no, weighted by the $`W`$ of that level. But no world *has* a level, so the model does not yet say what
   happens in a single run that ends in level 3.
-- **RP-SP7.** *A stable filling.* What keeps the filling even? RP10 shows that reading B has no restoring force. Is there a rule that has one at depth 1? If not, how deep must the background
-  be, and does depth 2 hold when cells become fine at a fixed number of worlds per cell?
+- **RP-SP7.** *A stable filling.* What keeps the filling even? In §13 the lattice does, because no world moves in momentum. RP10 shows that reading B has no restoring force. Is there one for permanent signs with smooth
+  paths at depth 1? If not, how deep must their background be, and is there a reason for that depth? Depth 1.5 is not enough over two periods. Why does the counted force fail on finer cells at depth 2?
 
 ---
 
@@ -931,7 +963,7 @@ runs with seeds 0, 1, 2, ... Summary printed at `cebd229` (part):
   noise-free, cells to zero as the square of the width: 0.4998 from the two finest
 ```
 
-*Double well:* `src/study_double_well.py --sets XDS`, job `20261226-145411-double-well-depth` (`ea0ee36`); the 0.36 and 0.26 are from runs of the same script in Claude's workspace. Summary (part; "even" is
+*Double well:* `src/study_double_well.py --sets XDS`, job `20261226-145411-double-well-depth` (`ea0ee36`); the 0.36 is from a run of the same script in Claude's workspace. Summary (part; "even" is
 the force of RP6, "counted" uses the counted $`n_\pm`$):
 
 ```text
@@ -952,6 +984,35 @@ the force of RP6, "counted" uses the counted $`n_\pm`$):
     even, depth 2, lattice 12 x 12: 0.0184, to t = 60 0.0114
     even, depth 4, lattice 12 x 12: 0.0156, to t = 60 0.0085
 ```
+
+*Double well, finer cells and random worlds:* `--sets XN12S`, job `20261226-150634-double-well-worlds` (`596fb4c`), 91 minutes, seeds 0, 1, 2, ...; the errors over all times are from `--sets M`
+at `f1bd0f3`. Summary (part):
+
+```text
+  no noise, dt 0.05: rms error of P over 0 < t < 120
+    even, depth 2, cells 0.125 x 0.1, lattice 6 x 6: 0.0220
+    counted, depth 2, cells 0.125 x 0.1, lattice 6 x 6: 0.0247
+    even, depth 2, cells 0.0625 x 0.05, lattice 6 x 6: 0.0431
+    even, depth 2, cells 0.0625 x 0.05, lattice 12 x 12: 0.0115
+    counted, depth 2, cells 0.0625 x 0.05, lattice 6 x 6: 0.2368
+    counted, depth 2, cells 0.0625 x 0.05, lattice 12 x 12: 0.1424
+    counted, depth 2, cells 0.125 x 0.1, lattice 12 x 12: 0.0109
+    counted, depth 2, cells 0.0625 x 0.05, lattice 18 x 18: 0.0913
+    counted, depth 4, cells 0.0625 x 0.05, lattice 12 x 12: 0.0099
+  random worlds: error of the mean of P over 0 < t < 120
+    B, even, depth 1, N0 20000, 12 runs: rms 0.2374, largest 0.7819
+    B, even, depth 2, N0 10000, 24 runs: rms 0.0278, largest 0.0894
+    B, even, depth 2, N0 20000, 24 runs: rms 0.0177, largest 0.0715
+    B, even, depth 2, N0 40000, 16 runs: rms 0.0156, largest 0.0485
+    B, counted, depth 2, N0 10000, 24 runs: rms 0.0647, largest 0.1721
+    B, counted, depth 2, N0 20000, 24 runs: rms 0.0376, largest 0.1192
+    B, counted, depth 2, N0 40000, 16 runs: rms 0.0208, largest 0.0737
+    B, counted, depth 4, N0 10000, 24 runs: rms 0.0156, largest 0.0538
+    B, counted, depth 4, N0 20000, 16 runs: rms 0.0115, largest 0.0397
+    A, even, depth 1, N0 20000, 8 runs: rms 0.2225, largest 0.4422
+```
+
+A lattice of 6 x 6 is counted per $`0.125\times0.1`$ and for each sign. Figure 10 shows three runs of each kind repeated in Claude's workspace (`--sets XGF`).
 
 ---
 
