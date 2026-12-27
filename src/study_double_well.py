@@ -9,7 +9,8 @@ One .npz per run, written when it is done; runs already there are skipped.
   WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/study_double_well.py --sets N1S --jobs 12
   X: exact solution and Newton; D: no noise (weighted lattice), by depth of the background and
   rule for the density; N: no noise, by cell, step and lattice; T: timing; 1: random worlds,
-  reading B; 2: random worlds, reading A; S: summary; M: errors of P(x > 0) over all times;
+  reading B; 2: random worlds, reading A; 3: reading A by size of cell;
+  S: summary; M: errors of P(x > 0) over all times;
   G: three runs of each kind for the figure (minutes); F: the figure
 """
 from __future__ import annotations
@@ -145,6 +146,13 @@ def set_2():
     return [("worlds", "A", "even", 1, *C, 0.02, 20000, s) for s in range(8)]
 
 
+def set_3():
+    """Reading A by size of cell, 80 worlds per cell; then more worlds, and a smaller step."""
+    c = [("worlds", "A", "even", 1, 0.125 * k, 0.1 * k, 0.02, round(20000 / k ** 2), s) for k in (0.25, 0.5, 2) for s in range(4)]
+    c += [("worlds", "A", "even", 1, *F, 0.01, 80000, s) for s in range(4)]
+    return c + [("worlds", "A", "even", 1, *C, 0.02, 80000, s) for s in range(4)] + set_2()[:4]
+
+
 def newton(n=400_000):
     r = np.random.default_rng(1)
     x, p = X0 + S * r.normal(size=n), r.normal(size=n) / (2 * S)
@@ -194,13 +202,13 @@ def summary():
             for row in (r[idx] - right[idx], (H * R).sum((1, 2)) / n2, np.pi * abs(H).max((1, 2)) / A, U.std((1, 2))):
                 print(" " * 38 + " ".join(f"{a:+7.4f}" for a in row))
     print("  random worlds: mean P(x > 0) - exact, its standard error; overlap with the exact W; purity/exact, its error")
-    done = [c for c in set_1() + set_2() if os.path.exists(name(c))]
+    done = [c for c in dict.fromkeys(set_1() + set_2() + set_3()) if os.path.exists(name(c))]
     for g in sorted({c[:8] for c in done}):
         rr, HH = zip(*(load(c)[:2] for c in done if c[:8] == g))
         rr, HH = np.array(rr), np.array(HH)
         k = len(rr)
         m, er = rr.mean(0) - right, rr.std(0, ddof=1) / k ** 0.5
-        print(f"    {g[1]}, {g[2]}, depth {g[3]:g}, {g[4]:g} x {g[5]:g}, N0 {g[7]}, {g[3] * g[7] / np.pi * g[4] * g[5]:.0f} per cell, {k} runs   "
+        print(f"    {g[1]}, {g[2]}, depth {g[3]:g}, {g[4]:g} x {g[5]:g}, dt {g[6]:g}, N0 {g[7]}, {g[3] * g[7] / np.pi * g[4] * g[5]:.0f} per cell, {k} runs   "
               f"spread of one run {rr.std(0, ddof=1)[idx].mean():.4f}")
         for row in (m[idx], er[idx], (HH * R).sum((2, 3)).mean(0) / n2):
             print(" " * 38 + " ".join(f"{a:+7.4f}" for a in row))
@@ -219,12 +227,13 @@ def part_m():
     """Error of the mean of P(x > 0) over all 240 times."""
     right = np.load(output_path("double_well_exact.npz"))["right"]
     groups = {}
-    for c in set_1() + set_2():
+    for c in dict.fromkeys(set_1() + set_2() + set_3()):
         if os.path.exists(name(c)):
             groups.setdefault(c[:8], []).append(load(c)[0])
     for g, R in groups.items():
         d = np.mean(R, 0) - right
-        print(f"  {g[1]}, {g[2]}, depth {g[3]:g}, N0 {g[7]}, N0 x depth {g[3] * g[7]:g}, {len(R)} runs: "
+        print(f"  {g[1]}, {g[2]}, depth {g[3]:g}, N0 {g[7]}, N0 x depth {g[3] * g[7]:g}, "
+              f"cells {g[4]:g} x {g[5]:g}, dt {g[6]:g}, {len(R)} runs: "
               f"error of the mean of P: rms {np.sqrt((d ** 2).mean()):.4f}, largest {abs(d).max():.4f}")
 
 
@@ -280,6 +289,8 @@ if __name__ == "__main__":
         sweep(set_1(), a.jobs)
     if "2" in a.sets:
         sweep(set_2(), a.jobs)
+    if "3" in a.sets:
+        sweep(set_3(), a.jobs)
     if "S" in a.sets:
         summary()
     if "G" in a.sets:
