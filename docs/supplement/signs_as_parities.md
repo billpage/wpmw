@@ -1017,6 +1017,7 @@ For counting, 64 neighbours in a row form a *word*, and the words at one positio
    all rows of the column. Positive is towards larger momentum.
 3. *Gain.* The word of row $`j`$ gains $`z_j - z_{j+1}`$, which is added to its *remainder* $`r_j`$.
 4. *Flip.* When $`r_j`$ passes $`+\tfrac12`$, a no of the word becomes a yes and $`r_j`$ falls by 1. When it passes $`-\tfrac12`$, a yes becomes a no and $`r_j`$ rises by 1.
+   If several flips are due, several are made.
 5. *Drift.* The whole row $`j`$ moves by $`j`$ sites, which is exactly $`p_j\Delta t/m`$.
 
 The weights are fixed by the potential. With $`n`$ rows, half-chords $`Y_k = \pi\hbar k/(n h_p)`$, $`0 < \lvert k\rvert < n/2`$, and a small step,
@@ -1034,7 +1035,7 @@ the face count too (figure 13.1b).
 **Figure 13.1.** *The barrier of §8 at $`t = 7`$, position $`x = -0.52`$. (a) Rows near $`p = 1`$. (b) The weights $`g`$, each curve divided by its largest value. (c) The
 remainder of the marked word.*
 
-**The remainder is a debt.** At the barrier no word gains more than 0.12 of a flip in a step (Part B). Leap years work the same way: a quarter of a day is owed each year, and
+**The remainder is a debt.** In the column of figure 13.1 no word gains more than 0.12 of a flip in that step (Part B). Leap years work the same way: a quarter of a day is owed each year, and
 a whole day is inserted when enough is owed.
 
 **Proposition RP12 (what a push keeps).** *(a) The number of worlds at a site is always one. (b) In each column $`\sum_j (N_j + 2r_j)`$ does not change. (c) The flips made in a word
