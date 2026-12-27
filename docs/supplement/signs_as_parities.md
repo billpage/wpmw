@@ -23,10 +23,11 @@ price is a full and noisy background, deeper than Royer's.**
 Supplement to step 30
 ([`../analysis/interacting_lines.md`](../analysis/interacting_lines.md)), where
 the idea is open item IL-SP7. Companion demo:
-`src/demo_signs_as_parities.py`, which produces every number and figure below.
+`src/demo_signs_as_parities.py`, which produces every number and figure below, except in the two studies
+of §8 and in §13 (`src/demo_parity_bits.py`).
 
 **Two parts of different standing.** Sections 1 to 4 are established physics, or
-follow from it in a line or two. Sections 5 to 8 are a proposal by Claude (December
+follow from it in a line or two. Sections 5 to 8, and 13, are a proposal by Claude (December
 2026), tested on three problems with one particle on a line; the third shows a limit (§8). It has not been adopted
 as part of the WPMW ontology. That is Bill Page's decision.
 
@@ -34,8 +35,11 @@ as part of the WPMW ontology. That is Bill Page's decision.
 others, the open versions, in part or through extracts, and of Grossmann's paper the
 abstract only. The statements about other authors here are this note's reading of them.
 
-**Labels** RP1 to RP10 (RP8 and RP9 appear in §2.6 and §5, RP10 in §8) and open items RP-SP1 to RP-SP6 belong to this supplement.
+**Labels** RP1 to RP13 (RP8 and RP9 appear in §2.6 and §5, RP10 in §8, RP11 to RP13 in §13) and open items RP-SP1 to RP-SP8 (RP-SP8 in §13.5) belong to this supplement.
 **Corrects nothing** in the ladder.
+
+**Addendum.** §13 gives each world a site on a lattice and one bit. It corrects what §8 says of reading A, whose loss of interference was an error of
+the cells, and it follows the double well at Royer's $`2/h`$, where reading B needs a deeper background.
 
 **Words used.** Only these, each explained where it first matters.
 
@@ -604,8 +608,9 @@ Here $`N_0 = 2\times10^4`$, with 8 runs for B and 4 for A.
 - **Reading B keeps the interference.** Step 30's rule loses it because a positon and a negaton that
   share a cell are removed, along with whatever $`W`$ does inside the cell (open item IL-SP1). In reading B nothing is
   ever removed, and cells are used only for counting.
-- **Reading A does not.** Each exchange passes a sign to a partner chosen at random in the next
-  cell, which is a small random step.
+- **Reading A, on these cells, does not.** Each exchange passes a sign to a partner chosen at random in the next
+  cell, which is a small random step. *Corrected on 26 December 2026:* the loss is an error of the cells and not a property of the
+  reading. It falls when the cells shrink, and it is gone when worlds sit on a lattice (§13.3).
 - **Purity alone could hide a wrong state,** so the overlap with the exact $`W`$ was measured too:
   0.997 at $`t = 24`$ for B with the sine
   force by push, and 0.974 with it in flight.
@@ -669,6 +674,8 @@ RP6, $`\pm J_q/(B \pm W)`$. Then*
 So $`\sigma = 0`$ is a solution, but nothing restores it. An unevenness is carried along and squeezed together, and most strongly where $`\lvert W\rvert`$ is close to
 $`B`$. A packet at rest in a well is at that limit all the time. Four times as many lattice points only delay the failure.
 
+*Added on 26 December 2026:* this limit belongs to reading B. With one world on each site of a lattice, depth 1 is enough (§13.4).
+
 **A deeper background helps.** Let the worlds fill phase space at $`\nu\cdot 2/h`$, with a fraction $`\tfrac12(1 + \tfrac{h}{2}W/\nu)`$ of yes. Then $`B`$ is replaced by $`\nu B`$ above, and $`W`$ never comes near it. Without noise, on cells
 $`0.125\times0.1`$:
 
@@ -730,7 +737,7 @@ The three models differ mainly in what they put where $`W = 0`$.
 | the elementary step | a pair moves by joining an occupied cell; rate goes as a product of two occupancies | one unit steps between neighbouring cells | two worlds exchange signs, or paths bend |
 | rate linear in the net count | only for a deep sea | yes | yes in A; B divides by $`2/h \pm W`$ |
 | births and annihilations | none | on $`W = 0`$ | none |
-| level of the background | a free number $`B`$ | none | $`2/h`$, set by $`\hbar`$, but too shallow for long times (§8) |
+| level of the background | a free number $`B`$ | none | $`2/h`$, set by $`\hbar`$, but too shallow for reading B over long times (§8, §13.4) |
 
 The first column is this note's reading of David Cyganski's August memo, slides and call of 10
 November. His observation that $`W + 2/h`$ is a non-negative solution of the QLE is the root of this
@@ -1047,3 +1054,259 @@ Full entries are in [`../../references/bibliography.md`](../../references/biblio
 - Wang, C. et al. *Science* **352**, 1087 (2016). https://arxiv.org/abs/1601.05505
 - Winkelmann, F.-R. et al. "Direct measurement of the Wigner function of atoms in an optical trap" (2022).
   https://arxiv.org/abs/2205.15248
+
+---
+
+## 13. Addendum (26 December 2026): one bit for each world
+
+Bill Page asked whether the model could be held in memory as an array of bits, and what its evolution would then look like. It can. Trying it
+also showed that §8 drew a wrong conclusion about reading A. Companion demo: `src/demo_parity_bits.py`.
+
+### 13.1 The rule
+
+Give every world a site on a lattice, and one bit for its answer: 0 for yes, 1 for no. Row $`j`$ of the lattice, $`j`$ negative or positive, has the momentum
+$`p_j = j\,h_p`$. Along a row the sites are $`h_x = h_p\,\Delta t/m`$ apart. The first bits are dealt from $`W`$ with the chances of RP1, as evenly as possible, like
+the dots of a printed grey. After that $`W`$ is not used again.
+
+For counting, 64 neighbours in a row form a *word*, and the words at one position form a *column*. The boundaries of the words stay where they are, and the worlds move through them.
+
+**Definition RP11 (worlds as bits).** *One step $`\Delta t`$ consists of a push and a drift.*
+
+1. *Vote.* $`N_j`$ is the number of yes minus the number of no in the word of row $`j`$.
+2. *Flow.* Through the face between rows $`f - 1`$ and $`f`$ passes the amount $`z_f = \sum_{j} g(f - j)\,N_{j}`$ of yes, counted in flips. The sum is over
+   all rows of the column. Positive is towards larger momentum.
+3. *Gain.* The word of row $`j`$ gains $`z_j - z_{j+1}`$, which is added to its *remainder* $`r_j`$.
+4. *Flip.* When $`r_j`$ passes $`+\tfrac12`$, a no of the word becomes a yes and $`r_j`$ falls by 1. When it passes $`-\tfrac12`$, a yes becomes a no and $`r_j`$ rises by 1.
+   If several flips are due, several are made.
+5. *Drift.* The whole row $`j`$ moves by $`j`$ sites, which is exactly $`p_j\Delta t/m`$.
+
+The weights are fixed by the potential. With $`n`$ rows, half-chords $`Y_k = \pi\hbar k/(n h_p)`$, $`0 < \lvert k\rvert < n/2`$, and a small step,
+
+```math
+g(u) \approx -\frac{\Delta t}{4\hbar\,n}\sum_{k}\frac{V(X + Y_k) - V(X - Y_k)}{\sin(\pi k/n)}\,\cos\frac{(2u - 1)\pi k}{n} .
+```
+
+The program uses the expression that is exact for a step of any length (Part A1). The *whole* force is in the push. If $`V`$ is at most quadratic the difference is
+$`2Y_kV'(X)`$, and the push only shifts the pattern of votes by $`-V'(X)\Delta t`$, as Newton would (A2). What is quantum mechanical is the reach: at a barrier, rows far from
+the face count too (figure 13.1b).
+
+![A column of words, the weights, and a remainder](https://raw.githubusercontent.com/billpage/wpmw/output/figures/parity_bits_push.png)
+
+**Figure 13.1.** *The barrier of §8 at $`t = 7`$, position $`x = -0.52`$. (a) Rows near $`p = 1`$. (b) The weights $`g`$, each curve divided by its largest value. (c) The
+remainder of the marked word.*
+
+**The remainder is a debt.** In the column of figure 13.1 no word gains more than 0.12 of a flip in that step (Part B). Leap years work the same way: a quarter of a day is owed each year, and
+a whole day is inserted when enough is owed.
+
+**Proposition RP12 (what a push keeps).** *(a) The number of worlds at a site is always one. (b) In each column $`\sum_j (N_j + 2r_j)`$ does not change. (c) The flips made in a word
+up to any time equal the gains it received, up to the change of its remainder, which is at most one flip as long as no word is full.*
+
+*Proof.* (a) No step moves a world to an occupied site. (b) A flip changes $`N_j`$ by 2 and $`r_j`$ by $`-1`$, and the gains of a column add up to zero (Lean: `push_conserves`). (c) Lean: `flips_track`,
+`remainder_le_half`. $`\square`$
+
+Note that yes minus no *alone* is not conserved exactly. The remainders belong to the state.
+
+### 13.2 Does it work?
+
+![The well at t = 24 from the bits](https://raw.githubusercontent.com/billpage/wpmw/output/figures/parity_bits_well.png)
+
+**Figure 13.2.** *The anharmonic well of §8 at $`t = 24`$. (a) Counted from the bits of one run (0.77 MB). (b) Exact. (c) The bits themselves.*
+
+**Barrier** (Part C, 16 runs each). The exact transmission is 0.4997.
+
+| | transmission | scatter of one run |
+|---|---|---|
+| $`h_p = 0.0625`$, $`\Delta t = 0.02`$ | $`0.5006 \pm 0.0002`$ | 0.0008 |
+| the same, $`\Delta t = 0.01`$ | $`0.4998 \pm 0.0001`$ | 0.0004 |
+| first bits dealt independently | $`0.508 \pm 0.008`$ | 0.031 |
+| no remainders, flow rounded at random | $`0.495 \pm 0.002`$ | 0.009 |
+| remainders thrown away | $`0.9233 \pm 0.0001`$ | 0.0003 |
+
+- *Without the remainder the barrier disappears.* In the last row no world ever flips, and the packet moves freely.
+- *A memory is not strictly needed.* Whole flips drawn at random with the right mean also give the barrier, with ten times the scatter.
+- *The low noise is a technique.* It comes from the even start, not from the model.
+
+**On a GPU** each word can be updated independently. The same integer arithmetic on a GTX 980 Ti gives the same bits as on the processor (Part G), at $`6\times10^9`$ worlds times steps per
+second, about as fast as all twelve threads of that machine's processor. The sum over rows has not been optimised.
+
+### 13.3 The correction: reading A does keep the interference
+
+In this rule every world coasts for ever at constant momentum, and only answers change. The flips of a column balance, up to the remainders. So it is a form of reading A, with the whole force in the
+exchange. By §8 it should lose purity quickly. It does not (Part D, 8 runs each, purity divided by its exact value):
+
+| | $`t = 6`$ | $`t = 12`$ | $`t = 24`$ | $`t = 48`$ |
+|---|---|---|---|---|
+| bits, words 0.16 wide, $`h_p = 0.125`$ | $`0.993 \pm 0.008`$ | $`0.988 \pm 0.015`$ | $`0.974 \pm 0.015`$ | $`0.849 \pm 0.015`$ |
+| bits, 0.08, 0.125 | $`1.014 \pm 0.005`$ | $`1.011 \pm 0.004`$ | $`0.995 \pm 0.006`$ | $`0.964 \pm 0.005`$ |
+| bits, 0.08, 0.0625 | $`1.001 \pm 0.002`$ | $`0.995 \pm 0.002`$ | $`0.984 \pm 0.002`$ | $`0.936 \pm 0.004`$ |
+| bits, 0.04, 0.0625 | $`1.004 \pm 0.001`$ | $`1.002 \pm 0.002`$ | $`1.001 \pm 0.003`$ | $`0.988 \pm 0.001`$ |
+
+The overlap with the exact $`W`$ is 0.999 at $`t = 24`$ for the last row. As a control, §8's own program for reading A, with worlds at free positions, was run again with nothing changed but the cells
+and the number of worlds (Part E, 4 runs each):
+
+| cells | worlds per cell | $`t = 6`$ | $`t = 12`$ | $`t = 24`$ |
+|---|---|---|---|---|
+| $`0.25\times0.125`$ (§8) | 199 | $`0.859 \pm 0.004`$ | $`0.756 \pm 0.005`$ | $`0.637 \pm 0.009`$ |
+| $`0.25\times0.125`$ | 796 | $`0.860 \pm 0.003`$ | $`0.756 \pm 0.001`$ | $`0.642 \pm 0.002`$ |
+| $`0.125\times0.0625`$ | 199 | $`0.917 \pm 0.002`$ | $`0.846 \pm 0.001`$ | $`0.757 \pm 0.001`$ |
+| $`0.0625\times0.03125`$ | 199 | $`0.9505 \pm 0.0002`$ | $`0.9066 \pm 0.0003`$ | $`0.844 \pm 0.001`$ |
+
+**So the loss is an error of the cells.** More worlds do not reduce it. Smaller cells do, by about a third for each halving. The cause named in §8 is right: a sign goes to a partner at a random place in the
+next cell. But that is a fault of the simulation. The conclusion "reading A does not keep the interference" was wrong. That the loss goes all the way to zero with
+free positions has not been shown. The same error is to be expected in every run of reading A with free positions and cells, the double well included.
+
+On the lattice a sign cannot land at a wrong momentum. It can still land at a wrong place within its word, and this is what remains: the last loss shrinks with the width of the word. With a real number at each site in place of a bit,
+on the same lattices, nothing is lost up to $`t = 48`$ (the ratio is 1.016 to 1.032, an error of the grid).
+
+![Purity by cell, and the double well](https://raw.githubusercontent.com/billpage/wpmw/output/figures/parity_bits_results.png)
+
+**Figure 13.3.** *(a) The two tables above. (b) The double well of §8.*
+
+### 13.4 The double well at Royer's depth
+
+Reading B fails in the double well because nothing restores an even filling (RP10), and §8 had to double the background. Here the filling cannot become uneven, by RP12(a). Part F follows the same packet for
+the same two tunnelling periods with a background of $`2/h`$, 4 runs for each lattice:
+
+| width of a word | $`h_p`$ | bits | rms error of the chance on the right |
+|---|---|---|---|
+| 0.16 | 0.125 | 0.07 MB | 0.053 |
+| 0.08 | 0.125 | 0.14 MB | 0.026 |
+| 0.08 | 0.0625 | 0.27 MB | 0.023 |
+| 0.04 | 0.0625 | 0.54 MB | 0.013 |
+| 0.02 | 0.0625 | 1.08 MB | 0.0077 |
+
+For comparison, reading B without noise has 0.28 at this depth and 0.016 at depth 4. **The error halves with the width of the word, and Royer's $`2/h`$ is enough.** The need for a deeper background was a
+property of reading B and not of the parity model. This answers a part of RP-SP7.
+
+### 13.5 What it says about the worlds
+
+**Remark RP13 (two readings, one operation).** *Two bits of a column that are exchanged can be read as two worlds that swap answers, or as two worlds that swap places. The array cannot tell the difference.*
+The second is reading B with jumps in place of a bent path. So the choice between the readings is a choice of what a world *is*, and the numbers do not make it. They do say that the simple version, straight paths and changing
+answers, passes the test that permanent signs with a smooth force fail.
+
+What remains open or costly:
+
+- **RP-SP7, in part.** A rule that keeps the filling even at depth 1 exists: answers change, and no world moves in momentum. For permanent signs with a smooth force the question stays open.
+- **RP-SP8.** *Which world changes its mind?* The rule says how many worlds of a word flip, and a pseudo-random choice picks them. If every world has a definite answer, what decides? And is
+  the remainder part of the state of the worlds, or only of the simulation?
+- **A flip depends on a whole column at once,** over all momenta. That is the reach of the quantum term of the QLE, and no reading removes it.
+- **Only one particle on a line, in three problems.** For two particles the array is squared, about $`10^{13}`$ bits at the resolution of the barrier run.
+- **A lattice in momentum needs care.** Here the rows form a ring, so that nothing piles up at the largest momentum.
+
+### 13.6 Verification
+
+**Lean** (4.36.0, Mathlib v4.36.0): `lean_build` at commit `7b94f11` on 26 December 2026, status ok (log `20261226-183343-build-wpmw/build.out`). The axioms of `push_conserves`, `flips_track` and
+`remainder_le_half` are at most `propext`, `Classical.choice` and `Quot.sound` (run `20261226-183359-wpmw-parity-bits-axioms`). They cover the bookkeeping of RP12 and nothing numerical.
+
+**Demo.** `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_parity_bits.py`, all parts, on Bill Page's server at commit `7b94f11`, job `20261226-183342-parity-bits-demo`, 24 minutes on 12 threads. Seeds are fixed.
+Times, and most rows of Part B, are left out below. Part A is exact to rounding. The rest is numerical, with one standard error, by jackknife for the purity. Later commits change only the wording of labels ("with particles" in Part E now reads "with worlds at free positions").
+
+```text
+=== Part A: exact checks ===
+  A1 votes after one push against the exact propagator in the half-chord: 6.7e-16
+     weights against their small-step formula: 5.2e-03 of the largest
+  A2 straight-line potential: the push moves a smooth profile by -V' dt, to 1.2e-13
+  A3 barrier run, 700 steps: 2^20 (yes - no) + 2 (remainders) = 42148560896 before, 42148560896
+      after
+     yes - no alone: 39922; worlds 3993600, one per site; largest remainder 0.5000 flips; flips
+         refused because a word was full: 9 of 104105
+  A4 100 steps of drift alone: row j moved by 100 j sites: True
+
+=== Part B: one column of the barrier run at t = 7 ===
+  column at x = -0.52, V = 0.437
+       p     N   z below   z above      gain   r before    sum  flips   r after
+   0.750    44    -1.578    -1.514    -0.064      0.218  0.154      0     0.154
+   0.812    52    -1.514    -1.439    -0.075     -0.463 -0.537     -1     0.463
+   0.875    48    -1.439    -1.355    -0.085     -0.118 -0.203      0    -0.203
+  gains of the column add up to 0e+00; largest gain in any one word 0.122
+
+=== Part C: the barrier of section 8 (t = 14) ===
+  exact transmission 0.4997
+  halftone    start, remainder: T = 0.5006 +- 0.0002 (16 runs, one scatters by 0.0008); flips 2.59
+      N0; hp 0.0625, dt 0.02: 96 x 650 words, 0.50 MB of bits, N0 40212
+  halftone    start, remainder: T = 0.4998 +- 0.0001 (16 runs, one scatters by 0.0004); flips 2.60
+      N0; hp 0.0625, dt 0.01: 96 x 1300 words, 1.00 MB of bits, N0 80425
+  independent start, remainder: T = 0.5083 +- 0.0077 (16 runs, one scatters by 0.0306); flips 9.36
+      N0; hp 0.0625, dt 0.02: 96 x 650 words, 0.50 MB of bits, N0 40212
+  halftone    start, random   : T = 0.4948 +- 0.0022 (16 runs, one scatters by 0.0087); flips 29.33
+      N0; hp 0.0625, dt 0.02: 96 x 650 words, 0.50 MB of bits, N0 40212
+  halftone    start, dropped  : T = 0.9233 +- 0.0001 (16 runs, one scatters by 0.0003); flips 0.00
+      N0; hp 0.0625, dt 0.02: 96 x 650 words, 0.50 MB of bits, N0 40212
+
+=== Part D: the anharmonic well of section 8, at t = 6, 12, 24, 48 ===
+  bits, halftone start: hp 0.125, dt 0.02: 80 x 150 words, 0.10 MB of bits, N0 10053; word 0.16
+      wide; 8 runs
+     purity / exact   0.993 +- 0.008  0.988 +- 0.015  0.974 +- 0.015  0.849 +- 0.015
+     overlap / exact  1.000 +- 0.001  0.995 +- 0.001  0.973 +- 0.001  0.906 +- 0.003
+  a real number per site: hp 0.125, dt 0.02: 80 x 150 words, 0.10 MB of bits, N0 10053; word 0.16
+      wide; 1 runs
+     purity / exact   1.008  1.017  1.018  1.030
+     overlap / exact  1.004  1.008  1.008  1.007
+  bits, halftone start: hp 0.125, dt 0.01: 80 x 300 words, 0.19 MB of bits, N0 20106; word 0.08
+      wide; 8 runs
+     purity / exact   1.014 +- 0.005  1.011 +- 0.004  0.995 +- 0.006  0.964 +- 0.005
+     overlap / exact  1.004 +- 0.000  1.001 +- 0.000  0.997 +- 0.001  0.982 +- 0.001
+  bits, independent start: hp 0.125, dt 0.01: 80 x 300 words, 0.19 MB of bits, N0 20106; word 0.08
+      wide; 8 runs
+     purity / exact   1.004 +- 0.008  0.999 +- 0.008  0.984 +- 0.009  0.959 +- 0.010
+     overlap / exact  1.000 +- 0.002  0.994 +- 0.003  0.988 +- 0.002  0.975 +- 0.003
+  a real number per site: hp 0.125, dt 0.01: 80 x 300 words, 0.19 MB of bits, N0 20106; word 0.08
+      wide; 1 runs
+     purity / exact   1.008  1.017  1.019  1.032
+     overlap / exact  1.004  1.008  1.009  1.015
+  bits, halftone start: hp 0.0625, dt 0.02: 160 x 300 words, 0.38 MB of bits, N0 40212; word 0.08
+      wide; 8 runs
+     purity / exact   1.001 +- 0.002  0.995 +- 0.002  0.984 +- 0.002  0.936 +- 0.004
+     overlap / exact  1.000 +- 0.000  0.999 +- 0.001  0.990 +- 0.000  0.966 +- 0.001
+  a real number per site: hp 0.0625, dt 0.02: 160 x 300 words, 0.38 MB of bits, N0 40212; word 0.08
+      wide; 1 runs
+     purity / exact   1.004  1.008  1.009  1.016
+     overlap / exact  1.002  1.004  1.005  1.007
+  bits, halftone start: hp 0.0625, dt 0.01: 160 x 600 words, 0.77 MB of bits, N0 80425; word 0.04
+      wide; 8 runs
+     purity / exact   1.004 +- 0.001  1.002 +- 0.002  1.001 +- 0.003  0.988 +- 0.001
+     overlap / exact  1.002 +- 0.000  1.000 +- 0.000  0.999 +- 0.001  0.993 +- 0.001
+  a real number per site: hp 0.0625, dt 0.01: 160 x 600 words, 0.77 MB of bits, N0 80425; word 0.04
+      wide; 1 runs
+     purity / exact   1.004  1.008  1.010  1.016
+     overlap / exact  1.002  1.004  1.005  1.008
+
+=== Part E: reading A with particles in the same well, by size of cell (t = 6, 12, 24) ===
+  cells 0.25 x 0.125, N0 = 20000, 199 worlds per cell; exchanges 51 N0, blocked 3.7%
+     purity / exact   0.859 +- 0.004  0.756 +- 0.005  0.637 +- 0.009
+     overlap / exact  0.918 +- 0.001  0.850 +- 0.001  0.758 +- 0.003
+  cells 0.25 x 0.125, N0 = 80000, 796 worlds per cell; exchanges 40 N0, blocked 2.1%
+     purity / exact   0.860 +- 0.003  0.756 +- 0.001  0.642 +- 0.002
+     overlap / exact  0.918 +- 0.001  0.851 +- 0.001  0.760 +- 0.002
+  cells 0.125 x 0.0625, N0 = 80000, 199 worlds per cell; exchanges 92 N0, blocked 3.1%
+     purity / exact   0.917 +- 0.002  0.846 +- 0.001  0.757 +- 0.001
+     overlap / exact  0.953 +- 0.001  0.912 +- 0.001  0.851 +- 0.001
+  cells 0.0625 x 0.03125, N0 = 320000, 199 worlds per cell; exchanges 170 N0, blocked 2.6%
+     purity / exact   0.951 +- 0.000  0.907 +- 0.000  0.844 +- 0.001
+     overlap / exact  0.967 +- 0.000  0.945 +- 0.000  0.909 +- 0.001
+
+=== Part F: the double well of section 8, two tunnelling periods, background 2/h ===
+  chance on the right: exact between 0.019 and 0.972
+  hp 0.125, dt 0.02: 96 x 88 words, 0.07 MB of bits, N0 10053; word 0.16 wide: rms error 0.0534
+      (runs 0.0521 to 0.0552), to t = 60 0.0385; refused 2.7e-05 of the flips
+  hp 0.125, dt 0.01: 96 x 176 words, 0.14 MB of bits, N0 20106; word 0.08 wide: rms error 0.0256
+      (runs 0.0253 to 0.0263), to t = 60 0.0209; refused 1.3e-04 of the flips
+  hp 0.0625, dt 0.02: 192 x 176 words, 0.27 MB of bits, N0 40212; word 0.08 wide: rms error 0.0226
+      (runs 0.0208 to 0.0244), to t = 60 0.0172; refused 1.3e-05 of the flips
+  hp 0.0625, dt 0.01: 192 x 350 words, 0.54 MB of bits, N0 80425; word 0.04 wide: rms error 0.0127
+      (runs 0.0113 to 0.0139), to t = 60 0.0106; refused 4.8e-05 of the flips
+  hp 0.0625, dt 0.005: 192 x 700 words, 1.08 MB of bits, N0 160850; word 0.02 wide: rms error 0.0077
+      (runs 0.0074 to 0.0083), to t = 60 0.0072; refused 1.1e-04 of the flips
+
+=== Part G: the same step on a GPU ===
+  NVIDIA GeForce GTX 980 Ti
+  barrier: 700 steps, GPU 0.47 s (6.0e+09 worlds x steps per s), CPU 0.48 s; bits equal True,
+      remainders equal True
+  well: 1200 steps, GPU 0.16 s (5.9e+09 worlds x steps per s), CPU 0.14 s; bits equal True,
+      remainders equal True
+  well, fine: 2400 steps, GPU 3.03 s (4.9e+09 worlds x steps per s), CPU 3.19 s; bits equal True,
+      remainders equal True
+  64 barriers at once (32 MB of bits): 29.6 s
+```
+
+"T" is the transmission. "Flips refused" counts flips that were due when a word had no bit left to flip; they stay in the remainder.
