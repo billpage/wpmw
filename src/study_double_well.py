@@ -9,8 +9,8 @@ One .npz per run, written when it is done; runs already there are skipped.
   WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/study_double_well.py --sets N1S --jobs 12
   X: exact solution and Newton; D: no noise (weighted lattice), by depth of the background and
   rule for the density; N: no noise, by cell, step and lattice; T: timing; 1: random worlds,
-  reading B; 2: random worlds, reading A; 3: reading A by size of cell;
-  S: summary; M: errors of P(x > 0) over all times;
+  reading B; 2: random worlds, reading A; 3: reading A by size of cell; 4: the same
+  with smaller steps; S: summary; M: errors of P(x > 0) over all times;
   G: three runs of each kind for the figure (minutes); F: the figure
 """
 from __future__ import annotations
@@ -153,6 +153,15 @@ def set_3():
     return c + [("worlds", "A", "even", 1, *C, 0.02, 80000, s) for s in range(4)] + set_2()[:4]
 
 
+def set_4():
+    """Added after set 3: steps small enough for the finer cells. The steepest force, 3.03, must move
+    less than about half a cell of momentum per step, because a cell cannot exchange more worlds than
+    it holds. At step 0.02 it moves 0.6, 1.2 and 2.4 cells of 0.1, 0.05 and 0.025."""
+    c = [("worlds", "A", "even", 1, 0.03125, 0.025, dt, 320000, s) for dt in (0.005, 0.01) for s in range(3)]
+    c += [("worlds", "A", "even", 1, *F, 0.005, 80000, s) for s in range(4)]
+    return c + [("worlds", "A", "even", 1, *C, dt, 20000, s) for dt in (0.005, 0.01) for s in range(4)]
+
+
 def newton(n=400_000):
     r = np.random.default_rng(1)
     x, p = X0 + S * r.normal(size=n), r.normal(size=n) / (2 * S)
@@ -202,7 +211,7 @@ def summary():
             for row in (r[idx] - right[idx], (H * R).sum((1, 2)) / n2, np.pi * abs(H).max((1, 2)) / A, U.std((1, 2))):
                 print(" " * 38 + " ".join(f"{a:+7.4f}" for a in row))
     print("  random worlds: mean P(x > 0) - exact, its standard error; overlap with the exact W; purity/exact, its error")
-    done = [c for c in dict.fromkeys(set_1() + set_2() + set_3()) if os.path.exists(name(c))]
+    done = [c for c in dict.fromkeys(set_1() + set_2() + set_3() + set_4()) if os.path.exists(name(c))]
     for g in sorted({c[:8] for c in done}):
         rr, HH = zip(*(load(c)[:2] for c in done if c[:8] == g))
         rr, HH = np.array(rr), np.array(HH)
@@ -227,7 +236,7 @@ def part_m():
     """Error of the mean of P(x > 0) over all 240 times."""
     right = np.load(output_path("double_well_exact.npz"))["right"]
     groups = {}
-    for c in dict.fromkeys(set_1() + set_2() + set_3()):
+    for c in dict.fromkeys(set_1() + set_2() + set_3() + set_4()):
         if os.path.exists(name(c)):
             groups.setdefault(c[:8], []).append(load(c)[0])
     for g, R in groups.items():
@@ -291,6 +300,8 @@ if __name__ == "__main__":
         sweep(set_2(), a.jobs)
     if "3" in a.sets:
         sweep(set_3(), a.jobs)
+    if "4" in a.sets:
+        sweep(set_4(), a.jobs)
     if "S" in a.sets:
         summary()
     if "G" in a.sets:
