@@ -1541,6 +1541,13 @@ see that directory's README for the ladder itself.
   I: five figures. Engine `wpmwlib/opposite_worlds.py` (NumPy only). About fifteen minutes on
   12 threads, most of it F and G; `--parts ABCD` takes half a minute.
 
+- `study_own_clocks.py` — companion to §16 of step 32,
+  `docs/analysis/opposite_worlds.md` (OW11 to OW13): worlds that share nothing, each with its own
+  clock, in the double well of step 31. C: convergence in the number of worlds and the step.
+  S: seeds. N, E: clocks with errors. J: jumps, and how fast clocks must fall into step. A: how
+  far out of step those who jump arrive. R: a particle on a ring, in step with whom? F: two figures.
+  Needs `numba`. A, R take seconds, F about ten minutes on two threads, C several hours on 12.
+
 - `opposite_worlds_check.mpl` — Maple check of OW4 for an arbitrary potential and of OW8.
 
 - `demo_signed_local_kernel.py` — exact (SymPy) and spectral companion to

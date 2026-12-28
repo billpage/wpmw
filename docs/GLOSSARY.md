@@ -269,6 +269,8 @@ world's banks it is all the generator reads (Proposition WC8). The **counting cl
 [integrate-and-fire](#integrate-and-fire) integrator: it counts, it does not
 wind. The two are linked through chords: phase clocks, then misalignments
 across chords, then a reader's interference sum, then a rate, then a count.
+In step 32 the phase clock is turned by contact as well, and with pushes each
+world owns its clock (Proposition OW12).
 
 - **Defined:** P1 in [`phase_resonance_microdynamics.md` §2](analysis/phase_resonance_microdynamics.md#2-postulates);
   Q11 in [`force_blind_sea.md` §9.3](analysis/force_blind_sea.md#93-proposition-q11-the-resonance-condition-and-its-clock);
@@ -314,6 +316,17 @@ sharpness).
   Proposition E1.1.
 - **Not to confuse with:** an *aperture*, which tapers; the reach is a period
   (see [reach](#reach)).
+
+### company
+
+In step 32: what a [world](#world-carrier) sees of the others. It is the wave function that all worlds
+make together, each adding one [partner packet](#partner-packet) turned by its [clock](#clock). Since a
+packet covers about one cell of area $`h`$, only the neighbourhood of a world matters to it.
+
+- **Defined:** [`opposite_worlds.md` §16.1](analysis/opposite_worlds.md#161-each-world-alone),
+  Definition OW11.
+- **Not to confuse with:** the worlds at exactly the same place, which are too few, and
+  agreement with them is not enough.
 
 ### compensated split
 

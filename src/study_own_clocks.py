@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 r"""
-Who owns the clock? (step 32, docs/analysis/opposite_worlds.md, section 16, OW11 to OW14.)  hbar = m = 1.
+Who owns the clock? (step 32, docs/analysis/opposite_worlds.md, section 16, OW11 to OW13.)  hbar = m = 1.
 
 Every world is alone: it has its own position q, momentum p and clock th, and shares nothing. The only
 wave is the one that the worlds make together, and it is made afresh from them at every step,

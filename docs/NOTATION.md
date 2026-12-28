@@ -333,6 +333,7 @@ $`\mu`$ of §3.
 | $`\theta`$ | a world's clock: $`\dot\theta = (p^2/2m - V)/\hbar`$ | [`analysis/phase_resonance_microdynamics.md`](analysis/phase_resonance_microdynamics.md) P0, P1 | `theta` | — |
 | $`\theta_i`$, $`\alpha_i`$ | world-particle clock and its share of $`v`$ | [`analysis/world_clocks.md`](analysis/world_clocks.md) | — | — |
 | $`\Phi(q, p)`$ | amplitude of the worlds at a place, $`\sqrt{n}\,e^{i\theta}`$ (step 32); $`\int\lvert\Phi\rvert^2\,dq\,dp = h`$ | [`analysis/opposite_worlds.md`](analysis/opposite_worlds.md) OW3 | `F`, `Clocks.to_p(f)` | `amplitude` |
+| $`\hat\psi`$, $`\hat\Phi`$ | company of worlds that own their clocks: the wave function they make together, and its amplitude (step 32) | [`analysis/opposite_worlds.md`](analysis/opposite_worlds.md) OW11 | `psi`, `F` in `study_own_clocks.py` | — |
 | $`R_\kappa(q, s)`$ | exchange: $`V(q + s) - V(q) - V'(q)s - \tfrac12\kappa s^2`$; its odd part in $`s`$ is half of $`R(X, Y)`$ | [`analysis/opposite_worlds.md`](analysis/opposite_worlds.md) OW4 | `Clocks.R` | `remainder` |
 | $`\Phi_j`$ | transported phase $`\theta_j + (p_j(x - x_j) - E_j t)/\hbar`$ | [`analysis/phase_alignment_microdynamics.md`](analysis/phase_alignment_microdynamics.md) | — | — |
 | $`\mu`$ (pair) | misalignment $`\Phi_a - \Phi_b`$ of a pair's two members | [`analysis/phase_alignment_microdynamics.md`](analysis/phase_alignment_microdynamics.md); [glossary](GLOSSARY.md#mu-the-two) | — | — |
