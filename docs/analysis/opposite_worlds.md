@@ -226,7 +226,7 @@ p_\pm = \int\Bigl|\tfrac12\bigl[\Phi(z) \pm e^{2iP(q - X)/\hbar}\,\Phi(z')\bigr]
 *Proof.* The half turn takes $`\psi(x)`$ to $`e^{2iP(x - X)/\hbar}\,\psi(2X - x)`$. Put this into OW3 and change $`s`$ to $`-s`$. Since $`g`$ is even, the amplitude of the turned state is $`e^{2iP(q - X)/\hbar}\,\Phi(z')`$ (Lean, with the integral: `amplitude_halfTurn`). The first line is its overlap with $`\Phi`$. The second takes the sum and the difference of the two, and uses RP1. $`\square`$
 
 - **Only exactly opposite worlds take part,** and each pair does what two slits do: $`p_+`$ and $`p_-`$ are its bright and its dark output. Two equal groups on either side of $`Z`$, with clocks an angle $`\varphi`$ apart, give the parity $`\cos\varphi`$ (Part B1, with 2 per cent of the worlds within one unit of the middle).
-- **Nobody need be at $`Z`$.** In the empty gap of figure 2a, $`W`$ can be as large as it ever gets, with no worlds there and no background.
+- **Nobody need be at $`Z`$.** In the empty gap of figure 2a, $`W`$ can be as large as it ever gets, with next to no worlds there and no background.
 - **It explains RP9.** For a pure state the square of the parity is $`h\int W(z)\,W(z')\,dz`$ over opposite points. That identity gives the strength of the answer without its direction. This one gives both, because it is about amplitudes and not their squares.
 - **The factor $`e^{2iP(q - X)/\hbar}`$** compares clocks kept at different places. It is the *lever* of the ladder ([glossary](../GLOSSARY.md#lever)) in the present convention.
 
@@ -370,7 +370,7 @@ The rule entangles the particles as it should, and most of that is the work of t
 |---|---|---|---|---|
 | a world has | a place and a clock | a place and an answer (and a leaning) | a place and a direction in time | a place, a sign, a clock and banks |
 | the sign of $`W(Z)`$ | a relation of opposite worlds | the majority among the worlds at $`Z`$ | the net direction of lines at $`Z`$ | the excess at $`Z`$ |
-| in the gap of the zero-gap state | nobody | full, as everywhere | worlds of both signs | worlds of both signs |
+| in the gap of the zero-gap state | next to nobody | full, as everywhere | worlds of both signs | worlds of both signs |
 | the interaction | exchange at one position, by the angle between clocks | changes of answers in a column, by votes | pushes in a column | a parent emits or absorbs a pair |
 | its rate goes as | $`\sqrt{n_i n_j}`$ | the net count | the net count | the parent's weight |
 | background | none | $`2/h`$ everywhere | none | the sea |
@@ -425,7 +425,7 @@ In the terms of step 25, the *generator* of the ladder reads the misalignment of
 
 Not formalised: that $`\Phi`$ obeys OW4 as a differential equation. For that there are SymPy (Part A2) and **Maple** 2022.2, `src/opposite_worlds_check.mpl`, 28 December 2026, `CHECKS 2`, `FAILURES []` (run `20261228-135623-opposite_worlds_check`). The Maple check holds for an arbitrary function $`V`$.
 
-**Numbers.** `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_opposite_worlds.py --jobs 6`, at commit `48fda45`, on Bill Page's server (i7-6800K, with a GTX 980 Ti for Part H), job `20261228-134216-opposite-worlds-demo`, 12.5 minutes. Part E was run again at commit `2ce986d`, which adds the number of jumps to its last rows (job `20261228-135623-opposite-worlds-part-E`). Seeds are fixed. Part A is exact. Everything else is numerical. Times are left out and long lines are broken.
+**Numbers.** `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_opposite_worlds.py --jobs 6`, at commit `48fda45`, on Bill Page's server (i7-6800K, with a GTX 980 Ti for Part H), job `20261228-134216-opposite-worlds-demo`, 12.5 minutes. Part E was run again at commit `2ce986d`, which adds the number of jumps to its last rows (job `20261228-135623-opposite-worlds-part-E`). Seeds are fixed. Part A is exact. Everything else is numerical. Times are left out and long lines are broken. The figures were made in the workspace by the same code; later commits change only the place of a label in figure 5.
 
 ```text
 === Part A: exact checks (SymPy) ===
@@ -434,7 +434,8 @@ Not formalised: that $`\Phi`$ obeys OW4 as a differential equation. For that the
   A3 V = V0 cos kq joins a world at p to those at p - hbar k and p + hbar k, same q: 0
   A4 Rios and Ozorio (21) against two clocks and a triangle, H = (q^2 + p^2)^2/4: 0
   A5 quantum term of the QLE against (2i/hbar) R(Y), degree 6: 0
-  A6 on (P - P0)^3, at P = P0: any first-order operator gives 0, the QLE gives -3*hbar**2*(20*X**3*c6 + 10*X**2*c5 + 4*X*c4 + c3)/2
+  A6 on (P - P0)^3, at P = P0: any first-order operator gives 0, the QLE gives
+      -3*hbar**2*(20*X**3*c6 + 10*X**2*c5 + 4*X*c4 + c3)/2
 
 === Part B: Royer's parity from opposite worlds ===
   B1 two equal groups of worlds at -d and +d (d = 3), nothing between; clocks apart by phi:
@@ -462,52 +463,76 @@ Not formalised: that $`\Phi`$ obeys OW4 as a differential equation. For that the
 
 === Part C: no exchange ===
   C1 zero-gap state in free flight, kappa = 0: largest |R| 0.0e+00
-       t = 0.5: largest error of the density 3.1e-06 (density at the centre 0.0261); parity at (0, 0) -0.0000 | -0.0000
-       t = 1.0: largest error of the density 1.1e-05 (density at the centre 0.1102); parity at (0, 0) -0.0000 | -0.0000
-       t = 2.0: largest error of the density 4.2e-05 (density at the centre 0.0904); parity at (0, 0) -0.0000 | -0.0000
+       t = 0.5: largest error of the density 3.1e-06 (density at the centre 0.0261); parity at
+           (0, 0) -0.0000 | -0.0000
+       t = 1.0: largest error of the density 1.1e-05 (density at the centre 0.1102); parity at
+           (0, 0) -0.0000 | -0.0000
+       t = 2.0: largest error of the density 4.2e-05 (density at the centre 0.0904); parity at
+           (0, 0) -0.0000 | -0.0000
   C2 harmonic well, omega = 0.8, kappa = omega^2: largest |R| 2.5e-14
-       parities at t = 10: +0.2816|+0.2816 +0.5212|+0.5212 +0.5117|+0.5117 -0.0895|-0.0895 -0.1414|-0.1415 +0.8019|+0.8019
+       parities at t = 10: +0.2816|+0.2816 +0.5212|+0.5212 +0.5117|+0.5117 -0.0895|-0.0895
+           -0.1414|-0.1415 +0.8019|+0.8019
 
 === Part D: step 30's barrier and anharmonic well ===
-  D1 barrier, t = 14: transmitted 0.4996 (worlds counted 0.5040); without the exchange 0.3626; exact 0.4997
+  D1 barrier, t = 14: transmitted 0.4996 (worlds counted 0.5040); without the exchange 0.3626;
+      exact 0.4997
        only worlds, 1e+04: 0.5265 +- 0.0042 (4 runs)
        only worlds, 1e+05: 0.5137 +- 0.0024 (4 runs)
        only worlds, 1e+06: 0.5001 +- 0.0001 (4 runs)
        only worlds, 1e+07: 0.4993 +- 0.0000 (4 runs)
   D2 anharmonic well: purity and overlap with the exact state at t = 6, 12, 24, 48
-       the rule:                purity 1.0000 1.0000 1.0000 1.0000; overlap 1.0000 1.0000 1.0000 1.0000
-       only worlds, 1e+06:     purity 0.9631 0.9329 0.8879 0.8064; overlap 0.9793 0.9573 0.9238 0.8575
-       only worlds, 1e+07:     purity 0.9952 0.9915 0.9859 0.9782; overlap 0.9974 0.9952 0.9918 0.9871
-       only worlds, 1e+08:     purity 0.9994 0.9991 0.9985 0.9978; overlap 0.9997 0.9995 0.9992 0.9988
+       the rule:                purity 1.0000 1.0000 1.0000 1.0000; overlap 1.0000 1.0000 1.0000
+           1.0000
+       only worlds, 1e+06:     purity 0.9631 0.9329 0.8879 0.8064; overlap 0.9793 0.9573 0.9238
+           0.8575
+       only worlds, 1e+07:     purity 0.9952 0.9915 0.9859 0.9782; overlap 0.9974 0.9952 0.9918
+           0.9871
+       only worlds, 1e+08:     purity 0.9994 0.9991 0.9985 0.9978; overlap 0.9997 0.9995 0.9992
+           0.9988
 
 === Part E: the double well over two tunnelling periods ===
   exact P(x > 0) at t = 15, 30, ... 120: 0.4721 0.9138 0.4923 0.0605 0.5092 0.9497 0.5035 0.0650
-  kappa 4                              rms error 0.0001; purity at the end 0.9998; at 30 and 60: P 0.9138 0.0607, worlds with q > 0 0.8998 0.0935
-  kappa 4, half the step               rms error 0.0001; purity at the end 0.9999; at 30 and 60: P 0.9138 0.0607, worlds with q > 0 0.8998 0.0935
-  kappa 4, no exchange                 rms error 0.3308; purity at the end 0.0225; at 30 and 60: P 0.3871 0.4135, worlds with q > 0 0.2510 0.2802
-  kappa 1                              rms error 0.0001; purity at the end 0.9995; at 30 and 60: P 0.9138 0.0608, worlds with q > 0 0.8836 0.1198
-  kappa 13.2                           rms error 0.0001; purity at the end 0.9999; at 30 and 60: P 0.9138 0.0605, worlds with q > 0 0.9065 0.0800
-  exchange within 0.4 in p, dp 0.4     rms error 0.2996; purity at the end 0.4287; at 30 and 60: P 0.7813 0.3400, worlds with q > 0 0.7712 0.3529;
+  kappa 4                              rms error 0.0001; purity at the end 0.9998; at 30 and 60:
+      P 0.9138 0.0607, worlds with q > 0 0.8998 0.0935
+  kappa 4, half the step               rms error 0.0001; purity at the end 0.9999; at 30 and 60:
+      P 0.9138 0.0607, worlds with q > 0 0.8998 0.0935
+  kappa 4, no exchange                 rms error 0.3308; purity at the end 0.0225; at 30 and 60:
+      P 0.3871 0.4135, worlds with q > 0 0.2510 0.2802
+  kappa 1                              rms error 0.0001; purity at the end 0.9995; at 30 and 60:
+      P 0.9138 0.0608, worlds with q > 0 0.8836 0.1198
+  kappa 13.2                           rms error 0.0001; purity at the end 0.9999; at 30 and 60:
+      P 0.9138 0.0605, worlds with q > 0 0.9065 0.0800
+  exchange within 0.4 in p, dp 0.4     rms error 0.2996; purity at the end 0.4287; at 30 and 60:
+      P 0.7813 0.3400, worlds with q > 0 0.7712 0.3529;
       jumps per world and unit time at the end 5.5
-  exchange within 0.8 in p, dp 0.4     rms error 0.1487; purity at the end 0.7737; at 30 and 60: P 0.8473 0.2236, worlds with q > 0 0.8364 0.2406;
+  exchange within 0.8 in p, dp 0.4     rms error 0.1487; purity at the end 0.7737; at 30 and 60:
+      P 0.8473 0.2236, worlds with q > 0 0.8364 0.2406;
       jumps per world and unit time at the end 19.7
-  exchange within 1.2 in p, dp 0.4     rms error 0.0063; purity at the end 0.9831; at 30 and 60: P 0.9098 0.0731, worlds with q > 0 0.8967 0.1040;
+  exchange within 1.2 in p, dp 0.4     rms error 0.0063; purity at the end 0.9831; at 30 and 60:
+      P 0.9098 0.0731, worlds with q > 0 0.8967 0.1040;
       jumps per world and unit time at the end 127
-  exchange within 1.6 in p, dp 0.4     rms error 0.0007; purity at the end 0.9989; at 30 and 60: P 0.9136 0.0615, worlds with q > 0 0.8997 0.0941;
+  exchange within 1.6 in p, dp 0.4     rms error 0.0007; purity at the end 0.9989; at 30 and 60:
+      P 0.9136 0.0615, worlds with q > 0 0.8997 0.0941;
       jumps per world and unit time at the end 611
-  exchange within 2.0 in p, dp 0.4     rms error 0.0002; purity at the end 0.9997; at 30 and 60: P 0.9138 0.0607, worlds with q > 0 0.8998 0.0935;
+  exchange within 2.0 in p, dp 0.4     rms error 0.0002; purity at the end 0.9997; at 30 and 60:
+      P 0.9138 0.0607, worlds with q > 0 0.8998 0.0935;
       jumps per world and unit time at the end 2.27e+03
-  exchange within 0.4 in p, dp 0.2     rms error 0.1611; purity at the end 0.7350; at 30 and 60: P 0.8382 0.2391, worlds with q > 0 0.8255 0.2535;
+  exchange within 0.4 in p, dp 0.2     rms error 0.1611; purity at the end 0.7350; at 30 and 60:
+      P 0.8382 0.2391, worlds with q > 0 0.8255 0.2535;
       jumps per world and unit time at the end 192
-  exchange within 0.6 in p, dp 0.2     rms error 0.0109; purity at the end 0.9688; at 30 and 60: P 0.9074 0.0795, worlds with q > 0 0.8947 0.1093;
+  exchange within 0.6 in p, dp 0.2     rms error 0.0109; purity at the end 0.9688; at 30 and 60:
+      P 0.9074 0.0795, worlds with q > 0 0.8947 0.1093;
       jumps per world and unit time at the end 4.73e+03
-  exchange within 0.8 in p, dp 0.2     rms error 0.0010; purity at the end 0.9988; at 30 and 60: P 0.9136 0.0619, worlds with q > 0 0.8996 0.0944;
+  exchange within 0.8 in p, dp 0.2     rms error 0.0010; purity at the end 0.9988; at 30 and 60:
+      P 0.9136 0.0619, worlds with q > 0 0.8996 0.0944;
       jumps per world and unit time at the end 9.72e+04
-  exchange within 1.0 in p, dp 0.2     rms error 0.0002; purity at the end 0.9996; at 30 and 60: P 0.9137 0.0608, worlds with q > 0 0.8997 0.0936;
+  exchange within 1.0 in p, dp 0.2     rms error 0.0002; purity at the end 0.9996; at 30 and 60:
+      P 0.9137 0.0608, worlds with q > 0 0.8997 0.0936;
       jumps per world and unit time at the end 1.62e+06
 
 === Part F: single worlds in the double well ===
-  F1 jumps per world per unit time (every flow between two groups by jumps one way), mean over t = 5 ... 60
+  F1 jumps per world per unit time (every flow between two groups by jumps one way), mean over t
+      = 5 ... 60
        kappa  dp   cut | jumps  net exchange  rms reach in p | rms error of P
         4.00  0.4  5   |  2.52   0.27        2.53           | 0.0010
         4.00  0.2  5   |  2.56   0.27        2.46           | 0.0009
@@ -519,20 +544,25 @@ Not formalised: that $`\Phi`$ obeys OW4 as a differential equation. For that the
         8.00  0.4  5   |  2.72   0.35        2.96           | 0.0019
        13.20  0.4  5   |  2.94   0.44        3.29           | 0.0007
        30.00  0.4  5   |  3.69   0.64        3.99           | 0.0070
-  F2 push, 20000 worlds, dt 0.02: jumps 0.00, cross_min 3.00, cross_mean 5.08, force median 0.35, 95% 2.13
-       t     right: worlds  |Phi|^2   true x | q histogram off by (sampling) | p histogram off by (sampling)
+  F2 push, 20000 worlds, dt 0.02: jumps 0.00, cross_min 3.00, cross_mean 5.08, force median 0.35,
+      95% 2.13
+       t     right: worlds  |Phi|^2   true x | q histogram off by (sampling) | p histogram off by
+           (sampling)
          10       0.3046   0.3034   0.2984 | 0.0136 (0.0160)               | 0.0080 (0.0113)
          20       0.7018   0.6965   0.7136 | 0.0156 (0.0150)               | 0.0122 (0.0121)
          30       0.8976   0.9002   0.9139 | 0.0164 (0.0146)               | 0.0145 (0.0113)
          40       0.6877   0.6907   0.6945 | 0.0139 (0.0154)               | 0.0142 (0.0116)
          50       0.2622   0.2634   0.2648 | 0.0160 (0.0163)               | 0.0132 (0.0111)
          60       0.0932   0.0931   0.0608 | 0.0128 (0.0134)               | 0.0142 (0.0116)
-  F2 push, 20000 worlds, dt 0.01: jumps 0.00, cross_min 3.00, cross_mean 5.08, force median 0.35, 95% 2.13
-       t     right: worlds  |Phi|^2   true x | q histogram off by (sampling) | p histogram off by (sampling)
+  F2 push, 20000 worlds, dt 0.01: jumps 0.00, cross_min 3.00, cross_mean 5.08, force median 0.35,
+      95% 2.13
+       t     right: worlds  |Phi|^2   true x | q histogram off by (sampling) | p histogram off by
+           (sampling)
          15       0.4850   0.4780   0.4720 | 0.0129 (0.0160)               | 0.0099 (0.0117)
          30       0.8990   0.9000   0.9138 | 0.0114 (0.0146)               | 0.0141 (0.0112)
   F2 jump, 20000 worlds, dt 0.02: jumps 2.51, cross_min 3.00, cross_mean 5.40
-       t     right: worlds  |Phi|^2   true x | q histogram off by (sampling) | p histogram off by (sampling)
+       t     right: worlds  |Phi|^2   true x | q histogram off by (sampling) | p histogram off by
+           (sampling)
          10       0.3147   0.3036   0.2987 | 0.0202 (0.0161)               | 0.0105 (0.0114)
          20       0.6936   0.6965   0.7136 | 0.0151 (0.0151)               | 0.0106 (0.0123)
          30       0.8962   0.8983   0.9130 | 0.0163 (0.0148)               | 0.0125 (0.0115)
@@ -540,7 +570,8 @@ Not formalised: that $`\Phi`$ obeys OW4 as a differential equation. For that the
          50       0.2641   0.2639   0.2643 | 0.0157 (0.0164)               | 0.0073 (0.0115)
          60       0.1018   0.0958   0.0618 | 0.0171 (0.0137)               | 0.0106 (0.0119)
   F2 jump, 20000 worlds, dt 0.01: jumps 2.55, cross_min 3.00, cross_mean 5.21
-       t     right: worlds  |Phi|^2   true x | q histogram off by (sampling) | p histogram off by (sampling)
+       t     right: worlds  |Phi|^2   true x | q histogram off by (sampling) | p histogram off by
+           (sampling)
          15       0.4785   0.4781   0.4721 | 0.0155 (0.0161)               | 0.0118 (0.0118)
          30       0.8955   0.8983   0.9129 | 0.0107 (0.0148)               | 0.0074 (0.0114)
 
@@ -568,15 +599,20 @@ Not formalised: that $`\Phi`$ obeys OW4 as a differential equation. For that the
      0.0250  0.1250  1e+07 | 0.0039 +- 0.0001      | 0.992  0.971   (37135 sites in use)
      0.0250  0.1250  1e+08 | 0.0042 +- 0.0000      | 0.999  0.997   (37646 sites in use)
 
-=== Part H: two particles on a line, trap omega = 1, repulsion 1.5 exp(-(x1 - x2)^2/2w^2), w = 0.6 ===
-  exact, t = 6.0: purity of one particle 0.5382 (1 at the start); joint parities +0.0036 +0.2099 +0.2843 -0.1181
-  the rule    : partner still in its packet 1.0000; overlap with the exact state 1.0000; purity of one particle 0.5382; joint parities +0.0036
+=== Part H: two particles on a line, trap omega = 1, repulsion 1.5 exp(-(x1 - x2)^2/2w^2), w =
+    0.6 ===
+  exact, t = 6.0: purity of one particle 0.5382 (1 at the start); joint parities +0.0036 +0.2099
+      +0.2843 -0.1181
+  the rule    : partner still in its packet 1.0000; overlap with the exact state 1.0000; purity
+      of one particle 0.5382; joint parities +0.0036
       +0.2100 +0.2843 -0.1182   [16 s, GPU, 9437184 sites]
-  no exchange : partner still in its packet 0.7492; overlap with the exact state 0.6914; purity of one particle 0.8488; joint parities +0.0076
+  no exchange : partner still in its packet 0.7492; overlap with the exact state 0.6914; purity
+      of one particle 0.8488; joint parities +0.0076
       +0.0197 +0.0005 -0.0599   [16 s, GPU, 9437184 sites]
 
 === Part I: figures ===
-  the world drawn: lowest energy before 1.63, at the top of the barrier 3.17 (barrier 3), lowest after 1.52
+  the world drawn: lowest energy before 1.63, at the top of the barrier 3.17 (barrier 3), lowest
+      after 1.52
 ```
 
 ---

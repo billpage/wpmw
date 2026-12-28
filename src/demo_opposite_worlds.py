@@ -548,9 +548,9 @@ def fig_counts():
         r = z[(z[:, 0] == nq) & (z[:, 1] == dt)]
         g = r[r[:, 2] > 0]
         a.loglog(g[:, 2], g[:, 3], m + "-", color=c, lw=1.5, ms=7, mec="white", mew=1, label=name)
-    n = np.array([6e5, 2e7])
-    a.loglog(n, 0.03 * 1e6 / n * 1.9, color=MUTED, lw=1, ls=":")
-    a.text(1.35e7, 0.0052, "1/N", color=MUTED)
+    n = np.array([2.5e5, 4e6])
+    a.loglog(n, 0.009 * 1e6 / n, color=MUTED, lw=1, ls=":")
+    a.text(2.3e5, 0.019, "$1/N$", color=MUTED)
     a.set(xlabel="number of worlds $N$", ylabel="rms error of the chance on the right", title="Double well, two periods, only whole worlds")
     a.legend(frameon=False, fontsize=9)
     save_fig(fig, "opposite_worlds_counts.png")
