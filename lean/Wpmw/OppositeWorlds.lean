@@ -26,12 +26,17 @@
   * `rios_ozorio_21` (OW8): equation (21) of Rios and Ozorio de Almeida (2002) is the difference of two
     clocks plus the change of the area of a triangle.
   * `jumps_both_ways` (OW9): jumps at the rates `max(J, 0)` and `max(-J, 0)` give the net flow `J`.
+  * `own_clock_error`, `error_times_root` (OW13): if every world keeps a clock of its own and the exchange
+    turns it by the cosine law, a small error `d` of one clock changes at `-1/2` times the relative gain
+    of its group, so `sqrt n * d` is constant.
 -/
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
@@ -230,5 +235,35 @@ theorem rios_ozorio_21 (a b g T : ℝ) :
   have h2 : ((a ^ 2 - b ^ 2) * T - g + -g) / 2 = T * (a ^ 2 - b ^ 2) / 2 - g := by ring
   rw [h1, h2] at h
   rw [h]; ring
+
+section OwnClock
+
+/-- The rate at which another group (weight `m`, clock and exchange phase together `a`) turns a clock that reads
+`x` in a group of weight `n`; its derivative in `x` is minus half of what the group gains, per world. -/
+theorem own_clock_error (ħ c n m a x : ℝ) (hn : 0 < n) (hm : 0 < m) :
+    HasDerivAt (fun x => -(1 / ħ) * c * Real.sqrt (m / n) * Real.cos (a - x))
+      (-(1 / 2) * ((2 / ħ * c * Real.sqrt (n * m) * Real.sin (a - x)) / n)) x := by
+  have h1 : HasDerivAt (fun x => a - x) (-1) x := by simpa using (hasDerivAt_id x).const_sub a
+  have h := (h1.cos).const_mul (-(1 / ħ) * c * Real.sqrt (m / n))
+  refine h.congr_deriv ?_
+  have e : Real.sqrt (n * m) / n = Real.sqrt (m / n) := by
+    rw [Real.sqrt_mul hn.le, Real.sqrt_div hm.le,
+      div_eq_div_iff hn.ne' (Real.sqrt_pos.mpr hn).ne',
+      show Real.sqrt n * Real.sqrt m * Real.sqrt n = Real.sqrt m * (Real.sqrt n * Real.sqrt n) by ring,
+      Real.mul_self_sqrt hn.le]
+  rw [← e]; ring
+
+/-- A small error `d` of a clock, while its group gains at the rate `n'`: `sqrt n * d` does not change. -/
+theorem error_times_root (n d : ℝ → ℝ) (n' t : ℝ) (hn : 0 < n t) (h1 : HasDerivAt n n' t)
+    (h2 : HasDerivAt d (-(1 / 2) * (n' / n t) * d t) t) :
+    HasDerivAt (fun t => Real.sqrt (n t) * d t) 0 t := by
+  have h := (h1.sqrt hn.ne').mul h2
+  refine h.congr_deriv ?_
+  have hp : 0 < Real.sqrt (n t) := Real.sqrt_pos.mpr hn
+  have hs : Real.sqrt (n t) ^ 2 = n t := Real.sq_sqrt hn.le
+  field_simp
+  rw [hs]; ring
+
+end OwnClock
 
 end Wpmw.OppositeWorlds

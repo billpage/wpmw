@@ -89,3 +89,5 @@ import Wpmw
 #print axioms Wpmw.OppositeWorlds.clock_cosine
 #print axioms Wpmw.OppositeWorlds.rios_ozorio_21
 #print axioms Wpmw.OppositeWorlds.jumps_both_ways
+#print axioms Wpmw.OppositeWorlds.own_clock_error
+#print axioms Wpmw.OppositeWorlds.error_times_root
