@@ -14,7 +14,7 @@ Parts
   D  step 30's barrier and anharmonic well.
   E  a double well over two tunnelling periods, with controls, by partner and by reach of the exchange.
   F  (sampling)  single worlds, by pushes and by jumps.
-  G  (seeds)  whole numbers of worlds only: by number, step and lattice; what the rounding costs.
+  G  (seeds)  whole numbers of worlds only: by number, step and lattice.
   H  two particles that become entangled (uses a GPU if there is one).
   I  figures.
 
@@ -24,7 +24,9 @@ from __future__ import annotations
 
 import argparse
 import multiprocessing as mp
+import os
 import time
+import warnings
 
 import numpy as np
 
@@ -35,7 +37,8 @@ import matplotlib.pyplot as plt
 import study_double_well as dw
 from demo_signs_as_parities import (BAR, GRID, INK, MUTED, NO, WELL, YES, banner, barrier_exact, save_fig,
                                     schroedinger, style)
-from wpmwlib.opposite_worlds import Clocks, counts_only, follow, rounding_loss
+from wpmwlib.wpmw_utils import output_path
+from wpmwlib.opposite_worlds import Clocks, counts_only, follow
 
 DW_V, DW_dV = dw.full, lambda x: dw.OM ** 2 * x + dw.dV(x)
 DW_PSI = lambda x: np.exp(-(x - dw.X0) ** 2 / (4 * dw.S ** 2))
@@ -298,20 +301,6 @@ def count_case(a):
     return a, o, sites
 
 
-def loss_case(a):
-    """What rounding takes from the amplitude along itself, summed over the steps of the exact run."""
-    n, nq, dt = a
-    S = Clocks(DW_V, DW_dV, nq=nq, dt=dt)
-    log = []
-
-    def look(f):
-        F = abs(S.to_p(f)) ** 2
-        log.append(rounding_loss(F * n / F.sum()).sum() / n)
-        return 0.0
-    S.run(S.start(DW_PSI), 60.0, every=1.0, look=look)
-    return a, np.mean(log) / dt
-
-
 def part_g(jobs, quick):
     banner("Part G: whole numbers of worlds only, double well, two periods")
     ref = dw.exact()[0][np.rint(T8 / 0.5).astype(int) - 1]
@@ -321,8 +310,7 @@ def part_g(jobs, quick):
     cases = [(n, s, nq, dt) for nq, dt in lat for n in ns for s in seeds] + [(0, 0, nq, dt) for nq, dt in lat]
     with mp.get_context("spawn").Pool(jobs) as pool:
         res = pool.map(count_case, cases, chunksize=1)
-        loss = dict(pool.map(loss_case, [(n, nq, dt) for nq, dt in lat for n in ns]))
-    print("     dq      dt     worlds | rms error of P(x > 0) | purity at t = 15 and 120 | loss of amplitude per unit time")
+    print("     dq      dt     worlds | rms error of P(x > 0) | purity at t = 15 and 120")
     save = []
     for nq, dt in lat:
         for n in (0,) + ns:
@@ -332,14 +320,14 @@ def part_g(jobs, quick):
             sd = np.std(e, ddof=1) / len(e) ** 0.5 if len(e) > 1 else 0.0
             save.append((nq, dt, n, np.mean(e), sd))
             print(f"     {16 / nq:.4f}  {dt:.4f}  " + (f"{n:.0e}" if n else "no rounding") + f" | {np.mean(e):.4f} +- {sd:.4f}      | "
-                  f"{pu[:, 0].mean():.3f}  {pu[:, 1].mean():.3f}             | " + (f"{loss[(n, nq, dt)]:.2e}" if n else "-") + f"   ({r[0][1]} sites in use)")
-    from wpmwlib.wpmw_utils import output_path
+                  f"{pu[:, 0].mean():.3f}  {pu[:, 1].mean():.3f}   ({r[0][1]} sites in use)")
     np.savez(output_path("opposite_worlds_counts.npz"), rows=np.array(save))
 
 
 # ---------------------------------------------------------------- Part H
 def part_h():
     banner("Part H: two particles on a line, trap omega = 1, repulsion 1.5 exp(-(x1 - x2)^2/2w^2), w = 0.6")
+    warnings.filterwarnings("ignore", message=".*nvmath.*")
     try:
         import cupy as xp
         xp.zeros(1).sum()
@@ -418,10 +406,164 @@ def part_h():
 
 
 # ---------------------------------------------------------------- Part I
+def clock_face(a, x, y, th, r=0.42, fc="white", ec=INK, hand=NO):
+    from matplotlib.patches import Circle
+    a.add_patch(Circle((x, y), r, fc=fc, ec=ec, lw=1.3, zorder=4))
+    a.plot([x, x + 0.8 * r * np.sin(th)], [y, y + 0.8 * r * np.cos(th)], color=hand, lw=2.4, solid_capstyle="round", zorder=5)
+
+
+def fig_idea():
+    from matplotlib.patches import Circle, Ellipse, FancyArrowPatch
+    fig, ax = plt.subplots(1, 3, figsize=(13, 3.9), constrained_layout=True)
+    for a, title in zip(ax, ("(a) Royer: turn the state half a turn about $Z$\nand compare", "(b) Step 31: a world at $Z$ holds the answer",
+                             "(c) This step: two opposite worlds hold it together")):
+        a.set(xlim=(0, 8), ylim=(0, 6), xticks=[], yticks=[], xlabel="position", ylabel="momentum", title=title)
+        a.set_aspect("equal")
+    a = ax[0]
+    a.add_patch(Ellipse((2, 4.1), 2.6, 1.2, angle=25, fc=YES, alpha=0.5))
+    a.add_patch(Ellipse((6, 1.9), 2.6, 1.2, angle=25, fc="none", ec=INK, ls="--", lw=1.4))
+    a.plot(4, 3, "o", color=INK, ms=6)
+    a.text(4.15, 3.2, "$Z$")
+    a.add_patch(FancyArrowPatch((2.9, 4.7), (6.9, 2.6), connectionstyle="arc3,rad=-.5", arrowstyle="-|>", mutation_scale=13, color=MUTED, lw=1.3))
+    a.text(4, 0.35, "same: yes      reversed: no", ha="center", color=MUTED)
+    a = ax[1]
+    rng = np.random.default_rng(3)
+    for x in np.arange(0.6, 7.6, 0.55):
+        for y in np.arange(1.1, 5.7, 0.55):
+            u = (-1) ** round(((x - 0.6) + (y - 1.1)) / 1.7) if abs(x - 4) < 1.6 and abs(y - 3.2) < 1.5 else rng.choice([-1, 1])
+            a.plot(x, y, "s", ms=6.5, color=YES if u > 0 else NO, alpha=0.75, mew=0)
+    a.add_patch(Circle((3.9, 3.3), 0.42, fc="none", ec=INK, lw=1.8))
+    a.text(4, 0.35, "every place is filled, and each world says yes or no", ha="center", color=MUTED)
+    a = ax[2]
+    a.plot([2.45, 3.85], [4.0, 3.12], ls=(0, (4, 3)), color=MUTED, lw=1.2)
+    a.plot([4.15, 5.55], [2.88, 2.0], ls=(0, (4, 3)), color=MUTED, lw=1.2)
+    a.add_patch(Circle((4, 3), 0.14, fc="none", ec=INK, lw=1.6))
+    a.text(4.25, 3.2, "$Z$: nobody here")
+    clock_face(a, 2.1, 4.2, 0.0)
+    clock_face(a, 5.9, 1.8, np.pi / 3)
+    for x0, y0, x1, y1 in ((2.6, 4.45, 3.5, 4.75), (5.4, 1.55, 4.5, 1.25)):
+        a.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=12, color=YES, lw=1.4))
+    a.text(4, 0.35, "yes less no = cosine of the angle between the clocks", ha="center", color=MUTED)
+    save_fig(fig, "opposite_worlds_idea.png")
+
+
+def fig_gap():
+    from demo_zero_gap_superposition import psi_init
+    zero = lambda x: 0.0 * x
+    S = Clocks(zero, zero, kappa=0.0, width=0.7, half=40.0, nq=4096, dp=0.1, n_p=400, dt=0.5)
+    x, ex = schroedinger(zero, lambda x: psi_init(x), 40.0, 4096, (1.0,), dt=0.01)
+    f0 = S.start(psi_init)
+    f1 = S.run(f0, 1.0)
+    fig, ax = plt.subplots(1, 3, figsize=(13, 3.7), constrained_layout=True)
+    from matplotlib.colors import LinearSegmentedColormap
+    blue = LinearSegmentedColormap.from_list("b", ["#ffffff", "#cde2fb", YES, "#0d366b"])
+    for a, f, t in ((ax[0], f0, 0), (ax[1], f1, 1)):
+        G = abs(S.to_p(f)) ** 2
+        a.imshow(G.T, origin="lower", aspect="auto", extent=(-40, 40, S.p[0] - 0.05, S.p[-1] + 0.05), cmap=blue, vmin=0, vmax=G.max())
+        a.set(xlim=(-6, 6), ylim=(-6, 6), xlabel="position $q$ of a world", ylabel="momentum $p$" if t == 0 else "",
+              title=f"({'ab'[t]}) Number of worlds, t = {t}" + ("" if t == 0 else ": each moved in a straight line"))
+    g = S.system(f1)
+    rho = (abs(g) ** 2).sum(1)
+    n = (abs(f1) ** 2).sum(1)
+    a = ax[2]
+    a.plot(x, abs(ex[1.0]) ** 2, color=INK, lw=4, alpha=0.25, label="Schrödinger")
+    a.plot(S.q, rho / rho.sum() / S.dq, color=YES, lw=1.6, label="worlds, with their clocks")
+    a.plot(S.q, n / n.sum() / S.dq, color=NO, lw=1.6, ls="--", label="worlds, only counted")
+    a.set(xlim=(-6, 6), ylim=(0, 0.33), xlabel="position $x$", ylabel="density", title="(c) The gap fills, t = 1")
+    a.legend(frameon=False, fontsize=8.5, loc="upper right")
+    save_fig(fig, "opposite_worlds_gap.png")
+
+
+def fig_exchange():
+    S = Clocks(DW_V, DW_dV, dp=0.4)
+    f = S.run(S.start(DW_PSI), 7.0)
+    F = S.to_p(f)
+    F = F / np.sqrt((abs(F) ** 2).sum())
+    i = int(np.argmin(abs(S.q + 0.6)))
+    k = np.nonzero(abs(S.p) < 3.0)[0]
+    n = abs(F[i]) ** 2
+    gain = 2 * np.imag(np.conj(F[i]) * S.to_p(S.R * S.to_s(F))[i])
+    th = np.angle(F[i])
+    m = k[np.argmax(n[k])]
+    fig, ax = plt.subplots(1, 2, figsize=(12, 4.1), constrained_layout=True, width_ratios=(1.35, 1))
+    a = ax[0]
+    unit = n[k].max()
+    a.bar(S.p[k], n[k] / unit, width=0.3, color="#9ec5f4", zorder=2)
+    for j in k:
+        a.plot(S.p[j], 1.28, "o", ms=17, mfc="white", mec=INK, mew=1.1)
+        u = th[j] - th[m]
+        a.annotate("", xytext=(S.p[j], 1.28), xy=(S.p[j] + 0.13 * np.sin(u), 1.28 + 0.066 * np.cos(u)), arrowprops=dict(arrowstyle="-", color=NO, lw=2.2))
+        g = 0.25 * gain[j] / abs(gain[k]).max()
+        if abs(g) > 0.02:
+            y = n[j] / unit
+            a.annotate("", xytext=(S.p[j], y + 0.02), xy=(S.p[j], y + 0.02 + g), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.4), zorder=4)
+    a.set(ylim=(0, 1.45), xlabel="momentum $p$", ylabel="number of worlds (largest = 1)", yticks=(0, 0.5, 1),
+          title=f"(a) The worlds at one position, q = {S.q[i]:.2f}: numbers, clocks, and\n     what each group gains or loses by exchange")
+    a = ax[1]
+    s = np.linspace(-2.2, 2.2, 400)
+    R = DW_V(S.q[i] + s) - DW_V(S.q[i]) - DW_dV(S.q[i]) * s - 0.5 * S.kappa * s * s
+    a.axhline(0, color=GRID, lw=1)
+    a.fill_between(s, 0, 6 * np.exp(-s * s / (2 * S.width ** 2)), color="#cde2fb", lw=0)
+    a.plot(s, R, color=INK, lw=1.8)
+    a.set(ylim=(-14, 8), xlabel="distance $s$ from $q$", ylabel="energy", title="(b) The exchange $R(q, s)$: the potential at $q + s$, less its\n     value, slope and a curvature at $q$; shaded, the partner packet")
+    save_fig(fig, "opposite_worlds_exchange.png")
+
+
+def fig_double_well(jobs):
+    S = Clocks(DW_V, DW_dV, nq=800, dp=0.1, n_p=256)
+    _, _, path = follow(S, S.start(DW_PSI), 30.0, 400, "push", seed=2, keep=400)
+    q, p = np.array([a[0] for a in path]), np.array([a[1] for a in path])
+    E = p ** 2 / 2 + DW_V(q)
+    ok = [i for i in range(400) if ((q[1:, i] > 0) != (q[:-1, i] > 0)).sum() == 1 and q[0, i] < 0]
+    best = min(ok, key=lambda i: (lambda k: E[max(0, k - 250):k - 100, i].min() + E[k + 100:k + 250, i].min() if 250 < k < len(q) - 250 else 99)(np.argmax(q[:, i] > 0)))
+    k = np.argmax(q[:, best] > 0)
+    w = slice(k - 230, k + 230)
+    print(f"  the world drawn: lowest energy before {E[k - 230:k, best].min():.2f}, at the top of the barrier {E[k, best]:.2f} (barrier 3), lowest after {E[k:k + 230, best].min():.2f}")
+    fig, ax = plt.subplots(1, 2, figsize=(12, 4.3), constrained_layout=True)
+    a = ax[0]
+    X, P = np.meshgrid(np.linspace(-3.2, 3.2, 300), np.linspace(-3.6, 3.6, 300))
+    H = P ** 2 / 2 + DW_V(X)
+    a.contour(X, P, H, [1.6, 2.2, 4, 5.5], colors="#d5d4cf", linewidths=0.8)
+    a.contour(X, P, H, [3.0], colors=MUTED, linewidths=1.2, linestyles="--")
+    a.plot(q[w, best], p[w, best], color=YES, lw=1.7)
+    a.plot(q[w, best][0], p[w, best][0], "o", color=YES, ms=8)
+    a.plot(q[w, best][-1], p[w, best][-1], "s", color=YES, ms=8)
+    a.text(0, -3.45, "dashed: the energy of the top of the barrier", ha="center", color=MUTED, fontsize=9)
+    a.set(xlabel="position $q$", ylabel="momentum $p$", title="(a) One world crossing, from the dot to the square (pushes)")
+    a = ax[1]
+    a.plot(dw.TIMES, dw.exact()[0], color=INK, lw=4, alpha=0.25, label="Schrödinger")
+    for n, c, m in ((1e7, YES, "o"), (1e6, NO, "s")):
+        L = Clocks(DW_V, DW_dV, dt=1 / 16)
+        o, _ = counts_only(L, L.start(DW_PSI), 120.0, n, 1, 5.0, L.right)
+        a.plot(np.arange(5, 121, 5), o, m, color=c, ms=6, mec="white", mew=1, label=f"only worlds, {n / 1e6:.0f} million")
+    a.set(xlabel="time", ylabel="chance of being on the right", ylim=(-0.03, 1.15), title="(b) Two tunnelling periods")
+    a.legend(frameon=False, fontsize=8.5, ncol=3, loc="upper center")
+    save_fig(fig, "opposite_worlds_double_well.png")
+
+
+def fig_counts():
+    z = np.load(output_path("opposite_worlds_counts.npz"))["rows"]
+    fig, a = plt.subplots(figsize=(6.6, 4.1), constrained_layout=True)
+    for (nq, dt, name), c, m in zip(((640, 0.125, "step 1/8"), (640, 0.0625, "step 1/16"), (1280, 0.03125, "step 1/32, twice the sites")), ("#1baf7a", YES, NO), "^os"):
+        r = z[(z[:, 0] == nq) & (z[:, 1] == dt)]
+        g = r[r[:, 2] > 0]
+        a.loglog(g[:, 2], g[:, 3], m + "-", color=c, lw=1.5, ms=7, mec="white", mew=1, label=name)
+    n = np.array([6e5, 2e7])
+    a.loglog(n, 0.03 * 1e6 / n * 1.9, color=MUTED, lw=1, ls=":")
+    a.text(1.35e7, 0.0052, "1/N", color=MUTED)
+    a.set(xlabel="number of worlds $N$", ylabel="rms error of the chance on the right", title="Double well, two periods, only whole worlds")
+    a.legend(frameon=False, fontsize=9)
+    save_fig(fig, "opposite_worlds_counts.png")
+
+
 def part_i(jobs):
     banner("Part I: figures")
-    import demo_opposite_worlds_figures as fg
-    fg.all_figures()
+    fig_idea()
+    fig_gap()
+    fig_exchange()
+    fig_double_well(jobs)
+    if os.path.exists(output_path("opposite_worlds_counts.npz")):
+        fig_counts()
 
 
 def main():

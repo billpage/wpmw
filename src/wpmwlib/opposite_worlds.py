@@ -155,14 +155,6 @@ def counts_only(S, f, t, n_worlds, seed, every, look):
     return np.array(out), int((abs(F) > 0).sum())
 
 
-def rounding_loss(n):
-    """n - E sqrt(m n) for a count m = n rounded at random without bias: what one rounding takes from
-    the amplitude along itself."""
-    lo = np.floor(n)
-    fr = n - lo
-    return n - np.sqrt(n) * ((1 - fr) * np.sqrt(lo) + fr * np.sqrt(lo + 1))
-
-
 def follow(S, f, t, n_worlds, reading, seed=0, every=5.0, keep=0, reach=8.0):
     """Follow single worlds while the amplitude runs. reading "push": a continuous push that keeps the
     order in momentum at each q; "jump": jumps p -> p + k dp at the rate max(J, 0)/|Phi|^2.
