@@ -26,8 +26,13 @@
 > a double well have an rms error of 0.0001, and 0.0028 with ten million whole
 > worlds and nothing else; two particles become entangled as they should (purity
 > 0.5382, exact 0.5382). The rule is equivalent to Schrödinger's equation and does
-> not derive it. Open: how a world comes by the clock of the place it moves to
-> (OW-SP1), and what the partner is (OW-SP2).
+> not derive it. **Addendum** (§16): with pushes every world can own its clock
+> (**Definition OW11**), because worlds at one place have always been together
+> (**Proposition OW12**), and an error of a clock neither heals nor grows
+> (**Proposition OW13**, Lean). This is the preferred reading; with jumps a newcomer
+> has to take over the reading of its company. A hundred thousand worlds that share
+> nothing keep an overlap of 0.955 with the exact state over two tunnelling periods.
+> Open: what the partner is (OW-SP2), and how fast such errors build up (OW-SP9).
 
 *Ladder abstract — see the [full list](README.md#the-ladder).*
 
@@ -49,6 +54,7 @@
 14. [Open items](#13-open-items)
 15. [Verification](#14-verification)
 16. [Sources](#15-sources)
+17. [Addendum: worlds that own their clocks](#16-addendum-worlds-that-own-their-clocks)
 
 ## 0. What this note asks, settles and leaves open
 
@@ -57,21 +63,21 @@
 
 **Asks.** Bill Page, 28 December 2026: is there a general principle by which particles that move in the Liouvillian sense carry the parity information with them, perhaps with some interaction, so that the parity of $`W`$ comes out right as $`W`$ evolves? And then: is that interaction a simple rule between neighbouring worlds?
 
-**Standing.** A proposal by Claude, developed in answer to those questions. Bill Page finds this direction more promising than step 31 (28 December 2026). It is not thereby adopted as the ontology of WPMW; that is his decision. The mathematics is a rewriting of quantum mechanics, and parts of it are known (§15).
+**Standing.** A proposal by Claude, developed in answer to those questions. Bill Page finds this direction more promising than step 31 (28 December 2026). It is not thereby adopted as the ontology of WPMW; that is his decision. Within this direction he prefers pushes, with a clock for each world, to jumps (§16). The mathematics is a rewriting of quantum mechanics, and parts of it are known (§15).
 
 **Inherits.** Royer's identity (RP1 of the supplement). The phase clock that winds at the Lagrangian rate: postulate P1 of step 4, given to the world and not to the particle by WC1 of step 25. The chord action (CA1, CA2). From step 30, the premise that worlds at the same position push each other in momentum (Definition IL0(a)). The test problems of steps 30 and 31.
 
-**Settles.** Definition OW3, Propositions OW1, OW2, OW4 and OW6 to OW10, Corollary OW5. It gives IL-SP7 a second answer: the sign of $`W`$ is a parity, but it belongs to pairs of worlds. It answers IL-SP4 for this rule (§10), and IL-SP6 in part: the flow depends on clocks, though its strength is still read from $`V`$.
+**Settles.** Definitions OW3 and OW11, Propositions OW1, OW2, OW4, OW6 to OW10, OW12 and OW13, Corollary OW5. It gives IL-SP7 a second answer: the sign of $`W`$ is a parity, but it belongs to pairs of worlds. It answers IL-SP4 for this rule (§10), and IL-SP6 in part: the flow depends on clocks, though its strength is still read from $`V`$.
 
 **Relaxes, in this direction only.** The rule that a world has a sign (WC0, WC6). Here every world counts as one.
 
 **Does not use** the fold of step 30, the sea of steps 4 to 24, or the filled phase space of step 31.
 
-**Corrects nothing** in the ladder.
+**Corrects nothing** in the other notes. The addendum corrects one sentence of this one, on newcomers (§6).
 
-**Leaves open.** OW-SP1 to OW-SP8 (§13).
+**Leaves open.** OW-SP2 to OW-SP9 (§13). OW-SP1 is answered in §16.
 
-**Companions.** `src/demo_opposite_worlds.py`; engine `src/wpmwlib/opposite_worlds.py`; Maple script `src/opposite_worlds_check.mpl`; Lean file `lean/Wpmw/OppositeWorlds.lean`.
+**Companions.** `src/demo_opposite_worlds.py`; engine `src/wpmwlib/opposite_worlds.py`; Maple script `src/opposite_worlds_check.mpl`; Lean file `lean/Wpmw/OppositeWorlds.lean`. For §16: `src/study_own_clocks.py`.
 
 **Symbols.** $`(q, p)`$ is the position and momentum of a world. $`Z = (X, P)`$ is a point about which parity is asked. $`x`$ is the position of the particle in the sense of quantum mechanics. $`s`$ is a distance from $`q`$, conjugate to $`p`$. $`m`$ is the mass, $`V`$ the potential, $`h = 2\pi\hbar`$. $`\kappa`$ is the stiffness of the partner (§4), a new sense of that letter.
 
@@ -146,6 +152,8 @@ So the answer to the first question has two parts. Parity itself can be carried 
 ```math
 \Phi(q, p) = \int g(s)\,\psi(q + s)\,e^{-ips/\hbar}\,ds .
 ```
+
+That worlds at one place share a reading is assumed here. With pushes it follows, if each world has a clock of its own (Proposition OW12, §16).
 
 What is $`g`$? A wave function has one variable and phase space has two, so something must fix the rest. Mathematically, functions of $`(q, p)`$ describe *two* systems with one coordinate each. The operators of the first, the *system*, are
 
@@ -258,7 +266,7 @@ Take all the worlds at one position and group them by momentum, $`\Phi_i = \sqrt
 
 - **This is the law of two coupled pendulums,** and of the current between two superconductors (Josephson). What flows depends on how far apart the clocks are. When the angle, with $`\alpha_{ij}`$ added, is zero, nothing flows and the two groups only turn each other's clocks.
 - **It is not a collision rate.** The flow goes as $`\sqrt{n_i n_j}`$, neither as $`n_i`$ nor as $`n_i n_j`$. That is why the no-go results for rates fixed by one world's own place (RL3, step 29) and for products of occupancies (step 2) do not apply to it.
-- **Clocks cannot be left alone.** One might hope that a clock runs at $`\mathcal L/\hbar`$ for ever and that only numbers change. The second equation excludes it: contact turns clocks even when nothing flows. And the flow is largest at a quarter turn, so a world that changed its momentum and kept its old clock would be a quarter turn wrong in its new company. It must take over the clock of the place it comes to (OW-SP1).
+- **Clocks cannot be left alone.** One might hope that a clock runs at $`\mathcal L/\hbar`$ for ever and that only numbers change. The second equation excludes it: contact turns clocks even when nothing flows. And a world that changes its momentum by a jump comes among worlds whose clocks differ from its own. It has to take over their reading. A world that is only pushed keeps its company, and can keep its clock (§16).
 
 ---
 
@@ -320,7 +328,7 @@ The stiffness $`\kappa`$ of the partner may be 1, 4 or 13.2. The error in the do
 
 ## 9. What one world does
 
-OW7 says how the numbers change, not which world goes where. As in step 31 (LW10) there is a choice.
+OW7 says how the numbers change, not which world goes where. As in step 31 (LW10) there is a choice. Since the addendum (§16), (a) is the preferred reading and (b) the alternative.
 
 **Proposition OW9 (two readings).** *Let worlds move by Newton and, in addition, at each position, either*
 
@@ -387,7 +395,7 @@ In the terms of step 25, the *generator* of the ladder reads the misalignment of
 - **It is the wave function in another form.** $`\Phi`$ contains $`\psi`$, no more and no less, and the rule is linear in $`\Phi`$. What is offered is a reading: Newton's motion, P1's clock, and an exchange at one position. It does not derive quantum mechanics from anything simpler. What would count as a derivation is a reason for the law of OW7.
 - **Where does the exchange come from?** Its strength is read from the potential at a distance $`s`$ from the world, within the partner packet. IL-SP6 asked for it to come from a relation between worlds, and that is not done.
 - **What is the partner?** Predictions do not depend on it, and paths do. A thing that can be chosen at will is a convention. Then the number of worlds at a place is a convention too, and only relations such as OW6 are facts.
-- **Whose clock is it?** In all the runs the worlds at a place share one clock, and a newcomer adopts it. Nothing here says how.
+- **Whose clock is it?** In all the runs of §8 the worlds at a place share one clock, and a newcomer adopts it. §16 gives each world its own. With jumps, an extra rule for newcomers remains necessary.
 - **The number of worlds is not the density.** Counting worlds on the right gives 0.900 at a time when the particle is there with the chance 0.914, and 0.094 when it is 0.061 (Part E).
 - **Bell's inequality** is not explained. Worlds are whole configurations, so what happens to one particle depends at once on the place of the other.
 - **Measurement.** Royer's experiment asks one question of one system and gets one answer. OW6 says what the fractions are, as the bright and dark outputs of pairs. It does not say what happens in one run (OW-SP6).
@@ -396,14 +404,15 @@ In the terms of step 25, the *generator* of the ladder reads the misalignment of
 
 ## 13. Open items
 
-- **OW-SP1.** *Who owns the clock?* Can the clock belong to each world, with a law by which worlds at one place come into step, as pendulum clocks on one wall do? How fast must that be? Or does the clock belong to the place?
-- **OW-SP2.** *What is the partner?* Is there a choice of $`\kappa`$, or of another even packet, that is singled out, by the fewest jumps or the weakest push for example? Between $`\kappa = 1`$ and 8 the number of jumps hardly changes.
+- **OW-SP1.** *Who owns the clock?* **Answered in §16.** With pushes, each world can: no law that brings clocks into step is needed, and the exchange does not provide one. With jumps, a newcomer has to take over the reading of its company, or fall into step with it about forty times faster than it jumps.
+- **OW-SP2.** *What is the partner?* Is there a choice of $`\kappa`$, or of another even packet, that is singled out, by the fewest jumps or the weakest push for example? Between $`\kappa = 1`$ and 8 the number of jumps hardly changes. The packet also decides who counts as the company of a world (§16.5).
 - **OW-SP3.** *The law of exchange.* Is there a reason for $`\sqrt{n_i n_j}\,\sin(\theta_j - \theta_i + \alpha_{ij})`$ in terms of worlds that meet? Is there an action, with worlds as its subject, whose extremals are OW4 and OW7 (IL-SP5)?
-- **OW-SP4.** *Rounding.* Does a remainder, carried along as in step 31, remove the bias of §8, and how few worlds are then enough?
-- **OW-SP5.** *More particles with whole numbers of worlds.* How does the number of worlds needed grow?
+- **OW-SP4.** *Rounding.* Does a remainder, carried along as in step 31, remove the bias of §8, and how few worlds are then enough? With pushes and own clocks nothing is rounded, and $`10^4`$ to $`10^5`$ worlds do what $`10^6`$ to $`10^7`$ do in §8 (§16.4). For numbers kept at places the question stands.
+- **OW-SP5.** *More particles with whole numbers of worlds.* How does the number of worlds needed grow? With own clocks: how many share a cell of configurations (§16.6)?
 - **OW-SP6.** *Measurement.* Royer's experiment (supplement §2.5) with opposite worlds: a kick, a harmonic well, half a period. In the well the worlds need not interact (OW5), and after half a period each is at the place opposite to where it was.
-- **OW-SP7.** *Pushes in more dimensions.* Keeping the order in momentum defines the push on a line. In more dimensions the flow is not unique. Is there a natural one?
+- **OW-SP7.** *Pushes in more dimensions.* Keeping the order in momentum defines the push on a line. In more dimensions the flow is not unique. Is there a natural one? The ownership of clocks does not depend on it (OW12), the paths do.
 - **OW-SP8.** *The oldest question.* Why does probability come from $`|\Phi|^2`$? With positive numbers of worlds it is no longer an excess (step 31, §10), but the clocks still have to be added before the count.
+- **OW-SP9.** *How long do own clocks last?* Errors of worlds that share nothing build up slowly (§16.4). Do they vanish in the limit of many worlds and small steps, and in what order? Is there a law, neutral for the exact state, that would hold the worlds in step?
 
 ---
 
@@ -632,3 +641,271 @@ Full entries are in [`../../references/bibliography.md`](../../references/biblio
   [`zero_gap_superposition.md`](../supplement/zero_gap_superposition.md).
 
 A short search found these parts, but not the split of OW4 with an exchange confined to one position. That is not evidence that it is new.
+
+---
+
+## 16. Addendum: worlds that own their clocks
+
+28 December 2026. This answers OW-SP1. In §3 worlds at one place share a reading, and in the runs of §8 the reading is stored with the place. Can each world have a clock of its own instead?
+
+**In short.** With *pushes*, yes. Worlds that are at one place have always been together, so nobody arrives with a foreign clock. With *jumps*, a world lands among strangers, and has to take over their reading or fall into step with them quickly.
+
+**The preferred reading** of this note is therefore pushes with own clocks. Jumps remain as the alternative. This is Bill Page's choice (28 December 2026). It is a choice within this direction, which is still a proposal (§0).
+
+### 16.1 Each world alone
+
+**Definition OW11 (own clocks, and company).** *Each of $`N`$ worlds has a position $`q_k`$, a momentum $`p_k`$ and a clock $`\theta_k`$ of its own, and nothing is stored anywhere else. Their* company *is the wave function that they make together,*
+
+```math
+\hat\psi(x) = \frac1N\sum_k \frac{e^{i\theta_k}}{\sqrt{n_k}}\;g^*(x - q_k)\,e^{ip_k(x - q_k)/\hbar} ,
+```
+
+*with its amplitude $`\hat\Phi`$ on phase space (OW3), and $`n_k = |\hat\Phi(q_k, p_k)|^2`$.*
+
+Each world adds one partner packet, turned by its clock. A packet covers about one cell of area $`h`$, so the company of a world is its *neighbourhood*, not only the worlds at exactly its place. The weight $`1/\sqrt{n_k}`$ corrects for the crowd: where worlds are dense each counts for less. If worlds are drawn with the density $`n/h`$ and their clocks read $`\arg\Phi`$, the mean of $`\hat\psi`$ is $`\psi`$, because $`\psi(x) = \int\Phi(q, p)\,g^*(x - q)\,e^{ip(x - q)/\hbar}\,dq\,dp/h`$.
+
+$`\hat\psi`$ is made afresh from the worlds at every step. It is never carried over from one step to the next, so the only memory is in the worlds.
+
+### 16.2 Why pushes allow it
+
+**Proposition OW12 (pushes bring no strangers).** *Let the worlds move by Newton and by pushes, with any velocity field on phase space that is smooth where $`n > 0`$ and carries $`n`$ along (OW9(a) on a line).*
+
+*(a) Two worlds that are at one place at one time are together at all times.*
+
+*(b) Let $`F`$ be the push on a world, in addition to $`-V'`$. If its clock runs at the rate*
+
+```math
+\dot\theta = \frac{\mathcal L}\hbar - \frac1\hbar\,\mathrm{Re}\frac{R_\kappa(q, \hat s)\Phi}{\Phi} - \frac F\hbar\,\mathrm{Re}\frac{\hat s\,\Phi}{\Phi}
+```
+
+*and reads $`\arg\Phi`$ at the start, then it reads $`\arg\Phi`$ at the place of the world ever after.*
+
+*Proof.* (a) Paths of a smooth velocity field do not cross. (b) The rate is the derivative of $`\arg\Phi`$ along the path. By OW4 the derivative along Newton's path is $`\mathrm{Im}\bigl(\tfrac i\hbar[\mathcal L - R_\kappa]\Phi/\Phi\bigr)`$, the first two terms. The push adds $`F\,\partial_p\arg\Phi`$, and $`\mathrm{Re}(\hat s\,\Phi/\Phi) = -\hbar\,\partial_p\arg\Phi`$ because $`\hat s = i\hbar\,\partial_p`$. $`\square`$
+
+- **The sharing of OW3 need not be postulated.** If clocks at one place agree at the start, they agree for ever. No rule has to bring them into step.
+- **What a clock feels.** The first term is P1's. The second is the cosine law of OW7. The third is new, and it has a simple meaning: $`\mathrm{Re}(\hat s\,\Phi/\Phi)`$ is the mean distance of the particle from the world, $`x - q`$. A push on a world whose particle is, on average, somewhere else turns the clock by force times distance.
+- **It does not depend on which pushes.** (a) and (b) hold for every such flow, in any number of dimensions. OW-SP7 asks which flow is the natural one. The answer changes the paths and not the ownership of the clocks.
+- **Zeros of $`n`$ are excluded.** There a reading has no meaning and the velocity may be infinite.
+
+![Pushes keep company, jumps bring strangers](https://raw.githubusercontent.com/billpage/wpmw/output/figures/own_clocks_readings.png)
+
+**Figure 6.** *(a) With pushes, neighbours stay neighbours and their clocks turn together. (b) A jump keeps the position and changes the company. (c) The double well of §8 with 20 000 worlds, each with its own clock.*
+
+### 16.3 Errors neither heal nor grow
+
+Two pendulum clocks on one wall pull each other into step. Does the exchange do that?
+
+**Proposition OW13 (no pull into step).** *(a) Under OW12(b), with the company given, an error $`\delta`$ of one clock stays as it is. (b) If instead a clock is turned by the cosine law of OW7 with its* own *reading in it, then a small error changes at the rate $`\dot\delta = -\tfrac12(\dot n/n)\,\delta`$, where $`\dot n`$ is what its group gains, so that $`\sqrt n\,\delta`$ is constant.*
+
+*Proof.* (a) The rate does not contain the reading of the clock. (b) Lean: `own_clock_error` (the rate, to first order in $`\delta`$) and `error_times_root`. $`\square`$
+
+So the law of exchange is neutral. In (b) an error shrinks where a group grows and grows where it shrinks, which is bookkeeping and not friction. If something brings clocks into step, it is an addition to quantum mechanics. Pushes do not need it.
+
+**What an error costs.** Clocks were given random errors with standard deviation $`\sigma`$ at the start, with $`10^5`$ worlds and pushes:
+
+| $`\sigma`$ (radian) | 0 | 0.5 | 1.0 | 1.5 | 2.0 | 2.5 |
+|---|---|---|---|---|---|---|
+| overlap with the exact state, $`t = 5`$ | 0.999 | 0.999 | 0.999 | 0.996 | 0.986 | 0.770 |
+| the same, $`t = 30`$ | 0.993 | 0.994 | 0.987 | 0.976 | 0.871 | 0.573 |
+| clocks in step with their company, $`t = 5`$ | 1.000 | 0.883 | 0.609 | 0.329 | 0.141 | 0.048 |
+| the same, $`t = 30`$ | 0.998 | 0.881 | 0.609 | 0.332 | 0.147 | 0.047 |
+
+"In step" is $`|\langle e^{i(\theta_k - \arg\hat\Phi)}\rangle|`$. It stays near $`e^{-\sigma^2/2}`$ (0.88, 0.61, 0.32, 0.14, 0.04): the errors do not change. And they do little harm, since they average out over the company. With $`10^5`$ worlds, an error of one radian in every clock costs about 0.006 in overlap at $`t = 30`$.
+
+One would expect worlds with errors $`\sigma`$ to do as well as $`Ne^{-\sigma^2}`$ worlds with right clocks, because the sum of $`N`$ turned packets is smaller by $`e^{-\sigma^2/2}`$ and its scatter is about the same. The comparison, for $`N = 20\,000`$ and three seeds each:
+
+| $`\sigma`$ | with errors, $`t = 5`$ | 15 | 30 | $`Ne^{-\sigma^2}`$ | that many, right clocks, $`t = 5`$ | 15 | 30 |
+|---|---|---|---|---|---|---|---|
+| 1.0 | $`0.996 \pm 0.001`$ | $`0.978 \pm 0.001`$ | $`0.954 \pm 0.005`$ | 7358 | $`0.995 \pm 0.000`$ | $`0.981 \pm 0.001`$ | $`0.969 \pm 0.001`$ |
+| 1.5 | $`0.986 \pm 0.002`$ | $`0.944 \pm 0.003`$ | $`0.902 \pm 0.012`$ | 2108 | $`0.988 \pm 0.003`$ | $`0.954 \pm 0.006`$ | $`0.926 \pm 0.008`$ |
+| 2.0 | $`0.900 \pm 0.016`$ | $`0.758 \pm 0.019`$ | $`0.683 \pm 0.032`$ | 366 | $`0.952 \pm 0.009`$ | $`0.883 \pm 0.043`$ | $`0.783 \pm 0.037`$ |
+| 2.5 | $`0.503 \pm 0.019`$ | $`0.084 \pm 0.017`$ | $`0.029 \pm 0.012`$ | 39 | $`0.793 \pm 0.067`$ | $`0.341 \pm 0.099`$ | $`0.055 \pm 0.024`$ |
+
+Up to 1.5 radian this is right at $`t = 5`$. Later, and for larger errors, it is too kind: worlds with errors fall further behind. A likely reason, not tested, is that a few worlds with right clocks stay in step with the company they make, while worlds with large errors never are in step with theirs.
+
+![Errors, and company](https://raw.githubusercontent.com/billpage/wpmw/output/figures/own_clocks_company.png)
+
+**Figure 7.** *(a) Overlap at $`t = 15`$ when clocks start with errors, and for the smaller number of worlds with right clocks (mean of three seeds). (b) The ring of §16.5.*
+
+### 16.4 Does it work?
+
+The double well of §8 over two tunnelling periods, with pushes and own clocks. The start is drawn from the exact state, and after that the exact solution is only used for comparison.
+
+| worlds | step | overlap at $`t = 30`$ | 60 | 120 | rms error of the chance on the right |
+|---|---|---|---|---|---|
+| $`10^3`$ | 0.02 | 0.910 | 0.910 | 0.708 | 0.117 |
+| | 0.01 | 0.901 | 0.862 | 0.786 | 0.077 |
+| | 0.005 | 0.872 | 0.801 | 0.770 | 0.102 |
+| $`10^4`$ | 0.02 | 0.971 | 0.896 | 0.709 | 0.107 |
+| | 0.01 | 0.964 | 0.923 | 0.867 | 0.026 |
+| | 0.005 | 0.975 | 0.941 | 0.900 | 0.015 |
+| $`10^5`$ | 0.02 | 0.993 | 0.961 | 0.798 | 0.098 |
+| | 0.01 | 0.993 | 0.979 | 0.909 | 0.045 |
+| | 0.005 | 0.993 | 0.987 | 0.955 | 0.027 |
+| $`10^6`$ | 0.01 | 0.997 | 0.986 | — | 0.024 |
+
+*Preliminary: one seed for each row. The row for $`10^6`$ worlds stops at $`t = 60`$, so its rms error covers one period only. The run continues, with a step of 0.0025 among others (§16.7).*
+
+- **Few worlds are enough.** With a step of 0.01 or less, ten thousand worlds that share nothing do as well in the rms error (0.015 to 0.03) as a million worlds that share a reading at each of 41 000 places (0.031, §8). There are two reasons. Nothing is rounded here, since a world moves by any amount. And a company of the size of a cell $`h`$ contains far more worlds than a place of the lattice does.
+- **The loss at $`t = 120`$ is mostly the time step** when there are enough worlds. For $`10^5`$ worlds it is 0.202, 0.091 and 0.045, halving with the step. For $`10^3`$ worlds it depends little on the step, and is mostly due to their number.
+- **The rms error is the less reliable measure.** It is not monotonic in the table, because it follows one number that can be right by accident. Five seeds with $`10^4`$ worlds and a step of 0.01 give 0.013 to 0.030 up to $`t = 60`$, while their overlap at $`t = 60`$ is 0.930 to 0.947.
+- **Errors build up.** The overlap falls with time. Since nothing pulls the worlds back (OW13), an error made once stays. That it vanishes in the limit of many worlds and small steps is suggested by the table and is not proved (OW-SP9).
+
+### 16.5 The alternative: jumps
+
+With jumps a world arrives in company that it has not been with. How far out of step is it? In the exact amplitude of the double well, the mean of $`e^{i(\text{own clock} - \text{reading at the new place})}`$ over all jumps is
+
+| | $`t = 5`$ | 10 | 20 | 30 |
+|---|---|---|---|---|
+| it keeps its reading | $`0.75 + 0.08i`$ | $`0.79 + 0.08i`$ | $`0.75 + 0.07i`$ | $`0.82 + 0.10i`$ |
+| it also adds the phase of the exchange, $`\alpha_{ij} - \pi/2`$ | $`0.65 - 0.04i`$ | $`0.62 - 0.06i`$ | $`0.66 - 0.02i`$ | $`0.63 - 0.07i`$ |
+
+So a newcomer is partly in step. This corrects §6, which first said that it would be a quarter turn wrong. (The flow is largest at a quarter turn between $`\theta_j + \alpha_{ij}`$ and $`\theta_i`$, not between the clocks themselves.) But a world jumps about 2.5 times in unit time, and the errors add up jump by jump. With 20 000 worlds and a step of 0.01:
+
+| what the newcomer does | overlap at $`t = 5`$ | 15 | 30 |
+|---|---|---|---|
+| *pushes, own clock, for comparison* | 0.998 | 0.991 | 0.989 |
+| takes over the reading of the company | 0.993 | 0.974 | 0.949 |
+| keeps its reading, and all clocks fall into step at once | 0.983 | 0.959 | 0.888 |
+| the same at the rate $`\gamma = 100`$ | 0.990 | 0.946 | 0.883 |
+| $`\gamma = 30`$ | 0.978 | 0.894 | 0.778 |
+| $`\gamma = 10`$ | 0.959 | 0.810 | 0.738 |
+| $`\gamma = 3`$ | 0.938 | 0.758 | 0.654 |
+| $`\gamma = 1`$ | 0.928 | 0.703 | 0.489 |
+| keeps its reading, $`\gamma = 0`$ | 0.931 | 0.300 | 0.001 |
+
+Falling into step means $`\dot\delta = -\gamma\sin\delta`$ relative to the company. To do as well as at once, it has to be about forty times faster than the jumps. So jumps are possible, at the price of one more rule: either a world gives up its clock whenever it jumps, or something outside OW4 and OW7 pulls clocks into step.
+
+**In step with whom?** Take a particle on a circle with $`V = 2\cos x`$, whose worlds go round at whole momenta and jump by one quantum. Each keeps its reading when it jumps, and then falls into step at once, either with the worlds at exactly the same place $`(q, p)`$ or with the company of OW11.
+
+| overlap with the exact amplitude | $`t = 0.8`$ | 1.6 | 3.1 | 6.3 |
+|---|---|---|---|---|
+| in step with the same place | 0.791 | 0.771 | 0.308 | 0.054 |
+| in step with the company | 1.000 | 0.999 | 0.998 | 0.992 |
+
+Agreement at each place is not enough. Clocks have to fit together over a whole packet, because only such amplitudes $`\Phi`$ belong to a wave function (OW3). This bears on OW-SP2: the partner packet, which looked like a convention, also says who counts as company.
+
+### 16.6 What this does not settle
+
+- **It is still a wave function.** $`\hat\psi`$ is rebuilt from the worlds, but each world reads it to know how to move and how to turn. The first bullet of §12 stands.
+- **One particle.** For $`N`$ particles a company is a cell in the phase space of *configurations*, and worlds that share one become rare. How many are needed is OW-SP5, which now matters more.
+- **One potential** has been tried with worlds alone, the double well, and with one partner, $`\kappa = 4`$.
+
+### 16.7 Verification
+
+**Lean** (4.36.0, Mathlib v4.36.0), `lean/Wpmw/OppositeWorlds.lean`, commit `5babcbe`, 28 December 2026, status ok (build log `20261228-155423-build-wpmw/build.out`). `own_clock_error` and `error_times_root` depend on `propext`, `Classical.choice` and `Quot.sound` only (`20261228-155435-own-clocks-axioms`). The first says: the cosine term of OW7, as a function of the clock's own reading, has the derivative $`-\tfrac12 J/n`$. The second says: if $`\dot\delta = -\tfrac12(\dot n/n)\delta`$ then $`\sqrt n\,\delta`$ has the derivative 0. OW12 is proved in the text and not in Lean.
+
+**Numbers.** Everything else is numerical, from `src/study_own_clocks.py`, with $`\hbar = m = 1`$. Seeds are fixed. Commands are `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/study_own_clocks.py --sets <letters>`.
+
+| set | what | where and when |
+|---|---|---|
+| C | §16.4, convergence | Bill Page's server, job `20261228-144835-own-clocks`, commit `8a4424b`; **still running**, first ten rows used |
+| S, N, J | §16.4 seeds; §16.3, errors; §16.5, jumps | workspace, commit `8a4424b`; repeated by the same job |
+| A, R | §16.5, arrivals and the ring | workspace, commit `5babcbe` |
+| E | §16.3, errors against numbers | workspace, commit `bee6ae0`; repeated, with $`10^5`$ worlds too, by job `20261228-160444-own-clocks-ARE` (queued) |
+| F | figures 6 and 7 | workspace, commit `5babcbe` |
+
+Times are left out and lines are broken. "rms P(x>0)" is the rms error of the chance of being on the right.
+
+```text
+=== C: pushes, own clocks, two tunnelling periods (server) ===
+    overlap and in step at t = 5, 15, 30, 60, 90, 120
+  1000 worlds, step 0.02      overlap 0.979 0.957 0.910 0.910 0.775 0.708
+                              in step 0.994 0.982 0.972 0.954 0.923 0.903 | rms P(x>0) 0.1168
+  10000 worlds, step 0.02     overlap 0.997 0.985 0.971 0.896 0.842 0.709
+                              in step 0.999 0.997 0.993 0.987 0.980 0.972 | rms P(x>0) 0.1069
+  100000 worlds, step 0.02    overlap 0.999 0.997 0.993 0.961 0.888 0.798
+                              in step 1.000 0.999 0.997 0.993 0.989 0.985 | rms P(x>0) 0.0982
+  1000 worlds, step 0.01      overlap 0.976 0.937 0.901 0.862 0.857 0.786
+                              in step 0.993 0.983 0.965 0.935 0.904 0.882 | rms P(x>0) 0.0769
+  10000 worlds, step 0.01     overlap 0.997 0.988 0.964 0.923 0.903 0.867
+                              in step 0.999 0.997 0.993 0.986 0.979 0.973 | rms P(x>0) 0.0262
+  100000 worlds, step 0.01    overlap 0.999 0.997 0.993 0.979 0.952 0.909
+                              in step 1.000 0.999 0.998 0.995 0.991 0.988 | rms P(x>0) 0.0451
+  1000 worlds, step 0.005     overlap 0.980 0.942 0.872 0.801 0.797 0.770
+                              in step 0.993 0.981 0.966 0.932 0.900 0.874 | rms P(x>0) 0.1019
+  10000 worlds, step 0.005    overlap 0.997 0.984 0.975 0.941 0.932 0.900
+                              in step 0.999 0.997 0.993 0.987 0.981 0.975 | rms P(x>0) 0.0148
+  100000 worlds, step 0.005   overlap 0.999 0.998 0.993 0.987 0.971 0.955
+                              in step 1.000 0.999 0.998 0.995 0.992 0.989 | rms P(x>0) 0.0273
+  1000000 worlds, step 0.01   overlap 1.000 0.999 0.997 0.986
+                              in step 1.000 1.000 0.998 0.995 | rms P(x>0) 0.0237
+
+=== S: seeds, 10000 worlds, step 0.01 ===
+  seed 1                       overlap 0.997 0.988 0.963 0.947 | rms P(x>0) 0.0229
+      in step 0.999 0.997 0.993 0.987
+  seed 2                       overlap 0.997 0.985 0.959 0.940 | rms P(x>0) 0.0299
+      in step 0.999 0.997 0.993 0.986
+  seed 3                       overlap 0.998 0.988 0.980 0.938 | rms P(x>0) 0.0126
+      in step 0.999 0.996 0.993 0.987
+  seed 4                       overlap 0.996 0.975 0.956 0.930 | rms P(x>0) 0.0149
+      in step 0.999 0.997 0.993 0.987
+  seed 5                       overlap 0.996 0.989 0.976 0.935 | rms P(x>0) 0.0194
+      in step 0.999 0.997 0.994 0.988
+=== N: clocks that start with random errors, 100000 worlds, step 0.01 ===
+  rms error 0.0 radian         overlap 0.999 0.997 0.993 | rms P(x>0) 0.0103
+      in step 1.000 0.999 0.998
+  rms error 0.5 radian         overlap 0.999 0.997 0.994 | rms P(x>0) 0.0072
+      in step 0.883 0.882 0.881
+  rms error 1.0 radian         overlap 0.999 0.994 0.987 | rms P(x>0) 0.0123
+      in step 0.609 0.609 0.609
+  rms error 1.5 radian         overlap 0.996 0.986 0.976 | rms P(x>0) 0.0041
+      in step 0.329 0.331 0.332
+  rms error 2.0 radian         overlap 0.986 0.935 0.871 | rms P(x>0) 0.0267
+      in step 0.141 0.144 0.147
+  rms error 2.5 radian         overlap 0.770 0.791 0.573 | rms P(x>0) 0.2533
+      in step 0.048 0.050 0.047
+=== J: jumps, 20000 worlds, step 0.01 ===
+  own, into step at rate 0     overlap 0.998 0.991 0.989 | rms P(x>0) 0.0077
+      in step 0.999 0.998 0.995
+  adopt, into step at rate 0   overlap 0.993 0.974 0.949 | rms P(x>0) 0.0253
+      in step 1.000 1.000 0.999 | jumps 2.57
+  keep, into step at rate 0    overlap 0.931 0.300 0.001 | rms P(x>0) 0.3109
+      in step 0.381 0.054 0.013 | jumps 3.19
+  kick, into step at rate 0    overlap 0.018 0.010 0.002 | rms P(x>0) 0.3219
+      in step 0.051 0.036 0.015 | jumps 3.46
+  keep, into step at rate inf  overlap 0.983 0.959 0.888 | rms P(x>0) 0.0182
+      in step 1.000 1.000 1.000 | jumps 2.55
+  kick, into step at rate inf  overlap 0.988 0.942 0.860 | rms P(x>0) 0.0350
+      in step 1.000 1.000 1.000 | jumps 2.56
+  keep, into step at rate 1    overlap 0.928 0.703 0.489 | rms P(x>0) 0.2416
+      in step 0.850 0.894 0.897 | jumps 2.34
+  keep, into step at rate 3    overlap 0.938 0.758 0.654 | rms P(x>0) 0.1383
+      in step 0.936 0.965 0.967 | jumps 2.34
+  keep, into step at rate 10   overlap 0.959 0.810 0.738 | rms P(x>0) 0.0672
+      in step 0.978 0.983 0.987 | jumps 2.38
+  keep, into step at rate 30   overlap 0.978 0.894 0.778 | rms P(x>0) 0.0421
+      in step 0.991 0.992 0.994 | jumps 2.45
+  keep, into step at rate 100  overlap 0.990 0.946 0.883 | rms P(x>0) 0.0325
+      in step 0.998 0.998 0.999 | jumps 2.50
+
+=== A: those who jump, in the exact amplitude of the double well ===
+  t =    5: mean of exp(i error) on arrival, own reading kept +0.754 +0.084 i;
+      with the phase of the exchange +0.654 -0.040 i
+  t =   10: mean of exp(i error) on arrival, own reading kept +0.794 +0.080 i;
+      with the phase of the exchange +0.624 -0.063 i
+  t =   20: mean of exp(i error) on arrival, own reading kept +0.754 +0.073 i;
+      with the phase of the exchange +0.659 -0.022 i
+  t =   30: mean of exp(i error) on arrival, own reading kept +0.815 +0.101 i;
+      with the phase of the exchange +0.632 -0.074 i
+
+=== R: a ring, V = 2 cos x, jumps of one quantum; overlap with the exact amplitude at
+    t = 0.8, 1.6, 3.1, 6.3 ===
+  adopt, then into step at once with the place : 1.000 1.000 1.000 1.000
+  keep , then into step at once with the place : 0.791 0.771 0.308 0.054
+  kick , then into step at once with the place : 0.886 0.713 0.560 0.372
+  adopt, then into step at once with the packet: 1.000 1.000 1.000 1.000
+  keep , then into step at once with the packet: 1.000 0.999 0.998 0.992
+  kick , then into step at once with the packet: 0.999 0.997 0.987 0.926
+
+=== E: clocks with errors, against exp(-sigma^2) times as many worlds with right clocks,
+    step 0.01, 3 seeds each; overlap at t = 5, 15, 30 ===
+  20000 worlds, error 1.0: 0.996 +- 0.001 0.978 +- 0.001 0.954 +- 0.005
+      7358 worlds, no error: 0.995 +- 0.000 0.981 +- 0.001 0.969 +- 0.001
+  20000 worlds, error 1.5: 0.986 +- 0.002 0.944 +- 0.003 0.902 +- 0.012
+      2108 worlds, no error: 0.988 +- 0.003 0.954 +- 0.006 0.926 +- 0.008
+  20000 worlds, error 2.0: 0.900 +- 0.016 0.758 +- 0.019 0.683 +- 0.032
+      366 worlds, no error: 0.952 +- 0.009 0.883 +- 0.043 0.783 +- 0.037
+  20000 worlds, error 2.5: 0.503 +- 0.019 0.084 +- 0.017 0.029 +- 0.012
+      39 worlds, no error: 0.793 +- 0.067 0.341 +- 0.099 0.055 +- 0.024
+```

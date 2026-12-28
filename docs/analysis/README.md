@@ -46,8 +46,13 @@ bottom up. Each note states in its §0 what it inherits and what it retracts.
   a double well have an rms error of 0.0001, and 0.0028 with ten million whole
   worlds and nothing else; two particles become entangled as they should (purity
   0.5382, exact 0.5382). The rule is equivalent to Schrödinger's equation and does
-  not derive it. Open: how a world comes by the clock of the place it moves to
-  (OW-SP1), and what the partner is (OW-SP2).
+  not derive it. **Addendum** (§16): with pushes every world can own its clock
+  (**Definition OW11**), because worlds at one place have always been together
+  (**Proposition OW12**), and an error of a clock neither heals nor grows
+  (**Proposition OW13**, Lean). This is the preferred reading; with jumps a newcomer
+  has to take over the reading of its company. A hundred thousand worlds that share
+  nothing keep an overlap of 0.955 with the exact state over two tunnelling periods.
+  Open: what the partner is (OW-SP2), and how fast such errors build up (OW-SP9).
 - **31.** **[`leaning_worlds.md`](leaning_worlds.md)** \
   First note of a new branch, which starts from Royer's reading of the Wigner
   function (supplement `signs_as_parities.md`): `W` at a point is `2/h` times the
