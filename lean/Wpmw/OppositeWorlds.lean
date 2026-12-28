@@ -27,6 +27,7 @@
     clocks plus the change of the area of a triangle.
   * `jumps_both_ways` (OW9): jumps at the rates `max(J, 0)` and `max(-J, 0)` give the net flow `J`.
 -/
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Complex.Basic
@@ -172,7 +173,7 @@ theorem weight_rate [Fintype ι] (ħ : ℝ) (r : ι → ι → ℂ) (Φ : ι →
       = 2 / ħ * (starRingEnd ℂ (Φ i t) * ∑ j, r i j * Φ j t).im := by
     unfold flow; rw [Finset.mul_sum, Complex.im_sum, Finset.mul_sum]
   rw [e]
-  refine HasDerivAt.congr_deriv this ?_
+  refine this.congr_deriv ?_
   have hI : (-(I / ħ) : ℂ) = ((-(1 / ħ) : ℝ) : ℂ) * I := by push_cast; ring
   rw [hI]
   simp only [mul_im, mul_re, conj_re, conj_im, ofReal_re, ofReal_im, I_re, I_im]; ring
