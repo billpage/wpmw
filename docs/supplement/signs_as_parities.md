@@ -411,6 +411,8 @@ takes, and Royer would not have taken it: for him an outcome does not tell what 
 - the warnings of §3.3, that one sign belongs to all particles together, and that a positive $`W`$ does not make a state classical;
 - an open question: how does one yes or no in the laboratory (§2.5) relate to worlds at that point?
 
+Step 32 ([`opposite_worlds.md`](../analysis/opposite_worlds.md)) goes from Royer in another direction. No world gives an answer there. Worlds carry clocks, and the parity about a point is read from the angle between the clocks of worlds opposite each other about it. That gives RP9 with its sign: the parity itself is a sum over opposite places, of amplitudes in place of $`W`$ (OW6).
+
 ---
 
 ## 7. Verification

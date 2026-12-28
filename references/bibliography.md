@@ -937,3 +937,25 @@ Banaszek and Wódkiewicz (1998) under negative probability.
 - Koczor, B.; vom Ende, F.; de Gosson, M.; Glaser, S. J.; Zeier, R. — "Phase Spaces, Parity
   Operators, and the Born–Jordan Distribution." *Ann. Henri Poincaré* (2023).
   https://arxiv.org/abs/1811.05872
+
+## Worlds with clocks: wave functions on phase space (step 32)
+
+Step 32, `docs/analysis/opposite_worlds.md`. Royer (1977) is listed under step 30, Bell (1986)
+and Dürr et al. (2003, 2004) under deterministic motion punctuated by stochastic creation.
+
+- Rios, P. P. de M.; Ozorio de Almeida, A. M. — "On the propagation of semiclassical Wigner
+  functions." *J. Phys. A* **35**, 2609–2617 (2002). https://arxiv.org/abs/math-ph/0111012.
+  The two tips of a chord move by Newton, and not its midpoint; its (21) is Proposition OW8.
+- Grossmann, F. — "Coupled coherent states method for tunneling dynamics: an interpretative
+  study" (2024). https://arxiv.org/abs/2402.13847. Tunnelling from paths that go over the barrier.
+- Shalashilin, D. V.; Child, M. S. — *J. Chem. Phys.* **113**, 10028 (2000). Coupled coherent
+  states. Not read; cited through Grossmann.
+- Torres-Vega, G.; Frederick, J. H. — *J. Chem. Phys.* **93**, 8862 (1990); **98**, 3103 (1993).
+  Wave functions on phase space. Not read; cited through de Gosson.
+- de Gosson, M. A. — "Schrödinger equation in phase space" (2005).
+  https://arxiv.org/abs/math-ph/0505073. The packet g in general, and the marginals.
+- Spence, C. D. — "Classical and semi-classical limits in phase space" (2023).
+  https://arxiv.org/abs/2305.18644. Newton's transport with the action as phase.
+- Gay-Balmaz, F.; Tronci, C. — "From quantum hydrodynamics to Koopman wavefunctions I" (2021).
+  https://arxiv.org/abs/2104.13185. The Koopman–van Hove equation: classical mechanics as a
+  unitary motion on phase space, with a phase that runs at the Lagrangian.

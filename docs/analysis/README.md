@@ -19,6 +19,35 @@ Newest first: the most recent step is at the top, and the list runs back to
 step 1 at the bottom. To follow the argument from its beginning, read from the
 bottom up. Each note states in its §0 what it inherits and what it retracts.
 
+- **32.** **[`opposite_worlds.md`](opposite_worlds.md)** \
+  A second step from Royer's parity, in another direction than step 31. There a
+  world at a point holds the answer, yes or no, to whether the state is unchanged
+  by half a turn about that point. Here no world holds it: parity is a relation
+  between two worlds opposite each other about the point, and what a world carries
+  is the clock of postulate P1. A proposal. **Proposition OW1** (Lean): along
+  Newton's path the parity about the moving point changes only through the part of
+  the potential that is odd about it, beyond the force. **Proposition OW2** (Lean):
+  no flow can carry parity unchanged unless `V''' = 0`, so there must be an
+  interaction. **Definition OW3**: worlds at `(q, p)` have a number and a clock,
+  `Phi(q, p)`; `Phi` is the wave function together with a partner packet.
+  **Proposition OW4** (Lean, Maple): Schrödinger's equation is then exactly
+  Newton's motion, clocks that run at the Lagrangian rate, and an exchange between
+  worlds at the same position. The exchange vanishes when the potential is at most
+  quadratic (**Corollary OW5**). **Proposition OW6** (Lean): the parity at `Z`, and
+  so `W(Z)`, is read from exactly opposite worlds. No place has to be filled and no
+  world has a sign. **Proposition OW7** (Lean): the exchange moves number between
+  two groups at a rate that is the sine of the angle between their clocks, and
+  turns the clocks at a rate that is its cosine. **Proposition OW8** (Lean): the
+  clocks of an opposite pair differ by the chord action of CA1, which gives equation
+  (21) of Rios and Ozorio de Almeida. Single worlds can be moved by pushes or by
+  jumps (**Proposition OW9**), and the same rule holds for `N` particles
+  (**Proposition OW10**). Measured without solving Schrödinger's equation in the
+  rule: step 30's barrier transmits 0.4996 (exact 0.4997); two tunnelling periods of
+  a double well have an rms error of 0.0001, and 0.0028 with ten million whole
+  worlds and nothing else; two particles become entangled as they should (purity
+  0.5382, exact 0.5382). The rule is equivalent to Schrödinger's equation and does
+  not derive it. Open: how a world comes by the clock of the place it moves to
+  (OW-SP1), and what the partner is (OW-SP2).
 - **31.** **[`leaning_worlds.md`](leaning_worlds.md)** \
   First note of a new branch, which starts from Royer's reading of the Wigner
   function (supplement `signs_as_parities.md`): `W` at a point is `2/h` times the

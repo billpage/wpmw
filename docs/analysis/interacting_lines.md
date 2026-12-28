@@ -822,7 +822,9 @@ have made only a short search.
   a proposal by Claude (23 December 2026), not adopted. It would replace both premises of
   IL0, which is for the owner to decide. Outline below; developed and simulated in
   step 31 ([`leaning_worlds.md`](leaning_worlds.md)), which starts a branch of its own and also
-  finds a second reading, with permanent signs.
+  finds a second reading, with permanent signs. Step 32
+  ([`opposite_worlds.md`](opposite_worlds.md)) gives a different answer: the parity belongs
+  to pairs of opposite worlds that carry clocks, and no world has a sign.
 
 **On IL-SP7.** *The sign.* For a normalised state $`W(X, P) = \frac{2}{h}\langle\Pi_{XP}\rangle`$,
 where $`\Pi_{XP}`$ is reflection about the point $`(X, P)`$, with eigenvalues $`\pm1`$

@@ -59,6 +59,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | RL | step 29 (RL0–RL5) | "Rate law". Third note of the branch of step 27. Not R of step 6, nor L of step 22. |
 | IL | step 30 (IL0–IL6) | "Interacting lines". Fourth note of the branch of step 27. Not I of step 12, nor L of step 22. |
 | LW | step 31 (LW1–LW12) | "Leaning worlds". First note of the branch that starts from Royer's parity. Not L of step 22. |
+| OW | step 32 (OW1–OW10) | "Opposite worlds". Starts from Royer's parity in another direction than step 31. Not O of step 11, nor WC of step 25. |
 | CX | supplement/world_crossings.md (CX1–CX6) | "Crossing". Cited from step 26 (PC-SP4); see §9. |
 | HJ | supplement/jordan_lifting_and_pair_chemistry.md (HJ1–HJ5) | "Hahn–Jordan". Not H (Holland supplement) or J (emission and absorption supplement). |
 | CA | supplement/chord_action.md (CA0–CA7) | "Chord action". Restates WC7; not the channel or cell symbols of the demos. |
@@ -194,6 +195,12 @@ Kept apart from the results because a postulate is what everything else assumes,
 | [Def IL0](interacting_lines.md#4-the-push-and-the-equations-of-motion) | 4 | The branch's premises: (a) at equal time and position, a world pushes in momentum the worlds within its chord, with strength Theta_V(X, xi) and the sign of the pushing crossing; (b) a fold is one world turning in time (rule (L) of FL9). | the owner's decisions, 23 December 2026; for this branch only |
 | [Def IL2](interacting_lines.md#4-the-push-and-the-equations-of-motion) | 4 | Equations of motion: dt/ds = W, dX/ds = (P/m) W, dP/ds = sum Theta_V N_xi, with W and the straddle counts N_xi counted from all worlds at the same t; i_v Omega_C = 0 for the flux form built from the worlds. | December 2026 |
 | [Def IL4](interacting_lines.md#5-the-rule-for-finitely-many-worlds) | 5 | The rule for finitely many worlds: units cross momentum faces at the rate N0 h_x abs(J_P); each is a positon's step, a negaton's step back, a pair vanishing, or, if there is nothing to move, a pair born. | December 2026; a numerical realisation of IL2 while it needs cells (IL-SP2) |
+
+### Step 32 — [Opposite worlds](opposite_worlds.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Def OW3](opposite_worlds.md#3-worlds-with-clocks) | 3 | A world has a place (q, p) and a clock; worlds at one place share its reading; number and clock make the amplitude Phi, which is the wave function together with an even partner packet g. | a proposal; relaxes the sign of WC0 and WC6 in this direction; whose clock it is, is OW-SP1, and what g is, OW-SP2 |
 
 ### Step 31 — [Leaning worlds](leaning_worlds.md)
 
@@ -592,6 +599,20 @@ No labelled results. See the note's own sections.
 | [Prop LT6](lines_that_turn_in_time.md#13-addendum-a-turn-as-a-moving-mirror) | 13 | Per unit parent weight the full kernel's turns move the mean momentum at −grad V and the mean kinetic energy at −v'.grad V = −dV/dt along the flight; the compensated kernel's at neither; Delta T varies turn by turn; along a line of step 27 dH/ds = (P/m) J^Q_P. | mean = v'.(mean transfer) proved in Lean (mean_energy); first moments exact (SymPy, Moyal series to hbar^6); measured: +0.320 from events, −0.315 in flight, cosine basin |
 | [Prop LT7](lines_that_turn_in_time.md#13-addendum-a-turn-as-a-moving-mirror) | 13 | Pair potential V(x1 − x2): every turn and every line conserves P1 + P2 exactly; Delta T = Delta P1.(v1' − v2'), Galilean invariant, equal in the mean to −dV(r)/dt. | proved in Lean (pair_force_cancel, two_body_energy, rel_velocity_boost); kernel support exact (SymPy); measured: P1 + P2 unchanged to 12 digits |
 
+### Step 32 — [Opposite worlds](opposite_worlds.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Prop OW1](opposite_worlds.md#2-can-particles-carry-parity) | 2 | Along Newton's path the parity about the moving point changes at the rate (2i/hbar) <R Pi>, with R the part of V odd about the point, less the force. | proof in the note, its algebra in Lean (odd_rate, commit 8ad8357); measured in Part B4 |
+| [Prop OW2](opposite_worlds.md#2-can-particles-carry-parity) | 2 | If one flow carries W for every state, with or without a factor, then the third derivative of V is zero. | proof in the note, its core in Lean (flow_kills_cube, third_derivative_cube) |
+| [Prop OW4](opposite_worlds.md#4-the-rule) | 4 | For every V, Phi obeys Newton's motion, clocks at the rate L/hbar, and an exchange R_kappa(q, i hbar d_p) between worlds at one position. Conversely any such Phi gives a W that obeys the QLE. | SymPy to degree 6, Maple for any V, kinetic part in Lean (kinetic_split) |
+| [Cor OW5](opposite_worlds.md#4-the-rule) | 4 | R_kappa = 0 when V is quadratic with curvature kappa, or linear with kappa = 0: no exchange. | proved in Lean (remainder_quadratic) |
+| [Prop OW6](opposite_worlds.md#5-reading-parity) | 5 | With an even partner packet, the parity at Z is the overlap of Phi with itself at exactly opposite places, and p_± are the bright and dark outputs of these pairs. | proved in Lean (amplitude_halfTurn); explains RP9 |
+| [Prop OW7](opposite_worlds.md#6-the-law-of-exchange) | 6 | Number flows between two groups as sqrt(n_i n_j) times the sine of the angle between their clocks, and their clocks turn as its cosine; the number at each position is conserved. | proved in Lean (weight_rate, flow_antisymm, total_weight, flow_sine, clock_cosine); a reason for it is OW-SP3 |
+| [Prop OW8](opposite_worlds.md#7-two-tips-of-a-chord) | 7 | Without exchange the clocks of a pair drift apart by the chord action of CA1; with the area of a triangle this is equation (21) of Rios and Ozorio de Almeida (2002). | (21) proved in Lean (rios_ozorio_21) |
+| [Prop OW9](opposite_worlds.md#9-what-one-world-does) | 9 | Worlds moved by Newton and by pushes that keep their order in momentum, or by jumps at Bell's rates, stay distributed as their number. | proof in the note; net of the rates in Lean (jumps_both_ways); measured in Part F2 |
+| [Prop OW10](opposite_worlds.md#10-more-than-one-particle) | 10 | The same holds for N particles, with exchange at one configuration. | proof in the note; two particles measured in Part H |
+
 ### Step 31 — [Leaning worlds](leaning_worlds.md)
 
 | ID | § | Says | Standing |
@@ -665,6 +686,7 @@ Results that say something cannot be done. Each is as valuable as a positive res
 | Step 26 — [Prop PC5](population_control.md#4-proposition-pc5-absorption-with-a-tolerance) | Absorption off a mesh, with a tolerance δ, as population control: the absorbed share stays below one half, so the population grows, and the bias is at least that of a contact sink of cell 2δ; dipole matching does not remove it. | K1 resampling (Prop PC6); exact absorption needs partners on the targets, as on a mesh (PC-SP4). |
 | Step 26 — [Prop PC7](population_control.md#51-proposition-pc7-retention-and-credited-absorption) | Leaving part of each cell's opposite-sign population to absorption, with K1 correcting the first moment (retention, credited absorption within the cell): f passes one half but the deficit more than doubles; uncredited, it is a contact sink. | K1s10 alone (Prop PC6). |
 | Step 29 — [Thm RL3](rate_law_in_tau.md#3-one-rate-per-world-cannot-carry-it) | A rule with one rate per world (one-body jump generators for forward and backward pieces) cannot give the single-mode term. | With step 2's lemma: the rate must be linear in a mediator; read in tau it then needs a density (Prop RL2) unless a sea is pinned (Prop RL5). |
+| Step 32 — [Prop OW2](opposite_worlds.md#2-can-particles-carry-parity) | Worlds that carry the parity about their own place unchanged, along any flow that is the same for every state, unless the third derivative of V is zero. | They carry a clock, and exchange at one position (Prop OW4). |
 
 ## 6. Corrections and retractions
 
@@ -1049,10 +1071,23 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 | [IL-SP1](interacting_lines.md#10-open-items) | Does a joining rule that keeps a cell's first moments (K1), in place of contact recombination, hold the purity at long times (1 per cent at t = 12, 3 per cent at t = 24)? | open; decides whether the rule can serve as a simulation method | Props PC2, PC6, WC10 |
 | [IL-SP2](interacting_lines.md#10-open-items) | A rule without cells: pushes between nearest neighbours in momentum, and what replaces the joining after the flight. | open | Def IL4; PC-SP4 |
 | [IL-SP3](interacting_lines.md#10-open-items) | Standard results: Eckart transmission, double-well splitting, Pöschl–Teller revivals, two slits, each at two cell sizes. | open | steps 15, 24 |
-| [IL-SP4](interacting_lines.md#10-open-items) | Two particles on a line with a pair potential: entanglement against a known case, and the number of worlds needed. | open | M5, V5, LT7; FL-SP4 |
+| [IL-SP4](interacting_lines.md#10-open-items) | Two particles on a line with a pair potential: entanglement against a known case, and the number of worlds needed. | open for step 30's rule; for the rule of step 32 the entanglement of two particles is reproduced (Prop OW10), the number of worlds is OW-SP5 | M5, V5, LT7; FL-SP4 |
 | [IL-SP5](interacting_lines.md#10-open-items) | An action for the ensemble whose extremals are IL2. | open | CA-SP2; FL14 |
-| [IL-SP6](interacting_lines.md#10-open-items) | Can the push strength be derived from a relation between worlds, such as their clocks, instead of being read from V? | open | CA3; steps 20 to 23 |
-| [IL-SP7](interacting_lines.md#10-open-items) | Is the sign of a world a parity (Royer 1977), and a push an exchange of signs in a phase space filled at density 2/h? No births and no turns; the background returns. | developed and simulated in step 31 ([`leaning_worlds.md`](leaning_worlds.md)), a proposal, not adopted; it would replace both premises of IL0 | Def IL0; Prop FL10; step 16 §2 (W as a mean parity) |
+| [IL-SP6](interacting_lines.md#10-open-items) | Can the push strength be derived from a relation between worlds, such as their clocks, instead of being read from V? | open; in step 32 the flow depends on the angle between clocks, and its strength is still read from V (Prop OW7) | CA3; steps 20 to 23 |
+| [IL-SP7](interacting_lines.md#10-open-items) | Is the sign of a world a parity (Royer 1977), and a push an exchange of signs in a phase space filled at density 2/h? No births and no turns; the background returns. | developed and simulated in step 31 ([`leaning_worlds.md`](leaning_worlds.md)), a proposal, not adopted; it would replace both premises of IL0. Step 32 ([`opposite_worlds.md`](opposite_worlds.md)) answers differently: the parity belongs to pairs of opposite worlds | Def IL0; Prop FL10; step 16 §2 (W as a mean parity) |
+
+### Step 32 — [Opposite worlds](opposite_worlds.md#13-open-items)
+
+| ID | Question | Status | Related |
+|---|---|---|---|
+| [OW-SP1](opposite_worlds.md#13-open-items) | Who owns the clock: each world, with a law by which worlds at one place come into step, or the place? | open | Def OW3; Prop OW7 |
+| [OW-SP2](opposite_worlds.md#13-open-items) | What is the partner, and is one choice of kappa or of the packet singled out? | open | Def OW3; Prop OW9 |
+| [OW-SP3](opposite_worlds.md#13-open-items) | Is there a reason, or an action, for the sine law of exchange? | open | Prop OW7; IL-SP5; IL-SP6 |
+| [OW-SP4](opposite_worlds.md#13-open-items) | Does carrying the remainder remove the bias that rounding makes with whole worlds? | open | Prop LW5 |
+| [OW-SP5](opposite_worlds.md#13-open-items) | Whole numbers of worlds for more than one particle: how many are needed? | open | Prop OW10; LW-SP5 |
+| [OW-SP6](opposite_worlds.md#13-open-items) | Royer's experiment with opposite worlds: what happens in one run? | open | Cor OW5; LW-SP8 |
+| [OW-SP7](opposite_worlds.md#13-open-items) | Pushes in more than one dimension: is there a natural flow? | open | Prop OW9 |
+| [OW-SP8](opposite_worlds.md#13-open-items) | Why does probability come from the square of the amplitude? | open | step 31 §10 |
 
 ### Step 31 — [Leaning worlds](leaning_worlds.md#11-open-items)
 

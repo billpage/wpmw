@@ -56,7 +56,8 @@
 **On the branch.** This note starts a new branch. The branch of steps 27 to 30 goes back to David Cyganski's slides and to
 Stueckelberg's lines that turn in time. This one goes back to a different source, A. Royer's reading of $`W`$ as a mean parity (1977), which the supplement
 [`signs_as_parities.md`](../supplement/signs_as_parities.md) summarises. Its seed is open item IL-SP7 of step 30
-([`interacting_lines.md`](interacting_lines.md)). §8 relates its objects to those of the other representations.
+([`interacting_lines.md`](interacting_lines.md)). §8 relates its objects to those of the other representations. Step 32
+([`opposite_worlds.md`](opposite_worlds.md)) starts from the same source in another direction: there parity is a relation between two opposite worlds, and no world holds an answer.
 
 **Asks.** Bill Page, December 2026: can Royer's yes and no be the signs of worlds? What then becomes of the trajectory, and how is
 interference represented? Can the state be held as an array of bits? Does what a world still owes belong to the world?

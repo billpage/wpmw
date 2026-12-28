@@ -1530,6 +1530,19 @@ see that directory's README for the ladder itself.
   `wpmwlib/parity_bits_gpu.py`. Parts A–H take 24 minutes on 12 threads, most of
   it E and F; `--quick --parts ABCDEFGH` takes about four minutes on two.
 
+- `demo_opposite_worlds.py` — companion to step 32,
+  `docs/analysis/opposite_worlds.md` (OW1 to OW10), Parts A–I: worlds that carry clocks
+  and exchange numbers at one position. A: the split of Schrödinger's equation, equation (21)
+  of Rios and Ozorio de Almeida, and the rate of parity, exactly. B: Royer's parity read from
+  opposite worlds, for pure and mixed states. C: free flight and a harmonic well, without
+  exchange. D: step 30's barrier and anharmonic well. E: the double well, with controls, by the
+  partner's stiffness and the reach of the exchange. F: single worlds by pushes and by jumps.
+  G: whole numbers of worlds only. H: two particles that become entangled (faster with CuPy).
+  I: five figures. Engine `wpmwlib/opposite_worlds.py` (NumPy only). About fifteen minutes on
+  12 threads, most of it F and G; `--parts ABCD` takes half a minute.
+
+- `opposite_worlds_check.mpl` — Maple check of OW4 for an arbitrary potential and of OW8.
+
 - `demo_signed_local_kernel.py` — exact (SymPy) and spectral companion to
   `docs/supplement/poisson_kicks_and_pair_branching.md`, Parts A–E.  A: the
   Kramers–Moyal targets `M_{2s+1} = (-1)^{s+1} (hbar/2)^{2s} V^{(2s+1)}`,

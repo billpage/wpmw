@@ -1122,6 +1122,17 @@ identically (Theorem N2).
 
 ## P
 
+### opposite worlds
+
+In the direction that starts at step 32, a proposal: two [worlds](#world-carrier) at places
+$`z`$ and $`z'`$ of phase space with a given point $`Z`$ half way between them. The parity of the
+state about $`Z`$, and so $`W(Z)`$, is read from the angle between the [clocks](#clock) of such pairs,
+summed over all of them. No world need be at $`Z`$, and no world has a sign.
+
+- **Defined:** [`opposite_worlds.md` §5](analysis/opposite_worlds.md#5-reading-parity),
+  Proposition OW6; worlds with clocks in Definition OW3.
+- **Not to confuse with:** a pair of worlds of opposite *sign*; a [pair](#pair) of the sea.
+
 ### pair
 
 **Two different things in this project.** A *ket–bra pair* is a relation
@@ -1149,6 +1160,17 @@ Wigner function. Particle $`i`$ in one world is a
   world-particle), and where it means *leg* it is doubly wrong. The signed
   objects of the signed-particle Monte Carlo literature are worlds.
 
+### partner (packet)
+
+In step 32: a second, fictitious system with one coordinate for each coordinate of the first. The
+amplitude of worlds on phase space describes the two together, and nothing measurable depends on the
+partner. Its state, the *partner packet*, is even, and it runs backwards in a harmonic well of
+stiffness $`\kappa`$.
+
+- **Defined:** [`opposite_worlds.md` §§3 and 4](analysis/opposite_worlds.md#3-worlds-with-clocks),
+  Definition OW3 and Proposition OW4.
+- **Not to confuse with:** the two *partners* of a sea [pair](#pair).
+
 ### population
 
 The world-particle count $`N`$ of the ledger notes. In density-matrix usage it
@@ -1170,7 +1192,8 @@ line identity, the sign is the direction of time along a line of the
 ([`leaning_worlds.md`](analysis/leaning_worlds.md)), a proposal, the sign is
 a world's answer, yes or no, to the question whether the state is unchanged by
 half a turn of phase space about that world, and it can change (see
-[leaning](#leaning)).
+[leaning](#leaning)). In step 32, also a proposal, worlds have no sign (see
+[opposite worlds](#opposite-worlds)).
 
 - **Not to confuse with:** the second sense, from step 13's density-matrix
   ensemble E2, in which positon and negaton name the *ket and bra legs of a pair*
