@@ -241,7 +241,7 @@ def dw_case(a):
     S = Clocks(DW_V, DW_dV, **{k: v for k, v in kw.items() if k not in ("J", "off")})
     R = short_reach(S, kw["J"]) if "J" in kw else None
     f, o = S.run(S.start(DW_PSI), 120.0, exchange="off" not in kw, R=R, every=15.0, look=lambda f: (S.right(f), S.count_right(f), S.purity(f)))
-    return kind, o
+    return kind, o, S.jump_rate(f, np.fft.fft(R, axis=1) / len(S.p))[0] if "J" in kw else None
 
 
 def part_e(jobs):
@@ -254,9 +254,9 @@ def part_e(jobs):
     cases += [(f"exchange within {0.4 * J:.1f} in p, dp 0.4", dict(J=J)) for J in (1, 2, 3, 4, 5)]
     cases += [(f"exchange within {0.2 * J:.1f} in p, dp 0.2", dict(J=J, dp=0.2, n_p=128)) for J in (2, 3, 4, 5)]
     with mp.get_context("spawn").Pool(jobs) as pool:
-        for kind, o in pool.imap(dw_case, cases):
+        for kind, o, jumps in pool.imap(dw_case, cases):
             print(f"  {kind:36s} rms error {rms(o[:, 0], ref):.4f}; purity at the end {o[-1, 2]:.4f}; at 30 and 60: "
-                  f"P {o[1, 0]:.4f} {o[3, 0]:.4f}, worlds with q > 0 {o[1, 1]:.4f} {o[3, 1]:.4f}")
+                  f"P {o[1, 0]:.4f} {o[3, 0]:.4f}, worlds with q > 0 {o[1, 1]:.4f} {o[3, 1]:.4f}" + (f"; jumps per world and unit time at the end {jumps:.3g}" if jumps else ""))
 
 
 # ---------------------------------------------------------------- Part F
