@@ -27,12 +27,13 @@
     clocks plus the change of the area of a triangle.
   * `jumps_both_ways` (OW9): jumps at the rates `max(J, 0)` and `max(-J, 0)` give the net flow `J`.
 -/
+import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.MeasureTheory.Measure.Haar.Unique
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
