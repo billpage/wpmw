@@ -292,7 +292,7 @@ def figures(nt):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from matplotlib.patches import Circle, FancyArrowPatch
+    from matplotlib.patches import FancyArrowPatch
     from demo_opposite_worlds import clock_face
     from demo_signs_as_parities import INK, MUTED, NO, YES, save_fig, style
     style()
@@ -381,9 +381,9 @@ def main():
         for N in (20_000, 100_000):
             for z in (1.0, 1.5, 2.0, 2.5):
                 m = round(N * np.exp(-z * z))
-                u = [np.array([run(b, T=30.0, noise=y, seed=s, **kw)[[2, 5], 1] for s in (1, 2, 3)]) for b, y in ((N, z), (m, 0.0))]
+                u = [np.array([run(b, T=30.0, noise=y, seed=s, **kw)[[0, 2, 5], 1] for s in (1, 2, 3)]) for b, y in ((N, z), (m, 0.0))]
                 f = lambda v: " ".join(f"{x:.3f} +- {e:.3f}" for x, e in zip(v.mean(0), v.std(0, ddof=1) / 3 ** 0.5))
-                print(f"  {N} worlds, error {z}: overlap at 15, 30: {f(u[0])} | {m} worlds, no error: {f(u[1])}", flush=True)
+                print(f"  {N} worlds, error {z}: overlap at 5, 15, 30: {f(u[0])} | {m} worlds, no error: {f(u[1])}", flush=True)
     if "J" in a.sets:
         print("=== J: jumps, 20000 worlds, step 0.01 ===")
         for rule, gam in (("own", 0), ("adopt", 0), ("keep", 0), ("kick", 0), ("keep", np.inf), ("kick", np.inf), ("keep", 1.), ("keep", 3.), ("keep", 10.), ("keep", 30.), ("keep", 100.)):
