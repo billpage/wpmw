@@ -183,7 +183,7 @@ def part_e(N=5000, quiet=False):
         y = np.arange(-min(X_, 127 - X_), min(X_, 127 - X_) + 1)
         ex = (np.conj(b[X_ - y]) * b[X_ + y] * np.exp(-2j * P * 0.125 * y)).sum().real / (abs(b) ** 2).sum()
         near = (np.hypot(q - X, p - P) < 0.5).sum()
-        print(f"    (h/2) W({X:+.1f}, {P:+.1f}): by pairs {s / nn:+.3f}, exact {ex:+.3f}; worlds within 0.5 of the point: {near}")
+        print(f"    (h/2) W({X:+.2f}, {P:+.2f}): by pairs {s / nn:+.3f}, exact {ex:+.3f}; worlds within 0.5 of the point: {near}")
 
 
 def part_f():

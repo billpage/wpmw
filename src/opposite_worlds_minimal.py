@@ -62,18 +62,19 @@ def step(q, p, th, n):
     # 1. every world for itself: Newton, and the clock at the rate L
     q, th = q + 0.5 * DT * p, th + 0.25 * DT * p * p
     p, th = p - 0.5 * DT * dV(q), th - 0.5 * DT * V(q)
-    # 2. look at the company, and at what contact makes of it in one step
+    # 2. look at the company
     F0 = amplitude(company(q, p, th, n, C), C)
+    # 3. contact: what the exchange makes of the amplitude in one step
     F1 = np.fft.fftshift(np.fft.fft(np.exp(-1j * DT * R) * np.fft.ifft(np.fft.ifftshift(F0, axes=1), axis=1), axis=1), axes=1)
-    # 3. pushes: at each q the worlds keep their order in momentum while the numbers go from |F0|^2 to |F1|^2
+    # 4. pushes: at each q the worlds keep their order in momentum while the numbers go from |F0|^2 to |F1|^2
     cum = lambda F: np.insert(np.cumsum(abs(F) ** 2, axis=1) / (abs(F) ** 2).sum(1)[:, None], 0, 0, axis=1)
     edges, C0, C1 = p_[0] - dp / 2 + dp * np.arange(129), cum(F0), cum(F1)
     rank, i, a = at(C0, q, p, edges[0]), ((q - x[0]) / dx).astype(int), (q - x[0]) / dx % 1
     new = np.array([np.interp(r, (1 - b) * C1[k] + b * C1[k + 1], edges) for r, k, b in zip(rank, i, a)])
-    # 4. the clock turns with the phase of the company, from the old place to the new one
+    # 5. the clock turns with the phase of the company, from the old place to the new one
     f0, f1 = at(F0, q, p), at(F1, q, new)
     th, n, p = th + np.angle(f1 * np.conj(f0)), abs(f1) ** 2, new
-    # 5. the second half of 1, backwards
+    # 6. the second half of 1, backwards
     p, th = p - 0.5 * DT * dV(q), th - 0.5 * DT * V(q)
     q, th = q + 0.5 * DT * p, th + 0.25 * DT * p * p
     return q, p, th, n
