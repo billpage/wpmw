@@ -414,7 +414,7 @@ are defined in the [glossary](../GLOSSARY.md).
   ([`opposite_worlds.md`](../analysis/opposite_worlds.md)), for readers used to
   worlds with a sign: how pairs of worlds are represented, how they start,
   evolve and are counted, and the algorithm step by step, with a short program
-  page. No program stores a pair. Proposition PW1: `W` of worlds with their own
+  printed in full. No program stores a pair. Proposition PW1: `W` of worlds with their own
   clocks is exactly a sum over all pairs, and each pair acts as one signed world,
   smeared over a cell, at the point half way between the two, with the cosine
   of the angle between their clocks as its sign. Proposition PW2 (Lean): without

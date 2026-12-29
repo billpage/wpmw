@@ -77,7 +77,7 @@
 
 **Leaves open.** OW-SP2 to OW-SP9 (§13). OW-SP1 is answered in §16.
 
-**Companions.** `src/demo_opposite_worlds.py`; engine `src/wpmwlib/opposite_worlds.py`; Maple script `src/opposite_worlds_check.mpl`; Lean file `lean/Wpmw/OppositeWorlds.lean`. For §16: `src/study_own_clocks.py`. A tutorial on pairs and on the algorithm, with a program of one page: [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md).
+**Companions.** `src/demo_opposite_worlds.py`; engine `src/wpmwlib/opposite_worlds.py`; Maple script `src/opposite_worlds_check.mpl`; Lean file `lean/Wpmw/OppositeWorlds.lean`. For §16: `src/study_own_clocks.py`. A tutorial on pairs and on the algorithm, with a short program printed in full: [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md).
 
 **Symbols.** $`(q, p)`$ is the position and momentum of a world. $`Z = (X, P)`$ is a point about which parity is asked. $`x`$ is the position of the particle in the sense of quantum mechanics. $`s`$ is a distance from $`q`$, conjugate to $`p`$. $`m`$ is the mass, $`V`$ the potential, $`h = 2\pi\hbar`$. $`\kappa`$ is the stiffness of the partner (§4), a new sense of that letter.
 

@@ -17,15 +17,15 @@ psi0 = lambda x: np.exp(-(x + 1.5) ** 2)
 # grids for looking things up (no world sits on them)
 KAPPA, DT, dx, dp = 4.0, 0.02, 0.125, 0.2
 x, p_ = -8 + dx * np.arange(128), dp * np.arange(-64, 64)
-s = 2 * np.pi * fftfreq(128, dp)                      # the distance s = x - q, conjugate to p
-C = 0.25 * KAPPA * DT                                 # chirp of the packet in mid-step
+s = 2 * np.pi * fftfreq(128, dp)              # the distance s = x - q, conjugate to p
+C = 0.25 * KAPPA * DT                         # chirp of the packet in mid-step
 # the partner packet, and the exchange R_kappa(q, s) of OW4
 g = lambda s, c=0.0: (2 / np.pi) ** 0.25 * np.exp(-s * s - 1j * c * s * s)
 R = V(x[:, None] + s) - V(x)[:, None] - dV(x)[:, None] * s - 0.5 * KAPPA * s * s
 
 
 def amplitude(psi, c=0.0):
-    """OW3: Phi(q, p) = int g(s) psi(q + s) e^{-ips} ds, with sum |Phi|^2 dx dp / 2 pi = 1."""
+    """OW3: Phi(q, p) = int g(s) psi(q + s) e^{-ips} ds; sum |Phi|^2 dx dp / 2pi = 1"""
     k = 2 * np.pi * fftfreq(len(x), dx)
     f = g(s, c) * ifft(np.exp(1j * k[:, None] * s) * fft(psi)[:, None], axis=0)
     F = fftshift(fft(f, axis=1), axes=1)
@@ -33,7 +33,7 @@ def amplitude(psi, c=0.0):
 
 
 def at(F, q, p, p0=p_[0]):
-    """The value of a grid F at the places (q, p) of the worlds (linear interpolation)."""
+    """A grid F looked up at the places (q, p) of the worlds (linear interpolation)."""
     a, b = (q - x[0]) / dx, np.clip((p - p0) / dp, 0, F.shape[1] - 1.001)
     i, j = a.astype(int), b.astype(int)
     a, b = a - i, b - j
@@ -52,7 +52,7 @@ def company(q, p, th, n, c=0.0):
 
 
 def start(N, rng):
-    """N worlds, drawn one by one from n = |Phi|^2, each with its clock set to arg Phi."""
+    """N worlds, drawn one by one from n = |Phi|^2, each clock set to arg Phi."""
     F = amplitude(psi0(x))
     w = (abs(F) ** 2).ravel()
     i, j = np.unravel_index(rng.choice(w.size, N, p=w / w.sum()), F.shape)
