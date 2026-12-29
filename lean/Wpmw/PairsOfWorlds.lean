@@ -79,7 +79,7 @@ theorem packet_kick (ħ : ℝ) (hh : ħ ≠ 0) (g : ℝ → ℂ) (k q p x : ℝ)
   ring
 
 /-- `hbar` times the phase of the pair at `(X, P)`, clocks left out (the right side of `pair_phase`). -/
-def reading (qj pj qk pk X P : ℝ) : ℝ :=
+noncomputable def reading (qj pj qk pk X P : ℝ) : ℝ :=
   -((pj + pk) / 2 * (qk - qj)) + ((X - (qj + qk) / 2) * (pk - pj) - (P - (pj + pk) / 2) * (qk - qj))
 
 /-- World `k` kicked by `hbar K` and its clock turned by `K q_k`: the pair reads at `P` what it read at
