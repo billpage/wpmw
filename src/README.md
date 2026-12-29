@@ -1747,6 +1747,9 @@ see that directory's README for the ladder itself.
   and gets no other. A doc without one gets a generated table of contents with
   page numbers. `--toc` generates one in any case, `--no-toc` never does.
 
+  Relative links to other files, which work on GitHub, are written out in the PDF
+  as links to the same file (and section) in this repository on GitHub, on `main`.
+
   ```bash
   python3 src/md_to_pdf.py docs/supplement/emission_and_absorption.md
   ```
