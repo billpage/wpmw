@@ -1143,20 +1143,25 @@ state about $`Z`$, and so $`W(Z)`$, is read from the angle between the [clocks](
 summed over all of them. No world need be at $`Z`$, and no world has a sign.
 
 - **Defined:** [`opposite_worlds.md` §5](analysis/opposite_worlds.md#5-reading-parity),
-  Proposition OW6; worlds with clocks in Definition OW3.
+  Proposition OW6; worlds with clocks in Definition OW3; explained step by step in
+  [`pairs_of_worlds.md`](supplement/pairs_of_worlds.md).
 - **Not to confuse with:** a pair of worlds of opposite *sign*; a [pair](#pair) of the sea.
 
 ### pair
 
-**Two different things in this project.** A *ket–bra pair* is a relation
+**Three different things in this project.** A *ket–bra pair* is a relation
 between two worlds about one particle, with separation $`2y`$. A *sea pair* is two
 world-particles, a positon and a negaton, aligned or not. Different in kind;
-the older notes use the bare word for either.
+the older notes use the bare word for either. An *opposite pair* of step 32 is any
+two worlds with clocks, asked about the point half way between them. It is a way of reading
+$`W`$ and not a thing: nothing holds the two together (Proposition PW1).
 
 - **Defined:** the ket–bra pair in
   [`ORIENTATION.md` §3](../ORIENTATION.md#3-the-one-central-idea-the-compensated-split);
   the sea pair in [`ORIENTATION.md` §2.3](../ORIENTATION.md#23-the-cast) and
-  at [aligned pair](#aligned-pair).
+  at [aligned pair](#aligned-pair); the opposite pair in
+  [`pairs_of_worlds.md` §2](supplement/pairs_of_worlds.md#2-how-a-pair-is-represented)
+  and at [opposite worlds](#opposite-worlds).
 - **Not to confuse with:** two unpaired worlds. Neither kind is.
 
 ### particle

@@ -77,7 +77,7 @@
 
 **Leaves open.** OW-SP2 to OW-SP9 (§13). OW-SP1 is answered in §16.
 
-**Companions.** `src/demo_opposite_worlds.py`; engine `src/wpmwlib/opposite_worlds.py`; Maple script `src/opposite_worlds_check.mpl`; Lean file `lean/Wpmw/OppositeWorlds.lean`. For §16: `src/study_own_clocks.py`.
+**Companions.** `src/demo_opposite_worlds.py`; engine `src/wpmwlib/opposite_worlds.py`; Maple script `src/opposite_worlds_check.mpl`; Lean file `lean/Wpmw/OppositeWorlds.lean`. For §16: `src/study_own_clocks.py`. A tutorial on pairs and on the algorithm, with a program of one page: [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md).
 
 **Symbols.** $`(q, p)`$ is the position and momentum of a world. $`Z = (X, P)`$ is a point about which parity is asked. $`x`$ is the position of the particle in the sense of quantum mechanics. $`s`$ is a distance from $`q`$, conjugate to $`p`$. $`m`$ is the mass, $`V`$ the potential, $`h = 2\pi\hbar`$. $`\kappa`$ is the stiffness of the partner (§4), a new sense of that letter.
 
@@ -240,6 +240,13 @@ p_\pm = \int\Bigl|\tfrac12\bigl[\Phi(z) \pm e^{2iP(q - X)/\hbar}\,\Phi(z')\bigr]
 
 The formula also holds for a mixed state whose partner states are all even (Part B3).
 
+**What a pair is, and is not.** Readers who come from worlds with a sign may want this spelled out. The supplement [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md) does it step by step, with examples.
+
+- **No pair is stored, prepared or followed.** What exists is worlds, each with $`(q, p)`$ and a clock. Any two of them are a pair, about the point half way between them. $`N`$ worlds have $`N(N-1)/2`$ pairs, and each world is in $`N - 1`$ of them.
+- **At the start** only worlds are drawn, one by one, from the density $`n = |\Phi|^2`$, and each clock is set to $`\arg\Phi`$. All pairs then have the right angles.
+- **They evolve** because each world does. The two worlds of a pair do not act on each other. Those that do act on each other are at the same *position* (§6), and that is another relation.
+- **They are counted** when $`W(Z)`$ is wanted. On a lattice, two places exactly opposite about $`Z`$ count as $`\sqrt{n\,n'}\cos\varphi`$. For single worlds, each pair whose middle is within a packet's width of $`Z`$ counts with the weight $`1/\sqrt{n_j n_k}`$ (Proposition PW1). A pair plays the part of one signed world at its middle, with the sign $`\cos\varphi`$. In a quadratic potential it also moves like one (Proposition PW2).
+
 ---
 
 ## 6. The law of exchange
@@ -287,6 +294,17 @@ The link with the ladder is short. By CA2 the chord action has a part linear in 
 ## 8. Does it work?
 
 The engine moves worlds, turns clocks and exchanges numbers, all by OW4, on a lattice of positions and momenta. It never solves Schrödinger's equation. The exact values come from separate programs. $`\hbar = m = 1`$.
+
+**What is computed.** Four programs are used in this note, and only the last moves worlds that depend on nothing but each other:
+
+| program | what is stored | used in |
+|---|---|---|
+| `Clocks.run` | the amplitude $`\Phi`$ on the lattice, which stands for infinitely many worlds | first table below, §5, §10 |
+| `counts_only` | a whole number of worlds and one clock at each place, rounded after every step | second table below |
+| `follow` | $`\Phi`$ on the lattice, and 20 000 single worlds that follow it without acting back | §9 |
+| `run` in `study_own_clocks.py` | a list of worlds with their own clocks, and nothing else | §16 |
+
+One step of `Clocks.run` is: (1) half a step of force, clock $`-V`$ and exchange, which multiplies the Fourier transform of $`\Phi`$ in $`p`$ by $`e^{-\frac i2 dt\,[V(q) + V'(q)s + R_\kappa(q, s)]}`$, at each position by itself; (2) a step of drift, $`q \to q + p\,dt`$, with the clock $`\tfrac12p^2`$; (3) the other half of (1). No pairs are formed in any of these programs. They are formed when a parity is read (`Clocks.parity`). The step for single worlds is written out in [§6 of the supplement](../supplement/pairs_of_worlds.md#6-the-algorithm).
 
 ![One world, and two tunnelling periods](https://raw.githubusercontent.com/billpage/wpmw/output/figures/opposite_worlds_double_well.png)
 
