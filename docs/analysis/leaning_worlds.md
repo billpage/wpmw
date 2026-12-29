@@ -35,21 +35,21 @@
 
 ---
 
-1. [What this note asks, settles and leaves open](#0-what-this-note-asks-settles-and-leaves-open)
-2. [Worlds that answer](#1-worlds-that-answer)
-3. [Interference without interaction](#2-interference-without-interaction)
-4. [The rule: drift and push](#3-the-rule-drift-and-push)
-5. [What is owed, and to whom](#4-what-is-owed-and-to-whom)
-6. [Leaning](#5-leaning)
-7. [Does it work?](#6-does-it-work)
-8. [The alternative: permanent answers](#7-the-alternative-permanent-answers)
-9. [Relation to the other representations](#8-relation-to-the-other-representations)
-10. [What might leaning be?](#9-what-might-leaning-be)
-11. [What this does not explain](#10-what-this-does-not-explain)
-12. [Open items](#11-open-items)
-13. [How the conclusions changed](#12-how-the-conclusions-changed)
-14. [Verification](#13-verification)
-15. [Sources](#14-sources)
+0. [What this note asks, settles and leaves open](#0-what-this-note-asks-settles-and-leaves-open)
+1. [Worlds that answer](#1-worlds-that-answer)
+2. [Interference without interaction](#2-interference-without-interaction)
+3. [The rule: drift and push](#3-the-rule-drift-and-push)
+4. [What is owed, and to whom](#4-what-is-owed-and-to-whom)
+5. [Leaning](#5-leaning)
+6. [Does it work?](#6-does-it-work)
+7. [The alternative: permanent answers](#7-the-alternative-permanent-answers)
+8. [Relation to the other representations](#8-relation-to-the-other-representations)
+9. [What might leaning be?](#9-what-might-leaning-be)
+10. [What this does not explain](#10-what-this-does-not-explain)
+11. [Open items](#11-open-items)
+12. [How the conclusions changed](#12-how-the-conclusions-changed)
+13. [Verification](#13-verification)
+14. [Sources](#14-sources)
 
 ## 0. What this note asks, settles and leaves open
 

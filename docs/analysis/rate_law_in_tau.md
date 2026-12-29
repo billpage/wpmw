@@ -29,18 +29,18 @@
 
 ---
 
-1. [What this note asks, settles and leaves open](#0-what-this-note-asks-settles-and-leaves-open)
-2. [The question, and the model](#1-the-question-and-the-model)
-3. [The flux the turns must carry](#2-the-flux-the-turns-must-carry)
-4. [One rate per world cannot carry it](#3-one-rate-per-world-cannot-carry-it)
-5. [Read backward, a history needs a density](#4-read-backward-a-history-needs-a-density)
-6. [Where the missing information can live](#5-where-the-missing-information-can-live)
-7. [A sea of hairpins](#6-a-sea-of-hairpins)
-8. [The demo](#7-the-demo)
-9. [Conclusion](#8-conclusion)
-10. [Open items](#9-open-items)
-11. [Verification](#10-verification)
-12. [Sources](#11-sources)
+0. [What this note asks, settles and leaves open](#0-what-this-note-asks-settles-and-leaves-open)
+1. [The question, and the model](#1-the-question-and-the-model)
+2. [The flux the turns must carry](#2-the-flux-the-turns-must-carry)
+3. [One rate per world cannot carry it](#3-one-rate-per-world-cannot-carry-it)
+4. [Read backward, a history needs a density](#4-read-backward-a-history-needs-a-density)
+5. [Where the missing information can live](#5-where-the-missing-information-can-live)
+6. [A sea of hairpins](#6-a-sea-of-hairpins)
+7. [The demo](#7-the-demo)
+8. [Conclusion](#8-conclusion)
+9. [Open items](#9-open-items)
+10. [Verification](#10-verification)
+11. [Sources](#11-sources)
 
 ## 0. What this note asks, settles and leaves open
 

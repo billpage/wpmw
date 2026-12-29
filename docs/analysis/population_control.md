@@ -34,17 +34,17 @@
 > raises the absorbed share past one half but never improves on K1s10
 > (-0.054 to -0.064 against -0.022); without the credit it is a contact sink.
 
-1. [What this note asks, settles and leaves open](#0-what-this-note-asks-settles-and-leaves-open)
-2. [Setting, observables and the yardstick](#1-setting-observables-and-the-yardstick)
-3. [Proposition PC2: what a sink keeps decides its error](#2-proposition-pc2-what-a-sink-keeps-decides-its-error)
-4. [K1 resampling and the dipole centre](#3-k1-resampling-and-the-dipole-centre)
-5. [Proposition PC5: absorption with a tolerance](#4-proposition-pc5-absorption-with-a-tolerance)
-6. [Results](#5-results)
-7. [What the specification takes from this](#6-what-the-specification-takes-from-this)
-8. [Figure](#7-figure)
-9. [Numerical verification](#8-numerical-verification)
-10. [Open items](#9-open-items)
-11. [Sources](#10-sources)
+0. [What this note asks, settles and leaves open](#0-what-this-note-asks-settles-and-leaves-open)
+1. [Setting, observables and the yardstick](#1-setting-observables-and-the-yardstick)
+2. [Proposition PC2: what a sink keeps decides its error](#2-proposition-pc2-what-a-sink-keeps-decides-its-error)
+3. [K1 resampling and the dipole centre](#3-k1-resampling-and-the-dipole-centre)
+4. [Proposition PC5: absorption with a tolerance](#4-proposition-pc5-absorption-with-a-tolerance)
+5. [Results](#5-results)
+6. [What the specification takes from this](#6-what-the-specification-takes-from-this)
+7. [Figure](#7-figure)
+8. [Numerical verification](#8-numerical-verification)
+9. [Open items](#9-open-items)
+10. [Sources](#10-sources)
 
 ## 0. What this note asks, settles and leaves open
 

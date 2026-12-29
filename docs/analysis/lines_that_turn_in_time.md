@@ -46,20 +46,20 @@
 
 ---
 
-1. [Status and provenance](#0-status-and-provenance)
-2. [The short answer](#1-the-short-answer)
-3. [Stueckelberg and Feynman](#2-stueckelberg-and-feynman)
-4. [David Cyganski's slides](#3-david-cyganskis-slides)
-5. [Cartan's equations of motion: where and when](#4-cartans-equations-of-motion-where-and-when)
-6. [A toy: lines as level sets of the cumulative distribution](#5-a-toy-lines-as-level-sets-of-the-cumulative-distribution)
-7. [A Wigner function: the first excited state with a cubic term](#6-a-wigner-function-the-first-excited-state-with-a-cubic-term)
-8. [The analogy and where it stops](#7-the-analogy-and-where-it-stops)
-9. [A world with a direction: equations of motion](#8-a-world-with-a-direction-equations-of-motion)
-10. [Conclusion](#9-conclusion)
-11. [Open items](#10-open-items)
-12. [Verification](#11-verification)
-13. [Sources](#12-sources)
-14. [Addendum: a turn as a moving mirror](#13-addendum-a-turn-as-a-moving-mirror)
+0. [What this note asks, settles and leaves open](#0-what-this-note-asks-settles-and-leaves-open)
+1. [The short answer](#1-the-short-answer)
+2. [Stueckelberg and Feynman](#2-stueckelberg-and-feynman)
+3. [David Cyganski's slides](#3-david-cyganskis-slides)
+4. [Cartan's equations of motion: where and when](#4-cartans-equations-of-motion-where-and-when)
+5. [A toy: lines as level sets of the cumulative distribution](#5-a-toy-lines-as-level-sets-of-the-cumulative-distribution)
+6. [A Wigner function: the first excited state with a cubic term](#6-a-wigner-function-the-first-excited-state-with-a-cubic-term)
+7. [The analogy and where it stops](#7-the-analogy-and-where-it-stops)
+8. [A world with a direction: equations of motion](#8-a-world-with-a-direction-equations-of-motion)
+9. [Conclusion](#9-conclusion)
+10. [Open items](#10-open-items)
+11. [Verification](#11-verification)
+12. [Sources](#12-sources)
+13. [Addendum: a turn as a moving mirror](#13-addendum-a-turn-as-a-moving-mirror)
 
 ## 0. What this note asks, settles and leaves open
 

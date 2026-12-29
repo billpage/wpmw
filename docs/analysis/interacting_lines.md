@@ -36,19 +36,19 @@
 
 ---
 
-1. [What this note asks, settles and leaves open](#0-what-this-note-asks-settles-and-leaves-open)
-2. [Symbols and words, from the start](#1-symbols-and-words-from-the-start)
-3. [A world's line and its parameters](#2-a-worlds-line-and-its-parameters)
-4. [What a fold is](#3-what-a-fold-is)
-5. [The push, and the equations of motion](#4-the-push-and-the-equations-of-motion)
-6. [The rule for finitely many worlds](#5-the-rule-for-finitely-many-worlds)
-7. [Why the no-go results do not apply](#6-why-the-no-go-results-do-not-apply)
-8. [Results](#7-results)
-9. [Relation to the other representations](#8-relation-to-the-other-representations)
-10. [What this does not do](#9-what-this-does-not-do)
-11. [Open items](#10-open-items)
-12. [Verification](#11-verification)
-13. [Sources](#12-sources)
+0. [What this note asks, settles and leaves open](#0-what-this-note-asks-settles-and-leaves-open)
+1. [Symbols and words, from the start](#1-symbols-and-words-from-the-start)
+2. [A world's line and its parameters](#2-a-worlds-line-and-its-parameters)
+3. [What a fold is](#3-what-a-fold-is)
+4. [The push, and the equations of motion](#4-the-push-and-the-equations-of-motion)
+5. [The rule for finitely many worlds](#5-the-rule-for-finitely-many-worlds)
+6. [Why the no-go results do not apply](#6-why-the-no-go-results-do-not-apply)
+7. [Results](#7-results)
+8. [Relation to the other representations](#8-relation-to-the-other-representations)
+9. [What this does not do](#9-what-this-does-not-do)
+10. [Open items](#10-open-items)
+11. [Verification](#11-verification)
+12. [Sources](#12-sources)
 
 ## 0. What this note asks, settles and leaves open
 
