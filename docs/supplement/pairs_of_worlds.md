@@ -1,0 +1,522 @@
+# Pairs of worlds: a tutorial for step 32
+
+**In most of this project a world has a sign, and the Wigner function at a point is the
+number of positive worlds there less the number of negative ones. In step 32 a world has a
+clock instead of a sign, and the Wigner function at a point is read from pairs of worlds that
+have this point in the middle. This tutorial goes from the first picture to the second. It
+says how pairs are represented, how they start, how they evolve and how they are counted, and
+it walks through the program that does it. The main surprise: no program ever stores a pair.**
+
+---
+
+0. [How to read this](#0-how-to-read-this)
+1. [From one signed world to two worlds with clocks](#1-from-one-signed-world-to-two-worlds-with-clocks)
+2. [How a pair is represented](#2-how-a-pair-is-represented)
+3. [How pairs start](#3-how-pairs-start)
+4. [How a pair evolves](#4-how-a-pair-evolves)
+5. [How pairs are counted](#5-how-pairs-are-counted)
+6. [The algorithm](#6-the-algorithm)
+7. [Reading results from a run](#7-reading-results-from-a-run)
+8. [Questions a reader may have](#8-questions-a-reader-may-have)
+9. [Verification](#9-verification)
+
+## 0. How to read this
+
+A companion to step 32, [`opposite_worlds.md`](../analysis/opposite_worlds.md), written on 29 December 2026 after Bill Page's review of it. You need no other step of the ladder. Labels OW are in step 32, and PW1 and PW2 are here. The standing is that of step 32: a proposal. PW1 and PW2 are mathematics about it, and correct nothing.
+
+**One particle on a line.** A place in phase space is a position and a momentum, $`z = (q, p)`$.
+
+**Four things have been called a pair or a partner in this project.** Only the first is the subject here.
+
+| words | what it is | do the two act on each other? |
+|---|---|---|
+| **pair of worlds**, or opposite pair | any two worlds, asked about the point half way between them | no; the pair is only a way of reading $`W`$ |
+| worlds in contact | worlds at the same *position* with different momenta | yes, by the exchange of OW7 |
+| sea pair | a positive and a negative world that travel together (steps 4 to 24) | not used in step 32 |
+| partner packet | a fixed bell-shaped function $`g`$, about one cell $`h`$ in size, that every world adds to the wave function | not a world at all |
+
+The first two are easy to confuse. *Pairs across a point* give $`W`$. *Worlds at one position* push each other. They are different pairs, and the dynamics needs only the second kind.
+
+---
+
+## 1. From one signed world to two worlds with clocks
+
+**The signed picture.** Take many worlds, each with a place and a sign $`\varepsilon = \pm1`$. Then
+
+```math
+W(Z) \approx \frac{\text{positive worlds near } Z\ -\ \text{negative worlds near } Z}{\text{normalisation}} .
+```
+
+One world is one entry in the sum. The sign belongs to the world, and the world is *at* the place where it counts.
+
+**The pair picture.** Now a world has a place and a clock, and no sign. A sign appears only when two worlds $`j`$ and $`k`$ are compared. It is the cosine of an angle $`\varphi`$ between their clocks, and it counts at the point *half way between* them, where nobody has to be.
+
+![One signed world, and one pair](https://raw.githubusercontent.com/billpage/wpmw/output/figures/pairs_of_worlds_idea.png)
+
+**Figure 1.** *The same entry in the sum for $`W`$, held in two ways.*
+
+So the translation is:
+
+| signed worlds | pairs of worlds with clocks |
+|---|---|
+| a world at $`Z`$ | two worlds with $`Z`$ half way between them |
+| its sign, $`+1`$ or $`-1`$ | $`\cos\varphi`$, anything between $`+1`$ and $`-1`$ |
+| the sign is stored | the sign is worked out from two clocks |
+| $`M`$ worlds give $`M`$ entries | $`N`$ worlds give $`N(N-1)/2`$ pairs |
+| a world contributes at one place | a world takes part in $`N - 1`$ pairs, at $`N - 1`$ different places |
+| where $`W`$ is negative there must be negative worlds | where $`W`$ is negative there may be nobody |
+
+The last two rows are the change of thinking that is needed. **A signed world is an entry. A world with a clock is not an entry; it is one half of many.**
+
+![The same state three times](https://raw.githubusercontent.com/billpage/wpmw/output/figures/pairs_of_worlds_count.png)
+
+**Figure 2.** *Two pulses with an empty gap, in opposite phase. (a) Signed worlds. About four in ten have to sit in the gap, in stripes of both signs. (b) The same state as 100 worlds with clocks, shown by their hands. The gap is empty. (c) The middles of all 4950 pairs of the worlds in (b), coloured by the sign of $`\cos\varphi`$. The stripes are back, though nobody put them there.*
+
+---
+
+## 2. How a pair is represented
+
+**What is stored.** A list of worlds. For each world $`k`$ there are three numbers: $`q_k`$, $`p_k`$ and the reading $`\theta_k`$ of its clock. (A fourth, $`n_k`$, says how crowded its place is. It is worked out from the others at every step.) That is all. There is no list of pairs, and no world knows which pairs it is in.
+
+**What is worked out.** For any two worlds $`j`$ and $`k`$:
+
+```math
+\text{the middle:}\quad Z_{jk} = (X, P) = \Bigl(\frac{q_j + q_k}2,\ \frac{p_j + p_k}2\Bigr) ,
+\qquad
+\text{the angle:}\quad \varphi_{jk} = \theta_k - \theta_j - \frac{P\,(q_k - q_j)}{\hbar} .
+```
+
+The last term compares clocks that are kept at different positions. A wave of momentum $`P`$ turns by $`P\,(q_k - q_j)/\hbar`$ on the way from $`q_j`$ to $`q_k`$, even when nothing is out of step. (This is the [lever](../GLOSSARY.md#lever) of the ladder.) Exchanging $`j`$ and $`k`$ only reverses the sign of $`\varphi`$, so $`\cos\varphi`$ belongs to the pair.
+
+**What a pair says about $`W`$.** In §16 of step 32 the worlds together make a wave function, their *company*: each adds one packet, turned by its clock and weighted by $`1/\sqrt{n_k}`$,
+
+```math
+\hat\psi(x) = \frac1N\sum_k \frac{e^{i\theta_k}}{\sqrt{n_k}}\;g(x - q_k)\,e^{ip_k(x - q_k)/\hbar} .
+```
+
+$`W`$ is a product of two wave functions, so it is a sum over two worlds at a time.
+
+**Proposition PW1 (the sum over pairs).** *Let $`g`$ be real and even, and let $`G(u, v)`$ be its own Wigner function, a hill of the size of a cell $`h`$ around the origin. Then the Wigner function of $`\hat\psi`$ is exactly*
+
+```math
+W(Z) = \frac1{\mathcal N}\Bigl[\;\sum_j \frac{G(Z - z_j)}{n_j}
+\;+\; \sum_{j < k} \frac{2\,G(Z - Z_{jk})}{\sqrt{n_j n_k}}\,
+\cos\Bigl(\varphi_{jk} + \frac{u\,(p_k - p_j) - v\,(q_k - q_j)}\hbar\Bigr)\Bigr] ,
+```
+
+*with $`(u, v) = Z - Z_{jk}`$ the distance from the middle, and $`\mathcal N`$ the number that makes $`\int W = 1`$.*
+
+*Proof.* By Royer's formula $`\tfrac h2 W(Z) = \langle\Pi_Z\rangle`$, and $`\hat\psi`$ is a sum of packets, so $`W(Z)`$ is a double sum of $`\langle g_j|\Pi_Z|g_k\rangle`$. The half turn takes the packet at $`z_k`$ to the packet at the opposite place $`2Z - z_k`$, times $`e^{2iP(X - q_k)/\hbar}`$ (Lean: `packet_halfTurn`). Its overlap with the packet at $`z_j`$ depends only on the distance between the two places, which is $`2(Z - Z_{jk})`$. For an even real $`g`$ that overlap is $`\tfrac h2 G(Z - Z_{jk})`$ times a phase. The two phases add up to the angle in the formula (Lean: `pair_phase`). The entries $`(j, k)`$ and $`(k, j)`$ are complex conjugates, so together they give twice the cosine. $`\square`$
+
+SymPy confirms the whole of it for a Gaussian $`g`$, with the integral (Part A1).
+
+In words:
+
+- **A pair is a smeared signed world.** Its entry is a hill $`G`$ centred half way between the two worlds, with the sign $`\cos\varphi_{jk}`$ in the middle.
+- **It has stripes.** Away from the middle the cosine turns. The stripes run along the line that joins the two worlds, and they are finer the farther apart the two are. So a pair of distant worlds adds as much negative as positive.
+- **It reaches one cell.** "Exactly opposite" in OW6 was about places of a filled lattice. For single worlds, *opposite about $`Z`$* means: with a middle within a packet's width of $`Z`$.
+- **Every world also stands opposite itself.** That is the first sum, with $`Z_{jj} = z_j`$ and $`\varphi = 0`$. It is always positive, and its share falls as $`1/N`$. So in the end all of $`W`$ comes from pairs, the positive hills included. Those come from pairs of near neighbours.
+
+### Four worlds, written out
+
+Two pulses at $`-3`$ and $`+3`$ in opposite phase, $`\hbar = 1`$, two worlds on each side (Part B):
+
+| world | $`q`$ | $`p`$ | clock $`\theta/\pi`$ | $`n`$ |
+|---|---|---|---|---|
+| 1 | −3.3 | +0.4 | −0.019 | 0.439 |
+| 2 | −2.8 | −0.5 | −0.016 | 0.451 |
+| 3 | +2.7 | +0.3 | +0.986 | 0.447 |
+| 4 | +3.2 | −0.2 | +0.994 | 0.476 |
+
+Four worlds have six pairs. What do they add to $`\tfrac h2 W`$ at the middle of the gap, $`(0, 0)`$?
+
+| pair | middle $`(X, P)`$ | $`\varphi/\pi`$ | $`\cos\varphi`$ | adds at $`(0, 0)`$ |
+|---|---|---|---|---|
+| 1, 2 | (−3.05, −0.05) | +0.011 | +0.999 | 0.000 |
+| 1, 3 | (−0.30, +0.35) | +0.336 | +0.492 | −0.220 |
+| 1, 4 | (−0.05, +0.10) | +0.806 | −0.820 | −0.269 |
+| 2, 3 | (−0.05, −0.10) | −0.823 | −0.850 | −0.273 |
+| 2, 4 | (+0.20, −0.35) | −0.322 | +0.531 | −0.232 |
+| 3, 4 | (+2.95, +0.05) | 0.000 | +1.000 | 0.000 |
+| each with itself | at the four worlds | 0 | +1 | 0.000 |
+| **sum** | | | | **−0.994** |
+
+The exact value is $`-1`$, as negative as $`W`$ can be.
+
+- The pairs *across* the gap do it, and nobody is in the gap. The pairs on one side have their middles far away and add nothing here. They make the positive hills at $`\pm3`$.
+- Look at the pair 1, 3. In its own middle its sign is positive, and yet it adds a negative amount at $`(0, 0)`$. That is the stripes: half a unit away from the middle the cosine has turned over. This is why each pair has to be asked about $`Z`$, and cannot be given one sign for good.
+
+(These four were placed by hand near the centres of the pulses. Four worlds drawn at random do much worse, see §5.)
+
+---
+
+## 3. How pairs start
+
+**Pairs are not prepared.** Only worlds are, one at a time and independently:
+
+1. Work out the amplitude of the initial state, $`\Phi(q, p) = \int g(s)\,\psi_0(q + s)\,e^{-ips/\hbar}\,ds`$ (Definition OW3).
+2. Draw $`N`$ places at random with the density $`n(q, p) = |\Phi(q, p)|^2`$. This is never negative, so it is ordinary sampling.
+3. Set the clock of each world to $`\theta_k = \arg\Phi(q_k, p_k)`$.
+
+With that, all $`N(N-1)/2`$ pairs exist, with the right angles. Nobody chose who is paired with whom.
+
+| | signed worlds | worlds with clocks |
+|---|---|---|
+| density to draw from | $`\lvert W\rvert`$ | $`n = \lvert\Phi\rvert^2`$ |
+| then give each | the sign of $`W`$ at its place | the phase of $`\Phi`$ at its place |
+| the initial interference is in | the signs, and the worlds that sit in the stripes | the clocks alone |
+
+Can one really set only single clocks and get every pair right? Yes, because the angles are not independent: $`\varphi_{jk}`$ is a difference of two readings. There are $`N`$ clocks and about $`N^2/2`$ angles. This is also what limits the picture. Angles that are *not* differences of single readings belong to no wave function (compare R1 of step 6).
+
+---
+
+## 4. How a pair evolves
+
+**A pair has no law of its own.** Each world moves, and the pair is whatever they become. But it is useful to see what that means for the entry in $`W`$, since a signed world's entry is so simple: it moves along Newton's path and keeps its sign.
+
+**While the worlds are not in contact,** each moves by Newton, and its clock runs at the rate $`\mathcal L/\hbar = (p^2/2m - V(q))/\hbar`$.
+
+**Proposition PW2 (the turning of a pair).** *Then the middle of the pair moves by $`\dot X = P/m`$, $`\dot P = -\tfrac12[V'(q_j) + V'(q_k)]`$, and the angle turns at the rate*
+
+```math
+\dot\varphi_{jk} = -\frac1\hbar\Bigl[V(q_k) - V(q_j) - (q_k - q_j)\,\frac{V'(q_j) + V'(q_k)}2\Bigr] .
+```
+
+*For a potential that is at most quadratic the middle moves by Newton's equations and the angle does not change.*
+
+*Proof.* Differentiate the definitions in §2 and put in Newton's equations and the rate of the clocks (Lean: `pair_turning`; Part A2). For a quadratic $`V`$, $`V'`$ is linear, so the mean of the two forces is the force at the middle, and the bracket is zero (Lean: `trapezoid_quadratic`). $`\square`$
+
+- **What turns a pair is an error of the trapezoid rule.** The bracket compares the true difference of the potential with the difference one would guess from the forces at the two ends. To lowest order $`\dot\varphi = V'''\,(q_k - q_j)^3/12\hbar`$ (Part A3). So close pairs hardly turn and distant pairs turn fast.
+- **In free flight and in a harmonic well a pair behaves just like a signed world.** Its middle follows Newton's path and its sign is constant. The two pictures cannot be told apart there.
+- **Otherwise it differs in two ways.** The middle leaves Newton's path, and the sign turns *gradually* through zero. Signed worlds cannot do that. A sign is fixed for life, so the compensated ladder has to create and remove worlds to change $`W`$. Here nothing is created: there are $`N`$ worlds and $`N(N-1)/2`$ pairs from beginning to end.
+
+![One pair in motion](https://raw.githubusercontent.com/billpage/wpmw/output/figures/pairs_of_worlds_motion.png)
+
+**Figure 3.** *Two worlds (blue), their middle (dashed), and the Newton path that starts at the middle (gray), without contact. Black lines join the two worlds at three times. (a) In a harmonic well the middle follows Newton. (b) In the double well one world crosses the top of the barrier and the other turns back. (c) The angle stays constant in the first case and turns in the second.*
+
+**When worlds are in contact** (at the same position, with different momenta), two more things happen to each world: it is pushed to another momentum, and its clock is turned (OW7, and OW12 for the rate). Both change the pair. If $`F_j`$ and $`F_k`$ are the pushes and $`\dot\theta^{c}`$ the turning by contact, the angle turns in addition by $`\dot\theta^{c}_k - \dot\theta^{c}_j - \tfrac12(F_j + F_k)(q_k - q_j)/\hbar`$.
+
+**The pair does not cause any of this.** Worlds $`j`$ and $`k`$ are in general far apart and do not feel each other. Each one deals with the worlds at *its own* position. Figure 3b shows what goes wrong without contact. The pairs would turn at the wrong total rate, and $`W`$ would be that of Newton's paths with clocks, which fails in the double well (an rms error of 0.33 against 0.0001 in the first table of §8 of step 32).
+
+---
+
+## 5. How pairs are counted
+
+Three rules, all contained in PW1.
+
+**1. Every pair counts once, and none is left out.** $`N`$ worlds have $`N(N-1)/2`$ pairs. A world is not used up by being in one.
+
+**2. A pair counts where its middle is.** To find $`W(Z)`$ go through all pairs and weigh each by how near its middle is to $`Z`$, that is by $`G(Z - Z_{jk})`$, and by the cosine.
+
+**3. Each counts with the weight $`1/\sqrt{n_j n_k}`$.** Why? Suppose there are 4 worlds at a place $`z`$ and 9 at the opposite place $`z'`$, all clocks in step. That makes $`4\times9 = 36`$ pairs. Each has the weight $`1/\sqrt{4\times9} = 1/6`$, and together they count
+
+```math
+36 \times \tfrac16 = 6 = \sqrt{4 \times 9} .
+```
+
+So two crowds count as the *square root* of the product of their numbers. That is the rule of OW6 for places, $`\sqrt{n\,n'}\cos\varphi`$, and it is why the two forms agree. It is also the count of two slits: with amplitudes 2 and 3 the bright output is $`(2 + 3)^2/4 = 6.25`$, the dark one $`(3 - 2)^2/4 = 0.25`$. Together they make $`6.5 = (4 + 9)/2`$, half of the worlds present, because in the sum over all places this pair of places comes up twice. The difference is 6 again.
+
+**In step 32 both ways are used:**
+
+| | the worlds | a pair is | it counts |
+|---|---|---|---|
+| by places (OW6; `Clocks.parity`) | a lattice of places, each with a number $`n`$ and one clock | two *places* exactly opposite about $`Z`$ | $`\sqrt{n\,n'}\cos\varphi`$ |
+| one by one (PW1; `pair_terms`) | a list of single worlds | two *worlds* | $`G(Z - Z_{jk})\cos(\ldots)/\sqrt{n_j n_k}`$ |
+
+**How many worlds does it take?** The two pulses again, worlds drawn at random as in §3, $`\tfrac h2 W`$ in the middle of the empty gap. The exact value is $`-1`$ (Part C):
+
+| worlds | pairs | mean over many draws | scatter of one draw | worlds with $`\lvert q\rvert < 1`$ |
+|---|---|---|---|---|
+| 4 | 6 | −0.32 | 0.26 | 0.01 |
+| 10 | 45 | −0.53 | 0.22 | 0.02 |
+| 100 | 4950 | −0.86 | 0.10 | 0.24 |
+| 1000 | 499 500 | −0.980 | 0.009 | 2.5 |
+
+Few worlds give too small a value, because the terms in which a world stands opposite itself take a share of the total. That share falls as $`1/N`$.
+
+---
+
+## 6. The algorithm
+
+**The dynamics does not use pairs across a point.** It uses worlds one by one, and worlds in contact. This is one step of length $`dt`$ (with $`\hbar = m = 1`$).
+
+| | what happens | to each world | rule |
+|--|------|---------------|----|
+| 1 | half a step of Newton | $`q`$ and $`p`$ move; $`\theta`$ grows by $`\tfrac12 dt\,\mathcal L`$ | OW4, P1 |
+| 2 | look at the company | from *all* $`(q_k, p_k, \theta_k)`$ make $`\hat\psi`$, and from it the amplitude $`\Phi_0`$ on a grid | OW11 |
+| 3 | contact | $`\Phi_1 = e^{-i\,dt\,R_\kappa}\,\Phi_0`$: at each position separately, what the exchange makes of the amplitude in $`dt`$ | OW4, OW7 |
+| 4 | push | at each position the numbers change from $`\lvert\Phi_0\rvert^2`$ to $`\lvert\Phi_1\rvert^2`$. Each world moves to the momentum where it has the same rank as before | OW9(a) |
+| 5 | turn the clock | $`\theta`$ grows by the change of $`\arg\Phi`$, from $`\Phi_0`$ at the old momentum to $`\Phi_1`$ at the new one | OW12(b) |
+| 6 | half a step of Newton | as 1, in the opposite order | OW4, P1 |
+
+The grid in 2 and 3 is only for looking things up. No world sits on it, and $`\hat\psi`$, $`\Phi_0`$ and $`\Phi_1`$ are thrown away at the end of the step. What goes on to the next step is the list of worlds.
+
+![The push, and a run](https://raw.githubusercontent.com/billpage/wpmw/output/figures/pairs_of_worlds_algorithm.png)
+
+**Figure 4.** *(a) Step 4 at the top of the barrier of the double well, for a contact of 0.2 (ten times the step, to make it visible). The curves say what fraction of the worlds has less than a given momentum. Each world goes across from one curve to the other. (b) The minimal program below: the chance of finding the particle on the right.*
+
+**The whole program** is [`src/opposite_worlds_minimal.py`](../../src/opposite_worlds_minimal.py), about a hundred lines of NumPy. Here it is in full, in four parts.
+
+*(i) The potential, the grids for looking things up, the partner packet $`g`$ and the exchange $`R_\kappa`$.*
+
+```python
+import numpy as np
+from numpy.fft import fft, ifft, fftfreq, fftshift, ifftshift
+
+# the potential, its slope, and the wave function at the start (hbar = m = 1)
+V    = lambda x: 0.32 * x * x + 3 * np.exp(-x * x / 0.72)
+dV   = lambda x: 0.64 * x - 3 * x / 0.36 * np.exp(-x * x / 0.72)
+psi0 = lambda x: np.exp(-(x + 1.5) ** 2)
+
+# grids for looking things up (no world sits on them)
+KAPPA, DT, dx, dp = 4.0, 0.02, 0.125, 0.2
+x, p_ = -8 + dx * np.arange(128), dp * np.arange(-64, 64)
+s = 2 * np.pi * fftfreq(128, dp)              # the distance s = x - q, conjugate to p
+C = 0.25 * KAPPA * DT                         # chirp of the packet in mid-step
+# the partner packet, and the exchange R_kappa(q, s) of OW4
+g = lambda s, c=0.0: (2 / np.pi) ** 0.25 * np.exp(-s * s - 1j * c * s * s)
+R = V(x[:, None] + s) - V(x)[:, None] - dV(x)[:, None] * s - 0.5 * KAPPA * s * s
+```
+
+*(ii) The formulas.* `amplitude` *is OW3,* `company` *is OW11 and* `start` *is §3. The small chirp* `c` *allows for the change of the packet itself during half a step.*
+
+```python
+def amplitude(psi, c=0.0):
+    """OW3: Phi(q, p) = int g(s) psi(q + s) e^{-ips} ds; sum |Phi|^2 dx dp / 2pi = 1"""
+    k = 2 * np.pi * fftfreq(len(x), dx)
+    f = g(s, c) * ifft(np.exp(1j * k[:, None] * s) * fft(psi)[:, None], axis=0)
+    F = fftshift(fft(f, axis=1), axes=1)
+    return F / np.sqrt((abs(F) ** 2).sum() * dx * dp / (2 * np.pi))
+
+def at(F, q, p, p0=p_[0]):
+    """A grid F looked up at the places (q, p) of the worlds (linear interpolation)."""
+    a, b = (q - x[0]) / dx, np.clip((p - p0) / dp, 0, F.shape[1] - 1.001)
+    i, j = a.astype(int), b.astype(int)
+    a, b = a - i, b - j
+    return ((1 - a) * ((1 - b) * F[i, j] + b * F[i, j + 1])
+            + a * ((1 - b) * F[i + 1, j] + b * F[i + 1, j + 1]))
+
+def company(q, p, th, n, c=0.0):
+    """OW11: the wave function of all worlds, one packet each, turned by its clock."""
+    a = np.exp(1j * th) / np.sqrt(np.maximum(n, 1e-3 * n.max()))
+    psi = np.zeros(len(x), complex)
+    for k in np.array_split(np.arange(len(q)), len(q) // 2000 + 1):   # in portions
+        u = x[:, None] - q[k]
+        psi += (a[k] * np.conj(g(u, c)) * np.exp(1j * p[k] * u)).sum(1)
+    return psi
+
+def start(N, rng):
+    """N worlds, drawn one by one from n = |Phi|^2, each clock set to arg Phi."""
+    F = amplitude(psi0(x))
+    w = (abs(F) ** 2).ravel()
+    i, j = np.unravel_index(rng.choice(w.size, N, p=w / w.sum()), F.shape)
+    q, p = x[i] + dx * (rng.random(N) - 0.5), p_[j] + dp * (rng.random(N) - 0.5)
+    f = at(F, q, p)
+    return q, p, np.angle(f), abs(f) ** 2
+```
+
+*(iii) One step, with the numbers of the table.*
+
+```python
+def step(q, p, th, n):
+    # 1. every world for itself: Newton, and the clock at the rate L
+    q, th = q + 0.5 * DT * p, th + 0.25 * DT * p * p
+    p, th = p - 0.5 * DT * dV(q), th - 0.5 * DT * V(q)
+    # 2. look at the company
+    F0 = amplitude(company(q, p, th, n, C), C)
+    # 3. contact: what the exchange makes of the amplitude in one step
+    f = np.exp(-1j * DT * R) * ifft(ifftshift(F0, axes=1), axis=1)
+    F1 = fftshift(fft(f, axis=1), axes=1)
+    # 4. pushes: at each q the worlds keep their order in momentum
+    #    while the numbers go from |F0|^2 to |F1|^2
+    cum = lambda n: np.insert(np.cumsum(n, axis=1) / n.sum(1)[:, None], 0, 0, axis=1)
+    C0, C1, edges = cum(abs(F0) ** 2), cum(abs(F1) ** 2), dp * (np.arange(129) - 64.5)
+    rank, a = at(C0, q, p, edges[0]), (q - x[0]) / dx
+    i, a = a.astype(int), a % 1
+    new = np.array([np.interp(r, (1 - b) * C1[k] + b * C1[k + 1], edges)
+                    for r, k, b in zip(rank, i, a)])
+    # 5. the clock turns with the phase of the company, from the old place to the new
+    f0, f1 = at(F0, q, p), at(F1, q, new)
+    th, n, p = th + np.angle(f1 * np.conj(f0)), abs(f1) ** 2, new
+    # 6. the second half of 1, backwards
+    p, th = p - 0.5 * DT * dV(q), th - 0.5 * DT * V(q)
+    q, th = q + 0.5 * DT * p, th + 0.25 * DT * p * p
+    return q, p, th, n
+```
+
+*(iv) The exact solution, for comparison, and a run.*
+
+```python
+def exact(t):
+    """Schroedinger's equation by diagonalisation, for the comparison only."""
+    X, k = -8 + 0.03125 * np.arange(512), 2 * np.pi * fftfreq(512, 0.03125)
+    T = ifft(0.5 * k[:, None] ** 2 * fft(np.eye(512), axis=0), axis=0).real
+    e, v = np.linalg.eigh(T + np.diag(V(X)))
+    return ((v * np.exp(-1j * e * t)) @ (v.T @ psi0(X)))[::4]
+
+if __name__ == "__main__":
+    right = lambda f: (abs(f[x > 0]) ** 2).sum() / (abs(f) ** 2).sum()
+    norm2 = lambda f: np.vdot(f, f).real
+    q, p, th, n = start(5000, np.random.default_rng(1))
+    for i in range(1, 501):
+        q, p, th, n = step(q, p, th, n)
+        if i % 100 == 0:
+            a, b = company(q, p, th, n), exact(i * DT)
+            overlap = abs(np.vdot(b, a)) ** 2 / norm2(a) / norm2(b)
+            print(f"t = {i * DT:4.1f}: overlap with the exact state {overlap:.4f}; "
+                  f"chance on the right {right(a):.4f}, exact {right(b):.4f}; "
+                  f"worlds there {(q > 0).mean():.4f}")
+```
+
+With 5000 worlds and 500 steps it takes about half a minute and keeps an overlap of 0.992 with the exact state at $`t = 10`$. The step never sees Schrödinger's equation. The program solves it separately, to compare.
+
+**Step 32 uses four programs,** and they do not all move single worlds.
+
+| program | what is stored | who moves | used in step 32 for |
+|---|---|---|---|
+| `Clocks.run` | the amplitude $`\Phi`$ on a grid of places: infinitely many worlds | numbers and clocks at the places; no single worlds | first table of §8, two particles (§10), parities (§5) |
+| `counts_only` | a whole number of worlds and one clock at each place | the same, rounded to whole numbers after each step | second table of §8 |
+| `follow` | $`\Phi`$ on a grid, and 20 000 single worlds beside it | the single worlds follow $`\Phi`$ by pushes or jumps, and do not act back on it | paths of single worlds, §9 |
+| `study_own_clocks.run`, and the minimal program | only the list of worlds | worlds with their own clocks. They make the company, and the company moves them | §16 |
+
+The first three are in `src/wpmwlib/opposite_worlds.py`. The last is the model that §16 of step 32 prefers, and the one described above.
+
+---
+
+## 7. Reading results from a run
+
+At the end there is a list of worlds. What can be read from it?
+
+- **Where the particle is.** Not by counting worlds. $`q_k`$ is the place of a *world*, and the packet blurs it. Take $`|\hat\psi(x)|^2`$. In figure 4b, at $`t = 2`$, counting worlds gives 0.052 and $`\hat\psi`$ gives 0.032, where 0.039 is exact. The error of $`\hat\psi`$ shrinks with more worlds and smaller steps. That of counting does not.
+- **$`W`$ at a point, by pairs.** Go through all pairs as in §5.
+- **The same by the wave function.** Make $`\hat\psi`$ and use Wigner's formula. By PW1 it gives exactly the same number, with $`N`$ operations in place of $`N^2`$. So programs do that when they need $`W`$, and the pairs are the *meaning* of the result more than a way to get it.
+
+After the run of the minimal program ($`t = 10`$, 5000 worlds, 12.5 million pairs; Part E):
+
+| $`Z`$ | $`\tfrac h2 W`$ by pairs | exact | worlds within 0.5 of $`Z`$ |
+|---|---|---|---|
+| (−1.5, 0) | +0.772 | +0.737 | 461 |
+| (+1.5, 0) | +0.222 | +0.233 | 132 |
+| (0, +0.4) | +0.756 | +0.796 | 97 |
+| (0, −0.4) | −0.654 | −0.658 | 43 |
+| (+0.25, −0.4) | −0.580 | −0.582 | 36 |
+| (0, 0) | +0.025 | +0.011 | 61 |
+| (+3.5, +2.0) | −0.004 | +0.001 | 5 |
+
+The two strongest values near the barrier, one of each sign, are at places with few worlds. They were not there at the start: they were made by the motion of the worlds and the turning of their clocks. This is one seed, and errors of a few hundredths are what 5000 worlds give.
+
+---
+
+## 8. Questions a reader may have
+
+**Is a pair two halves of one thing, made together?** No. It is like the distance between two people. Any two have one, and it changes when either moves.
+
+**Which world is the partner of world 17?** All the others, each about a different point. For a given $`Z`$, those that are near the opposite place $`2Z - z_{17}`$.
+
+**Do opposite worlds act on each other?** No. Contact is between worlds at the same position. An opposite pair is at the same position only if $`Z`$ is there too.
+
+**Where is a negative world?** Nowhere. There is only a negative *sum* at some points. When two groups of worlds have clocks half a turn apart, the points between them are negative.
+
+**What replaces creation and annihilation?** The turning of clocks (PW2) and the pushes. The number of worlds is constant.
+
+**If a world has a clock, why does it need the others to have a sign?** The reading of one clock has no meaning by itself: turn all clocks by the same angle and nothing changes. Only differences count.
+
+**Does each world need to know all the others?** It needs its company, the part of $`\hat\psi`$ within about a cell of its own place (§16 of step 32). That is the weak point of the picture as physics. It is also why it remains quantum mechanics in another form, and does not derive it (§12 there).
+
+---
+
+## 9. Verification
+
+**Lean** (4.36.0, Mathlib v4.36.0), `lean/Wpmw/PairsOfWorlds.lean`, commit `8a4e512`, 29 December 2026, status ok (build log `20261229-120150-build-wpmw/build.out`). All four theorems depend on `propext`, `Classical.choice` and `Quot.sound` at most (`20261229-120158-pairs-axioms`).
+
+| result | theorem | what it says |
+|---|------|-----------|
+| PW1 | `packet_halfTurn` | the half turn takes a packet at $`(q, p)`$ to one at the opposite place, times a phase, for any even function $`g`$ |
+| PW1 | `pair_phase` | the two phases add up to $`\varphi_{jk}`$ plus chord times distance from the middle |
+| PW2 | `pair_turning` | the rate of $`\varphi`$ along two Newton paths, for any $`V`$ |
+| PW2 | `trapezoid_quadratic` | it is zero for a quadratic $`V`$ |
+
+Not in Lean: the overlap integral of PW1. It is argued in the text, and SymPy does it for a Gaussian $`g`$.
+
+**Numbers.** In the programs the weights use $`n_k`$ or a thousandth of the largest $`n`$, whichever is greater. `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_pairs_of_worlds.py`, commit `bfe079c`, 29 December 2026, in Claude's workspace, about three minutes. Part A is exact, the rest is numerical. Seeds are fixed. Long lines are broken.
+
+```text
+=== Part A: exact checks (SymPy) ===
+  A1 pair formula for a Gaussian packet: prefactor 1 ; exponent minus formula: 0
+  A2 turning of a pair + [V_k - V_j - (q_k - q_j)(V'_j + V'_k)/2]: 0
+  A3 the turning about the midpoint, V to fourth order: 2*d**3*(c3 + c4*y)/3  (d: half the distance)
+=== Part B: four worlds, ten entries ===
+  two pulses at -3 and +3 in opposite phase; four worlds:
+    world 1: q = -3.3, p = +0.4, clock -0.019 pi, n = 0.439
+    world 2: q = -2.8, p = -0.5, clock -0.016 pi, n = 0.451
+    world 3: q = +2.7, p = +0.3, clock +0.986 pi, n = 0.447
+    world 4: q = +3.2, p = -0.2, clock +0.994 pi, n = 0.476
+    pair   midpoint (X, P)   phi / pi   sign cos phi   weight 1/sqrt(n n')   adds to (h/2)W at (0, 
+        0)
+    1 1    (-3.30, +0.40)      +0.000     +1.000         2.278                 +0.0000
+    1 2    (-3.05, -0.05)      +0.011     +0.999         2.247                 -0.0000
+    1 3    (-0.30, +0.35)      +0.336     +0.492         2.258                 -0.2200
+    1 4    (-0.05, +0.10)      +0.806     -0.820         2.188                 -0.2687
+    2 2    (-2.80, -0.50)      +0.000     +1.000         2.216                 +0.0000
+    2 3    (-0.05, -0.10)      -0.823     -0.850         2.227                 -0.2732
+    2 4    (+0.20, -0.35)      -0.322     +0.531         2.158                 -0.2323
+    3 3    (+2.70, +0.30)      +0.000     +1.000         2.238                 +0.0000
+    3 4    (+2.95, +0.05)      +0.000     +1.000         2.169                 +0.0000
+    4 4    (+3.20, -0.20)      +0.000     +1.000         2.103                 +0.0000
+    sum of the ten: -0.9941; exact -1.0000
+  4 worlds at z, 9 at z', clocks in step: 36 pairs, each with the weight 1/sqrt(4 x 9) = 0.1667, 
+        make 6.0 = sqrt(4 x 9); bright 6.25, dark 0.25, together 6.5
+=== Part C: W in an empty gap, from pairs ===
+  two pulses, opposite phase: (h/2) W at (0, 0), exact -1.000, and at (0, pi/12), exact +0.000
+        4 worlds,      6 pairs: -0.316 (scatter 0.264), -0.008 (scatter 0.140); worlds with |q| < 1:
+         0.01
+       10 worlds,     45 pairs: -0.526 (scatter 0.215), +0.003 (scatter 0.114); worlds with |q| < 1:
+         0.02
+      100 worlds,   4950 pairs: -0.861 (scatter 0.098), +0.006 (scatter 0.042); worlds with |q| < 1:
+         0.24
+     1000 worlds, 499500 pairs: -0.980 (scatter 0.009), -0.000 (scatter 0.010); worlds with |q| < 1:
+         2.50
+  two pulses, a quarter turn apart: (h/2) W at (0, 0), exact +0.000, and at (0, pi/12), exact +0.966
+        4 worlds,      6 pairs: -0.013 (scatter 0.128), +0.301 (scatter 0.261); worlds with |q| < 1:
+         0.01
+       10 worlds,     45 pairs: +0.004 (scatter 0.096), +0.517 (scatter 0.219); worlds with |q| < 1:
+         0.02
+      100 worlds,   4950 pairs: +0.003 (scatter 0.028), +0.832 (scatter 0.094); worlds with |q| < 1:
+         0.23
+     1000 worlds, 499500 pairs: +0.001 (scatter 0.003), +0.946 (scatter 0.016); worlds with |q| < 1:
+         2.50
+=== Part D: one pair in motion, without exchange ===
+  harmonic well, omega = 0.8: phi goes from -1.200 to -1.200; by the formula -1.200; largest 
+        distance of the midpoint from a Newton path that starts there 0.000
+  double well: phi goes from -1.200 to -0.010; by the formula -0.010; largest distance of the 
+        midpoint from a Newton path that starts there 3.219
+=== Part E: W by pairs after a run of the minimal program ===
+  minimal program, 5000 worlds, t = 10: 12497500 pairs
+    (h/2) W(-1.50, +0.00): by pairs +0.772, exact +0.737; worlds within 0.5 of the point: 461
+    (h/2) W(+1.50, +0.00): by pairs +0.222, exact +0.233; worlds within 0.5 of the point: 132
+    (h/2) W(+0.00, +0.40): by pairs +0.756, exact +0.796; worlds within 0.5 of the point: 97
+    (h/2) W(+0.00, -0.40): by pairs -0.654, exact -0.658; worlds within 0.5 of the point: 43
+    (h/2) W(+0.25, -0.40): by pairs -0.580, exact -0.582; worlds within 0.5 of the point: 36
+    (h/2) W(+0.00, +0.00): by pairs +0.025, exact +0.011; worlds within 0.5 of the point: 61
+    (h/2) W(+3.50, +2.00): by pairs -0.004, exact +0.001; worlds within 0.5 of the point: 5
+=== Part F: figures ===
+  wrote pairs_of_worlds_idea.png
+  wrote pairs_of_worlds_count.png
+  wrote pairs_of_worlds_motion.png
+  wrote pairs_of_worlds_algorithm.png
+```
+
+The minimal program (`src/opposite_worlds_minimal.py`, commit `b7adbe4`; since `bfe079c` only its layout has changed, and Parts B to E above came out the same with it):
+
+```text
+t =  2.0: overlap with the exact state 0.9983; chance on the right 0.0324, exact 0.0388; worlds 
+        there 0.0516
+t =  4.0: overlap with the exact state 0.9968; chance on the right 0.0530, exact 0.0675; worlds 
+        there 0.0790
+t =  6.0: overlap with the exact state 0.9949; chance on the right 0.0854, exact 0.1116; worlds 
+        there 0.1064
+t =  8.0: overlap with the exact state 0.9931; chance on the right 0.1506, exact 0.1738; worlds 
+        there 0.1710
+t = 10.0: overlap with the exact state 0.9919; chance on the right 0.2257, exact 0.2487; worlds 
+        there 0.2322
+```

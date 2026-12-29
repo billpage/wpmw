@@ -91,3 +91,7 @@ import Wpmw
 #print axioms Wpmw.OppositeWorlds.jumps_both_ways
 #print axioms Wpmw.OppositeWorlds.own_clock_error
 #print axioms Wpmw.OppositeWorlds.error_times_root
+#print axioms Wpmw.PairsOfWorlds.packet_halfTurn
+#print axioms Wpmw.PairsOfWorlds.pair_phase
+#print axioms Wpmw.PairsOfWorlds.pair_turning
+#print axioms Wpmw.PairsOfWorlds.trapezoid_quadratic
