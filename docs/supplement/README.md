@@ -413,7 +413,7 @@ are defined in the [glossary](../GLOSSARY.md).
 - **[`pairs_of_worlds.md`](pairs_of_worlds.md)** — A tutorial for step 32
   ([`opposite_worlds.md`](../analysis/opposite_worlds.md)), for readers used to
   worlds with a sign: how pairs of worlds are represented, how they start,
-  evolve and are counted, and the algorithm step by step, with a program of one
+  evolve and are counted, and the algorithm step by step, with a short program
   page. No program stores a pair. Proposition PW1: `W` of worlds with their own
   clocks is exactly a sum over all pairs, and each pair acts as one signed world,
   smeared over a cell, at the point half way between the two, with the cosine

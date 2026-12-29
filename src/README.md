@@ -1548,9 +1548,9 @@ see that directory's README for the ladder itself.
   far out of step those who jump arrive. R: a particle on a ring, in step with whom? F: two figures.
   Needs `numba`. A, R take seconds, F about ten minutes on two threads, C several hours on 12.
 
-- `opposite_worlds_minimal.py` — step 32 in about a page of NumPy: worlds with their own
+- `opposite_worlds_minimal.py` — step 32 in about a hundred lines of NumPy: worlds with their own
   clocks in a double well, moved by Newton and by pushes. Written to be read. It is the program
-  of `docs/supplement/pairs_of_worlds.md`, §6; `study_own_clocks.py` does the same much faster.
+  of `docs/supplement/pairs_of_worlds.md`, §6, which prints it in full (change both together); `study_own_clocks.py` does the same much faster.
   Half a minute.
 
 - `demo_pairs_of_worlds.py` — companion to `docs/supplement/pairs_of_worlds.md` (PW1, PW2),
