@@ -9,6 +9,8 @@ it walks through the program that does it. The main surprise: no program ever st
 
 ---
 
+[PDF](https://github.com/billpage/wpmw/releases/latest/download/pairs_of_worlds.pdf)
+
 0. [How to read this](#0-how-to-read-this)
 1. [From one signed world to two worlds with clocks](#1-from-one-signed-world-to-two-worlds-with-clocks)
 2. [How a pair is represented](#2-how-a-pair-is-represented)

@@ -38,6 +38,8 @@
 
 ---
 
+[PDF](https://github.com/billpage/wpmw/releases/latest/download/opposite_worlds.pdf)
+
 0. [What this note asks, settles and leaves open](#0-what-this-note-asks-settles-and-leaves-open)
 1. [From Royer, in another direction](#1-from-royer-in-another-direction)
 2. [Can particles carry parity?](#2-can-particles-carry-parity)
