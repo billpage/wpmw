@@ -506,17 +506,17 @@ Not in Lean: the overlap integral of PW1. It is argued in the text, and SymPy do
   wrote pairs_of_worlds_algorithm.png
 ```
 
-The minimal program (`src/opposite_worlds_minimal.py`, the same commit):
+The minimal program (`src/opposite_worlds_minimal.py`, commit `b7adbe4`; since `bfe079c` only its layout has changed, and Parts B to E above came out the same with it):
 
 ```text
-t =  2.0: overlap with the exact state 0.9983; chance on the right 0.0324, exact 0.0388; worlds on 
-        the right 0.0516
-t =  4.0: overlap with the exact state 0.9968; chance on the right 0.0530, exact 0.0675; worlds on 
-        the right 0.0790
-t =  6.0: overlap with the exact state 0.9949; chance on the right 0.0854, exact 0.1116; worlds on 
-        the right 0.1064
-t =  8.0: overlap with the exact state 0.9931; chance on the right 0.1506, exact 0.1738; worlds on 
-        the right 0.1710
-t = 10.0: overlap with the exact state 0.9919; chance on the right 0.2257, exact 0.2487; worlds on 
-        the right 0.2322
+t =  2.0: overlap with the exact state 0.9983; chance on the right 0.0324, exact 0.0388; worlds 
+        there 0.0516
+t =  4.0: overlap with the exact state 0.9968; chance on the right 0.0530, exact 0.0675; worlds 
+        there 0.0790
+t =  6.0: overlap with the exact state 0.9949; chance on the right 0.0854, exact 0.1116; worlds 
+        there 0.1064
+t =  8.0: overlap with the exact state 0.9931; chance on the right 0.1506, exact 0.1738; worlds 
+        there 0.1710
+t = 10.0: overlap with the exact state 0.9919; chance on the right 0.2257, exact 0.2487; worlds 
+        there 0.2322
 ```
