@@ -287,7 +287,9 @@ Rios and Ozorio de Almeida (2002) asked where the values of a semiclassical $`W`
 
 *Proof.* The first statement is OW4 with $`R_\kappa`$ left out, applied to each world. For the second, $`\int\bigl[\tfrac12(p\,dq - q\,dp) - H\,dt\bigr] = \tfrac14r^4t`$ on the circle of radius $`r`$, and a triangle with sides $`r_+`$, $`r_-`$ from the origin has the area $`\tfrac12r_+r_-`$ times the sine of the angle between them (Lean: `rios_ozorio_21`; SymPy, Part A4; Maple). $`\square`$
 
-Their prescription is semiclassical, and leaves out what OW7 adds. How much that is depends on the problem. In the double well it is nearly everything (§8).
+Dittrich, Viviescas and Sandoval (2006) and Dittrich, Gómez and Pachón (2010) made this into a propagator for any state: every pair of Newton trajectories contributes at its midpoint, with a cosine. How it compares with step 32 is in [§9 of the supplement](../supplement/pairs_of_worlds.md#9-what-was-known-before).
+
+These prescriptions are semiclassical, and leave out what OW7 adds. How much that is depends on the problem. In the double well it is nearly everything (§8).
 
 The link with the ladder is short. By CA2 the chord action has a part linear in the chord, which is Liouville streaming, and the residual $`R(X, Y)`$, which is the whole quantum part of the QLE. The odd part of $`R_\kappa(q, s)`$ in $`s`$ is that same residual, up to a factor 2 (Lean: `odd_part`). The ladder reads the residual at the middle of a chord between two worlds. Here each end has a remainder of its own.
 
@@ -652,6 +654,8 @@ Full entries are in [`../../references/bibliography.md`](../../references/biblio
 
 - **Royer, A.** *Phys. Rev. A* **15**, 449 (1977). https://doi.org/10.1103/PhysRevA.15.449
 - **Rios, P. P. de M.; Ozorio de Almeida, A. M.** "On the propagation of semiclassical Wigner functions." *J. Phys. A* **35**, 2609 (2002). https://arxiv.org/abs/math-ph/0111012. Read in full. §7.
+- **Dittrich, T.; Viviescas, C.; Sandoval, L.** "Semiclassical propagator of the Wigner function." *Phys. Rev. Lett.* **96**, 070403 (2006). https://arxiv.org/abs/quant-ph/0508057. Read in full. §7.
+- **Dittrich, T.; Gómez, E. A.; Pachón, L. A.** "Semiclassical propagation of Wigner functions." *J. Chem. Phys.* **132**, issue 21 (2010). https://arxiv.org/abs/0911.3871. Read in full. §7. Both papers were found after this note was written, and added on 29 December 2026.
 - **Grossmann, F.** "Coupled coherent states method for tunneling dynamics: an interpretative study" (2024). https://arxiv.org/abs/2402.13847. Read in full. §9. The method is that of Shalashilin and Child, *J. Chem. Phys.* **113**, 10028 (2000): Gaussian packets on Newton's paths, with coupled amplitudes. It is the nearest relative of OW4 among numerical methods. There the packets are few and overlap, so the coupling is not confined to one position.
 - **Torres-Vega, G.; Frederick, J. H.** *J. Chem. Phys.* **93**, 8862 (1990); **98**, 3103 (1993). Wave functions on phase space. Not read. The operators of §3 are attributed to them by **de Gosson, M. A.** (2005), https://arxiv.org/abs/math-ph/0505073, who treats the packet $`g`$ in general and shows that $`|\Phi|^2`$ has blurred densities as its marginals (extracts read).
 - **Spence, C. D.** "Classical and semi-classical limits in phase space" (2023). https://arxiv.org/abs/2305.18644. Extracts read. Newton's transport with the action as phase, as a first approximation. There, second-order terms remain even for a harmonic oscillator. The backward partner of §4 is what removes them here.

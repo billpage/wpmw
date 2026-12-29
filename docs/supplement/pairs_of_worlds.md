@@ -20,11 +20,12 @@ it walks through the program that does it. The main surprise: no program ever st
 6. [The algorithm](#6-the-algorithm)
 7. [Reading results from a run](#7-reading-results-from-a-run)
 8. [Questions a reader may have](#8-questions-a-reader-may-have)
-9. [Verification](#9-verification)
+9. [What was known before](#9-what-was-known-before)
+10. [Verification](#10-verification)
 
 ## 0. How to read this
 
-A companion to step 32, [`opposite_worlds.md`](../analysis/opposite_worlds.md), written on 29 December 2026 after Bill Page's review of it. You need no other step of the ladder. Labels OW are in step 32, and PW1 and PW2 are here. The standing is that of step 32: a proposal. PW1 and PW2 are mathematics about it, and correct nothing.
+A companion to step 32, [`opposite_worlds.md`](../analysis/opposite_worlds.md), written on 29 December 2026 after Bill Page's review of it. You need no other step of the ladder. Labels OW are in step 32, and PW1 to PW3 are here. The standing is that of step 32: a proposal. PW1 to PW3 are mathematics about it, and correct nothing. How much of this was known before is said in §9, added on the same day together with PW3.
 
 **One particle on a line.** A place in phase space is a position and a momentum, $`z = (q, p)`$.
 
@@ -184,7 +185,7 @@ Can one really set only single clocks and get every pair right? Yes, because the
 \dot\varphi_{jk} = -\frac1\hbar\Bigl[V(q_k) - V(q_j) - (q_k - q_j)\,\frac{V'(q_j) + V'(q_k)}2\Bigr] .
 ```
 
-*For a potential that is at most quadratic the middle moves by Newton's equations and the angle does not change.*
+*For a potential that is at most quadratic the middle moves by Newton's equations and the angle does not change.* (Known in this form or another, see §9.)
 
 *Proof.* Differentiate the definitions in §2 and put in Newton's equations and the rate of the clocks (Lean: `pair_turning`; Part A2). For a quadratic $`V`$, $`V'`$ is linear, so the mean of the two forces is the force at the middle, and the bracket is zero (Lean: `trapezoid_quadratic`). $`\square`$
 
@@ -199,6 +200,26 @@ Can one really set only single clocks and get every pair right? Yes, because the
 **When worlds are in contact** (at the same position, with different momenta), two more things happen to each world: it is pushed to another momentum, and its clock is turned (OW7, and OW12 for the rate). Both change the pair. If $`F_j`$ and $`F_k`$ are the pushes and $`\dot\theta^{c}`$ the turning by contact, the angle turns in addition by $`\dot\theta^{c}_k - \dot\theta^{c}_j - \tfrac12(F_j + F_k)(q_k - q_j)/\hbar`$.
 
 **The pair does not cause any of this.** Worlds $`j`$ and $`k`$ are in general far apart and do not feel each other. Each one deals with the worlds at *its own* position. Figure 3b shows what goes wrong without contact. The pairs would turn at the wrong total rate, and $`W`$ would be that of Newton's paths with clocks, which fails in the double well (an rms error of 0.33 against 0.0001 in the first table of §8 of step 32).
+
+### The kicks of half a quantum
+
+This is for readers who know the spawning rule for a cosine potential ([`poisson_kicks_and_pair_branching.md`](poisson_kicks_and_pair_branching.md)). There a signed world at $`(x, p)`$ sends out worlds of both signs at $`p \pm \hbar k/2`$. Where does *half* a quantum come from, when the potential can only give a whole one?
+
+Let the exchange do all the work of $`V = V_0\cos kx`$ (no Newton force and $`\kappa = 0`$, as on the ring in §16.5 of step 32). A cosine is two waves, $`\tfrac12V_0(e^{ikx} + e^{-ikx})`$, and each wave does a simple thing to a world.
+
+**Proposition PW3 (half a quantum).** *(a) The wave $`e^{\pm ikx}`$ takes the packet of a world from $`(q, p)`$ to $`(q, p \pm \hbar k)`$ and turns its clock by $`\pm kq`$. (b) If one world of a pair is kicked in this way and the other is not, the pair counts for $`W`$ as before, but moved by $`\pm\hbar k/2`$ in momentum, with its angle turned by $`\pm kX`$ or $`\mp kX`$, depending on which of the two was kicked. (c) The four possible kicks of a pair add up to*
+
+```math
+\partial_t W\big|_V = \frac{V_0}\hbar\,\sin kX\,\Bigl[W\bigl(X, P - \tfrac{\hbar k}2\bigr) - W\bigl(X, P + \tfrac{\hbar k}2\bigr)\Bigr] ,
+```
+
+*which is the potential term of Wigner's equation for this potential.*
+
+*Proof.* (a) $`e^{ikx} = e^{ikq}\,e^{ik(x - q)}`$, and the second factor adds $`\hbar k`$ to the momentum of the packet (Lean: `packet_kick`). (b) Put this into PW1 (Lean: `pair_kick`; SymPy, Part A5). (c) By Schrödinger's equation a kick of world $`k`$ comes with the factor $`-iV_0/2\hbar`$ and one of world $`j`$ with its conjugate. The sum is Lean's `kick_sum`, and Part A6 compares (c) with Schrödinger's equation. $`\square`$
+
+- **A world takes a whole quantum, and its pairs move by half of it,** because the other end stays where it is.
+- **The two signs come from the two ends.** Each kick turns the angle by $`kX`$ one way or the other, and the difference of the two is $`\sin kX`$. In the spawning rule the same term is made by a pair of signed worlds. Here nobody is created.
+- **This is the picture of jumps.** With pushes, or when Newton's force takes part of the work, the single worlds do something else and $`W`$ changes in the same way.
 
 ---
 
@@ -427,9 +448,46 @@ The two strongest values near the barrier, one of each sign, are at places with 
 
 ---
 
-## 9. Verification
+## 9. What was known before
 
-**Lean** (4.36.0, Mathlib v4.36.0), `lean/Wpmw/PairsOfWorlds.lean`, commit `8a4e512`, 29 December 2026, status ok (build log `20261229-120150-build-wpmw/build.out`). All four theorems depend on `propext`, `Classical.choice` and `Quot.sound` at most (`20261229-120158-pairs-axioms`).
+**Reading $`W`$ from two trajectories is not a new idea.** Two groups did it as an approximation. The statements about their papers are this note's reading.
+
+- **Rios and Ozorio de Almeida (2002)** move the two ends of a chord by Newton, and not its middle (§7 of step 32).
+- **Dittrich, Viviescas and Sandoval (2006)** turn this into a propagator, for any initial state. Each pair of Newton trajectories contributes at the point half way between them, with a cosine. They note that in a harmonic potential all these middles fall on Newton's path.
+- **Dittrich, Gómez and Pachón (2010)** test it in a Morse potential and in a double well. For their program (§IV B) they take *all* $`N(N-1)/2`$ pairs of $`N`$ trajectories.
+
+So PW2 is not new. The rate at which the phase of a pair changes in their equation (11) is exactly that of PW2 (Part A4), and what PW2 says about the harmonic well is their remark. Rule 1 of §5, that every pair counts, is in their program. We found these papers after this tutorial was written.
+
+(On A4: the area in their (11) is taken with the sign for which the part linear in the chord cancels, as they say it does below their (14).)
+
+**What differs:**
+
+| | Dittrich et al. | here |
+|---|---|---|
+| the trajectories | Newton's, each by itself | Newton's, and pushes by worlds at the same position |
+| at the start | each *pair* is given the value of $`W`$ at its middle | each *world* is given a clock |
+| the sign of a pair | from $`W`$ at the start and the action gathered since | from two clocks, at any time |
+| the weight of a pair | from the stability of the two trajectories | $`1/\sqrt{n_j n_k}`$ |
+| standing | a semiclassical approximation | an exact rule, sampled with finitely many worlds |
+
+The first and last rows belong together. With Newton's trajectories alone the method is an approximation. In step 32 it is the exchange that makes the rule exact. In the double well, below the top of the barrier, they do find tunnelling, from pairs whose two trajectories start far apart, but too much of it.
+
+**A warning from the same paper.** They conclude that there is no "quantum trajectory" along which the values of $`W`$ are carried. Nothing here contradicts that. A pushed world carries a clock and not a value of $`W`$, and $`W`$ is found between worlds.
+
+A short search found no exact rule of this kind. That is not evidence that it is new.
+
+**Sources.** Full entries are in [`references/bibliography.md`](../../references/bibliography.md).
+
+- **Royer, A.** *Phys. Rev. A* **15**, 449 (1977). https://doi.org/10.1103/PhysRevA.15.449
+- **Rios, P. P. de M.; Ozorio de Almeida, A. M.** *J. Phys. A* **35**, 2609 (2002). https://arxiv.org/abs/math-ph/0111012
+- **Dittrich, T.; Viviescas, C.; Sandoval, L.** "Semiclassical propagator of the Wigner function." *Phys. Rev. Lett.* **96**, 070403 (2006). https://arxiv.org/abs/quant-ph/0508057. Read in full.
+- **Dittrich, T.; Gómez, E. A.; Pachón, L. A.** "Semiclassical propagation of Wigner functions." *J. Chem. Phys.* **132**, issue 21 (2010). https://arxiv.org/abs/0911.3871. Read in full, as arXiv version 2; equations and sections are numbered as there.
+
+---
+
+## 10. Verification
+
+**Lean** (4.36.0, Mathlib v4.36.0), `lean/Wpmw/PairsOfWorlds.lean`, commit `746aea6`, 29 December 2026, status ok (build log `20261229-153932-build-wpmw/build.out`). All seven theorems depend on `propext`, `Classical.choice` and `Quot.sound` at most (`20261229-153940-pairs-kicks-axioms`).
 
 | result | theorem | what it says |
 |---|------|-----------|
@@ -437,16 +495,23 @@ The two strongest values near the barrier, one of each sign, are at places with 
 | PW1 | `pair_phase` | the two phases add up to $`\varphi_{jk}`$ plus chord times distance from the middle |
 | PW2 | `pair_turning` | the rate of $`\varphi`$ along two Newton paths, for any $`V`$ |
 | PW2 | `trapezoid_quadratic` | it is zero for a quadratic $`V`$ |
+| PW3 | `packet_kick` | the wave $`e^{ikx}`$ takes the packet at $`(q, p)`$ to $`(q, p + \hbar k)`$, times $`e^{ikq}`$ |
+| PW3 | `pair_kick` | with one world kicked, the phase of the pair at $`P`$ is the old one at $`P - \hbar k/2`$, turned by $`\pm kX`$ |
+| PW3 | `kick_sum` | the four kicks add up to $`\sin kX`$ times the difference |
 
 Not in Lean: the overlap integral of PW1. It is argued in the text, and SymPy does it for a Gaussian $`g`$.
 
-**Numbers.** In the programs the weights use $`n_k`$ or a thousandth of the largest $`n`$, whichever is greater. `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_pairs_of_worlds.py`, commit `bfe079c`, 29 December 2026, in Claude's workspace, about three minutes. Part A is exact, the rest is numerical. Seeds are fixed. Long lines are broken.
+**Numbers.** In the programs the weights use $`n_k`$ or a thousandth of the largest $`n`$, whichever is greater. `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_pairs_of_worlds.py`, commit `746aea6`, 29 December 2026, in Claude's workspace, about three minutes. Part A is exact except A6. A6 and the other parts are numerical. Seeds are fixed. Long lines are broken.
 
 ```text
 === Part A: exact checks (SymPy) ===
   A1 pair formula for a Gaussian packet: prefactor 1 ; exponent minus formula: 0
   A2 turning of a pair + [V_k - V_j - (q_k - q_j)(V'_j + V'_k)/2]: 0
   A3 the turning about the midpoint, V to fourth order: 2*d**3*(c3 + c4*y)/3  (d: half the distance)
+  A4 their rate (area of middle and chord, less H_k - H_j) minus the rate of PW2: 0
+  A5 pair with one world kicked by k, minus e^{+-ikX} times the old pair moved by k/2: 0 0
+  A6 (numerical) kicks of k/2 against the potential term of the Schroedinger equation, 15 points: 
+        largest difference 1e-16
 === Part B: four worlds, ten entries ===
   two pulses at -3 and +3 in opposite phase; four worlds:
     world 1: q = -3.3, p = +0.4, clock -0.019 pi, n = 0.439
@@ -508,7 +573,7 @@ Not in Lean: the overlap integral of PW1. It is argued in the text, and SymPy do
   wrote pairs_of_worlds_algorithm.png
 ```
 
-The minimal program (`src/opposite_worlds_minimal.py`, commit `b7adbe4`; since `bfe079c` only its layout has changed, and Parts B to E above came out the same with it):
+The minimal program (`src/opposite_worlds_minimal.py`, commit `b7adbe4`; Parts E and F above use it):
 
 ```text
 t =  2.0: overlap with the exact state 0.9983; chance on the right 0.0324, exact 0.0388; worlds 
