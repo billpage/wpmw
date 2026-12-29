@@ -407,7 +407,7 @@ In the terms of step 25, the *generator* of the ladder reads the misalignment of
 - **OW-SP1.** *Who owns the clock?* **Answered in §16.** With pushes, each world can: no law that brings clocks into step is needed, and the exchange does not provide one. With jumps, a newcomer has to take over the reading of its company, or fall into step with it about forty times faster than it jumps.
 - **OW-SP2.** *What is the partner?* Is there a choice of $`\kappa`$, or of another even packet, that is singled out, by the fewest jumps or the weakest push for example? Between $`\kappa = 1`$ and 8 the number of jumps hardly changes. The packet also decides who counts as the company of a world (§16.5).
 - **OW-SP3.** *The law of exchange.* Is there a reason for $`\sqrt{n_i n_j}\,\sin(\theta_j - \theta_i + \alpha_{ij})`$ in terms of worlds that meet? Is there an action, with worlds as its subject, whose extremals are OW4 and OW7 (IL-SP5)?
-- **OW-SP4.** *Rounding.* Does a remainder, carried along as in step 31, remove the bias of §8, and how few worlds are then enough? With pushes and own clocks nothing is rounded, and $`10^4`$ to $`10^5`$ worlds do what $`10^6`$ to $`10^7`$ do in §8 (§16.4). For numbers kept at places the question stands.
+- **OW-SP4.** *Rounding.* Does a remainder, carried along as in step 31, remove the bias of §8, and how few worlds are then enough? With pushes and own clocks nothing is rounded, and $`10^4`$ to $`10^5`$ worlds do about what $`10^6`$ do in §8 (§16.4). For numbers kept at places the question stands.
 - **OW-SP5.** *More particles with whole numbers of worlds.* How does the number of worlds needed grow? With own clocks: how many share a cell of configurations (§16.6)?
 - **OW-SP6.** *Measurement.* Royer's experiment (supplement §2.5) with opposite worlds: a kick, a harmonic well, half a period. In the well the worlds need not interact (OW5), and after half a period each is at the place opposite to where it was.
 - **OW-SP7.** *Pushes in more dimensions.* Keeping the order in momentum defines the push on a line. In more dimensions the flow is not unique. Is there a natural one? The ownership of clocks does not depend on it (OW12), the paths do.
@@ -705,21 +705,25 @@ So the law of exchange is neutral. In (b) an error shrinks where a group grows a
 
 | $`\sigma`$ (radian) | 0 | 0.5 | 1.0 | 1.5 | 2.0 | 2.5 |
 |---|---|---|---|---|---|---|
-| overlap with the exact state, $`t = 5`$ | 0.999 | 0.999 | 0.999 | 0.996 | 0.986 | 0.770 |
-| the same, $`t = 30`$ | 0.993 | 0.994 | 0.987 | 0.976 | 0.871 | 0.573 |
-| clocks in step with their company, $`t = 5`$ | 1.000 | 0.883 | 0.609 | 0.329 | 0.141 | 0.048 |
-| the same, $`t = 30`$ | 0.998 | 0.881 | 0.609 | 0.332 | 0.147 | 0.047 |
+| overlap with the exact state, $`t = 5`$ | 0.999 | 0.999 | 0.999 | 0.996 | 0.986 | 0.719 |
+| the same, $`t = 30`$ | 0.993 | 0.994 | 0.990 | 0.978 | 0.861 | 0.424 |
+| clocks in step with their company, $`t = 5`$ | 1.000 | 0.883 | 0.609 | 0.329 | 0.141 | 0.049 |
+| the same, $`t = 30`$ | 0.998 | 0.881 | 0.609 | 0.332 | 0.147 | 0.049 |
 
-"In step" is $`|\langle e^{i(\theta_k - \arg\hat\Phi)}\rangle|`$. It stays near $`e^{-\sigma^2/2}`$ (0.88, 0.61, 0.32, 0.14, 0.04): the errors do not change. And they do little harm, since they average out over the company. With $`10^5`$ worlds, an error of one radian in every clock costs about 0.006 in overlap at $`t = 30`$.
+"In step" is $`|\langle e^{i(\theta_k - \arg\hat\Phi)}\rangle|`$. It stays near $`e^{-\sigma^2/2}`$ (0.88, 0.61, 0.32, 0.14, 0.04): the errors do not change. And they do little harm, since they average out over the company. With $`10^5`$ worlds, an error of one radian in every clock costs less than 0.01 in overlap at $`t = 30`$.
 
-One would expect worlds with errors $`\sigma`$ to do as well as $`Ne^{-\sigma^2}`$ worlds with right clocks, because the sum of $`N`$ turned packets is smaller by $`e^{-\sigma^2/2}`$ and its scatter is about the same. The comparison, for $`N = 20\,000`$ and three seeds each:
+One would expect worlds with errors $`\sigma`$ to do as well as $`Ne^{-\sigma^2}`$ worlds with right clocks, because the sum of $`N`$ turned packets is smaller by $`e^{-\sigma^2/2}`$ and its scatter is about the same. The comparison, with three seeds each:
 
-| $`\sigma`$ | with errors, $`t = 5`$ | 15 | 30 | $`Ne^{-\sigma^2}`$ | that many, right clocks, $`t = 5`$ | 15 | 30 |
-|---|---|---|---|---|---|---|---|
-| 1.0 | $`0.996 \pm 0.001`$ | $`0.978 \pm 0.001`$ | $`0.954 \pm 0.005`$ | 7358 | $`0.995 \pm 0.000`$ | $`0.981 \pm 0.001`$ | $`0.969 \pm 0.001`$ |
-| 1.5 | $`0.986 \pm 0.002`$ | $`0.944 \pm 0.003`$ | $`0.902 \pm 0.012`$ | 2108 | $`0.988 \pm 0.003`$ | $`0.954 \pm 0.006`$ | $`0.926 \pm 0.008`$ |
-| 2.0 | $`0.900 \pm 0.016`$ | $`0.758 \pm 0.019`$ | $`0.683 \pm 0.032`$ | 366 | $`0.952 \pm 0.009`$ | $`0.883 \pm 0.043`$ | $`0.783 \pm 0.037`$ |
-| 2.5 | $`0.503 \pm 0.019`$ | $`0.084 \pm 0.017`$ | $`0.029 \pm 0.012`$ | 39 | $`0.793 \pm 0.067`$ | $`0.341 \pm 0.099`$ | $`0.055 \pm 0.024`$ |
+| $`N`$ | $`\sigma`$ | with errors, $`t = 5`$ | 15 | 30 | $`Ne^{-\sigma^2}`$ | that many, right clocks, $`t = 5`$ | 15 | 30 |
+|---|---|---|---|---|---|---|---|---|
+| 20000 | 1.0 | $`0.996 \pm 0.001`$ | $`0.978 \pm 0.001`$ | $`0.949 \pm 0.004`$ | 7358 | $`0.995 \pm 0.000`$ | $`0.981 \pm 0.001`$ | $`0.964 \pm 0.001`$ |
+| 20000 | 1.5 | $`0.986 \pm 0.002`$ | $`0.942 \pm 0.003`$ | $`0.879 \pm 0.006`$ | 2108 | $`0.988 \pm 0.003`$ | $`0.954 \pm 0.006`$ | $`0.924 \pm 0.007`$ |
+| 20000 | 2.0 | $`0.886 \pm 0.007`$ | $`0.756 \pm 0.037`$ | $`0.589 \pm 0.051`$ | 366 | $`0.952 \pm 0.009`$ | $`0.896 \pm 0.030`$ | $`0.818 \pm 0.017`$ |
+| 20000 | 2.5 | $`0.555 \pm 0.089`$ | $`0.112 \pm 0.038`$ | $`0.039 \pm 0.020`$ | 39 | $`0.793 \pm 0.067`$ | $`0.367 \pm 0.087`$ | $`0.118 \pm 0.057`$ |
+| 100000 | 1.0 | $`0.999 \pm 0.000`$ | $`0.995 \pm 0.001`$ | $`0.990 \pm 0.000`$ | 36788 | $`0.999 \pm 0.000`$ | $`0.995 \pm 0.001`$ | $`0.992 \pm 0.000`$ |
+| 100000 | 1.5 | $`0.997 \pm 0.000`$ | $`0.984 \pm 0.002`$ | $`0.972 \pm 0.004`$ | 10540 | $`0.998 \pm 0.001`$ | $`0.991 \pm 0.002`$ | $`0.982 \pm 0.002`$ |
+| 100000 | 2.0 | $`0.980 \pm 0.003`$ | $`0.916 \pm 0.011`$ | $`0.867 \pm 0.022`$ | 1832 | $`0.987 \pm 0.003`$ | $`0.956 \pm 0.011`$ | $`0.914 \pm 0.003`$ |
+| 100000 | 2.5 | $`0.769 \pm 0.034`$ | $`0.698 \pm 0.026`$ | $`0.458 \pm 0.028`$ | 193 | $`0.931 \pm 0.021`$ | $`0.853 \pm 0.027`$ | $`0.673 \pm 0.080`$ |
 
 Up to 1.5 radian this is right at $`t = 5`$. Later, and for larger errors, it is too kind: worlds with errors fall further behind. A likely reason, not tested, is that a few worlds with right clocks stay in step with the company they make, while worlds with large errors never are in step with theirs.
 
@@ -742,13 +746,15 @@ The double well of §8 over two tunnelling periods, with pushes and own clocks. 
 | $`10^5`$ | 0.02 | 0.993 | 0.961 | 0.798 | 0.098 |
 | | 0.01 | 0.993 | 0.979 | 0.909 | 0.045 |
 | | 0.005 | 0.993 | 0.987 | 0.955 | 0.027 |
+| | 0.0025 | 0.993 | 0.985 | — | 0.008 |
 | $`10^6`$ | 0.01 | 0.997 | 0.986 | — | 0.024 |
 
-*Preliminary: one seed for each row. The row for $`10^6`$ worlds stops at $`t = 60`$, so its rms error covers one period only. The run continues, with a step of 0.0025 among others (§16.7).*
+*One seed for each row. The two rows without a value at $`t = 120`$ stop at $`t = 60`$, so their rms errors cover one period and cannot be compared with the others.*
 
 - **Few worlds are enough.** With a step of 0.01 or less, ten thousand worlds that share nothing do as well in the rms error (0.015 to 0.03) as a million worlds that share a reading at each of 41 000 places (0.031, §8). There are two reasons. Nothing is rounded here, since a world moves by any amount. And a company of the size of a cell $`h`$ contains far more worlds than a place of the lattice does.
-- **The loss at $`t = 120`$ is mostly the time step** when there are enough worlds. For $`10^5`$ worlds it is 0.202, 0.091 and 0.045, halving with the step. For $`10^3`$ worlds it depends little on the step, and is mostly due to their number.
-- **The rms error is the less reliable measure.** It is not monotonic in the table, because it follows one number that can be right by accident. Five seeds with $`10^4`$ worlds and a step of 0.01 give 0.013 to 0.030 up to $`t = 60`$, while their overlap at $`t = 60`$ is 0.930 to 0.947.
+- **It takes both more worlds and smaller steps.** Up to $`t = 30`$ the number decides: the loss of overlap is about 0.1, 0.03, 0.007 and 0.003 for $`10^3`$ to $`10^6`$ worlds, and hardly depends on the step. Later the step matters too. For $`10^5`$ worlds the loss at $`t = 120`$ is 0.202, 0.091 and 0.045, halving with the step. This does not go on for ever: at $`t = 60`$ it is 0.039, 0.021, 0.013 and 0.015, so in these single runs nothing more is gained below a step of 0.005, and what remains is presumably due to the number of worlds.
+- **The rms error is the less reliable measure.** It is not monotonic in the table, because it follows one number that can be right by accident. Five seeds with $`10^4`$ worlds and a step of 0.01 give 0.012 to 0.034 up to $`t = 60`$, while their overlap at $`t = 60`$ is 0.923 to 0.951.
+- **One path is not reproducible, the statistics are.** The same program with the same seed was run on two computers with different numbers of threads. The overlaps agree to about 0.001 up to $`t = 30`$ for these runs, and then drift apart: 0.947 and 0.923 at $`t = 60`$ for the first seed. That is as much as two seeds differ. The likely reason is that sums are rounded in a different order and the paths of single worlds are sensitive to it.
 - **Errors build up.** The overlap falls with time. Since nothing pulls the worlds back (OW13), an error made once stays. That it vanishes in the limit of many worlds and small steps is suggested by the table and is not proved (OW-SP9).
 
 ### 16.5 The alternative: jumps
@@ -772,7 +778,7 @@ So a newcomer is partly in step. This corrects §6, which first said that it wou
 | $`\gamma = 10`$ | 0.959 | 0.810 | 0.738 |
 | $`\gamma = 3`$ | 0.938 | 0.758 | 0.654 |
 | $`\gamma = 1`$ | 0.928 | 0.703 | 0.489 |
-| keeps its reading, $`\gamma = 0`$ | 0.931 | 0.300 | 0.001 |
+| keeps its reading, $`\gamma = 0`$ | 0.931 | 0.242 | 0.017 |
 
 Falling into step means $`\dot\delta = -\gamma\sin\delta`$ relative to the company. To do as well as at once, it has to be about forty times faster than the jumps. So jumps are possible, at the price of one more rule: either a world gives up its clock whenever it jumps, or something outside OW4 and OW7 pulls clocks into step.
 
@@ -799,84 +805,90 @@ Agreement at each place is not enough. Clocks have to fit together over a whole 
 
 | set | what | where and when |
 |---|---|---|
-| C | §16.4, convergence | Bill Page's server, job `20261228-144835-own-clocks`, commit `8a4424b`; **still running**, first ten rows used |
-| S, N, J | §16.4 seeds; §16.3, errors; §16.5, jumps | workspace, commit `8a4424b`; repeated by the same job |
-| A, R | §16.5, arrivals and the ring | workspace, commit `5babcbe` |
-| E | §16.3, errors against numbers | workspace, commit `bee6ae0`; repeated, with $`10^5`$ worlds too, by job `20261228-160444-own-clocks-ARE` (queued) |
-| F | figures 6 and 7 | workspace, commit `5babcbe` |
+| C | §16.4, convergence | Bill Page's server, job `20261228-144835-own-clocks`, commit `8a4424b`, 12 threads |
+| S, N, J | §16.4, seeds; §16.3, errors; §16.5, jumps | the same job |
+| A, R | §16.5, arrivals and the ring | the same server, job `20261228-160444-own-clocks-ARE`, commit `bee6ae0` |
+| E | §16.3, errors against numbers | the same job as A and R |
+| F | figures 6 and 7 | workspace, commit `5babcbe`, 2 threads |
+
+A first version of this section used runs of S, N, J, A, R and E in the workspace. A and R came out the same. The others differ within the scatter of seeds, except where the state is lost anyway ($`\sigma \ge 2`$, and jumps with $`\gamma = 0`$), and no conclusion changed.
 
 Times are left out and lines are broken. "rms P(x>0)" is the rms error of the chance of being on the right.
 
 ```text
-=== C: pushes, own clocks, two tunnelling periods (server) ===
+=== C: pushes, own clocks, two tunnelling periods (the last two rows: one period) ===
     overlap and in step at t = 5, 15, 30, 60, 90, 120
-  1000 worlds, step 0.02      overlap 0.979 0.957 0.910 0.910 0.775 0.708
-                              in step 0.994 0.982 0.972 0.954 0.923 0.903 | rms P(x>0) 0.1168
-  10000 worlds, step 0.02     overlap 0.997 0.985 0.971 0.896 0.842 0.709
-                              in step 0.999 0.997 0.993 0.987 0.980 0.972 | rms P(x>0) 0.1069
-  100000 worlds, step 0.02    overlap 0.999 0.997 0.993 0.961 0.888 0.798
-                              in step 1.000 0.999 0.997 0.993 0.989 0.985 | rms P(x>0) 0.0982
-  1000 worlds, step 0.01      overlap 0.976 0.937 0.901 0.862 0.857 0.786
-                              in step 0.993 0.983 0.965 0.935 0.904 0.882 | rms P(x>0) 0.0769
-  10000 worlds, step 0.01     overlap 0.997 0.988 0.964 0.923 0.903 0.867
-                              in step 0.999 0.997 0.993 0.986 0.979 0.973 | rms P(x>0) 0.0262
-  100000 worlds, step 0.01    overlap 0.999 0.997 0.993 0.979 0.952 0.909
-                              in step 1.000 0.999 0.998 0.995 0.991 0.988 | rms P(x>0) 0.0451
-  1000 worlds, step 0.005     overlap 0.980 0.942 0.872 0.801 0.797 0.770
-                              in step 0.993 0.981 0.966 0.932 0.900 0.874 | rms P(x>0) 0.1019
-  10000 worlds, step 0.005    overlap 0.997 0.984 0.975 0.941 0.932 0.900
-                              in step 0.999 0.997 0.993 0.987 0.981 0.975 | rms P(x>0) 0.0148
-  100000 worlds, step 0.005   overlap 0.999 0.998 0.993 0.987 0.971 0.955
-                              in step 1.000 0.999 0.998 0.995 0.992 0.989 | rms P(x>0) 0.0273
-  1000000 worlds, step 0.01   overlap 1.000 0.999 0.997 0.986
-                              in step 1.000 1.000 0.998 0.995 | rms P(x>0) 0.0237
+  1000 worlds, step 0.02      overlap 0.979 0.957 0.910 0.910 0.775 0.708 | rms P(x>0) 0.1168
+      in step 0.994 0.982 0.972 0.954 0.923 0.903
+  10000 worlds, step 0.02     overlap 0.997 0.985 0.971 0.896 0.842 0.709 | rms P(x>0) 0.1069
+      in step 0.999 0.997 0.993 0.987 0.980 0.972
+  100000 worlds, step 0.02    overlap 0.999 0.997 0.993 0.961 0.888 0.798 | rms P(x>0) 0.0982
+      in step 1.000 0.999 0.997 0.993 0.989 0.985
+  1000 worlds, step 0.01      overlap 0.976 0.937 0.901 0.862 0.857 0.786 | rms P(x>0) 0.0769
+      in step 0.993 0.983 0.965 0.935 0.904 0.882
+  10000 worlds, step 0.01     overlap 0.997 0.988 0.964 0.923 0.903 0.867 | rms P(x>0) 0.0262
+      in step 0.999 0.997 0.993 0.986 0.979 0.973
+  100000 worlds, step 0.01    overlap 0.999 0.997 0.993 0.979 0.952 0.909 | rms P(x>0) 0.0451
+      in step 1.000 0.999 0.998 0.995 0.991 0.988
+  1000 worlds, step 0.005     overlap 0.980 0.942 0.872 0.801 0.797 0.770 | rms P(x>0) 0.1019
+      in step 0.993 0.981 0.966 0.932 0.900 0.874
+  10000 worlds, step 0.005    overlap 0.997 0.984 0.975 0.941 0.932 0.900 | rms P(x>0) 0.0148
+      in step 0.999 0.997 0.993 0.987 0.981 0.975
+  100000 worlds, step 0.005   overlap 0.999 0.998 0.993 0.987 0.971 0.955 | rms P(x>0) 0.0273
+      in step 1.000 0.999 0.998 0.995 0.992 0.989
+  1000000 worlds, step 0.01   overlap 1.000 0.999 0.997 0.986 | rms P(x>0) 0.0237
+      in step 1.000 1.000 0.998 0.995
+  100000 worlds, step 0.0025  overlap 0.999 0.998 0.993 0.985 | rms P(x>0) 0.0083
+      in step 1.000 0.999 0.998 0.995
 
 === S: seeds, 10000 worlds, step 0.01 ===
-  seed 1                       overlap 0.997 0.988 0.963 0.947 | rms P(x>0) 0.0229
-      in step 0.999 0.997 0.993 0.987
-  seed 2                       overlap 0.997 0.985 0.959 0.940 | rms P(x>0) 0.0299
+  seed 1                      overlap 0.997 0.988 0.964 0.923 | rms P(x>0) 0.0190
       in step 0.999 0.997 0.993 0.986
-  seed 3                       overlap 0.998 0.988 0.980 0.938 | rms P(x>0) 0.0126
-      in step 0.999 0.996 0.993 0.987
-  seed 4                       overlap 0.996 0.975 0.956 0.930 | rms P(x>0) 0.0149
-      in step 0.999 0.997 0.993 0.987
-  seed 5                       overlap 0.996 0.989 0.976 0.935 | rms P(x>0) 0.0194
-      in step 0.999 0.997 0.994 0.988
+  seed 2                      overlap 0.997 0.985 0.959 0.936 | rms P(x>0) 0.0335
+      in step 0.999 0.997 0.994 0.987
+  seed 3                      overlap 0.998 0.988 0.979 0.951 | rms P(x>0) 0.0120
+      in step 0.999 0.996 0.993 0.986
+  seed 4                      overlap 0.996 0.975 0.955 0.923 | rms P(x>0) 0.0180
+      in step 0.999 0.997 0.993 0.986
+  seed 5                      overlap 0.996 0.989 0.976 0.942 | rms P(x>0) 0.0118
+      in step 0.999 0.996 0.994 0.988
+
 === N: clocks that start with random errors, 100000 worlds, step 0.01 ===
-  rms error 0.0 radian         overlap 0.999 0.997 0.993 | rms P(x>0) 0.0103
+  rms error 0.0 radian        overlap 0.999 0.997 0.993 | rms P(x>0) 0.0105
       in step 1.000 0.999 0.998
-  rms error 0.5 radian         overlap 0.999 0.997 0.994 | rms P(x>0) 0.0072
+  rms error 0.5 radian        overlap 0.999 0.997 0.994 | rms P(x>0) 0.0068
       in step 0.883 0.882 0.881
-  rms error 1.0 radian         overlap 0.999 0.994 0.987 | rms P(x>0) 0.0123
+  rms error 1.0 radian        overlap 0.999 0.994 0.990 | rms P(x>0) 0.0126
       in step 0.609 0.609 0.609
-  rms error 1.5 radian         overlap 0.996 0.986 0.976 | rms P(x>0) 0.0041
+  rms error 1.5 radian        overlap 0.996 0.988 0.978 | rms P(x>0) 0.0055
       in step 0.329 0.331 0.332
-  rms error 2.0 radian         overlap 0.986 0.935 0.871 | rms P(x>0) 0.0267
+  rms error 2.0 radian        overlap 0.986 0.913 0.861 | rms P(x>0) 0.0142
       in step 0.141 0.144 0.147
-  rms error 2.5 radian         overlap 0.770 0.791 0.573 | rms P(x>0) 0.2533
-      in step 0.048 0.050 0.047
+  rms error 2.5 radian        overlap 0.719 0.746 0.424 | rms P(x>0) 0.1416
+      in step 0.049 0.051 0.049
+
 === J: jumps, 20000 worlds, step 0.01 ===
-  own, into step at rate 0     overlap 0.998 0.991 0.989 | rms P(x>0) 0.0077
+  own, into step at rate 0    overlap 0.998 0.991 0.989 | rms P(x>0) 0.0075
       in step 0.999 0.998 0.995
-  adopt, into step at rate 0   overlap 0.993 0.974 0.949 | rms P(x>0) 0.0253
+  adopt, into step at rate 0  overlap 0.993 0.974 0.949 | rms P(x>0) 0.0253
       in step 1.000 1.000 0.999 | jumps 2.57
-  keep, into step at rate 0    overlap 0.931 0.300 0.001 | rms P(x>0) 0.3109
-      in step 0.381 0.054 0.013 | jumps 3.19
-  kick, into step at rate 0    overlap 0.018 0.010 0.002 | rms P(x>0) 0.3219
-      in step 0.051 0.036 0.015 | jumps 3.46
-  keep, into step at rate inf  overlap 0.983 0.959 0.888 | rms P(x>0) 0.0182
+  keep, into step at rate 0   overlap 0.931 0.242 0.017 | rms P(x>0) 0.3374
+      in step 0.381 0.058 0.017 | jumps 3.15
+  kick, into step at rate 0   overlap 0.281 0.000 0.025 | rms P(x>0) 0.2342
+      in step 0.036 0.029 0.012 | jumps 3.45
+  keep, into step at rate inf overlap 0.983 0.959 0.888 | rms P(x>0) 0.0182
       in step 1.000 1.000 1.000 | jumps 2.55
-  kick, into step at rate inf  overlap 0.988 0.942 0.860 | rms P(x>0) 0.0350
+  kick, into step at rate inf overlap 0.988 0.942 0.860 | rms P(x>0) 0.0350
       in step 1.000 1.000 1.000 | jumps 2.56
-  keep, into step at rate 1    overlap 0.928 0.703 0.489 | rms P(x>0) 0.2416
+  keep, into step at rate 1   overlap 0.928 0.703 0.489 | rms P(x>0) 0.2416
       in step 0.850 0.894 0.897 | jumps 2.34
-  keep, into step at rate 3    overlap 0.938 0.758 0.654 | rms P(x>0) 0.1383
+  keep, into step at rate 3   overlap 0.938 0.758 0.654 | rms P(x>0) 0.1383
       in step 0.936 0.965 0.967 | jumps 2.34
-  keep, into step at rate 10   overlap 0.959 0.810 0.738 | rms P(x>0) 0.0672
+  keep, into step at rate 10  overlap 0.959 0.810 0.738 | rms P(x>0) 0.0672
       in step 0.978 0.983 0.987 | jumps 2.38
-  keep, into step at rate 30   overlap 0.978 0.894 0.778 | rms P(x>0) 0.0421
+  keep, into step at rate 30  overlap 0.978 0.894 0.778 | rms P(x>0) 0.0421
       in step 0.991 0.992 0.994 | jumps 2.45
-  keep, into step at rate 100  overlap 0.990 0.946 0.883 | rms P(x>0) 0.0325
+  keep, into step at rate 100 overlap 0.990 0.946 0.883 | rms P(x>0) 0.0325
       in step 0.998 0.998 0.999 | jumps 2.50
 
 === A: those who jump, in the exact amplitude of the double well ===
@@ -900,12 +912,20 @@ Times are left out and lines are broken. "rms P(x>0)" is the rms error of the ch
 
 === E: clocks with errors, against exp(-sigma^2) times as many worlds with right clocks,
     step 0.01, 3 seeds each; overlap at t = 5, 15, 30 ===
-  20000 worlds, error 1.0: 0.996 +- 0.001 0.978 +- 0.001 0.954 +- 0.005
-      7358 worlds, no error: 0.995 +- 0.000 0.981 +- 0.001 0.969 +- 0.001
-  20000 worlds, error 1.5: 0.986 +- 0.002 0.944 +- 0.003 0.902 +- 0.012
-      2108 worlds, no error: 0.988 +- 0.003 0.954 +- 0.006 0.926 +- 0.008
-  20000 worlds, error 2.0: 0.900 +- 0.016 0.758 +- 0.019 0.683 +- 0.032
-      366 worlds, no error: 0.952 +- 0.009 0.883 +- 0.043 0.783 +- 0.037
-  20000 worlds, error 2.5: 0.503 +- 0.019 0.084 +- 0.017 0.029 +- 0.012
-      39 worlds, no error: 0.793 +- 0.067 0.341 +- 0.099 0.055 +- 0.024
+  20000 worlds, error 1.0: 0.996 +- 0.001 0.978 +- 0.001 0.949 +- 0.004
+      7358 worlds, no error: 0.995 +- 0.000 0.981 +- 0.001 0.964 +- 0.001
+  20000 worlds, error 1.5: 0.986 +- 0.002 0.942 +- 0.003 0.879 +- 0.006
+      2108 worlds, no error: 0.988 +- 0.003 0.954 +- 0.006 0.924 +- 0.007
+  20000 worlds, error 2.0: 0.886 +- 0.007 0.756 +- 0.037 0.589 +- 0.051
+      366 worlds, no error: 0.952 +- 0.009 0.896 +- 0.030 0.818 +- 0.017
+  20000 worlds, error 2.5: 0.555 +- 0.089 0.112 +- 0.038 0.039 +- 0.020
+      39 worlds, no error: 0.793 +- 0.067 0.367 +- 0.087 0.118 +- 0.057
+  100000 worlds, error 1.0: 0.999 +- 0.000 0.995 +- 0.001 0.990 +- 0.000
+      36788 worlds, no error: 0.999 +- 0.000 0.995 +- 0.001 0.992 +- 0.000
+  100000 worlds, error 1.5: 0.997 +- 0.000 0.984 +- 0.002 0.972 +- 0.004
+      10540 worlds, no error: 0.998 +- 0.001 0.991 +- 0.002 0.982 +- 0.002
+  100000 worlds, error 2.0: 0.980 +- 0.003 0.916 +- 0.011 0.867 +- 0.022
+      1832 worlds, no error: 0.987 +- 0.003 0.956 +- 0.011 0.914 +- 0.003
+  100000 worlds, error 2.5: 0.769 +- 0.034 0.698 +- 0.026 0.458 +- 0.028
+      193 worlds, no error: 0.931 +- 0.021 0.853 +- 0.027 0.673 +- 0.080
 ```
