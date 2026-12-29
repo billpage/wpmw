@@ -370,7 +370,7 @@ if __name__ == "__main__":
 
 With 5000 worlds and 500 steps it takes about half a minute and keeps an overlap of 0.992 with the exact state at $`t = 10`$. The step never sees Schrödinger's equation. The program solves it separately, to compare.
 
-**Step 32 uses four programs,** and they do not all move single worlds. This was not said clearly enough there.
+**Step 32 uses four programs,** and they do not all move single worlds.
 
 | program | what is stored | who moves | used in step 32 for |
 |---|---|---|---|
