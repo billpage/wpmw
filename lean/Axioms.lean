@@ -95,3 +95,6 @@ import Wpmw
 #print axioms Wpmw.PairsOfWorlds.pair_phase
 #print axioms Wpmw.PairsOfWorlds.pair_turning
 #print axioms Wpmw.PairsOfWorlds.trapezoid_quadratic
+#print axioms Wpmw.PairsOfWorlds.packet_kick
+#print axioms Wpmw.PairsOfWorlds.pair_kick
+#print axioms Wpmw.PairsOfWorlds.kick_sum

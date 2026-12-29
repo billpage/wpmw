@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 r"""
-Companion to docs/supplement/pairs_of_worlds.md (PW1, PW2): what a pair of worlds is in step 32, and how
+Companion to docs/supplement/pairs_of_worlds.md (PW1 to PW3): what a pair of worlds is in step 32, and how
 W is read from all of them.  hbar = m = 1.
 
-  A  exact checks (SymPy): the pair formula for a Gaussian packet; the turning of a pair
+  A  exact checks (SymPy): the pair formula for a Gaussian packet; the turning of a pair; its kicks
   B  four worlds, ten entries: every pair written out
   C  how many worlds it takes: W in the middle of an empty gap, from pairs
   D  one pair in motion: harmonic well, double well
@@ -46,6 +46,34 @@ def part_a():
     U = lambda z: c2 * z ** 2 / 2 + c3 * z ** 3 / 6 + c4 * z ** 4 / 24
     dU = lambda z: c2 * z + c3 * z ** 2 / 2 + c4 * z ** 3 / 6
     print("  A3 the turning about the midpoint, V to fourth order:", sp.factor(-(U(y + d) - U(y - d) - d * (dU(y + d) + dU(y - d)))), " (d: half the distance)")
+
+
+    # A4: the rate of the phase of a pair in Dittrich, Gomez and Pachon (2010), eq. (11), with r = (p, q)
+    m = sp.symbols("m", positive=True)
+    H = lambda q, p: p ** 2 / (2 * m) + V(q)
+    area = (pj + pk) / (2 * m) * (pk - pj) + (dVj + dVk) / 2 * (qk - qj)     # d(middle)/dt ^ (r_k - r_j)
+    print("  A4 their rate (area of middle and chord, less H_k - H_j) minus the rate of PW2:",
+          sp.simplify(area - H(qk, pk) + H(qj, pj) + V(qk) - V(qj) - (qk - qj) * (dVj + dVk) / 2))
+    # A5: one world of a pair kicked by a wave e^{ikx}: the whole entry of the pair, Gaussian packet
+    k = sp.symbols("k", real=True)
+    def entry(qj, pj, qk, pk, X, P):
+        u, v = X - (qj + qk) / 2, P - (pj + pk) / 2
+        return -u ** 2 / (2 * s ** 2) - 2 * s ** 2 * v ** 2 + sp.I * (-(pj + pk) / 2 * (qk - qj) + u * (pk - pj) - v * (qk - qj))
+    a = sp.I * k * qk + entry(qj, pj, qk, pk + k, X, P) - sp.I * k * X - entry(qj, pj, qk, pk, X, P - k / 2)
+    b = -sp.I * k * qj + entry(qj, pj + k, qk, pk, X, P) + sp.I * k * X - entry(qj, pj, qk, pk, X, P - k / 2)
+    print("  A5 pair with one world kicked by k, minus e^{+-ikX} times the old pair moved by k/2:", sp.simplify(sp.expand(a)), sp.simplify(sp.expand(b)))
+    # A6 (numerical): the whole rule for a cosine against the Schroedinger equation, for two pulses
+    z, V0, kk = np.linspace(-12, 12, 4801), 0.7, 1.3
+    f = np.exp(-(z + 1.1) ** 2 + 0.6j * z) + 0.8j * np.exp(-1.5 * (z - 1.3) ** 2 - 0.9j * z)
+    y_ = np.arange(-1500, 1501)
+    def wig(f, h, i, P):
+        return (np.conj(f[i - y_]) * h[i + y_] * np.exp(-2j * P * 0.005 * y_)).sum() * 0.005 / np.pi
+    d_, worst = -1j * V0 * np.cos(kk * z) * f, 0.0
+    for i in (2100, 2300, 2400, 2550, 2700):
+        for P in (-1.0, 0.2, 0.9):
+            lhs = (wig(f, d_, i, P) + wig(d_, f, i, P)).real
+            worst = max(worst, abs(lhs - V0 * np.sin(kk * z[i]) * (wig(f, f, i, P - kk / 2) - wig(f, f, i, P + kk / 2)).real))
+    print(f"  A6 (numerical) kicks of k/2 against the potential term of the Schroedinger equation, 15 points: largest difference {worst:.0e}")
 
 
 # two pulses with the width of the packet, relative phase ph: worlds, clocks and W in closed form
