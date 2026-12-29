@@ -1730,7 +1730,8 @@ see that directory's README for the ladder itself.
   (otherwise left as code; `--no-mermaid` skips the attempt); `--image-map
   PREFIX=DIR` points image URLs at local files (figures not yet pushed to the
   `output` branch); relative image paths resolve against the document's own
-  folder; strikethrough uses `ulem`; and ✓ ✗ ≅ ⋆ ∎ 𝓗, which DejaVu Serif
+  folder; links between sections use GitHub's names for them, so that they
+  work in the PDF; strikethrough uses `ulem`; and ✓ ✗ ≅ ⋆ ∎ 𝓗, which DejaVu Serif
   lacks, are mapped to math symbols when `newunicodechar` is installed. Before
   rendering it refuses a source containing control characters — the signature
   of a `\a`, `\b`, `\f`, `\v` or `\t` eaten by a non-raw Python string, as in
@@ -1741,6 +1742,10 @@ see that directory's README for the ladder itself.
   `xelatex`, `lmodern` and `ulem` (`apt-get install pandoc texlive-xetex
   lmodern texlive-plain-generic`, plus `texlive-latex-extra` for the optional
   glyph mapping). The same script is the github-md-to-pdf skill's script.
+
+  A doc with its own list of contents (links to its sections) keeps that list
+  and gets no other. A doc without one gets a generated table of contents with
+  page numbers. `--toc` generates one in any case, `--no-toc` never does.
 
   ```bash
   python3 src/md_to_pdf.py docs/supplement/emission_and_absorption.md
