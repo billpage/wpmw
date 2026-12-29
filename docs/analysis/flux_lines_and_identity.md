@@ -64,19 +64,19 @@
 
 *Ladder abstract — see the [full list](README.md#the-ladder).*
 
-1. [What this note asks, settles and leaves open](#0-what-this-note-asks-settles-and-leaves-open)
-2. [Extended phase space and its forms](#1-extended-phase-space-and-its-forms)
-3. [The Wigner flux form](#2-the-wigner-flux-form)
-4. [Folds: where lines turn in time](#3-folds-where-lines-turn-in-time)
-5. [Identity rules](#4-identity-rules), with the other readings in §4.1
-6. [Results](#5-results)
-7. [Relation to the literature](#6-relation-to-the-literature)
-8. [Figures](#7-figures)
-9. [Numerical verification](#8-numerical-verification)
-10. [Open items](#9-open-items)
-11. [Sources](#10-sources)
-12. [Addendum: what fixes the current in more than one dimension](#11-addendum-what-fixes-the-current-in-more-than-one-dimension-fl-sp1)
-13. [Second addendum: the lines as vortex lines of a 1-form](#12-second-addendum-the-lines-as-vortex-lines-of-a-1-form-fl-sp3-one-degree-of-freedom)
+0. [What this note asks, settles and leaves open](#0-what-this-note-asks-settles-and-leaves-open)
+1. [Extended phase space and its forms](#1-extended-phase-space-and-its-forms)
+2. [The Wigner flux form](#2-the-wigner-flux-form)
+3. [Folds: where lines turn in time](#3-folds-where-lines-turn-in-time)
+4. [Identity rules](#4-identity-rules), with the other readings in §4.1
+5. [Results](#5-results)
+6. [Relation to the literature](#6-relation-to-the-literature)
+7. [Figures](#7-figures)
+8. [Numerical verification](#8-numerical-verification)
+9. [Open items](#9-open-items)
+10. [Sources](#10-sources)
+11. [Addendum: what fixes the current in more than one dimension](#11-addendum-what-fixes-the-current-in-more-than-one-dimension-fl-sp1)
+12. [Second addendum: the lines as vortex lines of a 1-form](#12-second-addendum-the-lines-as-vortex-lines-of-a-1-form-fl-sp3-one-degree-of-freedom)
 
 ## 0. What this note asks, settles and leaves open
 
