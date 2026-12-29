@@ -946,6 +946,13 @@ and Dürr et al. (2003, 2004) under deterministic motion punctuated by stochasti
 - Rios, P. P. de M.; Ozorio de Almeida, A. M. — "On the propagation of semiclassical Wigner
   functions." *J. Phys. A* **35**, 2609–2617 (2002). https://arxiv.org/abs/math-ph/0111012.
   The two tips of a chord move by Newton, and not its midpoint; its (21) is Proposition OW8.
+- Dittrich, T.; Viviescas, C.; Sandoval, L. — "Semiclassical propagator of the Wigner function."
+  *Phys. Rev. Lett.* **96**, 070403 (2006). https://arxiv.org/abs/quant-ph/0508057. The Wigner
+  function propagated by pairs of Newton trajectories, read at their midpoints.
+- Dittrich, T.; Gómez, E. A.; Pachón, L. A. — "Semiclassical propagation of Wigner functions."
+  *J. Chem. Phys.* **132**, issue 21 (2010). https://arxiv.org/abs/0911.3871. The same as a numerical
+  method, with all N(N-1)/2 pairs of N trajectories; Morse potential, double well, cat states. The
+  phase of a pair in its (11) changes at the rate of Proposition PW2.
 - Grossmann, F. — "Coupled coherent states method for tunneling dynamics: an interpretative
   study" (2024). https://arxiv.org/abs/2402.13847. Tunnelling from paths that go over the barrier.
 - Shalashilin, D. V.; Child, M. S. — *J. Chem. Phys.* **113**, 10028 (2000). Coupled coherent

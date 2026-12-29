@@ -18,6 +18,9 @@ import Mathlib.Tactic.Ring
   * `pair_turning` (PW2): two worlds that move by Newton with clocks at the rate `L / hbar` change `phi` only
     by the error of the trapezoid rule for the potential between them.
   * `trapezoid_quadratic` (PW2): that error is zero for a quadratic potential.
+  * `packet_kick`, `pair_kick`, `kick_sum` (PW3): a wave `exp (i k x)` in the potential takes the packet of a
+    world at `(q, p)` to `(q, p + hbar k)`; a pair of which one world is kicked by `hbar k` counts as the old
+    pair, moved by `hbar k / 2`; the four kicks of a cosine add up to the term of the Wigner equation.
 -/
 
 namespace Wpmw.PairsOfWorlds
@@ -64,5 +67,37 @@ theorem pair_turning (ħ m : ℝ) (V V' : ℝ → ℝ) (qj pj tj qk pk tk : ℝ 
 theorem trapezoid_quadratic (a b c x y : ℝ) :
     (a + b * y + c * y ^ 2) - (a + b * x + c * x ^ 2) - (y - x) * ((b + 2 * c * x) + (b + 2 * c * y)) / 2 = 0 := by
   ring
+
+theorem packet_kick (ħ : ℝ) (hh : ħ ≠ 0) (g : ℝ → ℂ) (k q p x : ℝ) :
+    exp (I * k * x) * packet ħ g q p x = exp (I * k * q) * packet ħ g q (p + ħ * k) x := by
+  have hc : (ħ : ℂ) ≠ 0 := by exact_mod_cast hh
+  unfold packet
+  rw [mul_left_comm, ← exp_add, mul_left_comm, ← exp_add]
+  congr 2
+  push_cast
+  field_simp
+  ring
+
+/-- `hbar` times the phase of the pair at `(X, P)`, clocks left out (the right side of `pair_phase`). -/
+noncomputable def reading (qj pj qk pk X P : ℝ) : ℝ :=
+  -((pj + pk) / 2 * (qk - qj)) + ((X - (qj + qk) / 2) * (pk - pj) - (P - (pj + pk) / 2) * (qk - qj))
+
+/-- World `k` kicked by `hbar K` and its clock turned by `K q_k`: the pair reads at `P` what it read at
+`P - hbar K / 2`, turned by `K X`. Likewise for world `j`, whose clock counts with the other sign. -/
+theorem pair_kick (ħ K qj pj qk pk X P : ℝ) :
+    ħ * K * qk + reading qj pj qk (pk + ħ * K) X P = ħ * K * X + reading qj pj qk pk X (P - ħ * K / 2)
+      ∧ -(ħ * K * qj) + reading qj (pj + ħ * K) qk pk X P
+        = -(ħ * K * X) + reading qj pj qk pk X (P - ħ * K / 2) := by
+  unfold reading
+  constructor <;> ring
+
+/-- `e = exp (i K X)`, `f = exp (-i K X)`; `dn`, `up` are the entry of the pair at `P - hbar K/2` and
+`P + hbar K/2`. World `k` contributes with `-i/2`, world `j` with `+i/2`; `(e - f)/(2i)` is `sin (K X)`. -/
+theorem kick_sum (e f dn up : ℂ) :
+    -I / 2 * (e * dn + f * up) + I / 2 * (f * dn + e * up) = (e - f) / (2 * I) * (dn - up) := by
+  have h : (e - f) / (2 * I) = -I / 2 * (e - f) := by
+    rw [div_eq_iff (by simp : (2 : ℂ) * I ≠ 0)]
+    linear_combination (e - f) * I_sq
+  rw [h]; ring
 
 end Wpmw.PairsOfWorlds

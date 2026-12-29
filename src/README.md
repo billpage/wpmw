@@ -1553,7 +1553,7 @@ see that directory's README for the ladder itself.
   of `docs/supplement/pairs_of_worlds.md`, §6, which prints it in full (change both together);
   `study_own_clocks.py` does the same much faster. Half a minute.
 
-- `demo_pairs_of_worlds.py` — companion to `docs/supplement/pairs_of_worlds.md` (PW1, PW2),
+- `demo_pairs_of_worlds.py` — companion to `docs/supplement/pairs_of_worlds.md` (PW1 to PW3),
   Parts A–F. A: exact checks. B: four worlds and all their pairs, written out. C: how many worlds
   it takes to get `W` in an empty gap. D: one pair in motion. E: `W` by pairs after a run of the
   minimal program. F: four figures. About three minutes.
