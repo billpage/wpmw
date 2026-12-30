@@ -1558,6 +1558,12 @@ see that directory's README for the ladder itself.
   it takes to get `W` in an empty gap. D: one pair in motion. E: `W` by pairs after a run of the
   minimal program. F: four figures. About three minutes.
 
+- `demo_several_particles.py` — companion to §9 of `docs/supplement/signs_as_parities.md` (RP17 to
+  RP19) and §10 of step 32 (OW14). A: parities and joint answers of two and three particles, and
+  exchange as a parity, by quadrature. B: which pairs of worlds answer a question about both
+  particles or about one, with 3000 worlds (needs `gcc`). F: figure of two particles, two worlds
+  and one parity. Two minutes.
+
 - `study_worlds_benchmarks.py` with `worlds.c` — companion to
   `docs/supplement/worlds_benchmarks.md` (WB1, WB2): worlds with their own clocks, compiled C
   (needs `gcc`), one or two degrees of freedom on a grid or any number of particles without one.

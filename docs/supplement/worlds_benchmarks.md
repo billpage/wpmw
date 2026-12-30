@@ -4,8 +4,8 @@
 have used as tests, and on two particles that meet and become entangled. With 10 000 worlds the
 return probabilities agree with the exact ones to better than one part in a hundred, chaos and
 tunnelling included, and the two particles violate Bell's inequality by the right
-amount. Each world either lets its particles pass or makes them bounce, and has one clock for
-both. The last part says how the number of worlds grows with the number of particles. It about
+amount. In each world the two world-particles either pass or bounce, and the world has
+one clock. The last part says how the number of worlds grows with the number of particles. It about
 doubles with every degree of freedom, at the least, so the model is a picture for a few particles and
 not a way to compute many.**
 
@@ -149,9 +149,9 @@ The end state does not depend on the order in which the terms are taken, and the
 
 ![Two particles that meet](https://raw.githubusercontent.com/billpage/wpmw/output/figures/worlds_two_particles.png)
 
-**Figure 2.** *(a) The distance between the particles in 70 of 10 000 worlds. (b) How entangled the particles are. The purity of one particle is 1 if it has a state of its own, and 1/2 for two equal alternatives. (c) A Bell test, §3.4.*
+**Figure 2.** *(a) The distance between the two world-particles in 70 of 10 000 worlds. (b) How entangled the particles are. The purity of one particle is 1 if it has a state of its own, and 1/2 for two equal alternatives. (c) A Bell test, §3.4.*
 
-**In each world the particles do one thing or the other** (a). There is no world in which they do both. Worlds that start further apart are faster when they meet, and mostly pass, as they would for Newton.
+**In each world the two world-particles do one thing or the other** (a). There is no world in which they do both. Worlds that start further apart are faster when they meet, and mostly pass, as they would for Newton.
 
 | $`t = \pi`$, after the first meeting | overlap | chance of having passed | purity of one particle |
 |---|---|---|---|
@@ -172,10 +172,10 @@ The end state does not depend on the order in which the terms are taken, and the
 
 ### 3.4 Where the entanglement is, and a Bell test
 
-**Where is it?** Not in a force between distant particles, and not in any one world. In a single world each particle has a definite place. The entanglement is in two facts about all the worlds together:
+**Where is it?** Not in a force between distant particles, and not in any one world. In a single world each world-particle has a definite place. The entanglement is in two facts about all the worlds together:
 
-- **a world is a pair of places**, so "particle 1 is on the right" and "particle 2 is on the left" come together;
-- **a world has one clock**, for both particles. If the two particles had clocks of their own, the amplitude would be a product, and there would be no entanglement.
+- **a world holds two world-particles**, so "particle 1 is on the right" and "particle 2 is on the left" come together;
+- **the clock of a world, and the number of worlds, depend on the two places together.** If the number were a product, and the reading of the clock a sum of a part for each place, the state would be a product and there would be no entanglement ([step 32 §10.4](../analysis/opposite_worlds.md#104-entanglement-and-identical-particles-in-these-words)). (An earlier version of this line said that clocks owned by the particles would exclude entanglement. That was wrong: the reading of one clock can always be written as a sum. What counts is which readings and places occur together in one world.)
 
 **Is it the real thing?** Correlations alone could be classical. Bell's inequality tells the difference. Banaszek and Wódkiewicz (1998) found the test that suits this project. Ask each particle for its *parity* about a point $`(X, P)`$. The answer is $`+1`$ or $`-1`$ (Royer), and the mean of the product of two such answers is the Wigner function of the pair, times $`\pi^2`$. Choose two points $`a, a'`$ for particle 1 and two points $`b, b'`$ for particle 2, and form
 
@@ -269,11 +269,12 @@ A floor makes the company too faint where worlds are rare. This is a fixed error
 
 **This is not a fault of the program.** WB2 holds for every choice of weights. The number of worlds about doubles with every degree of freedom, at the least, because a world is a whole configuration and worlds have to share a cell of configurations to be each other's company. It is worse for states that fill many cells: if each of $`d`$ particles fills $`M`$ cells, the number is about $`M^d`$.
 
-**What escapes the bound?** Only what breaks one of its assumptions. Three ideas, none of them tried:
+**What escapes the bound?** Only what breaks one of its assumptions. Two ideas, neither of them tried:
 
 - **Ask for less.** The bound is on the overlap of the whole state. Where one particle is, or how far apart two are, may need far fewer worlds. §4.3 has an example.
 - **Do not draw the worlds independently.** Worlds that are spaced evenly fill cells with less noise. In many dimensions this helps less.
-- **Do not make every world a whole configuration.** Particles that have never met need no common clock. If groups of particles had worlds and clocks of their own until they meet, the cost would follow the entanglement and not the number of particles. This would be a change of the ontology, WC0 and WC1, and not only of the program. It is Bill Page's to decide.
+
+A third idea, worlds that hold only some of the particles, was listed here in an earlier version. It is dropped. In this ontology every world contains every particle ([step 32 §10.1](../analysis/opposite_worlds.md#101-world-world-particle-particle)).
 
 ---
 
@@ -282,7 +283,7 @@ A floor makes the company too faint where worlds are rare. This is a fixed error
 - **The picture holds up** in chaos, tunnelling, superposition and entanglement. Nothing was adjusted from one case to the next except the stiffness of the packet, on which predictions do not depend (OW4).
 - **Being quantum shows between worlds, not in them.** In the collision each world has an ordinary story. Newton gets most of the stories right. What is quantum is that the clocks of those who passed and those who bounced still fit together, and that worlds push each other when they meet again.
 - **Entanglement needs nothing new.** One clock for a whole configuration is enough. This was step 25's postulate (WC1) before the clocks had this use.
-- **The price is non-locality and number.** Worlds push each other when *all* their particles are at the same places. That is why Bell's inequality can be violated, and it is also why worlds become scarce when there are many particles. The two are the same fact.
+- **The price is non-locality and number.** Worlds push each other when *all* their world-particles are at the same positions. That is why Bell's inequality can be violated, and it is also why worlds become scarce when there are many particles. The two are the same fact.
 
 **Open.**
 

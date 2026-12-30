@@ -59,12 +59,12 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | RL | step 29 (RL0–RL5) | "Rate law". Third note of the branch of step 27. Not R of step 6, nor L of step 22. |
 | IL | step 30 (IL0–IL6) | "Interacting lines". Fourth note of the branch of step 27. Not I of step 12, nor L of step 22. |
 | LW | step 31 (LW1–LW12) | "Leaning worlds". First note of the branch that starts from Royer's parity. Not L of step 22. |
-| OW | step 32 (OW1–OW13) | "Opposite worlds". Starts from Royer's parity in another direction than step 31. Not O of step 11, nor WC of step 25. |
+| OW | step 32 (OW1–OW14) | "Opposite worlds". Starts from Royer's parity in another direction than step 31. Not O of step 11, nor WC of step 25. |
 | CX | supplement/world_crossings.md (CX1–CX6) | "Crossing". Cited from step 26 (PC-SP4); see §9. |
 | HJ | supplement/jordan_lifting_and_pair_chemistry.md (HJ1–HJ5) | "Hahn–Jordan". Not H (Holland supplement) or J (emission and absorption supplement). |
 | CA | supplement/chord_action.md (CA0–CA7) | "Chord action". Restates WC7; not the channel or cell symbols of the demos. |
 | ZG | supplement/zero_gap_superposition.md (ZG0–ZG8) | "Zero gap". A worked example for V1 and R2; no new postulate. |
-| RP | supplement/signs_as_parities.md (RP1, RP2, RP8, RP9) | "Royer parity". Established physics. RP3 to RP7, RP10 to RP16 and RP-SP1 to RP-SP8 are retired; step 31 §12 lists their LW labels. |
+| RP | supplement/signs_as_parities.md (RP1, RP2, RP8, RP9, RP17 to RP19) | "Royer parity". Established physics. RP3 to RP7, RP10 to RP16 and RP-SP1 to RP-SP8 are retired; step 31 §12 lists their LW labels. |
 | PW | supplement/pairs_of_worlds.md (PW1 to PW3) | "Pairs of worlds". A tutorial for step 32. Not P of step 9, nor the pairs of the sea. |
 | WB | supplement/worlds_benchmarks.md (WB1, WB2) | "Worlds: benchmarks". Numerical tests of step 32, two particles, and the number of worlds needed. Not W of the Limkumnerd supplement, nor WC of step 25. |
 | Thm 1–4, Lem 0–5, Prop 1–3, Cor 4.x | steps 4 and 5 | Numbered without a letter; later notes cite them as 'Theorem 4', 'Lemma 4', 'Proposition 3'. |
@@ -617,6 +617,7 @@ No labelled results. See the note's own sections.
 | [Prop OW10](opposite_worlds.md#10-more-than-one-particle) | 10 | The same holds for N particles, with exchange at one configuration. | proof in the note; two particles measured in Part H |
 | [Prop OW12](opposite_worlds.md#16-addendum-worlds-that-own-their-clocks) | 16 | With Newton and pushes, worlds at one place have always been together, and a clock that turns with the phase of its company keeps the right reading. | proof in the note; measured in src/study_own_clocks.py, set C |
 | [Prop OW13](opposite_worlds.md#16-addendum-worlds-that-own-their-clocks) | 16 | The exchange does not pull clocks into step: an error stays as it is, or sqrt(n) times it does under the cosine law with the clock's own reading. | proved in Lean (own_clock_error, error_times_root, commit 5babcbe); measured in set N |
+| [Prop OW14](opposite_worlds.md#10-more-than-one-particle) | 10.3 | The parity of some of the particles is read from pairs of worlds whose world-particles of those kinds are opposite and whose other world-particles are at the same place. | proof in the note; the step for single worlds in Lean (packet_halfTurnOn, commit 65d9998); measured with 3000 worlds |
 
 ### Step 31 — [Leaning worlds](leaning_worlds.md)
 
@@ -1028,7 +1029,7 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 | [WC-SP4](world_clocks.md#11-open-items) | Three-body and general potentials: channels indexed by joint transfers; how do the channel count and cost scale with the order of the interaction? | open | Prop WC4 |
 | [WC-SP5](world_clocks.md#11-open-items) | Is B1, or its ℏ/2 relative motion, the Wigner image of a recognised mean-field approximation? | open | Thm WC2 |
 | [WC-SP6](world_clocks.md#11-open-items) | The world-particle-bank ensemble's cost at longer times, with an absorptive ledger in place of emission and a contact sink. | open | Prop WC5 |
-| [WC-SP7](world_clocks.md#11-open-items) | Identical particles as a relation between a world and its permutations: which relation gives Bose and Fermi statistics, how chords between w and πw carry it, and what it costs the sea. | open | Def WC7, Prop WC8 |
+| [WC-SP7](world_clocks.md#11-open-items) | Identical particles as a relation between a world and its permutations: which relation gives Bose and Fermi statistics, how chords between w and πw carry it, and what it costs the sea. | open for chords and the sea; for the worlds of step 32 the relation is stated in its §10.4: equal numbers, and clocks that agree (Bose) or are half a turn apart (Fermi) | Def WC7, Prop WC8 |
 | [WC-SP8](world_clocks.md#11-open-items) | Spin as discrete labels on world-particles, with phases between spin components carried by chords between worlds whose labels differ; the Pauli term in the compensated split; bonds for spin–spin interactions. | open | Def WC7 |
 | [WC-SP9](world_clocks.md#11-open-items) | A population-control rule that conserves W below the cell's resolution — annihilating only near-coincident pairs, moment-preserving resampling, or the absorptive ledger at the parent's row — tested by the global purity at fixed resolution. | partly answered (step 26: K1 resampling, Prop PC6; absorption off a mesh fails, Prop PC5) | Prop WC10, M-SP6, Prop PC6 |
 | [WC-SP10](world_clocks.md#11-open-items) | Population control in high relative dimension (6 for four particles on a line, 12 for three in space): cells on bond coordinates, or on a factorised partition, instead of the joint relative phase space? | open | Prop WC10, Cor M10 |
