@@ -296,6 +296,59 @@ def part_check():
     print("  largest difference of a momentum:", f"{abs(w[1] - v[1]).max():.1e}", "median", f"{np.median(abs(w[1] - v[1])):.1e}")
 
 
+# ---------------------------------------------------------------- figures
+# The semiclassical curves of Dittrich, Gomez and Pachon (2010), read off figures 16 and 18 of arXiv:0911.3871v2:
+# 1000 t/T and 1000 |C|^2. Reading error: their exact curves, read the same way, are within 0.003 and 0.006 (rms) of ours.
+READ = {"tunnel": ("11 25 41 58 75 93 108 124 140 156 176 190 227 245 297 307 328 342 359 375 391 407 426 442 460 475 492 506 523 542 558 574 589 605 632 644 659 674 690 712 725 742 760 775 792 811 826 843 859 875 892 908 924 941 958 974 990",
+                   "964 848 661 470 303 202 142 98 69 49 33 22 5 4 5 14 63 129 255 402 535 632 673 660 601 543 464 394 326 250 197 155 120 91 67 45 34 25 29 60 92 134 184 233 301 394 472 533 554 541 505 464 419 368 314 275 244"),
+        "chaos": ("98 106 182 193 210 227 240 255 512 524 543 559 577 592 611 626 641 658 675 691 708 725 742 759 775 791 808 825 841 859 874 891 905 924 941 956 972",
+                  "396 338 42 33 22 14 10 8 4 4 7 13 24 38 64 91 131 192 259 335 409 473 545 598 624 611 570 508 427 336 259 188 135 80 46 26 13")}
+
+
+def part_figures():
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    from demo_signs_as_parities import style, save_fig, INK, MUTED, YES, NO
+    style(); leg = dict(frameon=False, fontsize=8.5); AMB = "#d99a00"
+    # 1. two particles
+    z = np.load(output_path("worlds_collision.npz")); ex, w4, nx = z["exact"], z["10000_1"], z["10000_1_noexch"]; ts = ex[:, 0] / np.pi
+    fig, ax = plt.subplots(1, 3, figsize=(14, 4.3), constrained_layout=True)
+    a = ax[0]; r = z["path_10000_1"]; r = r[:, :, 0] - r[:, :, 1]; end = r[16] > 0
+    for k in range(70): a.plot(ts[:17], r[:17, k], color=YES if end[k] else NO, lw=.8, alpha=.75)
+    a.plot([], [], color=YES, label="passes"); a.plot([], [], color=NO, label="bounces"); a.legend(loc="upper left", **leg)
+    a.set(title="(a) 70 of 10 000 worlds: each does one or the other", xlabel=r"time / $\pi$", ylabel=r"$q_1 - q_2$ in that world", xlim=(0, 1))
+    a = ax[1]; a.plot(ts, ex[:, 2], color=MUTED, lw=5, alpha=.4, label="exact"); a.plot(ts, np.r_[1, w4[:, 3]], color=YES, lw=1.7, label="10 000 worlds"); a.plot(ts, np.r_[1, nx[:, 3]], color=INK, lw=1.3, ls=":", label="the same without the exchange")
+    a.set(title="(b) Purity of one particle", xlabel=r"time / $\pi$", ylabel=r"purity (1: not entangled)", ylim=(0, 1.05), xlim=(0, 2)); a.legend(loc="lower left", **leg)
+    a = ax[2]; S = lambda t: z["bell_" + t][4]; names = ["exact", "1000 worlds\n(3 runs)", "10 000\n(3 runs)", "50 000", "10 000, no\nexchange"]
+    vals = [[chsh(z["bell_exact"])], [S(f"1000_{i}") for i in (1, 2, 3)], [S(f"10000_{i}") for i in (1, 2, 3)], [S("50000_1")], [S("10000_1_noexch")]]
+    for i, v in enumerate(vals): a.plot([i] * len(v), v, "o", ms=8, color=[MUTED, YES, YES, YES, INK][i], alpha=.85)
+    a.axhline(2, color=NO, lw=1.3); a.text(4.45, 2.03, "most that local answers allow", ha="right", va="bottom", fontsize=8.5); a.axhline(8 ** .5, color=MUTED, lw=1, ls="--"); a.text(4.45, 8 ** .5 - .03, "most that quantum mechanics allows", ha="right", va="top", fontsize=8.5)
+    a.set(title=r"(c) Bell test with parities, at $t = \pi$", ylabel="CHSH sum $S$", xlim=(-.5, 4.5), ylim=(min(0, min(map(min, vals)) - .1), 3)); a.set_xticks(range(5), names, fontsize=8.5)
+    save_fig(fig, "worlds_two_particles.png")
+    # 2. benchmarks
+    b = np.load(output_path("worlds_benchmarks.npz")); fig, ax = plt.subplots(1, 3, figsize=(14, 4.1), constrained_layout=True)
+    def pan(a, n, title):
+        c = CASES[n]; M = c["mod"](); p0 = M.psi0(c["cs"]); E = split_op(p0, M.V(), M.x, M.m, c["T"], .005, 20); tc = np.linspace(0, c["T"], 101)
+        a.plot(np.arange(len(E)) * .1, [overlap(p0, e) for e in E], color=MUTED, lw=5, alpha=.4, label="exact")
+        a.plot(tc, np.r_[1, newton_only(M, c["cs"], tc[1:], 100000)[0]], color=INK, lw=1.3, ls=":", label="Newton only")
+        t, y = (np.array(v.split(), float) / 1000 for v in READ[n]); a.plot(t * c["T"], y, color=NO, lw=1.7, ls="--", label="semiclassical (read from their figure)")
+        r = b[n + "_10000_1"]; a.plot(np.r_[0, r[:, 0]], np.r_[1, r[:, 2]], color=YES, lw=1.7, label="10 000 worlds, own clocks")
+        a.set(title=title, xlabel="time", ylabel=r"return probability $|C(t)|^2$", ylim=(0, 1.25 if n == "tunnel" else 1.02), xlim=(0, c["T"]), yticks=[0, .2, .4, .6, .8, 1])
+    pan(ax[0], "tunnel", "(a) Double well, below the barrier"); ax[0].legend(loc="upper right", bbox_to_anchor=(1.02, 1.03), **leg)
+    a = ax[1]; r, c = b["tunnel_10000_1"], b["tunnel_newton"]; a.plot(r[:, 0], r[:, 5], color=MUTED, lw=5, alpha=.4, label="exact"); a.plot(c[:, 0], c[:, 2], color=INK, lw=1.3, ls=":", label="Newton only"); a.plot(r[:, 0], r[:, 4], color=YES, lw=1.7, label="10 000 worlds, own clocks")
+    a.set(title="(b) The same: chance of the other well", xlabel="time", ylabel="chance of being in the other well", ylim=(0, .18), xlim=(0, 20)); a.legend(loc="upper left", **leg)
+    pan(ax[2], "chaos", "(c) Two coupled Morse oscillators, chaotic"); save_fig(fig, "worlds_benchmarks.png")
+    # 3. the cost
+    r = np.load(output_path("worlds_cost.npz"))["res"]; fig, ax = plt.subplots(1, 2, figsize=(11, 4.3), constrained_layout=True); a = ax[0]
+    for d, col, mk in ((2, YES, "o"), (3, AMB, "s"), (4, NO, "^")):
+        q = r[(r[:, 0] == d) & (r[:, 3] == 1)]; a.loglog(q[:, 1], q[:, 6], mk, color=col, ms=6, label=f"{d} particles, $t=\\pi$"); a.loglog(q[:, 1], q[:, 4], mk, color=col, ms=6, mfc="none", alpha=.6)
+        n = np.array([800, 13000]); a.loglog(n, cost_K(d) / n, color=col, lw=1, ls=":")
+    a.plot([], [], "o", color=MUTED, mfc="none", label="at the start"); a.plot([], [], ":", color=MUTED, label="start, expected ($K/N$)")
+    a.set(title="(a) Particles that repel in a trap", xlabel="number of worlds $N$", ylabel="1 − overlap with the exact state"); a.legend(loc="lower left", **leg)
+    a = ax[1]; d = np.arange(1, 13); a.semilogy(d, [100 * cost_K(int(i)) for i in d], "o-", color=YES, lw=1.7, label="our weights"); a.semilogy(d, 100. * 2 ** d, "--", color=MUTED, lw=1.7, label="least possible (WB2)"); a.semilogy(d, 32. ** d, ":", color=INK, lw=1.3, label="a grid of 32 points a side")
+    a.set(title="(b) Worlds for an overlap of 0.99, simplest state", xlabel="degrees of freedom $d$", ylabel="worlds (or grid points)", ylim=(10, 1e14)); a.legend(loc="upper left", **leg)
+    save_fig(fig, "worlds_cost.png")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--part", default="check"); a = ap.parse_args()
     for p in a.part.split(","): globals()["part_" + p]()

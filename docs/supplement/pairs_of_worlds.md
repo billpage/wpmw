@@ -470,7 +470,7 @@ So PW2 is not new. The rate at which the phase of a pair changes in their equati
 | the weight of a pair | from the stability of the two trajectories | $`1/\sqrt{n_j n_k}`$ |
 | standing | a semiclassical approximation | an exact rule, sampled with finitely many worlds |
 
-The first and last rows belong together. With Newton's trajectories alone the method is an approximation. In step 32 it is the exchange that makes the rule exact. In the double well, below the top of the barrier, they do find tunnelling, from pairs whose two trajectories start far apart, but too much of it.
+The first and last rows belong together. With Newton's trajectories alone the method is an approximation. In step 32 it is the exchange that makes the rule exact. In the double well, below the top of the barrier, they do find tunnelling, from pairs whose two trajectories start far apart. They write that the revivals of the starting state come out too strong. In their figure 16, as we read it, the two highest peaks come out too low (0.68 and 0.55, exact 0.72 and 0.62). An earlier version of this section said "too much tunnelling", which neither supports. The benchmarks of the 2010 paper are run with worlds in [`worlds_benchmarks.md`](worlds_benchmarks.md).
 
 **A warning from the same paper.** They conclude that there is no "quantum trajectory" along which the values of $`W`$ are carried. Nothing here contradicts that. A pushed world carries a clock and not a value of $`W`$, and $`W`$ is found between worlds.
 

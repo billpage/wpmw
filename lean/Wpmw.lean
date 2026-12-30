@@ -7,3 +7,4 @@ import Wpmw.InteractingLines
 import Wpmw.ParityWorlds
 import Wpmw.OppositeWorlds
 import Wpmw.PairsOfWorlds
+import Wpmw.WorldsBenchmarks
