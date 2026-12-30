@@ -99,3 +99,10 @@ import Wpmw
 #print axioms Wpmw.PairsOfWorlds.pair_kick
 #print axioms Wpmw.PairsOfWorlds.kick_sum
 #print axioms Wpmw.WorldsBenchmarks.weights_cauchy
+#print axioms Wpmw.SeveralParticles.halfTurnOn_involutive
+#print axioms Wpmw.SeveralParticles.halfTurnOn_union
+#print axioms Wpmw.SeveralParticles.halfTurnOn_comm
+#print axioms Wpmw.SeveralParticles.packet_halfTurnOn
+#print axioms Wpmw.SeveralParticles.swap_eq_relative_halfTurn
+#print axioms Wpmw.SeveralParticles.joint_answers
+#print axioms Wpmw.SeveralParticles.joint_bounds
