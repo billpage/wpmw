@@ -175,21 +175,21 @@ def look(M, f):
     return (abs(f) ** 2)[M.x[:, None] > M.x[None]].sum(), (s ** 2).sum()
 
 
-def parity(M, f, P1, P2):
-    """mean product of the two parities about (0, P1) and (0, P2): <Pi_1 Pi_2> (= pi^2 W)"""
-    f = nrm(f); r = -np.arange(len(M.x)); g = f[np.ix_(r, r)]     # f(-x1, -x2)
-    a, b = np.exp(2j * P1 * M.x), np.exp(2j * P2 * M.x)
-    return (a @ (np.conj(f) * g) @ b).real
+def parity(M, f, z1, z2):
+    """mean product of the two parities about the places z = (X, P), one for each particle: <Pi_1 Pi_2> = pi^2 W"""
+    k = 2 * np.pi * np.fft.fftfreq(len(M.x), M.dx); r = -np.arange(len(M.x))
+    g = np.fft.ifft2(np.fft.fft2(nrm(f)) * np.exp(1j * np.add.outer(k * z1[0], k * z2[0])))     # f(x1 + X1, x2 + X2)
+    return (np.exp(2j * z1[1] * M.x) @ (np.conj(g) * g[np.ix_(r, r)]) @ np.exp(2j * z2[1] * M.x)).real
 
 
-def chsh(E, s):
-    a, a1, b, b1 = s; return E(a, b) + E(a1, b) + E(a, b1) - E(a1, b1)
+four = lambda E, s: np.array([E(a, b) for a, b in itertools.product(s[:2], s[2:])])     # ab, ab', a'b, a'b'
+chsh = lambda e: e[0] + e[1] + e[2] - e[3]
 
 
-def parity_pairs(w, P1, P2):
+def parity_pairs(w, z1, z2):
     """the same from the worlds alone: a sum over all pairs of worlds (PW1), no grid"""
-    q, p, th, n = w; a = np.exp(1j * th) / np.sqrt(np.maximum(n, 1e-3 * n.max())); Z = np.array([P1, P2]); top = low = 0
-    qk, pk, ak = -q, 2 * Z - p, a * np.exp(-2j * (q @ Z)); 
+    q, p, th, n = w; a = np.exp(1j * th) / np.sqrt(np.maximum(n, 1e-3 * n.max())); X, Z = np.array([z1, z2]).T; top = low = 0
+    qk, pk, ak = 2 * X - q, 2 * Z - p, a * np.exp(2j * ((X - q) @ Z))
     br = lambda Q, P, q2, p2: np.exp(-((Q[:, None] - q2[None]) ** 2).sum(2) / 4 - ((P[:, None] - p2[None]) ** 2).sum(2) / 4
                                      + .5j * ((P[:, None] + p2[None]) * (Q[:, None] - q2[None])).sum(2))
     for i in range(0, len(th), 500):
@@ -198,9 +198,10 @@ def parity_pairs(w, P1, P2):
 
 
 def settings(M, e):
+    """the two places for each particle that give the exact state the largest CHSH sum"""
     from scipy.optimize import minimize
-    rng = np.random.default_rng(0); f = lambda s: -abs(chsh(lambda a, b: parity(M, e, a, b), s))
-    return min((minimize(f, rng.normal(size=4) * .3, method="Nelder-Mead", options=dict(maxiter=2000, xatol=1e-6, fatol=1e-9)) for _ in range(12)), key=lambda r: r.fun).x
+    rng = np.random.default_rng(0); g = lambda v: -chsh(four(lambda a, b: parity(M, e, a, b), v.reshape(4, 2)))
+    return min((minimize(g, rng.normal(size=8) * .3, method="Powell") for _ in range(8)), key=lambda r: r.fun).x.reshape(4, 2)
 
 
 def part_collision():
@@ -209,19 +210,19 @@ def part_collision():
     fine = TWO(192); F = split_op(fine.psi0(CS2), fine.V(), fine.x, 1., 2 * np.pi, np.pi / 6400, 400)
     print("  exact, grid 96 against 192:", *(f"passed {look(M, E[i])[0]:.4f}/{look(fine, F[i])[0]:.4f} purity {look(M, E[i])[1]:.4f}/{look(fine, F[i])[1]:.4f};" for i in (16, 32)))
     ex = np.array([look(M, e) for e in E]); ts = np.arange(nt + 1) * every; out["exact"] = np.c_[ts, ex]
-    s = settings(M, E[16]); Ee = [parity(M, E[16], a, b) for a, b in itertools.product(s[:2], s[2:])]
-    print("  Bell test at t = pi, momenta P1, P1', P2, P2':", np.round(s, 4)); print(f"  exact: four parities {np.round(Ee, 4)}, S = {chsh(lambda a, b: parity(M, E[16], a, b), s):+.4f}", flush=True)
+    s = settings(M, E[16]); Ee = four(lambda a, b: parity(M, E[16], a, b), s)
+    print("  Bell test at t = pi, places (X, P): particle 1", *map(tuple, np.round(s[:2], 3).tolist()), "particle 2", *map(tuple, np.round(s[2:], 3).tolist())); print(f"  exact: four parities {np.round(Ee, 4)}, S = {chsh(Ee):+.4f}", flush=True)
     out["settings"], out["psi_exact"], out["bell_exact"] = s, E[16], np.array(Ee)
     for N, seed, X in [(1000, i, 1) for i in (1, 2, 3)] + [(10000, i, 1) for i in (1, 2, 3)] + [(50000, 1, 1), (10000, 1, 0)]:
         t0 = time.time(); w = M.start(N, CS2, np.random.default_rng(seed)); rows, path = [], [w[0][:400].copy()]
         for i in range(1, nt + 1):
             f = M.run(w, dt, round(every / dt), X); rows.append((i * every, overlap(E[i], f), *look(M, f), (w[0][:, 0] > w[0][:, 1]).mean())); path.append(w[0][:400].copy())
             if i == 16:
-                S = chsh(lambda a, b: parity(M, f, a, b), s); Ew = [parity(M, f, a, b) for a, b in itertools.product(s[:2], s[2:])]; Sp = ""
-                if N == 10000 and seed == 1: Pp = [parity_pairs(w, a, b) for a, b in itertools.product(s[:2], s[2:])]; Sp = f"; the same by pairs of worlds {np.round(Pp, 4)}"
+                Ew = four(lambda a, b: parity(M, f, a, b), s); S = chsh(Ew); Sp = ""
+                if N == 10000 and seed == 1: Pp = four(lambda a, b: parity_pairs(w, a, b), s); Sp = f"; the same by pairs of worlds {np.round(Pp, 4)}"
                 if N == 10000 and seed == 1: out[f"psi_{X}"] = f
                 bell = f"    t = pi: parities {np.round(Ew, 4)}, S = {S:+.4f}{Sp}"
-        r = np.array(rows); tag = f"{N}_{seed}" + ("" if X else "_noexch"); out[tag], out["path_" + tag], out["bell_" + tag] = r, np.array(path), np.array(Ew + [S])
+        r = np.array(rows); tag = f"{N}_{seed}" + ("" if X else "_noexch"); out[tag], out["path_" + tag], out["bell_" + tag] = r, np.array(path), np.r_[Ew, S]
         print(f"  N={N:6d} seed {seed}{'' if X else ' NO EXCHANGE'}: " + "; ".join(f"t={n}: overlap {r[i, 1]:.4f} passed {r[i, 2]:.4f} ({ex[i + 1, 0]:.4f}) purity {r[i, 3]:.4f} ({ex[i + 1, 1]:.4f})" for n, i in (("pi", 15), ("2pi", 31))) + f" [{time.time() - t0:.0f} s]\n" + bell, flush=True)
         np.savez(output_path("worlds_collision.npz"), **out)
 
