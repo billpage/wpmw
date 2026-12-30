@@ -18,6 +18,7 @@
 #include <string.h>
 typedef double complex cd;
 #define NS 128
+double worlds_floor = 1e-3; /* weights 1/sqrt(n): n is never taken smaller than this times its largest value */
 typedef struct {
   int d, type, nx;
   double x0, dx, m, par[2], c, K[3], A[3], S, w0, b;
@@ -98,7 +99,7 @@ void company(const Sys *s, long N, const double *q, const double *p, const doubl
 #pragma omp for schedule(static)
     for (long k = 0; k < N; k++) {
       const double *Q = q + s->d * k, *P = p + s->d * k;
-      cd a = cexp(I * th[k]) / sqrt(fmax(n[k], 1e-3 * mx));
+      cd a = cexp(I * th[k]) / sqrt(fmax(n[k], worlds_floor * mx));
       int i0, n0, j0 = 0, m0 = 1;
       range(s, Q[0], &i0, &n0);
       double u0 = s->x0 + i0 * s->dx - Q[0];
@@ -369,7 +370,7 @@ static double fpair(const Free *s, long N, double *q, double *p, double *th, dou
   for (long k = 0; k < N; k++)
     if (n[k] > mx) mx = n[k];
   cd *a = malloc(N * sizeof(cd));
-  for (long k = 0; k < N; k++) a[k] = cexp(I * th[k]) / sqrt(fmax(n[k], 1e-3 * mx));
+  for (long k = 0; k < N; k++) a[k] = cexp(I * th[k]) / sqrt(fmax(n[k], worlds_floor * mx));
   double *np = malloc(N * sizeof(double)), *nt = malloc(N * sizeof(double)), *nn = malloc(N * sizeof(double)),
          cnt = 0;
   memcpy(nt, th, N * sizeof(double));

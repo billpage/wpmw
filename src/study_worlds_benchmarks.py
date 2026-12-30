@@ -4,13 +4,14 @@ Companion of docs/supplement/worlds_benchmarks.md. The rule is that of docs/anal
 Newton and clock for every world, then pushes by the company. The engine is worlds.c, compiled here on first use.
 Units: hbar = 1 (the benchmarks of Dittrich, Gomez and Pachon, arXiv:0911.3871, are rescaled).
 
-    WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/study_worlds_benchmarks.py --part check|benchmarks|collision|least|cost|figures
+    WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/study_worlds_benchmarks.py --part check|benchmarks|collision|least|cost|controls|figures
 
 check       one minute: the two engines against each other, and against the exact state
 benchmarks  the five cases of the 2010 paper
 collision   two particles that meet and become entangled, with a Bell test by parities
 least       the bound WB2 against direct sampling
 cost        2, 3 and 4 particles without a grid
+controls    time step and floor for 3 and 4 particles
 figures     from the saved results (.npz) of the other parts
 """
 import argparse, ctypes as C, itertools, math, os, subprocess, tempfile, time
@@ -30,6 +31,13 @@ def lib():
         _lib = C.CDLL(so)
         _lib.fsteps.restype = C.c_double
     return _lib
+
+
+def floor(v=None):
+    """reads, or sets, the floor of the weights in the engine"""
+    c = C.c_double.in_dll(lib(), "worlds_floor")
+    if v is not None: c.value = v
+    return c.value
 
 
 ptr = lambda a: a.ctypes.data_as(C.c_void_p)
@@ -189,7 +197,7 @@ chsh = lambda e: e[0] + e[1] + e[2] - e[3]
 
 def parity_pairs(w, z1, z2):
     """the same from the worlds alone: a sum over all pairs of worlds (PW1), no grid"""
-    q, p, th, n = w; a = np.exp(1j * th) / np.sqrt(np.maximum(n, 1e-3 * n.max())); X, Z = np.array([z1, z2]).T; top = low = 0
+    q, p, th, n = w; a = np.exp(1j * th) / np.sqrt(np.maximum(n, floor() * n.max())); X, Z = np.array([z1, z2]).T; top = low = 0
     qk, pk, ak = 2 * X - q, 2 * Z - p, a * np.exp(2j * ((X - q) @ Z))
     br = lambda Q, P, q2, p2: np.exp(-((Q[:, None] - q2[None]) ** 2).sum(2) / 4 - ((P[:, None] - p2[None]) ** 2).sum(2) / 4
                                      + .5j * ((P[:, None] + p2[None]) * (Q[:, None] - q2[None])).sum(2))
@@ -245,7 +253,7 @@ def free_run(w, dt, ns, w0, b, exchange=1, dr=.25, M=22):
 
 def free_company(w, x):
     """the company on a grid, only to compare with the exact state"""
-    q, p, th, n = w; d = q.shape[1]; f = np.zeros((len(x),) * d, complex); a = np.exp(1j * th) / np.sqrt(np.maximum(n, 1e-3 * n.max())); h = d // 2
+    q, p, th, n = w; d = q.shape[1]; f = np.zeros((len(x),) * d, complex); a = np.exp(1j * th) / np.sqrt(np.maximum(n, floor() * n.max())); h = d // 2
     for i in range(0, len(th), 2000):
         g = [np.exp(-.5 * (x - q[i:i + 2000, j, None]) ** 2 + 1j * p[i:i + 2000, j, None] * (x - q[i:i + 2000, j, None])) for j in range(d)]
         def kr(gs):
@@ -306,6 +314,18 @@ def part_cost(ds=(2, 3, 4), Ns=(1000, 3000, 10000)):
                     print(f"  d={d} N={N:6d} seed {seed}{'' if X else ' NO EXCHANGE'}: 1 - overlap at 0, pi/2, pi: {1 - ov[0]:.4f} {1 - ov[1]:.4f} {1 - ov[2]:.4f}; purity {res[-1][7]:.4f} ({res[-1][8]:.4f});"
                           f" mean (q1-q2)^2 of the worlds {wd:.3f} ({res[-1][10]:.3f}); neighbours {nb:.0f}; {res[-1][11]:.0f} s", flush=True)
                     np.savez(output_path("worlds_cost.npz"), res=np.array(res))
+
+
+def part_controls(runs=((3, 3000, ((100, 1e-3), (200, 1e-3), (100, 1e-2), (100, 1e-4), (100, 1e-5), (100, 1e-7))), (4, 3000, ((100, 1e-3), (100, 1e-4), (100, 1e-5), (100, 1e-7))),
+                        (3, 10000, ((100, 1e-5),)), (4, 10000, ((100, 1e-5),)))):
+    """what the error at t = pi is made of: time step, floor of the weights, number of worlds"""
+    print("=== controls: d particles, no grid, seed 1, t = pi ===")
+    for d, N, cases in runs:
+        x, V, p0 = cost_case(d); e = split_op(p0, V, x, 1., np.pi, np.pi / 400, 400)[-1]
+        for steps, fl in cases:
+            floor(fl); t0 = time.time(); w = free_start(d, N, np.random.default_rng(1)); s = 1 - overlap(p0, free_company(w, x)); free_run(w, np.pi / steps, steps, 2., 1.)
+            print(f"  d={d} N={N:6d} {steps} steps, floor {fl:.0e}: 1 - overlap at the start {s:.4f}, at pi {1 - overlap(e, free_company(w, x)):.4f}; {time.time() - t0:.0f} s", flush=True)
+    floor(1e-3)
 
 
 def part_check():
