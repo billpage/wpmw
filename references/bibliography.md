@@ -954,8 +954,8 @@ and Dürr et al. (2003, 2004) under deterministic motion punctuated by stochasti
   method, with all N(N-1)/2 pairs of N trajectories; Morse potential, double well, cat states. The
   phase of a pair in its (11) changes at the rate of Proposition PW2.
 - Lieb, E. H. — "Proof of an entropy conjecture of Wehrl." *Commun. Math. Phys.* **62**, 35–41
-  (1978). https://doi.org/10.1007/BF01940328. Its Theorem 3 bounds the mean square of the density
-  of worlds (the Husimi function); used for Proposition WB2.
+  (1978). https://doi.org/10.1007/BF01940328. Its Theorem 3 bounds how concentrated the
+  density of worlds (the Husimi function) can be; used for Proposition WB2.
 - Grossmann, F. — "Coupled coherent states method for tunneling dynamics: an interpretative
   study" (2024). https://arxiv.org/abs/2402.13847. Tunnelling from paths that go over the barrier.
 - Shalashilin, D. V.; Child, M. S. — *J. Chem. Phys.* **113**, 10028 (2000). Coupled coherent

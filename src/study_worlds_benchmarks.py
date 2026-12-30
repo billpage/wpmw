@@ -4,11 +4,12 @@ Companion of docs/supplement/worlds_benchmarks.md. The rule is that of docs/anal
 Newton and clock for every world, then pushes by the company. The engine is worlds.c, compiled here on first use.
 Units: hbar = 1 (the benchmarks of Dittrich, Gomez and Pachon, arXiv:0911.3871, are rescaled).
 
-    WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/study_worlds_benchmarks.py --part check|benchmarks|collision|cost|figures
+    WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/study_worlds_benchmarks.py --part check|benchmarks|collision|least|cost|figures
 
 check       one minute: the two engines against each other, and against the exact state
 benchmarks  the five cases of the 2010 paper
 collision   two particles that meet and become entangled, with a Bell test by parities
+least       the bound WB2 against direct sampling
 cost        2, 3 and 4 particles without a grid
 figures     from the saved results (.npz) of the other parts
 """
@@ -256,8 +257,28 @@ def free_company(w, x):
 
 
 def cost_K(d, L=math.log(1000), n=4_000_000):
-    """expected error N x (1 - overlap) for one coherent state, weights 1/sqrt(n) with the floor e^-L; and the least possible, 2^d"""
-    x = np.random.default_rng(2).gamma(d, size=n); w = np.exp(np.minimum(x, L) / 2); return (w * w).mean() / (w * np.exp(-x / 2)).mean() ** 2
+    """N (1 - overlap) for one coherent state (n = e^-x, x ~ Gamma(d)): weights 1/sqrt(n) with the floor e^-L"""
+    x = np.random.default_rng(2).gamma(d, size=n); w = np.exp(np.minimum(x, L) / 2)
+    return (w * w * (1 - np.exp(-x))).mean() / (w * np.exp(-x / 2)).mean() ** 2
+
+
+least_K = lambda d: 1 / sum(k ** -float(d) for k in range(2, 100000)) if d > 1 else 0.     # 1 / (zeta(d) - 1), WB2
+
+
+def part_least():
+    """WB2 against direct sampling of one coherent state in d dimensions; every overlap of packets is known, no grid"""
+    print("=== the least number of worlds (WB2): N (1 - overlap) for a coherent state ===")
+    print("  expected, our weights / least possible: " + ", ".join(f"d={d}: {cost_K(d):.0f}/{least_K(d):.3g}" for d in (1, 2, 3, 4, 6, 8, 10, 15, 20)))
+    rng = np.random.default_rng(1); N, runs = 8000, 24; W = {"ours": lambda x: np.exp(np.minimum(x, math.log(1000)) / 2), "best": lambda x: np.exp(-x / 2) / (1 - np.exp(-x)), "all equal": np.ones_like}
+    for d in (2, 3, 4, 6):
+        got = {k: [] for k in W}
+        for _ in range(runs):
+            q, p = rng.normal(size=(2, N, d)); x = ((q * q + p * p).sum(1)) / 2; ws = np.array([f(x) for f in W.values()]); low = 0
+            for i in range(0, N, 1000):
+                Q, P = q[i:i + 1000], p[i:i + 1000]; D = x[i:i + 1000, None] + x[None] - Q @ q.T - P @ p.T
+                low = low + np.einsum("ab,abc,ac->a", ws[:, i:i + 1000], (np.exp(-D / 2) * np.cos((Q @ p.T - P @ q.T) / 2))[None], ws, optimize=True)
+            for k, w, l in zip(W, ws, low): got[k].append(N * (1 - (w * np.exp(-x / 2)).sum() ** 2 / l))
+        print(f"  d={d}, {N} worlds, {runs} runs: " + "; ".join(f"{k} {np.mean(v):.3g} +- {np.std(v, ddof=1) / runs ** .5:.2g}" for k, v in got.items()) + f"; expected: ours {cost_K(d):.3g}, least {least_K(d):.3g}", flush=True)
 
 
 def cost_case(d, w0=2.0, b=1.0):
@@ -270,7 +291,6 @@ def cost_case(d, w0=2.0, b=1.0):
 
 def part_cost(ds=(2, 3, 4), Ns=(1000, 3000, 10000)):
     print("=== d particles, no grid: trap, and a repulsion between every two ==="); w0, b, dt, k = 2., 1., np.pi / 100, 50; res = []
-    print("  start, one coherent state each: N (1 - overlap) expected / least possible: " + ", ".join(f"d={d}: {cost_K(d):.0f}/{2 ** d}" for d in (1, 2, 3, 4, 6, 8, 10, 15, 20)))
     for d in ds:
         x, V, p0 = cost_case(d, w0, b); E = split_op(p0, V, x, 1., np.pi, np.pi / 400, 200)
         pur = lambda f: (np.linalg.svd(nrm(f).reshape(32, -1), compute_uv=False) ** 4).sum(); r2 = np.subtract.outer(x, x) ** 2
@@ -344,7 +364,7 @@ def part_figures():
         n = np.array([800, 13000]); a.loglog(n, cost_K(d) / n, color=col, lw=1, ls=":")
     a.plot([], [], "o", color=MUTED, mfc="none", label="at the start"); a.plot([], [], ":", color=MUTED, label="start, expected ($K/N$)")
     a.set(title="(a) Particles that repel in a trap", xlabel="number of worlds $N$", ylabel="1 − overlap with the exact state"); a.legend(loc="lower left", **leg)
-    a = ax[1]; d = np.arange(1, 13); a.semilogy(d, [100 * cost_K(int(i)) for i in d], "o-", color=YES, lw=1.7, label="our weights"); a.semilogy(d, 100. * 2 ** d, "--", color=MUTED, lw=1.7, label="least possible (WB2)"); a.semilogy(d, 32. ** d, ":", color=INK, lw=1.3, label="a grid of 32 points a side")
+    a = ax[1]; d = np.arange(1, 13); a.semilogy(d, [100 * cost_K(int(i)) for i in d], "o-", color=YES, lw=1.7, label="our weights"); a.semilogy(d, [100 * least_K(int(i)) for i in d], "--", color=MUTED, lw=1.7, label="least possible (WB2)"); a.semilogy(d, 32. ** d, ":", color=INK, lw=1.3, label="a grid of 32 points a side")
     a.set(title="(b) Worlds for an overlap of 0.99, simplest state", xlabel="degrees of freedom $d$", ylabel="worlds (or grid points)", ylim=(10, 1e14)); a.legend(loc="upper left", **leg)
     save_fig(fig, "worlds_cost.png")
 
