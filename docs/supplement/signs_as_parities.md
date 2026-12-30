@@ -12,7 +12,7 @@ state and why a kick by Q shows up at Q/2.**
 ## 0. Status, and how to read this
 
 A summary of published work, written so that it can be read without the ladder. Everything here is established physics, or follows from it in a line or two. Companion demo:
-`src/demo_signs_as_parities.py`, Parts A and I.
+`src/demo_signs_as_parities.py`, Parts A and I; for §9, `src/demo_several_particles.py`, Part A.
 
 **What it is for.** Royer's yes and no suggest a model in which worlds give those answers. That model was developed in this note from 24 to 27 December 2026. It is now step 31 of the ladder,
 [`leaning_worlds.md`](../analysis/leaning_worlds.md), a proposal of its own standing. §6 says how the two connect.
@@ -21,7 +21,7 @@ A summary of published work, written so that it can be read without the ladder. 
 others, the open versions, in part or through extracts, and of Grossmann's paper the
 abstract only. The statements about other authors here are this note's reading of them.
 
-**Labels** RP1 (§2.3), RP8 (§2.6), RP2 (§4) and RP9 (§5). The labels RP3 to RP7, RP10 to RP16 and RP-SP1 to RP-SP8 were used here for the model. They are retired, and
+**Labels** RP1 (§2.3), RP8 (§2.6), RP2 (§4), RP9 (§5), and RP17 to RP19 in the addendum on several particles (§9). The labels RP3 to RP7, RP10 to RP16 and RP-SP1 to RP-SP8 were used here for the model. They are retired, and
 [step 31 §12](../analysis/leaning_worlds.md#12-how-the-conclusions-changed) lists what replaced them.
 **Corrects nothing** in the ladder.
 
@@ -342,7 +342,7 @@ measurements of position, momentum and their combinations, a state fits a hidden
 ignores the context of measurement exactly when its $`W`$ is integrable and nowhere negative. Parity itself lies outside
 their theorem, which is how it fits with the previous result.
 
-What this means for a model with worlds is said in [step 31 §10](../analysis/leaning_worlds.md#10-what-this-does-not-explain).
+The mathematics for several particles is in the addendum, §9. What this means for a model with worlds is said in [step 31 §10](../analysis/leaning_worlds.md#10-what-this-does-not-explain).
 
 ---
 
@@ -513,3 +513,131 @@ Full entries are in [`../../references/bibliography.md`](../../references/biblio
 - Wang, C. et al. *Science* **352**, 1087 (2016). https://arxiv.org/abs/1601.05505
 - Winkelmann, F.-R. et al. "Direct measurement of the Wigner function of atoms in an optical trap" (2022).
   https://arxiv.org/abs/2205.15248
+
+---
+
+## 9. Addendum: several particles
+
+*Addendum of 30 December 2026, asked for by Bill Page.* Royer's 1977 paper has nothing on more than one particle. The extension is standard and is used by several of the papers of §3. It is written out here because step 32 needs it, and because it shows what a parity belongs to. This section speaks of particles and wave functions only. What it means for worlds is in [step 32 §10](../analysis/opposite_worlds.md#10-more-than-one-particle).
+
+Every particle $`i`$ has a phase plane of its own, with places $`Z_i = (X_i, P_i)`$. For $`N`$ particles on a line, $`Z = (Z_1, \dots, Z_N)`$ is one place in a phase space of $`2N`$ dimensions. (In space, let $`i`$ count the $`3N`$ coordinates. One particle in space then has one half turn that reverses three coordinates and three momenta, and still one answer.)
+
+### 9.1 The half turn of some of the particles
+
+Choose a set $`A`$ of particles. Turn these, and leave the others alone:
+
+```math
+(\Pi_A\psi)(x_1, \dots, x_N) = \exp\Bigl(\frac{2i}\hbar\sum_{i\in A}P_i\,(x_i - X_i)\Bigr)\;\psi(\dots, 2X_i - x_i, \dots, x_k, \dots) ,
+\qquad i \in A,\ k \notin A .
+```
+
+**Proposition RP17 (half turns of several particles).** *(a) $`\Pi_A^2 = 1`$, so its values are $`\pm1`$: the question "even or odd?" about $`(Z_i)_{i\in A}`$ has one answer, whatever the number of particles in $`A`$.*
+
+*(b) Half turns of different particles commute, and done one after the other they are the half turn of all of them: $`\Pi_A\Pi_B = \Pi_{A\cup B}`$ when $`A`$ and $`B`$ have no particle in common.*
+
+*(c) The mean of $`\Pi_A`$ is the Wigner function of the particles in $`A`$, whatever the others do:*
+
+```math
+E_A = \langle\Pi_A\rangle = \Bigl(\frac h2\Bigr)^{|A|}\,W_A(Z_A) .
+```
+
+*For all the particles, $`W(Z) = (2/h)^N\,\langle\Pi_1\Pi_2\cdots\Pi_N\rangle`$.*
+
+*Proof.* (a) and (b) are proved in Lean for any number of coordinates (`halfTurnOn_involutive`, `halfTurnOn_union`, `halfTurnOn_comm`). (c) is §2.2 for each particle in $`A`$, with the others summed over. That sum is what defines the reduced state, whose Wigner function is $`W_A`$. Equivalently $`W_1(Z_1) = \int W(Z_1, Z_2)\,dZ_2`$, because $`\int\Pi_Z\,dZ = h/2`$ (Part A4 of the demo). $`\square`$
+
+So a value of $`W`$ is still a chance of *even* less a chance of *odd*, and there is still one sign. For two particles the sign belongs to neither. It is the sign of the two together.
+
+### 9.2 Joint answers
+
+Since half turns of different particles commute, every particle can be asked at once, each about its own place. Let $`s_i = \pm1`$ be the answer of particle $`i`$, even or odd.
+
+**Proposition RP18 (joint answers).** *The chance of the answers $`s_1, \dots, s_N`$ is*
+
+```math
+p(s_1, \dots, s_N) = \frac1{2^N}\sum_A E_A\prod_{i\in A}s_i ,\qquad E_\varnothing = 1 ,
+```
+
+*where the sum runs over all sets of particles. For two particles*
+
+```math
+p(s_1, s_2) = \tfrac14\,(1 + s_1E_1 + s_2E_2 + s_1s_2E_{12}) ,
+\qquad |E_1 + E_2| \le 1 + E_{12} ,\quad |E_1 - E_2| \le 1 - E_{12} .
+```
+
+*Proof.* The chance is the mean of $`\prod_i\frac12(1 + s_i\Pi_i)`$. Multiply out and use RP17(b). For two particles the two bounds say that no chance is negative (Lean: `joint_answers`, `joint_bounds`). $`\square`$
+
+So the values of $`W`$ and of all the reduced Wigner functions at $`Z_1, \dots, Z_N`$ are together the same thing as a table of the chances of $`2^N`$ joint answers. Nothing in that table is negative.
+
+**The empty gap with two particles.** Take the pulses of §1, one on the left and one on the right with nothing between. Let one particle be on the left and the other on the right, without its being settled which:
+
+```math
+\psi = \tfrac1{\sqrt2}\bigl(\lvert\text{left, right}\rangle + e^{i\theta}\,\lvert\text{right, left}\rangle\bigr) .
+```
+
+Ask both particles about the middle of the gap, at rest (Part A1):
+
+| $`\theta`$ | particle 1 alone, $`E_1`$ | particle 2 alone, $`E_2`$ | together, $`E_{12}`$ | even, even | even, odd | odd, even | odd, odd |
+|---|---|---|---|---|---|---|---|
+| $`0`$ | 0 | 0 | 1 | 0.5 | 0 | 0 | 0.5 |
+| $`\pi/3`$ | 0 | 0 | 0.5 | 0.375 | 0.125 | 0.125 | 0.375 |
+| $`\pi/2`$ | 0 | 0 | 0 | 0.25 | 0.25 | 0.25 | 0.25 |
+| $`\pi`$ | 0 | 0 | −1 | 0 | 0.5 | 0.5 | 0 |
+
+**Each particle alone answers like a tossed coin, whatever $`\theta`$ is.** With one particle, the band in the gap recorded the relative phase (§1). Now neither particle has such a band: $`W_1 = 0`$ in the middle of the gap. The phase is recorded only in the *joint* parity, $`E_{12} = \cos\theta`$. This is what Wang and co-workers measured (§3.3).
+
+It goes on in the same way. For three particles in $`\lvert\text{left, left, left}\rangle - \lvert\text{right, right, right}\rangle`$ the parity of any one is 0, that of any two is 0, and that of all three is $`-1`$ (Part A2). A question that leaves out even one of the particles sees nothing.
+
+**What this says about interference.** It does not vanish when particles become entangled. It moves to a question about all of them. Someone who can ask only some of the particles finds even and odd equally often, which is the same as if there were no interference. This is the core of what is called decoherence.
+
+### 9.3 Exchange is a parity
+
+**Proposition RP19 (exchange).** *Let $`F`$ exchange two particles, $`(F\psi)(x_1, x_2) = \psi(x_2, x_1)`$. Then $`F`$ is the half turn of their relative motion about rest at distance zero, and it leaves the motion of the centre alone. Its mean is*
+
+```math
+\langle F\rangle = \frac h2\,W_{\rm rel}(0, 0) = h\int W(z, z)\,dz ,
+```
+
+*where $`W_{\rm rel}`$ is the Wigner function of the distance $`x_1 - x_2`$ and its momentum $`\tfrac12(p_1 - p_2)`$. (In three dimensions: $`(h/2)^3`$ and $`h^3`$.)*
+
+*Proof.* Write $`\psi`$ in terms of the centre $`(x_1 + x_2)/2`$ and the distance $`x_1 - x_2`$. The exchange leaves the first and reverses the second (Lean: `swap_eq_relative_halfTurn`). RP1 for the relative motion gives the first equation. For the second, sum over the motion of the centre: at distance zero and relative momentum zero both particles are at one place $`z = (x, p)`$, and $`dX\,dP = 2\,dz`$ for the centre $`X = x`$ and the total momentum $`P = 2p`$. $`\square`$
+
+So for two identical particles, whose wave function is symmetric or antisymmetric, the relative motion is *certainly even* or *certainly odd* about rest at distance zero. $`W_{\rm rel}`$ has there the largest or the smallest value it can have, $`\pm2/h`$. Bosons and fermions are the two answers to one of Royer's questions. (Part A5: $`+1`$ and $`-1`$. For two different packets that are not symmetrised, 0.12. With spin this holds for the part of the wave function that depends on position.)
+
+### 9.4 What is new here, and what is not
+
+Nothing in this section is offered as new physics. RP17 is how the Wigner function of several particles is used by Banaszek and Wódkiewicz (1998) and by Wang et al. (2016). RP18 is two lines of algebra. RP19 is a textbook fact, that exchange reverses the relative coordinate, put into Royer's words. We have not searched for earlier statements of RP18 and RP19 in this form.
+
+**A Bell test** needs only $`E_{12}`$ at four pairs of places (§3.3). It is carried out for two colliding particles in [`worlds_benchmarks.md` §3.4](worlds_benchmarks.md#34-where-the-entanglement-is-and-a-bell-test).
+
+### 9.5 Verification of the addendum
+
+**Lean** (4.36.0, Mathlib v4.36.0), `lean/Wpmw/SeveralParticles.lean`, commit `65d9998`, 30 December 2026, target `Wpmw.SeveralParticles`, status ok (build log `20261230-143821-build-wpmw/build.out`). The theorems named above depend on `propext`, `Classical.choice` and `Quot.sound` only (`20261230-143829-several-particles-axioms`). Not in Lean: RP17(c), RP18 for more than two particles, and the integral in RP19.
+
+**Demo.** `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_several_particles.py --parts A`, commit `65d9998`, in Claude's workspace, a minute. By quadrature. Long lines are broken. The chances of the joint answers are computed from the projections on the even and odd parts, and then compared with RP18.
+
+```text
+=== Part A: several particles, by quadrature ===
+  A1 two particles, |left, right> + e^{i theta} |right, left>, raised cosines with
+     an empty gap; turned about the middle
+       theta = 0     parity of particle 1 alone +0.0000, of 2 alone +0.0000,
+                     joint +1.0000; chances ++ +- -+ --  0.5000 0.0000 0.0000 0.5000
+       theta = pi/3  parity of particle 1 alone +0.0000, of 2 alone +0.0000,
+                     joint +0.5000; chances ++ +- -+ --  0.3750 0.1250 0.1250 0.3750
+       theta = pi/2  parity of particle 1 alone +0.0000, of 2 alone +0.0000,
+                     joint +0.0000; chances ++ +- -+ --  0.2500 0.2500 0.2500 0.2500
+       theta = pi    parity of particle 1 alone +0.0000, of 2 alone +0.0000,
+                     joint -1.0000; chances ++ +- -+ --  0.0000 0.5000 0.5000 0.0000
+       mixture of the two   joint +0.0000
+  A2 three particles, |left, left, left> - |right, right, right>:
+     parity of one +0.0000, of two +0.0000, of all three -1.0000
+  A3 chances from the projections and from RP18, these states and a random one:
+     largest difference 3.9e-16
+       random state: |E1 + E2| = 0.5218 <= 1 + E12 = 0.9873;
+                     |E1 - E2| = 0.4880 <= 1 - E12 = 1.0127
+  A4 particle 1 alone, (2/h) int (joint parity) dZ2 against
+     its own parity: 0.016905, 0.016905
+  A5 exchange as a parity (RP19): mean of the exchange; h int W(z, z) dz
+       symmetric              +1.000000; +1.000000
+       antisymmetric          -1.000000; -1.000000
+       neither, u(x1) v(x2)   +0.119433; +0.119433
+```

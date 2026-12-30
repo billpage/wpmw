@@ -52,7 +52,11 @@ bottom up. Each note states in its §0 what it inherits and what it retracts.
   (**Proposition OW13**, Lean). This is the preferred reading; with jumps a newcomer
   has to take over the reading of its company. A hundred thousand worlds that share
   nothing keep an overlap of 0.955 with the exact state over two tunnelling periods.
-  Open: what the partner is (OW-SP2), and how fast such errors build up (OW-SP9).
+  With two particles every world holds two world-particles and has one clock,
+  and parity belongs to a pair of worlds (§10); a question about one particle is
+  answered by pairs of worlds in which the other world-particles are at the same
+  place (**Proposition OW14**, Lean in part). Open: what the partner is (OW-
+  SP2), and how fast such errors build up (OW-SP9).
 - **31.** **[`leaning_worlds.md`](leaning_worlds.md)** \
   First note of a new branch, which starts from Royer's reading of the Wigner
   function (supplement `signs_as_parities.md`): `W` at a point is `2/h` times the

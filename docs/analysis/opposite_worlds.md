@@ -32,7 +32,11 @@
 > (**Proposition OW13**, Lean). This is the preferred reading; with jumps a newcomer
 > has to take over the reading of its company. A hundred thousand worlds that share
 > nothing keep an overlap of 0.955 with the exact state over two tunnelling periods.
-> Open: what the partner is (OW-SP2), and how fast such errors build up (OW-SP9).
+> With two particles every world holds two world-particles and has one clock,
+> and parity belongs to a pair of worlds (§10); a question about one particle is
+> answered by pairs of worlds in which the other world-particles are at the same
+> place (**Proposition OW14**, Lean in part). Open: what the partner is (OW-
+> SP2), and how fast such errors build up (OW-SP9).
 
 *Ladder abstract — see the [full list](README.md#the-ladder).*
 
@@ -69,7 +73,7 @@
 
 **Inherits.** Royer's identity (RP1 of the supplement). The phase clock that winds at the Lagrangian rate: postulate P1 of step 4, given to the world and not to the particle by WC1 of step 25. The chord action (CA1, CA2). From step 30, the premise that worlds at the same position push each other in momentum (Definition IL0(a)). The test problems of steps 30 and 31.
 
-**Settles.** Definitions OW3 and OW11, Propositions OW1, OW2, OW4, OW6 to OW10, OW12 and OW13, Corollary OW5. It gives IL-SP7 a second answer: the sign of $`W`$ is a parity, but it belongs to pairs of worlds. It answers IL-SP4 for this rule (§10), and IL-SP6 in part: the flow depends on clocks, though its strength is still read from $`V`$.
+**Settles.** Definitions OW3 and OW11, Propositions OW1, OW2, OW4, OW6 to OW10 and OW12 to OW14, Corollary OW5. It gives IL-SP7 a second answer: the sign of $`W`$ is a parity, but it belongs to pairs of worlds. It answers IL-SP4 for this rule (§10), and IL-SP6 in part: the flow depends on clocks, though its strength is still read from $`V`$.
 
 **Relaxes, in this direction only.** The rule that a world has a sign (WC0, WC6). Here every world counts as one.
 
@@ -79,7 +83,7 @@
 
 **Leaves open.** OW-SP2 to OW-SP9 (§13). OW-SP1 is answered in §16.
 
-**Companions.** `src/demo_opposite_worlds.py`; engine `src/wpmwlib/opposite_worlds.py`; Maple script `src/opposite_worlds_check.mpl`; Lean file `lean/Wpmw/OppositeWorlds.lean`. For §16: `src/study_own_clocks.py`. A tutorial on pairs and on the algorithm, with a short program printed in full: [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md).
+**Companions.** `src/demo_opposite_worlds.py`; engine `src/wpmwlib/opposite_worlds.py`; Maple script `src/opposite_worlds_check.mpl`; Lean file `lean/Wpmw/OppositeWorlds.lean`. For §16: `src/study_own_clocks.py`. A tutorial on pairs and on the algorithm, with a short program printed in full: [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md). For §10: `src/demo_several_particles.py`, `lean/Wpmw/SeveralParticles.lean`.
 
 **Symbols.** $`(q, p)`$ is the position and momentum of a world. $`Z = (X, P)`$ is a point about which parity is asked. $`x`$ is the position of the particle in the sense of quantum mechanics. $`s`$ is a distance from $`q`$, conjugate to $`p`$. $`m`$ is the mass, $`V`$ the potential, $`h = 2\pi\hbar`$. $`\kappa`$ is the stiffness of the partner (§4), a new sense of that letter.
 
@@ -376,13 +380,84 @@ Grossmann (2024) saw the same from the side of the calculation. In a double well
 
 ## 10. More than one particle
 
-**Proposition OW10 (N particles).** *For $`N`$ particles in $`d`$ dimensions let $`q`$, $`p`$ and $`s`$ have $`dN`$ components. With a partner for each component, OW4, OW6 and OW7 hold as written, with $`R_\kappa(q, s) = V(q + s) - V(q) - s\cdot\nabla V(q) - \tfrac12\kappa s^2`$. Exchange takes place between worlds at the same* configuration.
+**Proposition OW10 (N particles).** *For $`N`$ particles in $`d`$ dimensions let $`q`$, $`p`$ and $`s`$ have $`dN`$ components. With a partner for each component, OW4, OW6 and OW7 hold as written, with $`(h/2)^{dN}`$ in place of $`h/2`$ and $`R_\kappa(q, s) = V(q + s) - V(q) - s\cdot\nabla V(q) - \tfrac12\kappa s^2`$. Exchange takes place between worlds at the same* configuration.
 
 *Proof.* The operators of different components commute, so the proofs apply component by component. In OW6 the half turn is about a point of the whole phase space. $`\square`$
 
-So a world is a whole configuration with one clock, as WC0 and WC1 say.
+### 10.1 World, world-particle, particle
 
-*Test* (Part H). Two particles on a line, in a harmonic trap, run into each other and repel by a Gaussian of height 1.5. They start in a product state.
+*§§10.1 to 10.4 were added on 30 December 2026.* With one particle, a world contains one world-particle, and the two words are easily mixed up. With two particles the difference matters. The words are those of Definition WC0 of step 25, without the sign.
+
+| word | what it is, for two particles on a line | what it has |
+|---|---|---|
+| **world** | one place $`z = (q_1, p_1, q_2, p_2)`$ in the phase space of the whole configuration | one clock $`\theta`$ |
+| **world-particle** | particle $`i`$ in that world | a position $`q_i`$ and a momentum $`p_i`$, and no clock |
+| **particle** | what recurs in every world | a mass, and the forces it exerts and feels; what is observed of it is a summary over all worlds |
+
+*Every world contains every particle.* With two particles there are two world-particles in each world, always. They share the clock of their world, and each has its own momentum (Bill Page, 30 December 2026).
+
+**How a world moves.** Its world-particles move by Newton, with the forces they exert on each other *in that world*. Its clock runs at $`\mathcal L/\hbar`$, where $`\mathcal L`$ is the Lagrangian of the whole world. Worlds in the same configuration, that is with *all* world-particles at the same positions, push each other when their momenta differ. The angle between their clocks sets the direction and the size of the push, and the potential sets its scale (OW7). For a force between two particles a push changes $`p_1`$ and $`p_2`$ by opposite amounts (WB1 of [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md)). So quantum mechanics acts between worlds, and reaches the world-particles through the world they are in.
+
+### 10.2 Two worlds, one parity
+
+A parity belongs to a pair of worlds. It does not belong to a world-particle, nor to a pair of world-particles.
+
+![Two particles, two worlds, one parity](https://raw.githubusercontent.com/billpage/wpmw/output/figures/two_particles_one_pair_of_worlds.png)
+
+**Figure 6.** *Two particles, so two phase planes. World A is the pair of blue dots, its two world-particles, and has one clock. World B is the pair of orange dots. The centre $`Z = (Z_1, Z_2)`$ is half way between the worlds: $`Z_1`$ is half way between their world-particles 1, and $`Z_2`$ half way between their world-particles 2. The open circles are a place, and no world need be there.*
+
+Two worlds $`j`$ and $`k`$ are *opposite about $`Z`$* when their world-particles 1 are opposite about $`Z_1`$ **and** their world-particles 2 are opposite about $`Z_2`$. The pair then counts with the cosine of one angle,
+
+```math
+\varphi_{jk} = \theta_k - \theta_j - \frac1\hbar\sum_{i=1}^{2}P_i\,\bigl(q_i^{(k)} - q_i^{(j)}\bigr) ,
+\qquad P_i = \tfrac12\bigl(p_i^{(j)} + p_i^{(k)}\bigr) ,
+```
+
+where $`q_i^{(j)}`$ and $`p_i^{(j)}`$ are the position and momentum of world-particle $`i`$ in world $`j`$. This is the angle of the tutorial [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md), §2, with a sum. **The clocks enter once for each world, and the momenta once for each world-particle.** The parity at $`Z`$ is made of the contributions of all pairs. One pair gives one of them.
+
+*A point of wording.* The parity is not that of "the world at the centre". In step 31 a world sat at $`Z`$ and held the answer. Here $`Z`$ may be empty, and the answer is held by pairs.
+
+### 10.3 Questions about one particle
+
+One may ask about particle 1 alone. The half turn then acts on particle 1 only (RP17 in the [addendum on several particles](../supplement/signs_as_parities.md#9-addendum-several-particles) to the summary of Royer's papers). Which pairs of worlds answer?
+
+**Proposition OW14 (questions about some of the particles).** *Let $`A`$ be a set of particles, and let the partner packet be even in the coordinates of each particle. For a world at $`z`$ let $`z^A`$ be the place where the world-particles in $`A`$ are opposite about $`(X_i, P_i)`$ and the others are where they were. Then the parity of the particles in $`A`$ is*
+
+```math
+E_A = \int\Phi^*(z)\;\exp\Bigl(\frac{2i}\hbar\sum_{i\in A}P_i\,(q_i - X_i)\Bigr)\;\Phi(z^A)\,\frac{dq\,dp}{h^{N}} .
+```
+
+*Proof.* The proof of OW6, for the components in $`A`$ only. For single worlds the corresponding step is that the half turn takes the packet of a world at $`z`$ to a packet at $`z^A`$, times a phase (Lean: `packet_halfTurnOn`, for any number of coordinates). $`\square`$
+
+| question | which pairs of worlds answer |
+|---|---|
+| parity of both particles about $`(Z_1, Z_2)`$ | world-particles 1 opposite about $`Z_1`$, and world-particles 2 opposite about $`Z_2`$ |
+| parity of particle 1 alone about $`Z_1`$ | world-particles 1 opposite about $`Z_1`$, and world-particles 2 at the *same* place |
+
+(With finitely many worlds and packets of the size of a cell, "opposite" and "the same" hold to within about a cell.)
+
+**Even a question about one particle is answered by pairs of whole worlds.** In this sense a particle, as observed, is a derived thing.
+
+*Test* (`src/demo_several_particles.py`, Part B). The two particles of `worlds_benchmarks.md`, §3, after they have met, with 3000 worlds. In about half the worlds the world-particles have passed each other, and in the others they have bounced.
+
+| parity | from the wave function of the worlds | from pairs of worlds |
+|---|---|---|
+| both, about $`a = (0.267, 0.277)`$ and $`b = (-0.264, -0.279)`$ | +0.6832 | +0.6832 |
+| particle 1 alone, about $`a`$ | +0.0059 | +0.0059 |
+| particle 2 alone, about $`b`$ | +0.0010 | +0.0010 |
+| particle 1 alone, about $`(2, 0)`$ | +0.1864 | +0.1863 |
+
+About $`a`$ and $`b`$ the joint parity is strong, and that of each particle alone is almost nothing. The picture says why. Take a world where they passed and a world where they bounced. Their world-particles 1 are on opposite sides, and so are their world-particles 2. Such a pair answers the question about both. It cannot answer the question about particle 1 alone, because its world-particles 2 are far apart.
+
+### 10.4 Entanglement and identical particles, in these words
+
+**Entanglement.** The state is a product when the number of worlds at $`(z_1, z_2)`$ is a product, $`n = n_1(z_1)\,n_2(z_2)`$, *and* the reading of the clock is a sum, $`\theta = \theta_1(z_1) + \theta_2(z_2)`$. Otherwise the particles are entangled. So entanglement is a fact about all the worlds together, about which positions, momenta and clock readings occur in one world. No single world shows it.
+
+**Identical particles.** Let two worlds differ only in that their two world-particles have changed places, $`(z_1, z_2)`$ and $`(z_2, z_1)`$. For a symmetric or antisymmetric wave function, and the same packet for both particles, $`\Phi(z_2, z_1) = \pm\Phi(z_1, z_2)`$. Both places then have the same number of worlds, and their clocks agree (bosons) or are half a turn apart (fermions). This is a relation between worlds, as step 25 expected (WC-SP7). The rule preserves it when the potential does not distinguish the particles.
+
+### 10.5 The rule entangles two particles
+
+*Test* (Part H of `src/demo_opposite_worlds.py`). Two particles on a line, in a harmonic trap, run into each other and repel by a Gaussian of height 1.5. They start in a product state.
 
 | at $`t = 6`$ | purity of one particle | overlap with the exact state | four joint parities |
 |---|---|---|---|
@@ -453,6 +528,7 @@ In the terms of step 25, the *generator* of the ladder reads the misalignment of
 | OW7 | `weight_rate`, `flow_antisymm`, `total_weight`, `flow_sine`, `clock_cosine` | for finitely many groups |
 | OW8 | `rios_ozorio_21`, `odd_part` | equation (21); the odd part of $`R_\kappa`$ |
 | OW9 | `jumps_both_ways` | the net of the two rates |
+| OW14 | `packet_halfTurnOn` | in `lean/Wpmw/SeveralParticles.lean`, commit `65d9998`, 30 December 2026, status ok (build log `20261230-143821-build-wpmw/build.out`, axioms `20261230-143829-several-particles-axioms`): the packet of a world, with some coordinates turned |
 
 Not formalised: that $`\Phi`$ obeys OW4 as a differential equation. For that there are SymPy (Part A2) and **Maple** 2022.2, `src/opposite_worlds_check.mpl`, 28 December 2026, `CHECKS 2`, `FAILURES []` (run `20261228-135623-opposite_worlds_check`). The Maple check holds for an arbitrary function $`V`$.
 
@@ -646,6 +722,19 @@ Not formalised: that $`\Phi`$ obeys OW4 as a differential equation. For that the
       after 1.52
 ```
 
+**For §10.3**, `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_several_particles.py --parts BF`, commit `65d9998`, in the workspace, a minute (it needs gcc). Figure 6 is its Part F.
+
+```text
+=== Part B: 3000 worlds, two particles that have met (t = pi) ===
+       parity                                          of the worlds' wave function | pairs
+       both, about a = (0.267, 0.277) and b = (-0.264, -0.279)  +0.6832 | +0.6832
+       particle 1 alone, about a                                +0.0059 | +0.0059
+       particle 2 alone, about b                                +0.0010 | +0.0010
+       particle 1 alone, about (0, 0)                           +0.0166 | +0.0166
+       particle 1 alone, about (2, 0)                           +0.1864 | +0.1863
+       chances of the joint answers about a and b, ++ +- -+ --: 0.423 0.080 0.078 0.419
+```
+
 ---
 
 ## 15. Sources
@@ -713,7 +802,7 @@ $`\hat\psi`$ is made afresh from the worlds at every step. It is never carried o
 
 ![Pushes keep company, jumps bring strangers](https://raw.githubusercontent.com/billpage/wpmw/output/figures/own_clocks_readings.png)
 
-**Figure 6.** *(a) With pushes, neighbours stay neighbours and their clocks turn together. (b) A jump keeps the position and changes the company. (c) The double well of §8 with 20 000 worlds, each with its own clock.*
+**Figure 7.** *(a) With pushes, neighbours stay neighbours and their clocks turn together. (b) A jump keeps the position and changes the company. (c) The double well of §8 with 20 000 worlds, each with its own clock.*
 
 ### 16.3 Errors neither heal nor grow
 
@@ -753,7 +842,7 @@ Up to 1.5 radian this is right at $`t = 5`$. Later, and for larger errors, it is
 
 ![Errors, and company](https://raw.githubusercontent.com/billpage/wpmw/output/figures/own_clocks_company.png)
 
-**Figure 7.** *(a) Overlap at $`t = 15`$ when clocks start with errors, and for the smaller number of worlds with right clocks (mean of three seeds). (b) The ring of §16.5.*
+**Figure 8.** *(a) Overlap at $`t = 15`$ when clocks start with errors, and for the smaller number of worlds with right clocks (mean of three seeds). (b) The ring of §16.5.*
 
 ### 16.4 Does it work?
 
@@ -833,7 +922,7 @@ Agreement at each place is not enough. Clocks have to fit together over a whole 
 | S, N, J | §16.4, seeds; §16.3, errors; §16.5, jumps | the same job |
 | A, R | §16.5, arrivals and the ring | the same server, job `20261228-160444-own-clocks-ARE`, commit `bee6ae0` |
 | E | §16.3, errors against numbers | the same job as A and R |
-| F | figures 6 and 7 | workspace, commit `5babcbe`, 2 threads |
+| F | figures 7 and 8 | workspace, commit `5babcbe`, 2 threads |
 
 A first version of this section used runs of S, N, J, A, R and E in the workspace. A and R came out the same. The others differ within the scatter of seeds, except where the state is lost anyway ($`\sigma \ge 2`$, and jumps with $`\gamma = 0`$), and no conclusion changed.
 
