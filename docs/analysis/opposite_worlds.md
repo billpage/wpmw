@@ -390,7 +390,7 @@ So a world is a whole configuration with one clock, as WC0 and WC1 say.
 | exact | 0.5382 | 1 | +0.0036, +0.2099, +0.2843, −0.1181 |
 | without the exchange | 0.8488 | 0.6914 | +0.0076, +0.0197, +0.0005, −0.0599 |
 
-The rule entangles the particles as it should, and most of that is the work of the exchange. The cost is the usual one: the amplitude has $`2dN`$ arguments, which makes 9.4 million places here on a coarse lattice. Whole numbers of worlds have not been tried for two particles (OW-SP5).
+The rule entangles the particles as it should, and most of that is the work of the exchange. The cost is the usual one: the amplitude has $`2dN`$ arguments, which makes 9.4 million places here on a coarse lattice. This test keeps $`\Phi`$ on a lattice. Single worlds with their own clocks have since been run for two, three and four particles, with a Bell test: [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md), §§3 and 4.
 
 ---
 
@@ -419,7 +419,7 @@ In the terms of step 25, the *generator* of the ladder reads the misalignment of
 - **What is the partner?** Predictions do not depend on it, and paths do. A thing that can be chosen at will is a convention. Then the number of worlds at a place is a convention too, and only relations such as OW6 are facts.
 - **Whose clock is it?** In all the runs of §8 the worlds at a place share one clock, and a newcomer adopts it. §16 gives each world its own. With jumps, an extra rule for newcomers remains necessary.
 - **The number of worlds is not the density.** Counting worlds on the right gives 0.900 at a time when the particle is there with the chance 0.914, and 0.094 when it is 0.061 (Part E).
-- **Bell's inequality** is not explained. Worlds are whole configurations, so what happens to one particle depends at once on the place of the other.
+- **Bell's inequality** is not explained. Worlds are whole configurations, so what happens to one particle depends at once on the place of the other. That the worlds do violate it, by the right amount, is shown in [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md), §3.4.
 - **Measurement.** Royer's experiment asks one question of one system and gets one answer. OW6 says what the fractions are, as the bright and dark outputs of pairs. It does not say what happens in one run (OW-SP6).
 
 ---
@@ -430,9 +430,9 @@ In the terms of step 25, the *generator* of the ladder reads the misalignment of
 - **OW-SP2.** *What is the partner?* Is there a choice of $`\kappa`$, or of another even packet, that is singled out, by the fewest jumps or the weakest push for example? Between $`\kappa = 1`$ and 8 the number of jumps hardly changes. The packet also decides who counts as the company of a world (§16.5).
 - **OW-SP3.** *The law of exchange.* Is there a reason for $`\sqrt{n_i n_j}\,\sin(\theta_j - \theta_i + \alpha_{ij})`$ in terms of worlds that meet? Is there an action, with worlds as its subject, whose extremals are OW4 and OW7 (IL-SP5)?
 - **OW-SP4.** *Rounding.* Does a remainder, carried along as in step 31, remove the bias of §8, and how few worlds are then enough? With pushes and own clocks nothing is rounded, and $`10^4`$ to $`10^5`$ worlds do about what $`10^6`$ do in §8 (§16.4). For numbers kept at places the question stands.
-- **OW-SP5.** *More particles with whole numbers of worlds.* How does the number of worlds needed grow? With own clocks: how many share a cell of configurations (§16.6)?
+- **OW-SP5.** *More particles with whole numbers of worlds.* How does the number of worlds needed grow? With own clocks: how many share a cell of configurations (§16.6)? **Answered in part** in [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md): for independent worlds and any weights the number about doubles, at the least, with every degree of freedom (WB2), and single worlds were run for up to four particles. Open for states that go on spreading.
 - **OW-SP6.** *Measurement.* Royer's experiment (supplement §2.5) with opposite worlds: a kick, a harmonic well, half a period. In the well the worlds need not interact (OW5), and after half a period each is at the place opposite to where it was.
-- **OW-SP7.** *Pushes in more dimensions.* Keeping the order in momentum defines the push on a line. In more dimensions the flow is not unique. Is there a natural one? The ownership of clocks does not depend on it (OW12), the paths do.
+- **OW-SP7.** *Pushes in more dimensions.* Keeping the order in momentum defines the push on a line. In more dimensions the flow is not unique. Is there a natural one? The ownership of clocks does not depend on it (OW12), the paths do. For forces between pairs of particles there is one that pushes the two by opposite amounts (WB1 in [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md)). It is not the only one.
 - **OW-SP8.** *The oldest question.* Why does probability come from $`|\Phi|^2`$? With positive numbers of worlds it is no longer an excess (step 31, §10), but the clocks still have to be added before the count.
 - **OW-SP9.** *How long do own clocks last?* Errors of worlds that share nothing build up slowly (§16.4). Do they vanish in the limit of many worlds and small steps, and in what order? Is there a law, neutral for the exact state, that would hold the worlds in step?
 
@@ -818,8 +818,8 @@ Agreement at each place is not enough. Clocks have to fit together over a whole 
 ### 16.6 What this does not settle
 
 - **It is still a wave function.** $`\hat\psi`$ is rebuilt from the worlds, but each world reads it to know how to move and how to turn. The first bullet of §12 stands.
-- **One particle.** For $`N`$ particles a company is a cell in the phase space of *configurations*, and worlds that share one become rare. How many are needed is OW-SP5, which now matters more.
-- **One potential** has been tried with worlds alone, the double well, and with one partner, $`\kappa = 4`$.
+- **One particle.** For $`N`$ particles a company is a cell in the phase space of *configurations*, and worlds that share one become rare. How many are needed is OW-SP5, which now matters more. (Since done for up to four particles, see [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md).)
+- **One potential** has been tried in this section with worlds alone, the double well, and with one partner, $`\kappa = 4`$. The same supplement adds the benchmarks of Dittrich, Gómez and Pachón (2010).
 
 ### 16.7 Verification
 
