@@ -66,6 +66,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | ZG | supplement/zero_gap_superposition.md (ZG0–ZG8) | "Zero gap". A worked example for V1 and R2; no new postulate. |
 | RP | supplement/signs_as_parities.md (RP1, RP2, RP8, RP9) | "Royer parity". Established physics. RP3 to RP7, RP10 to RP16 and RP-SP1 to RP-SP8 are retired; step 31 §12 lists their LW labels. |
 | PW | supplement/pairs_of_worlds.md (PW1 to PW3) | "Pairs of worlds". A tutorial for step 32. Not P of step 9, nor the pairs of the sea. |
+| WB | supplement/worlds_benchmarks.md (WB1, WB2) | "Worlds: benchmarks". Numerical tests of step 32, two particles, and the number of worlds needed. Not W of the Limkumnerd supplement, nor WC of step 25. |
 | Thm 1–4, Lem 0–5, Prop 1–3, Cor 4.x | steps 4 and 5 | Numbered without a letter; later notes cite them as 'Theorem 4', 'Lemma 4', 'Proposition 3'. |
 | F, H, J, T, W | supplement: four_action_foundations (F1–F4), holland_two_fluid_correspondence (H1–H7), emission_and_absorption (J1–J2), takabayasi_1954_stochastic_picture (T-series), limkumnerd_weighted_paths (W1–W5) | Cited from the analysis notes; see §9. |
 
@@ -1075,7 +1076,7 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 | [IL-SP1](interacting_lines.md#10-open-items) | Does a joining rule that keeps a cell's first moments (K1), in place of contact recombination, hold the purity at long times (1 per cent at t = 12, 3 per cent at t = 24)? | open; decides whether the rule can serve as a simulation method | Props PC2, PC6, WC10 |
 | [IL-SP2](interacting_lines.md#10-open-items) | A rule without cells: pushes between nearest neighbours in momentum, and what replaces the joining after the flight. | open | Def IL4; PC-SP4 |
 | [IL-SP3](interacting_lines.md#10-open-items) | Standard results: Eckart transmission, double-well splitting, Pöschl–Teller revivals, two slits, each at two cell sizes. | open | steps 15, 24 |
-| [IL-SP4](interacting_lines.md#10-open-items) | Two particles on a line with a pair potential: entanglement against a known case, and the number of worlds needed. | open for step 30's rule; for the rule of step 32 the entanglement of two particles is reproduced (Prop OW10), the number of worlds is OW-SP5 | M5, V5, LT7; FL-SP4 |
+| [IL-SP4](interacting_lines.md#10-open-items) | Two particles on a line with a pair potential: entanglement against a known case, and the number of worlds needed. | open for step 30's rule; for the rule of step 32 the entanglement of two particles is reproduced (Prop OW10; with single worlds and a Bell test in supplement/worlds_benchmarks.md), the number of worlds is OW-SP5 | M5, V5, LT7; FL-SP4 |
 | [IL-SP5](interacting_lines.md#10-open-items) | An action for the ensemble whose extremals are IL2. | open | CA-SP2; FL14 |
 | [IL-SP6](interacting_lines.md#10-open-items) | Can the push strength be derived from a relation between worlds, such as their clocks, instead of being read from V? | open; in step 32 the flow depends on the angle between clocks, and its strength is still read from V (Prop OW7) | CA3; steps 20 to 23 |
 | [IL-SP7](interacting_lines.md#10-open-items) | Is the sign of a world a parity (Royer 1977), and a push an exchange of signs in a phase space filled at density 2/h? No births and no turns; the background returns. | developed and simulated in step 31 ([`leaning_worlds.md`](leaning_worlds.md)), a proposal, not adopted; it would replace both premises of IL0. Step 32 ([`opposite_worlds.md`](opposite_worlds.md)) answers differently: the parity belongs to pairs of opposite worlds | Def IL0; Prop FL10; step 16 §2 (W as a mean parity) |
@@ -1088,9 +1089,9 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 | [OW-SP2](opposite_worlds.md#13-open-items) | What is the partner, and is one choice of kappa or of the packet singled out? | open; the packet also says who is in a world's company (§16.5) | Defs OW3, OW11; Prop OW9 |
 | [OW-SP3](opposite_worlds.md#13-open-items) | Is there a reason, or an action, for the sine law of exchange? | open | Prop OW7; IL-SP5; IL-SP6 |
 | [OW-SP4](opposite_worlds.md#13-open-items) | Does carrying the remainder remove the bias that rounding makes with whole worlds? | open | Prop LW5 |
-| [OW-SP5](opposite_worlds.md#13-open-items) | Whole numbers of worlds for more than one particle: how many are needed? | open | Prop OW10; LW-SP5 |
+| [OW-SP5](opposite_worlds.md#13-open-items) | Whole numbers of worlds for more than one particle: how many are needed? | answered in part: at least about 2^d for d degrees of freedom, times 1/error (WB2, supplement/worlds_benchmarks.md), and run for up to four particles; open for spreading states | Prop OW10; LW-SP5; WB2 |
 | [OW-SP6](opposite_worlds.md#13-open-items) | Royer's experiment with opposite worlds: what happens in one run? | open | Cor OW5; LW-SP8 |
-| [OW-SP7](opposite_worlds.md#13-open-items) | Pushes in more than one dimension: is there a natural flow? | open; ownership of the clocks does not depend on it | Props OW9, OW12 |
+| [OW-SP7](opposite_worlds.md#13-open-items) | Pushes in more than one dimension: is there a natural flow? | answered in part: a natural one for forces between pairs (WB1, supplement/worlds_benchmarks.md); ownership of the clocks does not depend on it | Props OW9, OW12; WB1 |
 | [OW-SP8](opposite_worlds.md#13-open-items) | Why does probability come from the square of the amplitude? | open | step 31 §10 |
 | [OW-SP9](opposite_worlds.md#13-open-items) | How long do own clocks last: do the errors of worlds that share nothing vanish with many worlds and small steps, and in what order? | open | Props OW12, OW13 |
 

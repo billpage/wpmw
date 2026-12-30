@@ -1558,6 +1558,14 @@ see that directory's README for the ladder itself.
   it takes to get `W` in an empty gap. D: one pair in motion. E: `W` by pairs after a run of the
   minimal program. F: four figures. About three minutes.
 
+- `study_worlds_benchmarks.py` with `worlds.c` — companion to
+  `docs/supplement/worlds_benchmarks.md` (WB1, WB2): worlds with their own clocks, compiled C
+  (needs `gcc`), one or two degrees of freedom on a grid or any number of particles without one.
+  Parts: `check` (the two engines agree; a minute), `benchmarks` (the five cases of Dittrich,
+  Gómez and Pachón 2010), `collision` (two particles, entanglement and a Bell test), `least`
+  (WB2 by direct sampling; two minutes), `cost` (two, three and four particles) and `figures`.
+  `benchmarks`, `collision` and `cost` together take over an hour on 12 threads.
+
 - `opposite_worlds_check.mpl` — Maple check of OW4 for an arbitrary potential and of OW8.
 
 - `demo_signed_local_kernel.py` — exact (SymPy) and spectral companion to

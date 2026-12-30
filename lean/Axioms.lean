@@ -98,3 +98,4 @@ import Wpmw
 #print axioms Wpmw.PairsOfWorlds.packet_kick
 #print axioms Wpmw.PairsOfWorlds.pair_kick
 #print axioms Wpmw.PairsOfWorlds.kick_sum
+#print axioms Wpmw.WorldsBenchmarks.weights_cauchy
