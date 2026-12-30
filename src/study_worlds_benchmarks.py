@@ -316,8 +316,11 @@ def part_cost(ds=(2, 3, 4), Ns=(1000, 3000, 10000)):
                     np.savez(output_path("worlds_cost.npz"), res=np.array(res))
 
 
-def part_controls(runs=((3, 3000, ((100, 1e-3), (200, 1e-3), (100, 1e-2), (100, 1e-4), (100, 1e-5), (100, 1e-7))), (4, 3000, ((100, 1e-3), (100, 1e-4), (100, 1e-5), (100, 1e-7))),
-                        (3, 10000, ((100, 1e-5),)), (4, 10000, ((100, 1e-5),)))):
+FLOORS = (1e-1, 1e-2, 1e-3, 1e-4)
+
+
+def part_controls(runs=((3, 3000, [(200, 1e-3)]), (3, 1000, [(100, f) for f in FLOORS]), (4, 1000, [(100, f) for f in FLOORS]), (3, 3000, [(100, f) for f in FLOORS]),
+                        (4, 3000, [(100, f) for f in FLOORS]), (3, 10000, [(100, f) for f in (1e-1, 1e-2, 1e-4)]), (4, 10000, [(100, 1e-2)]))):
     """what the error at t = pi is made of: time step, floor of the weights, number of worlds"""
     print("=== controls: d particles, no grid, seed 1, t = pi ===")
     for d, N, cases in runs:
@@ -361,8 +364,8 @@ def part_figures():
     a = ax[2]; S = lambda t: z["bell_" + t][4]; names = ["exact", "1000 worlds\n(3 runs)", "10 000\n(3 runs)", "50 000", "10 000, no\nexchange"]
     vals = [[chsh(z["bell_exact"])], [S(f"1000_{i}") for i in (1, 2, 3)], [S(f"10000_{i}") for i in (1, 2, 3)], [S("50000_1")], [S("10000_1_noexch")]]
     for i, v in enumerate(vals): a.plot([i] * len(v), v, "o", ms=8, color=[MUTED, YES, YES, YES, INK][i], alpha=.85)
-    a.axhline(2, color=NO, lw=1.3); a.text(4.45, 2.03, "most that local answers allow", ha="right", va="bottom", fontsize=8.5); a.axhline(8 ** .5, color=MUTED, lw=1, ls="--"); a.text(4.45, 8 ** .5 - .03, "most that quantum mechanics allows", ha="right", va="top", fontsize=8.5)
-    a.set(title=r"(c) Bell test with parities, at $t = \pi$", ylabel="CHSH sum $S$", xlim=(-.5, 4.5), ylim=(min(0, min(map(min, vals)) - .1), 3)); a.set_xticks(range(5), names, fontsize=8.5)
+    a.axhline(2, color=NO, lw=1.3); a.text(4.45, 2.03, "most that local answers allow", ha="right", va="bottom", fontsize=8.5); a.axhline(8 ** .5, color=MUTED, lw=1, ls="--"); a.text(4.45, 8 ** .5 + .03, "most that quantum mechanics allows", ha="right", va="bottom", fontsize=8.5)
+    a.set(title=r"(c) Bell test with parities, at $t = \pi$", ylabel="CHSH sum $S$", xlim=(-.5, 4.5), ylim=(min(0, min(map(min, vals)) - .1), 3.1)); a.set_xticks(range(5), names, fontsize=8.5)
     save_fig(fig, "worlds_two_particles.png")
     # 2. benchmarks
     b = np.load(output_path("worlds_benchmarks.npz")); fig, ax = plt.subplots(1, 3, figsize=(14, 4.1), constrained_layout=True)
@@ -380,11 +383,11 @@ def part_figures():
     # 3. the cost
     r = np.load(output_path("worlds_cost.npz"))["res"]; fig, ax = plt.subplots(1, 2, figsize=(11, 4.3), constrained_layout=True); a = ax[0]
     for d, col, mk in ((2, YES, "o"), (3, AMB, "s"), (4, NO, "^")):
-        q = r[(r[:, 0] == d) & (r[:, 3] == 1)]; a.loglog(q[:, 1], q[:, 6], mk, color=col, ms=6, label=f"{d} particles, $t=\\pi$"); a.loglog(q[:, 1], q[:, 4], mk, color=col, ms=6, mfc="none", alpha=.6)
+        q = r[(r[:, 0] == d) & (r[:, 3] == 1)]; a.loglog(q[:, 1], 1 - q[:, 6], mk, color=col, ms=6, label=f"{d} particles, $t=\\pi$"); a.loglog(q[:, 1], 1 - q[:, 4], mk, color=col, ms=6, mfc="none", alpha=.6)
         n = np.array([800, 13000]); a.loglog(n, cost_K(d) / n, color=col, lw=1, ls=":")
     a.plot([], [], "o", color=MUTED, mfc="none", label="at the start"); a.plot([], [], ":", color=MUTED, label="start, expected ($K/N$)")
     a.set(title="(a) Particles that repel in a trap", xlabel="number of worlds $N$", ylabel="1 − overlap with the exact state"); a.legend(loc="lower left", **leg)
-    a = ax[1]; d = np.arange(1, 13); a.semilogy(d, [100 * cost_K(int(i)) for i in d], "o-", color=YES, lw=1.7, label="our weights"); a.semilogy(d, [100 * least_K(int(i)) for i in d], "--", color=MUTED, lw=1.7, label="least possible (WB2)"); a.semilogy(d, 32. ** d, ":", color=INK, lw=1.3, label="a grid of 32 points a side")
+    a = ax[1]; d = np.arange(1, 13); a.semilogy(d, [100 * cost_K(int(i)) for i in d], "o-", color=YES, lw=1.7, label="our weights"); a.semilogy(d[1:], [100 * least_K(int(i)) for i in d[1:]], "--", color=MUTED, lw=1.7, label="least possible (WB2)"); a.semilogy(d, 32. ** d, ":", color=INK, lw=1.3, label="a grid of 32 points a side")
     a.set(title="(b) Worlds for an overlap of 0.99, simplest state", xlabel="degrees of freedom $d$", ylabel="worlds (or grid points)", ylim=(10, 1e14)); a.legend(loc="upper left", **leg)
     save_fig(fig, "worlds_cost.png")
 
