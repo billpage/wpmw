@@ -117,9 +117,10 @@ import Wpmw
 #print axioms Wpmw.HusimiFlow.push_is_diffusion
 #print axioms Wpmw.HusimiFlow.flow_unique
 #print axioms Wpmw.HusimiWorlds.partner_lowering
-#print axioms Wpmw.HusimiWorlds.focus_kept
+#print axioms Wpmw.HusimiWorlds.packet_kept
+#print axioms Wpmw.HusimiWorlds.husimi_kept
 #print axioms Wpmw.HusimiWorlds.clock_along_path
-#print axioms Wpmw.HusimiWorlds.temperature_free
+#print axioms Wpmw.HusimiWorlds.pressure_free
 #print axioms Wpmw.HusimiWorlds.ground_state_turns
 #print axioms Wpmw.HusimiWorlds.far_field_place
 #print axioms Wpmw.HusimiWorlds.far_field_velocity

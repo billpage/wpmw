@@ -13,12 +13,14 @@ import Mathlib.Tactic.Ring
 
   * `partner_lowering` (HW2): with `[s, π] = iħ` the operator `D = iπ + mΩ s` of the partner obeys
     `H D - D H = -ħΩ D` for the partner's energy `H = π²/2m + mΩ² s²/2`.
-  * `focus_kept` (HW2): if the system's energy commutes with `D`, the generator `-(i/ħ)(H_S - H_P)` changes `D` only by
+  * `packet_kept` (HW2): if the energies of system and partner commute, the generator commutes with the partner's energy.
+    So `Φ` stays an eigenfunction of it, whatever the packet.
+  * `husimi_kept` (HW2): if the system's energy commutes with `D`, the generator `-(i/ħ)(H_S - H_P)` changes `D` only by
     the factor `-iΩ`. So `D Φ = 0` stays true.
-  * `clock_along_path` (HW3): the clock's rate from the exchange plus push times slope is `(ħc/2)(θ'² + r''/r)`.
-  * `temperature_free` (HW4): `-κσ² = -ħΩ/2` for `κ = mΩ²`, `σ² = ħ/(2mΩ)`.
+  * `clock_along_path` (HW3): the clock's rate from the exchange plus inter-world force times slope is `(ħc/2)(θ'² + r''/r)`.
+  * `pressure_free` (HW4): `-κσ² = -ħΩ/2` for `κ = mΩ²`, `σ² = ħ/(2mΩ)`.
   * `ground_state_turns` (HW5): in the ground state of an oscillator `ω` the worlds turn at the frequency `√(ωΩ)`.
-  * `far_field_place`, `far_field_velocity` (HW7): with `y = m q/t`, `u = p - y`, `q' = p/m` and the push `(u + f)/t`:
+  * `far_field_place`, `far_field_velocity` (HW7): with `y = m q/t`, `u = p - y`, `q' = p/m` and the inter-world force `(u + f)/t`:
     `y' = u/t` and `u' = f/t`, which is Newton's motion in the logarithm of the time.
 -/
 
@@ -42,7 +44,11 @@ theorem partner_lowering {A : Type*} [Ring A] [Algebra ℂ A] (s π : A) (ħ m �
   simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, smul_add, smul_smul, h1, h2, mul_assoc]
   match_scalars <;> field_simp <;> ring_nf <;> simp only [I_sq] <;> ring
 
-theorem focus_kept {A : Type*} [Ring A] [Algebra ℂ A] (HS HP D : A) (ħ Ω : ℂ) (hħ : ħ ≠ 0)
+theorem packet_kept {A : Type*} [Ring A] [Algebra ℂ A] (HS HP : A) (ħ E : ℂ) (h : HS * HP = HP * HS) :
+    ((-(I / ħ)) • (HS - HP)) * (HP - E • (1 : A)) = (HP - E • (1 : A)) * ((-(I / ħ)) • (HS - HP)) := by
+  simp only [smul_mul_assoc, mul_smul_comm, sub_mul, mul_sub, mul_one, one_mul, h]
+
+theorem husimi_kept {A : Type*} [Ring A] [Algebra ℂ A] (HS HP D : A) (ħ Ω : ℂ) (hħ : ħ ≠ 0)
     (hS : HS * D = D * HS) (hP : HP * D - D * HP = (-(ħ * Ω)) • D) :
     ((-(I / ħ)) • (HS - HP)) * D - D * ((-(I / ħ)) • (HS - HP)) = (-(I * Ω)) • D := by
   have e : ((-(I / ħ)) • (HS - HP)) * D - D * ((-(I / ħ)) • (HS - HP))
@@ -56,7 +62,7 @@ theorem focus_kept {A : Type*} [Ring A] [Algebra ℂ A] (HS HP D : A) (ħ Ω : �
 theorem clock_along_path (ħ c slope curv : ℝ) :
     ħ * c / 2 * (curv - slope ^ 2) + ħ * c * slope * slope = ħ * c / 2 * (slope ^ 2 + curv) := by ring
 
-theorem temperature_free (ħ m Ω : ℝ) (hm : m ≠ 0) (hΩ : Ω ≠ 0) :
+theorem pressure_free (ħ m Ω : ℝ) (hm : m ≠ 0) (hΩ : Ω ≠ 0) :
     -(m * Ω ^ 2) * (ħ / (2 * m * Ω)) = -(ħ * Ω / 2) := by field_simp
 
 theorem ground_state_turns (ħ m ω Ω : ℝ) (hħ : 0 < ħ) (hm : 0 < m) (hω : 0 < ω) (hΩ : 0 < Ω) :
