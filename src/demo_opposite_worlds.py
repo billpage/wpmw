@@ -438,7 +438,7 @@ def fig_idea():
     a.plot([2.45, 3.85], [4.0, 3.12], ls=(0, (4, 3)), color=MUTED, lw=1.2)
     a.plot([4.15, 5.55], [2.88, 2.0], ls=(0, (4, 3)), color=MUTED, lw=1.2)
     a.add_patch(Circle((4, 3), 0.14, fc="none", ec=INK, lw=1.6))
-    a.text(4.25, 3.2, "$Z$: nobody here")
+    a.text(4.25, 3.2, "$Z$: no world need be here")
     clock_face(a, 2.1, 4.2, 0.0)
     clock_face(a, 5.9, 1.8, np.pi / 3)
     for x0, y0, x1, y1 in ((2.6, 4.45, 3.5, 4.75), (5.4, 1.55, 4.5, 1.25)):

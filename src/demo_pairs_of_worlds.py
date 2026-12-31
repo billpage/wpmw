@@ -233,7 +233,7 @@ def part_f():
     a.text(0, -0.03, "–", ha="center", va="center", color="white", fontsize=17, zorder=4)
     a.text(0, -0.85, "it is at Z, and it has the sign of W there", ha="center", color=MUTED, fontsize=9.5)
     a = ax[1]
-    box(a, "(b) One pair: two worlds, and nobody at Z")
+    box(a, "(b) One pair: two worlds, and Z half way between")
     a.set(xticks=[], yticks=[])
     zj, zk = np.array([-3.2, -0.9]), np.array([3.2, 0.9])
     a.plot([zj[0], zk[0]], [zj[1], zk[1]], color=MUTED, lw=1.2, ls="--", zorder=1)
