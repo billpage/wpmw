@@ -372,7 +372,7 @@ OW7 says how the numbers change, not which world goes where. As in step 31 (LW10
 
 *Proof.* In (a) the flow is the one-dimensional rearrangement of the old column into the new. It exists because their totals are equal (OW7). In (b) the gain of $`i`$ from $`j`$, less its loss to $`j`$, is $`\max(J_{ij}, 0) - \max(-J_{ij}, 0) = J_{ij}`$ (Lean: `jumps_both_ways`). $`\square`$
 
-The rates in (b) are those that J. S. Bell gave for lattice field theory in 1986, called "minimal" by Dürr, Goldstein, Tumulka and Zanghì. The pushes in (a) are the first premise of step 30. Both were followed for 20 000 worlds over one tunnelling period of the double well. The histograms of position and momentum agree with $`n`$ about as well as a sample of that size can (Part F2).
+The rates in (b) are those that J. S. Bell gave for lattice field theory in 1986, called "minimal" by Dürr, Goldstein, Tumulka and Zanghì. The pushes in (a) are the first premise of step 30. On a line, and with a Gaussian packet, (a) is also the motion that García de Polavieja (1996) gave to a single particle guided by a wave on phase space ([`husimi_literature.md`](../supplement/husimi_literature.md), §4). Both were followed for 20 000 worlds over one tunnelling period of the double well. The histograms of position and momentum agree with $`n`$ about as well as a sample of that size can (Part F2).
 
 - **Jumps are rare enough to count:** 2.5 to 3.7 for each world in unit time, for $`\kappa`$ from 0.64 to 30 (Part F1). The net change alone would need only 0.3 to 0.6. The number does not depend on the momentum grid when the exchange has its natural reach.
 - **A short reach and few jumps exclude each other.** The short-reach kernels of §8 have large coefficients of alternating sign that nearly cancel. With those accurate to 0.01 or better, a world jumps from about a hundred to more than a million times in unit time (Part E). Pushes do not mind, since they depend only on the net change.
@@ -781,7 +781,7 @@ A short search found these parts, but not the split of OW4 with an exchange conf
 
 *with its amplitude $`\hat\Phi`$ on phase space (OW3), and $`n_k = |\hat\Phi(q_k, p_k)|^2`$.*
 
-Each world adds one partner packet, turned by its clock. A packet covers about one cell of area $`h`$, so the company of a world is its *neighbourhood*, not only the worlds at exactly its place. The weight $`1/\sqrt{n_k}`$ corrects for the crowd: where worlds are dense each counts for less. If worlds are drawn with the density $`n/h`$ and their clocks read $`\arg\Phi`$, the mean of $`\hat\psi`$ is $`\psi`$, because $`\psi(x) = \int\Phi(q, p)\,g^*(x - q)\,e^{ip(x - q)/\hbar}\,dq\,dp/h`$.
+Each world adds one partner packet, turned by its clock. A packet covers about one cell of area $`h`$, so the company of a world is its *neighbourhood*, not only the worlds at exactly its place. The weight $`1/\sqrt{n_k}`$ corrects for the density: where worlds are dense each counts for less. If worlds are drawn with the density $`n/h`$ and their clocks read $`\arg\Phi`$, the mean of $`\hat\psi`$ is $`\psi`$, because $`\psi(x) = \int\Phi(q, p)\,g^*(x - q)\,e^{ip(x - q)/\hbar}\,dq\,dp/h`$.
 
 $`\hat\psi`$ is made afresh from the worlds at every step. It is never carried over from one step to the next, so the only memory is in the worlds.
 
@@ -1055,11 +1055,11 @@ Times are left out and lines are broken. "rms P(x>0)" is the rms error of the ch
 
 30 December 2026, asked for by Bill Page, and checked the same day against Royer's own text (1985, 1989). §3 says in one line that $`n`$ is Husimi's function when $`g`$ is a Gaussian. That line deserves more, because it says what the trajectories of this note are trajectories *of*, and because it leads back to Royer.
 
-**In short.** $`W`$ and the density of worlds are two readings of one experiment of Royer's. The density of worlds is $`W`$ out of focus by one cell $`h`$. Its marginal is the probability density $`\rho`$, blurred. For a pure state it already fixes the clocks. And counting worlds does give the probabilities, once a result has been amplified.
+**In short.** $`W`$ and the density of worlds are two readings of one experiment of Royer's. The density of worlds is $`W`$ smoothed over one cell $`h`$. Its marginal is the probability density $`\rho`$, blurred. For a pure state it already fixes the clocks. And counting worlds does give the probabilities, once a result has been amplified.
 
 **Symbols.** $`g`$ is real and Gaussian unless stated, with $`\sigma^2 = \langle s^2\rangle = \hbar/2\sqrt{m\kappa}`$. $`G(u, v)`$ is its Wigner function, with variance $`\sigma^2`$ in $`u`$ and $`\hbar^2/4\sigma^2`$ in $`v`$. $`\rho = \lvert\psi\rvert^2 = \int W\,dP`$, and $`j`$ is Schrödinger's current. $`Q = n/h`$ is Husimi's function with $`\int Q\,dq\,dp = 1`$.
 
-### 17.1 Out of focus
+### 17.1 Smoothed over a cell
 
 **Proposition OW15 (the density of worlds).** *Let $`\Phi`$ be made from a wave function $`\psi`$ with one packet $`g`$ (OW3). Then at every time, and for any potential:*
 
@@ -1101,9 +1101,9 @@ n(Z) = q_0(Z) ,\qquad \tfrac h2\,W(Z) = \sum_k(-1)^k\,q_k(Z) ,\qquad \tfrac h2\,
 
 - **The number of worlds at a place is the chance that the particle is found at rest at the bottom of a well put there.** That is Royer's classical recipe for "how often is the particle at $`(X, P)`$?". He names the result for a harmonic well, Husimi's distribution, and goes on to the parity because it is sharp. The two readings side by side are his (1985, last page). What step 32 adds is a place for both: worlds are *distributed* by the first reading, and *pairs* of worlds give the second (OW6).
 - **From a chance to a population.** Royer remarks that a classical density is a *population*, and the blurred function only a transition probability (1989, p. 26). In step 32 it *is* a population: of worlds. His classical physicist believes in sharp positions and momenta behind the blur, removes the blur, and finds negative numbers. Here the worlds have sharp places, and it is their number itself that is blurred, so nothing has to be removed and nothing is negative.
-- **Where worlds are crowded, $`W`$ is positive.** It can be negative only where $`n < \tfrac12`$. So negative values belong to thinly populated places, as in the gap of figure 2.
+- **Where the density of worlds is high, $`W`$ is positive.** It can be negative only where $`n < \tfrac12`$. So negative values belong to places of low density, as in the gap of figure 2.
 
-### 17.3 The crowd fixes the clocks
+### 17.3 The density fixes the clocks
 
 **Proposition OW17 (clocks from numbers).** *For a pure state and a real Gaussian $`g`$, wherever $`n > 0`$,*
 
@@ -1114,9 +1114,9 @@ n(Z) = q_0(Z) ,\qquad \tfrac h2\,W(Z) = \sum_k(-1)^k\,q_k(Z) ,\qquad \tfrac h2\,
 
 *Proof.* $`\Phi(q, p) = \int g(x - q)\,\psi(x)\,e^{-ip(x - q)/\hbar}\,dx`$. Differentiating under the integral, $`\partial_q`$ brings down $`(x - q)/2\sigma^2 + ip/\hbar`$ and $`\partial_p`$ brings down $`-i(x - q)/\hbar`$. Hence $`\bigl(\partial_q - \tfrac{ip}\hbar - \tfrac{i\hbar}{2\sigma^2}\partial_p\bigr)\Phi = 0`$. Divide by $`\Phi`$, and take the real and the imaginary part of $`\ln\Phi = \tfrac12\ln n + i\theta`$. $`\square`$
 
-These are the Cauchy–Riemann equations: $`\Phi`$ is a Gaussian times an analytic function (Bargmann). In signal processing they are known as the phase–magnitude relations of a spectrogram with a Gaussian window.
+These are the Cauchy–Riemann equations: $`\Phi`$ is a Gaussian times an analytic function (Bargmann). García de Polavieja (1996) uses them as his (7) and (8). In signal processing they are known as the phase–magnitude relations of a spectrogram with a Gaussian window.
 
-- **A clock is not independent of the crowd.** For a pure state the numbers determine every clock, up to one setting common to all.
+- **A clock is not independent of the density of worlds.** For a pure state the density determines every clock, up to one setting common to all.
 - **That does not make clocks superfluous.** For two pulses at $`\pm d`$ the stripes of $`W`$ between them are weakened by $`e^{-d^2/2\sigma^2}`$ in $`n`$. With $`d = 3`$ and $`\sigma = \tfrac12`$ that is $`10^{-8}`$. No list of worlds shows it, and their clocks do. Also, the rule is linear in $`\Phi`$ and not in $`n`$.
 - **What the numbers contain.** Royer notes that for a Gaussian packet the blurred function determines the state, pure or mixed (1989, (60)), by a deconvolution that he calls delicate. So with one packet $`g`$ the clocks hold no *measurable* fact that the numbers lack. They hold it in a usable form. For a mixture made of several populations OW17 applies to each of them, and not to the total.
 
@@ -1128,21 +1128,24 @@ These are the Cauchy–Riemann equations: $`\Phi`$ is a Gaussian times an analyt
 
 *Proof.* The pointer's place is $`Y = Gx + y`$ with $`y`$ independent of $`x`$. OW15(b), for the coordinate of the pointer, adds an independent term of variance $`\sigma'^2`$. Divide by $`G`$. $`\square`$
 
-So the *fraction of worlds* in which the pointer shows a result tends to Born's probability as the gain grows. A blur of one cell does not matter on a dial. This is one step towards OW-SP8 and OW-SP6, and no more: it assumes the pointer's motion, and says nothing about what one observer finds in one run.
+So the *fraction of worlds* in which the pointer shows a result tends to Born's probability as the gain grows. A blur of one cell does not matter on a dial. The argument is known: Drummond and Reid (2020) use it for amplifiers and Friederich (2021) for the pointer of an apparatus, where the density is that of one real configuration and not of many worlds ([`husimi_literature.md`](../supplement/husimi_literature.md), §6). This is one step towards OW-SP8 and OW-SP6, and no more: it assumes the pointer's motion, and says nothing about what one observer finds in one run.
 
 ### 17.5 What was known
 
 | | what is there | what is not |
 |---|---|---|
 | Husimi 1940; Klauder 1963 | the blurred density, for a Gaussian and for any packet | parity |
+| Bopp 1956 | the function as a probability density in phase space, and its equation | parity; single paths |
 | Royer 1985, 1989 | OW15(a), and the two equations of OW16: the lowest level gives Husimi's function, all levels with alternating signs give $`W`$ | trajectories, worlds, the bound |
 | Banaszek & Wódkiewicz 1996 | builds on Royer; one weighted sum of counts for a whole family of functions, with $`W`$ at one value of a parameter; at another only the zero count is left, which is $`Q`$ (that last step is ours) | the same |
+| García de Polavieja 1996 | OW17; Husimi's function as the density of one particle guided by a wave on phase space, with the motion of OW9(a) | many worlds, clocks of their own, parity |
 | Koczor et al. 2023 | such functions as means of other displaced operators in place of the half turn | the same |
 | López, Martens & Donoso 2006 | interacting trajectories for Husimi's function, because it is positive | clocks; pairs that give $`W`$ |
-| Drummond & Reid 2020 | Husimi's function as the probability of what is real, with random paths that also depend on the future | clocks; Newton's motion with an exchange |
+| Drummond & Reid 2020; Friederich 2021 | Husimi's function as the probability of what is real, with random paths that also depend on the future; the argument of OW18 | clocks; Newton's motion with an exchange |
+| DeWitt & Feintzeig 2025 | the same without the future: many particles guided by the slope of the logarithm of their own smoothed density, with noise | clocks; parity |
 | Auger, Chassande-Mottin & Flandrin 2012 | OW17, for signals | physics |
 
-So OW15 to OW17 are known mathematics, or a line away from it. In a short search we did not find the combination used here: worlds distributed by Husimi's function, each with a clock, whose opposite pairs give Royer's parity. That is not evidence that it is new. Of the papers in the table, Royer's were read in full. Husimi's and Klauder's are cited through Royer. The others were seen as abstracts, extracts or summaries only.
+So OW15 to OW18 are known, or a line away from what is known. A fuller review is in [`husimi_literature.md`](../supplement/husimi_literature.md). In a short search we did not find the combination used here: worlds distributed by Husimi's function, each with a clock, whose opposite pairs give Royer's parity. That is not evidence that it is new. Of the papers in the table, Royer's were read in full. Husimi's and Klauder's are cited through Royer. The others were seen as abstracts, extracts or summaries only.
 
 ### 17.6 Verification
 

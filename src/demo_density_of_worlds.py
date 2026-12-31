@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 r"""
-The density of worlds is Husimi's function: W out of focus.  hbar = m = 1.
+The density of worlds is Husimi's function: W smoothed over one cell.  hbar = m = 1.
 
 Companion to section 17 of docs/analysis/opposite_worlds.md (OW15 to OW18).
 

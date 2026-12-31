@@ -237,7 +237,7 @@ Three rules, all contained in PW1.
 36 \times \tfrac16 = 6 = \sqrt{4 \times 9} .
 ```
 
-So two crowds count as the *square root* of the product of their numbers. That is the rule of OW6 for places, $`\sqrt{n\,n'}\cos\varphi`$, and it is why the two forms agree. It is also the count of two slits: with amplitudes 2 and 3 the bright output is $`(2 + 3)^2/4 = 6.25`$, the dark one $`(3 - 2)^2/4 = 0.25`$. Together they make $`6.5 = (4 + 9)/2`$, half of the worlds present, because in the sum over all places this pair of places comes up twice. The difference is 6 again.
+So two groups of worlds count as the *square root* of the product of their numbers. That is the rule of OW6 for places, $`\sqrt{n\,n'}\cos\varphi`$, and it is why the two forms agree. It is also the count of two slits: with amplitudes 2 and 3 the bright output is $`(2 + 3)^2/4 = 6.25`$, the dark one $`(3 - 2)^2/4 = 0.25`$. Together they make $`6.5 = (4 + 9)/2`$, half of the worlds present, because in the sum over all places this pair of places comes up twice. The difference is 6 again.
 
 **In step 32 both ways are used:**
 
