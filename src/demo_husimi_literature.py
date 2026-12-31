@@ -11,9 +11,11 @@ Companion to docs/supplement/husimi_literature.md (HL1 to HL3).
   C  (exact amplitude) an inverted well as an amplifier of x + p, and a superposition of two values of it. Worlds follow the push forward in
      time, with nothing fixed in the future; the fraction found on each side.
   D  (Gaussian states) two coupled oscillators: entanglement while Wigner's residual is zero.
+  E  (Gaussian state) the parabolic barrier of Garcia de Polavieja (1996), his figure 2, by the push of HL1; his equations
+     (7), (8) and (12c) against OW17 and HL1 (SymPy).
   F  figure for part C.
 
-  WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_husimi_literature.py [--parts ABCDF]      (a minute)
+  WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_husimi_literature.py [--parts ABCDEF]      (a minute)
 """
 import argparse
 
@@ -137,6 +139,27 @@ def part_D():
     print("  purity of one particle  " + ", ".join(out) + "  (W moves by Newton throughout)")
 
 
+# ---------------------------------------------------------------- E
+def part_E():
+    import sympy as sp
+    print("=== Part E: Garcia de Polavieja 1996 ===")
+    hb, m, K = sp.symbols("hbar m kappa", positive=True); q, p, V2, Sp = sp.symbols("q p V2 S_p", real=True); R = sp.Function("R", positive=True)(q, p)
+    lam = sp.sqrt(m * K); s2 = hb / (2 * lam); n = R ** 2
+    print("  (7) - OW17:", sp.simplify((p + lam * hb * sp.diff(R, p) / R) - (p + hb ** 2 / (4 * s2) * sp.diff(sp.log(n), p))),
+          "| (8) - OW17:", sp.simplify((-hb / lam * sp.diff(R, q) / R) + s2 * sp.diff(sp.log(n), q)),
+          "| r = 2 term of (12b) + (12c) - HL1:", sp.simplify(V2 * Sp - lam ** 2 / m * Sp - (V2 - K) * Sp))
+    S = Amplifier((0.,), (1.,), .5, kap=1.); S.y = np.array([.5, 0, 0], complex)       # exp(-x^2/2), hbar = m = omega = lambda = 1
+    z = np.array([[.1, .1], [.01, .01], [1., 1.]]); c = z.copy(); N = 5000; dt = 5 / N; out = {}
+    v = lambda z: np.stack([z[:, 1], z[:, 0] - 2 * S.log_slope(z[:, 0], z[:, 1])[1]], 1)
+    for i in range(N + 1):
+        if i % (N // 5) == 0:
+            out[i // (N // 5)] = np.log(z[:, 0])
+        h = z + dt / 2 * v(z); S.step(dt / 2); z = z + dt * v(h); S.step(dt / 2)
+    print("  parabolic barrier, start (0.1, 0.1): ln q at t = 0 ... 5, Newton " + " ".join(f"{np.log(.1) + t:+.2f}" for t in range(6)))
+    print("                                                    with the push " + " ".join(f"{out[t][0]:+.2f}" for t in range(6)))
+    print(f"  the same from (0.01, 0.01): at t = 0 {out[0][1]:+.2f}, at t = 5 {out[5][1]:+.2f}; growth rate at the end {out[5][0] - out[4][0]:.3f}")
+
+
 # ---------------------------------------------------------------- F
 def part_F():
     import matplotlib
@@ -166,6 +189,6 @@ def part_F():
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--parts", default="ABCDF")
+    ap = argparse.ArgumentParser(); ap.add_argument("--parts", default="ABCDEF")
     for P in ap.parse_args().parts:
         globals()["part_" + P]()
