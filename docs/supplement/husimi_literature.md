@@ -3,7 +3,7 @@
 **In step 32 the density of worlds is Husimi's function. Others have taken this function for the
 density of something real since 1956, and in 1996 García de Polavieja gave it the very paths that worlds
 have in step 32, for one particle guided by a wave. This note reviews that work: the equation of the
-function, the paths, the Born rule, entanglement. Much of what we need is known. What we add is a crowd
+function, the paths, the Born rule, entanglement. Much of what we need is known. What we add is an ensemble
 of real worlds that makes the wave, Royer's parity read from pairs of them, and one link: the
 half-negative diffusion for which Drummond and Reid need conditions in the future is the push that García de
 Polavieja found, and that acts in the present. The note also corrects a tempting picture: not
@@ -60,7 +60,7 @@ The Husimi literature works with the first reading and does not mention the seco
 | step 32 | worlds, each a place in phase space with a clock | all of them | Newton and an exchange at one position |
 
 - **Bopp came first.** He builds the density from displaced Gaussian packets, calls it the probability density in phase space, and derives its equation. He asks whether quantum mechanics is a special classical statistical mechanics. His answer is close to yes. What is special is that not every density can occur, only those that respect the uncertainty relation. That is our admissibility.
-- **One or many.** For Drummond, Reid and Friederich the density states what we do not know about one configuration. In step 32 it is a real crowd. This matters below, because a crowd can act on its members.
+- **One or many.** For Drummond, Reid and Friederich the density states what we do not know about one configuration. In step 32 it is the density of a real ensemble. This is not Gibbs's ensemble of imagined copies, which do not act on each other: here every member is a world, and worlds interact. This matters below.
 - **Which width?** Nearly every author meets the free parameter $`\kappa`$ (our OW-SP2). Friederich and Tyagi ask that free motion be classical, which fixes it for each free oscillator. That is our Corollary OW5: with $`\kappa = V''`$ worlds do not interact. For a potential whose curvature changes from place to place no value does it. García de Polavieja, following Torres-Vega and Frederick, holds that the equation on phase space selects the width. But it stays in his law of motion (his (12c)), and Appleby (1999) counts a family of theories with one parameter. We agree with Appleby.
 
 ---
@@ -95,7 +95,7 @@ It is the kinetic term of a Schrödinger equation in which momentum plays the pa
 | oscillator, $`V'' = 4 = \kappa`$ | 1.00 | 0 | 0 | 0 |
 | double well | 1.33 | **0.62** | 0.09 | 0.43 |
 
-So it would be wrong to say that worlds move by classical mechanics but for a quantum residual tied to Wigner and parity. **Newton moves the worlds, the even part keeps their crowd in focus, and the odd part changes the parity.** In the double well the second is the larger correction.
+So it would be wrong to say that worlds move by classical mechanics but for a quantum residual tied to Wigner and parity. **Newton moves the worlds, the even part keeps the density of the ensemble Husimi's function, and the odd part changes the parity.** In the double well the second is the larger correction.
 
 ---
 
@@ -168,7 +168,7 @@ The right side looks like a diffusion. But a mixed derivative is half a diffusio
 
 **A test (Part C).** Amplification is the case that Drummond and Reid use for measurement. Of 20 000 worlds, 0.699 end on the right, where the exact chance is 0.700 and the sampling error 0.003. The counts differ from $`\rho`$ by 0.018, with 0.020 expected from sampling. Newton alone gets the places wrong (1.2 in the same measure). For 4 % of the worlds the result is not the one that the sign of their own $`x + p`$ at the start would give.
 
-> **What the future supplies in their model, the phase supplies in García de Polavieja's and the clocks in ours.** The price is that a world is not alone. Its push depends on the crowd, that is, on the whole amplitude.
+> **What the future supplies in their model, the phase supplies in García de Polavieja's and the clocks in ours.** The price is that a world is not alone. Its push depends on the ensemble, that is, on the whole amplitude.
 
 **Limits.** HL2 covers the quadratic part of the exchange, so it is complete only for quadratic potentials. Beyond that the rest of $`R_\kappa`$ pushes too, and OW7 to OW9 give the rule. The fields treated by Drummond are not particles in a potential, and we compare the form of the equations, not the theories. In Part C the slope of the clocks is computed from the exact amplitude and not from the worlds. The papers of Drummond, Reid and Friederich that we read do not discuss this motion, as far as our extracts show. DeWitt and Feintzeig cite García de Polavieja as a theory that theirs generalizes, without a comparison in detail.
 
@@ -183,15 +183,15 @@ The marginal of $`Q`$ is not $`\lvert\psi\rvert^2`$. Each author has to say why 
 - **Drummond and Reid (2020), Reid and Drummond (2022)** use amplification. The value grows with the gain, and the blur stays as it was. So the blur vanishes from the result.
 - **Friederich (2025)** defines observables so that averages over $`Q`$ are exact, and notes that the discrepancies are of the order of $`\hbar`$.
 
-Proposition OW18 of step 32, that counting worlds by a pointer gives Born's probabilities as the gain grows, is the second argument in our setting. **It is not new, and step 32 now says so.** What differs is the meaning of the weights. For these authors they are the chances of the one real configuration. For worlds they are fractions of a crowd in which all results occur. That inherits the old question of every many-worlds theory, why a fraction should count as a chance (OW-SP8). A real density of worlds helps, because there is something to count.
+Proposition OW18 of step 32, that counting worlds by a pointer gives Born's probabilities as the gain grows, is the second argument in our setting. **It is not new, and step 32 now says so.** What differs is the meaning of the weights. For these authors they are the probabilities of the one real configuration. For worlds they are relative frequencies in an ensemble in which all results occur. That inherits the old question of every many-worlds theory, why a relative frequency should count as a probability (OW-SP8). A real density of worlds helps, because there is something to count.
 
 ---
 
 ## 7. Entanglement and Bell
 
-**Entanglement does not come from the residual.** Two oscillators coupled by $`0.6\,x_1x_2`$ start in a product state. Wigner's function moves by Newton throughout, and the odd part of the exchange is zero. The purity of one particle falls from 1 to 0.89, 0.88 and 0.88 at $`t = 1, 2, 3`$ (Part D). Worlds become correlated by ordinary forces between the two world-particles of each world, and the crowd in the phase space of configurations stops being a product.
+**Entanglement does not come from the residual.** Two oscillators coupled by $`0.6\,x_1x_2`$ start in a product state. Wigner's function moves by Newton throughout, and the odd part of the exchange is zero. The purity of one particle falls from 1 to 0.89, 0.88 and 0.88 at $`t = 1, 2, 3`$ (Part D). Worlds become correlated by ordinary forces between the two world-particles of each world, and the ensemble in the phase space of configurations stops being a product.
 
-**It can be seen in the crowd alone.** Gärttner, Haas and Noll (2023) derive tests of entanglement from $`Q`$, and find states for which their tests succeed where tests on marginals fail. For HWMP this means that entanglement is a visible property of the density of worlds. It is not hidden in the clocks.
+**It can be seen in the density alone.** Gärttner, Haas and Noll (2023) derive tests of entanglement from $`Q`$, and find states for which their tests succeed where tests on marginals fail. For HWMP this means that entanglement is a visible property of the density of worlds. It is not hidden in the clocks.
 
 **Bell.** At one time $`Q(q_1, p_1, q_2, p_2)`$ is a positive joint density of all four quantities. If results were read from these values, each side by its own rule, no Bell inequality could be violated. So a violation has to come from what happens *after* the settings are chosen.
 
@@ -216,13 +216,13 @@ In step 32 the place where it fails is plain. The exchange acts between worlds a
 1. *Postulates.* A world is a configuration of $`N`$ particles with their momenta, and one clock. The worlds are distributed as $`\lvert\Phi\rvert^2`$.
 2. *Motion.* Newton, the even part and the odd part, each with its meaning. Free flight and oscillators first.
 3. *Reading.* Counts for amplified results. Pairs for parity, and so for $`W`$.
-4. *Entanglement* as a property of the crowd in configuration space, first without a residual and then with one.
+4. *Entanglement* as a property of the ensemble in configuration space, first without a residual and then with one.
 5. *Bell by counting*, with two amplifiers and settings chosen late.
 
 **Decisions that are the owner's.**
 
-- *Is the clock basic, or a summary of the crowd?* By OW17 the numbers alone fix the clocks of a pure state. A theory of numbers only is possible in principle. It would be nonlinear, and in it the slope of a logarithm has to be found where there are almost no worlds. With clocks the rule is linear.
-- *What fixes $`\kappa`$?* HL1 gives the question a sharper form. $`\kappa`$ decides how much of the motion is Newton's and how much is the push that keeps the crowd in focus.
+- *Is the clock a primitive variable, or a function of the density?* By OW17 the density $`n`$ alone fixes the clocks of a pure state. A closed theory for $`n`$, without clocks, is possible in principle. It would be nonlinear, and in it the slope of a logarithm has to be found where there are almost no worlds. With clocks the rule is linear.
+- *What fixes $`\kappa`$?* HL1 gives the question a sharper form. $`\kappa`$ decides how much of the motion is Newton's and how much is the push that keeps the partner packet in shape.
 - *One name or two?* The density is Husimi's only for a Gaussian packet. For another packet all of step 32 holds and the name does not.
 
 ---
