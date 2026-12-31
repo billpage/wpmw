@@ -368,7 +368,7 @@ by $`2\pi\hbar/Q`$. $`\square`$
 (b) A packet in equal parts at rest and kicked by $`Q`$. The two pictures are the same thing, turned
 by a quarter.*
 
-- **Nobody has momentum $`Q/2`$.** For a packet with a small kicked part of amplitude $`c = 0.1`$, the
+- **The particle is never found with momentum $`Q/2`$.** For a packet with a small kicked part of amplitude $`c = 0.1`$, the
   probability of a momentum near $`Q/2`$ is $`5\times10^{-14}`$, and near $`Q`$ it is $`0.0092 \approx c^2`$. But the
   mean parity at $`Q/2`$ swings between $`+0.198`$ and $`-0.186`$, which is first order in $`c`$ (Part A3).
 - **That is why $`W`$ responds first at the half step.** The relation between the old and the new momentum

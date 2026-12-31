@@ -91,7 +91,7 @@
 
 **Companions.** For §17: `src/demo_density_of_worlds.py`, `lean/Wpmw/DensityOfWorlds.lean`. `src/demo_opposite_worlds.py`; engine `src/wpmwlib/opposite_worlds.py`; Maple script `src/opposite_worlds_check.mpl`; Lean file `lean/Wpmw/OppositeWorlds.lean`. For §16: `src/study_own_clocks.py`. A tutorial on pairs and on the algorithm, with a short program printed in full: [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md). For §10: `src/demo_several_particles.py`, `lean/Wpmw/SeveralParticles.lean`.
 
-**Symbols.** $`(q, p)`$ is the position and momentum of a world. $`Z = (X, P)`$ is a point about which parity is asked. $`x`$ is the position of the particle in the sense of quantum mechanics. $`s`$ is a distance from $`q`$, conjugate to $`p`$. $`m`$ is the mass, $`V`$ the potential, $`h = 2\pi\hbar`$. $`\kappa`$ is the stiffness of the partner (§4), a new sense of that letter.
+**Symbols.** $`(q, p)`$ is the place of a world, the position and momentum of its one world-particle. For several particles, $`q`$ and $`p`$ stand for all of them (§10). $`Z = (X, P)`$ is a point about which parity is asked. $`x`$ is the position of the particle in the sense of quantum mechanics. $`s`$ is a distance from $`q`$, conjugate to $`p`$. $`m`$ is the mass, $`V`$ the potential, $`h = 2\pi\hbar`$. $`\kappa`$ is the stiffness of the partner (§4), a new sense of that letter.
 
 ---
 
@@ -107,7 +107,7 @@ where $`\Pi_Z`$ is the operator that makes the half turn, and $`p_\pm`$ are the 
 
 ![Three pictures of a parity](https://raw.githubusercontent.com/billpage/wpmw/output/figures/opposite_worlds_idea.png)
 
-**Figure 1.** *(a) Royer's question. (b) Step 31 gives the answer to a world at $`Z`$. (c) Here two worlds opposite each other about $`Z`$ hold it together, in the angle between their clocks, and nobody is at $`Z`$.*
+**Figure 1.** *(a) Royer's question. (b) Step 31 gives the answer to a world at $`Z`$. (c) Here two worlds opposite each other about $`Z`$ hold it together, in the angle between their clocks, and no world need be at $`Z`$.*
 
 A half turn compares what is on one side of $`Z`$ with what is on the other. Step 31 stores the result of the comparison at $`Z`$. The price is a phase space filled everywhere, since the question can be asked everywhere, and worlds that must change their answers.
 
@@ -246,7 +246,7 @@ p_\pm = \int\Bigl|\tfrac12\bigl[\Phi(z) \pm e^{2iP(q - X)/\hbar}\,\Phi(z')\bigr]
 *Proof.* The half turn takes $`\psi(x)`$ to $`e^{2iP(x - X)/\hbar}\,\psi(2X - x)`$. Put this into OW3 and change $`s`$ to $`-s`$. Since $`g`$ is even, the amplitude of the turned state is $`e^{2iP(q - X)/\hbar}\,\Phi(z')`$ (Lean, with the integral: `amplitude_halfTurn`). The first line is its overlap with $`\Phi`$. The second takes the sum and the difference of the two, and uses RP1. $`\square`$
 
 - **Only exactly opposite worlds take part,** and each pair does what two slits do: $`p_+`$ and $`p_-`$ are its bright and its dark output. Two equal groups on either side of $`Z`$, with clocks an angle $`\varphi`$ apart, give the parity $`\cos\varphi`$ (Part B1, with 2 per cent of the worlds within one unit of the middle).
-- **Nobody need be at $`Z`$.** In the empty gap of figure 2a, $`W`$ can be as large as it ever gets, with next to no worlds there and no background.
+- **No world need be at $`Z`$.** In the empty gap of figure 2a, $`W`$ can be as large as it ever gets, with next to no worlds there and no background.
 - **It explains RP9.** For a pure state the square of the parity is $`h\int W(z)\,W(z')\,dz`$ over opposite points. That identity gives the strength of the answer without its direction. This one gives both, because it is about amplitudes and not their squares.
 - **The factor $`e^{2iP(q - X)/\hbar}`$** compares clocks kept at different places. It is the *lever* of the ladder ([glossary](../GLOSSARY.md#lever)) in the present convention.
 
@@ -481,7 +481,7 @@ The rule entangles the particles as it should, and most of that is the work of t
 |---|---|---|---|---|
 | a world has | a place and a clock | a place and an answer (and a leaning) | a place and a direction in time | a place, a sign, a clock and banks |
 | the sign of $`W(Z)`$ | a relation of opposite worlds | the majority among the worlds at $`Z`$ | the net direction of lines at $`Z`$ | the excess at $`Z`$ |
-| in the gap of the zero-gap state | next to nobody | full, as everywhere | worlds of both signs | worlds of both signs |
+| in the gap of the zero-gap state | almost no worlds | full, as everywhere | worlds of both signs | worlds of both signs |
 | the interaction | exchange at one position, by the angle between clocks | changes of answers in a column, by votes | pushes in a column | a parent emits or absorbs a pair |
 | its rate goes as | $`\sqrt{n_i n_j}`$ | the net count | the net count | the parent's weight |
 | background | none | $`2/h`$ everywhere | none | the sea |
@@ -767,7 +767,7 @@ A short search found these parts, but not the split of OW4 with an exchange conf
 
 28 December 2026. This answers OW-SP1. In §3 worlds at one place share a reading, and in the runs of §8 the reading is stored with the place. Can each world have a clock of its own instead?
 
-**In short.** With *pushes*, yes. Worlds that are at one place have always been together, so nobody arrives with a foreign clock. With *jumps*, a world lands among strangers, and has to take over their reading or fall into step with them quickly.
+**In short.** With *pushes*, yes. Worlds that are at one place have always been together, so no world arrives with a foreign clock. With *jumps*, a world lands among worlds it has never been with, and has to take over their reading or fall into step with them quickly.
 
 **The preferred reading** of this note is therefore pushes with own clocks. Jumps remain as the alternative. This is Bill Page's choice (28 December 2026). It is a choice within this direction, which is still a proposal (§0).
 

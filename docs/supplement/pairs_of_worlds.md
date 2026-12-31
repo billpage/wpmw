@@ -27,7 +27,7 @@ it walks through the program that does it. The main surprise: no program ever st
 
 A companion to step 32, [`opposite_worlds.md`](../analysis/opposite_worlds.md), written on 29 December 2026 after Bill Page's review of it. You need no other step of the ladder. Labels OW are in step 32, and PW1 to PW3 are here. The standing is that of step 32: a proposal. PW1 to PW3 are mathematics about it, and correct nothing. How much of this was known before is said in §9, added on the same day together with PW3.
 
-**One particle on a line.** A place in phase space is a position and a momentum, $`z = (q, p)`$.
+**One particle, many worlds.** A world is one point in configuration phase space: a position and a momentum for each of its world-particles. It has one clock. In this tutorial there is one particle, on a line, so every world has just one world-particle and its point is $`z = (q, p)`$. We call this point the world's *place*. With several particles, pairs of worlds are formed in the same way; see [step 32, §10](../analysis/opposite_worlds.md#10-more-than-one-particle).
 
 **Four things have been called a pair or a partner in this project.** Only the first is the subject here.
 
@@ -52,7 +52,7 @@ W(Z) \approx \frac{\text{positive worlds near } Z\ -\ \text{negative worlds near
 
 One world is one entry in the sum. The sign belongs to the world, and the world is *at* the place where it counts.
 
-**The pair picture.** Now a world has a place and a clock, and no sign. A sign appears only when two worlds $`j`$ and $`k`$ are compared. It is the cosine of an angle $`\varphi`$ between their clocks, and it counts at the point *half way between* them, where nobody has to be.
+**The pair picture.** Now a world has a place and a clock, and no sign. A sign appears only when two worlds $`j`$ and $`k`$ are compared. It is the cosine of an angle $`\varphi`$ between their clocks, and it counts at the point *half way between* them, which need not be the place of any world.
 
 ![One signed world, and one pair](https://raw.githubusercontent.com/billpage/wpmw/output/figures/pairs_of_worlds_idea.png)
 
@@ -67,13 +67,13 @@ So the translation is:
 | the sign is stored | the sign is worked out from two clocks |
 | $`M`$ worlds give $`M`$ entries | $`N`$ worlds give $`N(N-1)/2`$ pairs |
 | a world contributes at one place | a world takes part in $`N - 1`$ pairs, at $`N - 1`$ different places |
-| where $`W`$ is negative there must be negative worlds | where $`W`$ is negative there may be nobody |
+| where $`W`$ is negative there must be negative worlds | a point where $`W`$ is negative need not be the place of any world |
 
 The last two rows are the change of thinking that is needed. **A signed world is an entry. A world with a clock is not an entry; it is one half of many.**
 
 ![The same state three times](https://raw.githubusercontent.com/billpage/wpmw/output/figures/pairs_of_worlds_count.png)
 
-**Figure 2.** *Two pulses with an empty gap, in opposite phase. (a) Signed worlds. About four in ten have to sit in the gap, in stripes of both signs. (b) The same state as 100 worlds with clocks, shown by their hands. The gap is empty. (c) The middles of all 4950 pairs of the worlds in (b), coloured by the sign of $`\cos\varphi`$. The stripes are back, though nobody put them there.*
+**Figure 2.** *Two pulses with an empty gap, in opposite phase. (a) Signed worlds. About four in ten have to sit in the gap, in stripes of both signs. (b) The same state as 100 worlds with clocks, shown by their hands. The gap is empty. (c) The middles of all 4950 pairs of the worlds in (b), coloured by the sign of $`\cos\varphi`$. The stripes are back, though none of the 100 worlds is in the gap. They come from pairs with one world on each side.*
 
 ---
 
@@ -146,7 +146,7 @@ Four worlds have six pairs. What do they add to $`\tfrac h2 W`$ at the middle of
 
 The exact value is $`-1`$, as negative as $`W`$ can be.
 
-- The pairs *across* the gap do it, and nobody is in the gap. The pairs on one side have their middles far away and add nothing here. They make the positive hills at $`\pm3`$.
+- The pairs *across* the gap do it, and there is no world in the gap. The pairs on one side have their middles far away and add nothing here. They make the positive hills at $`\pm3`$.
 - Look at the pair 1, 3. In its own middle its sign is positive, and yet it adds a negative amount at $`(0, 0)`$. That is the stripes: half a unit away from the middle the cosine has turned over. This is why each pair has to be asked about $`Z`$, and cannot be given one sign for good.
 
 (These four were placed by hand near the centres of the pulses. Four worlds drawn at random do much worse, see §5.)
@@ -161,7 +161,7 @@ The exact value is $`-1`$, as negative as $`W`$ can be.
 2. Draw $`N`$ places at random with the density $`n(q, p) = |\Phi(q, p)|^2`$. This is never negative, so it is ordinary sampling.
 3. Set the clock of each world to $`\theta_k = \arg\Phi(q_k, p_k)`$.
 
-With that, all $`N(N-1)/2`$ pairs exist, with the right angles. Nobody chose who is paired with whom.
+With that, all $`N(N-1)/2`$ pairs exist, with the right angles. Every world is paired with every other; nothing had to be chosen.
 
 | | signed worlds | worlds with clocks |
 |---|---|---|
@@ -218,7 +218,7 @@ Let the exchange do all the work of $`V = V_0\cos kx`$ (no Newton force and $`\k
 *Proof.* (a) $`e^{ikx} = e^{ikq}\,e^{ik(x - q)}`$, and the second factor adds $`\hbar k`$ to the momentum of the packet (Lean: `packet_kick`). (b) Put this into PW1 (Lean: `pair_kick`; SymPy, Part A5). (c) By Schrödinger's equation a kick of world $`k`$ comes with the factor $`-iV_0/2\hbar`$ and one of world $`j`$ with its conjugate. The sum is Lean's `kick_sum`, and Part A6 compares (c) with Schrödinger's equation. $`\square`$
 
 - **A world takes a whole quantum, and its pairs move by half of it,** because the other end stays where it is.
-- **The two signs come from the two ends.** Each kick turns the angle by $`kX`$ one way or the other, and the difference of the two is $`\sin kX`$. In the spawning rule the same term is made by a pair of signed worlds. Here nobody is created.
+- **The two signs come from the two ends.** Each kick turns the angle by $`kX`$ one way or the other, and the difference of the two is $`\sin kX`$. In the spawning rule the same term is made by a pair of signed worlds. Here no world is created.
 - **This is the picture of jumps.** With pushes, or when Newton's force takes part of the work, the single worlds do something else and $`W`$ changes in the same way.
 
 ---
