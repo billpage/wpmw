@@ -1167,34 +1167,36 @@ Not formalised: the integrals over $`x`$ and $`s`$, the product rule for Wigner 
 === Part A: the clock from the numbers (SymPy) ===
   (d_q - i p/hbar - (i hbar/2 sigma^2) d_p) ln Phi = 0
 === Part B: the exact amplitude, double well, kappa = 4: largest errors ===
-  t =  0.0: n - h W*G 5e-15 | density - blurred rho 6e-16 (- rho 0.23) | current - blurred j 7e-17 | clock
-      from n 7e-13
-  t =  2.0: n - h W*G 1e-06 | density - blurred rho 4e-10 (- rho 0.17) | current - blurred j 5e-10 | clock
-      from n 2e-05
-  t =  6.0: n - h W*G 1e-06 | density - blurred rho 2e-10 (- rho 0.12) | current - blurred j 7e-10 | clock
-      from n 2e-05
-  t = 10.0: n - h W*G 9e-07 | density - blurred rho 2e-10 (- rho 0.15) | current - blurred j 6e-10 | clock
-      from n 2e-05
-  a mixture 0.7/0.3 as one amplitude, two partner states: n differs from Husimi's function by up to 0.48
+  t =  0.0: n - h W*G 5e-15 | density - blurred rho 6e-16 (- rho 0.23)
+      | current - blurred j 7e-17 | clock from n 7e-13
+  t =  2.0: n - h W*G 1e-06 | density - blurred rho 4e-10 (- rho 0.17)
+      | current - blurred j 5e-10 | clock from n 2e-05
+  t =  6.0: n - h W*G 1e-06 | density - blurred rho 2e-10 (- rho 0.12)
+      | current - blurred j 7e-10 | clock from n 2e-05
+  t = 10.0: n - h W*G 9e-07 | density - blurred rho 2e-10 (- rho 0.15)
+      | current - blurred j 6e-10 | clock from n 2e-05
+  a mixture 0.7/0.3 as one amplitude, two partner states: n differs from Husimi's
+      function by up to 0.48
 === Part C: Royer's well of stiffness kappa = 4, double well at t = 10 ===
-  (+0.00, +0.0): n 0.1194, lowest level 0.1194 | signs of 100 levels +0.0111, (h/2) W +0.0111 | 2n - 1 =
-      -0.7611
-  (+0.00, +0.4): n 0.1623, lowest level 0.1623 | signs of 100 levels +0.7956, (h/2) W +0.7956 | 2n - 1 =
-      -0.6753
-  (+0.00, -0.4): n 0.0631, lowest level 0.0631 | signs of 100 levels -0.6581, (h/2) W -0.6581 | 2n - 1 =
-      -0.8739
-  (-1.35, +0.0): n 0.7076, lowest level 0.7076 | signs of 100 levels +0.6754, (h/2) W +0.6754 | 2n - 1 =
-      +0.4151
-  (+1.35, +0.4): n 0.2370, lowest level 0.2370 | signs of 100 levels +0.2683, (h/2) W +0.2683 | 2n - 1 =
-      -0.5259
-  t = 1, 2, ... 21, all places: smallest (h/2) W - (2n - 1) +0.0043; largest n where W < 0: 0.404
+  (+0.00, +0.0): n 0.1194, lowest level 0.1194
+      | signs of 100 levels +0.0111, (h/2) W +0.0111 | 2n - 1 = -0.7611
+  (+0.00, +0.4): n 0.1623, lowest level 0.1623
+      | signs of 100 levels +0.7956, (h/2) W +0.7956 | 2n - 1 = -0.6753
+  (+0.00, -0.4): n 0.0631, lowest level 0.0631
+      | signs of 100 levels -0.6581, (h/2) W -0.6581 | 2n - 1 = -0.8739
+  (-1.35, +0.0): n 0.7076, lowest level 0.7076
+      | signs of 100 levels +0.6754, (h/2) W +0.6754 | 2n - 1 = +0.4151
+  (+1.35, +0.4): n 0.2370, lowest level 0.2370
+      | signs of 100 levels +0.2683, (h/2) W +0.2683 | 2n - 1 = -0.5259
+  t = 1, 2, ... 21, all places: smallest (h/2) W - (2n - 1) +0.0043; largest n where
+      W < 0: 0.404
 === Part D: 20000 worlds with their own clocks, double well; bins of 0.25 ===
-  t =  2.0: count - blurred rho 0.021 (sampling 0.025), count - rho 0.250, with clocks - rho 0.022 | var q
-      - var x +0.227 (0.250)
-  t =  6.0: count - blurred rho 0.025 (sampling 0.027), count - rho 0.208, with clocks - rho 0.027 | var q
-      - var x +0.252 (0.250)
-  t = 10.0: count - blurred rho 0.035 (sampling 0.028), count - rho 0.284, with clocks - rho 0.063 | var q
-      - var x +0.266 (0.250)
+  t =  2.0: count - blurred rho 0.021 (sampling 0.025), count - rho 0.250, with
+      clocks - rho 0.022 | var q - var x +0.227 (0.250)
+  t =  6.0: count - blurred rho 0.025 (sampling 0.027), count - rho 0.208, with
+      clocks - rho 0.027 | var q - var x +0.252 (0.250)
+  t = 10.0: count - blurred rho 0.035 (sampling 0.028), count - rho 0.284, with
+      clocks - rho 0.063 | var q - var x +0.266 (0.250)
   worlds dropped at the edge of the lookup grid: 6
 === Part E: stripes cos(6x) in rho, by counting worlds ===
   strength in rho 0.999; in the count of worlds by their own place 0.010 (law 0.011)
@@ -1204,6 +1206,6 @@ Not formalised: the integrals over $`x`$ and $`s`$, the product rule for Wigner 
   by the place of a pointer moved by  30 x: 0.989 (law 0.990)
   by the place of a pointer moved by 100 x: 0.998 (law 0.999)
 === Part F: two packets that meet in free flight, kappa = 0 ===
-  largest error (peak 0.71): count - blurred rho 0.0063, with clocks - rho 0.0042; stripes: rho 1.0000,
-      with clocks 0.9999, count 0.0048 (sampling about 0.004)
+  largest error (peak 0.71): count - blurred rho 0.0063, with clocks - rho 0.0042;
+      stripes: rho 1.0000, with clocks 0.9999, count 0.0048 (sampling about 0.004)
 ```
