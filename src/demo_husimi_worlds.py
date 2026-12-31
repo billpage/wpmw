@@ -4,14 +4,16 @@ Step 33, Husimi worlds: free motion and oscillators, checks.  hbar = m = 1 in th
 
 Companion to docs/analysis/husimi_worlds.md (HW2 to HW8).
 
-  A  (SymPy) focus is kept (HW2); push and clock for a quadratic potential, also for two coordinates (HW3); the gas
-     (HW4); the frequency in a ground state (HW5); the far field (HW7).
-  B  (worlds alone) free flight of two pulses: 20000 worlds with clocks of their own, nothing else stored; fringes in the count.
-  C  (worlds in the exact amplitude) the same flight for long times, kappa = 4 and kappa = 0: counts against |psi|^2, clocks.
-  D  (as C) do results settle? q/t in free flight, against Newton's motion in the logarithm of time (HW7); q e^{-t} in an
+  A  (SymPy) a Husimi ensemble stays one (HW2); inter-world force and clock for a quadratic potential, also for two
+     coordinates (HW3); the effective pressure (HW4); the frequency in a ground state (HW5); the far field (HW7).
+  B  (self-consistent) free flight of two pulses: 20000 worlds with clocks of their own, nothing else stored; fringes in the
+     distribution of worlds.
+  C  (force from the exact amplitude) the same flight for long times, kappa = 4 and kappa = 0: distribution of worlds against
+     |psi|^2, clocks.
+  D  (as C) does the result of one world converge? q/t in free flight, against Newton's motion in the logarithm of time (HW7); q e^{-t} in an
      inverted well.
   E  (as C) worlds of a ground state for four stiffnesses of the partner (HW5).
-  F  (as C) two entangled particles without forces between them: what is done to 2 changes the paths of 1, not the count (HW8).
+  F  (as C) two entangled particles without forces between them: what is done to 2 changes the trajectories of 1, not their distribution (HW8).
   G  figure.
 
   WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_husimi_worlds.py [--parts ABCDEFG]      (about four minutes)
@@ -44,13 +46,13 @@ def part_A():
     c = sp.Matrix(2, 2, sp.symbols("c11 c12 c12 c22", real=True)); Ph = r * sp.exp(sp.I * th)
     rate = sp.simplify(sum(-sp.I / hb * c[i, j] / 2 * (-hb ** 2) * sp.diff(Ph, P[i], P[j]) for i in range(2) for j in range(2)) / Ph)
     con = rate.subs(sp.I, -sp.I); re, im = sp.expand((rate + con) / 2), sp.expand((rate - con) / (2 * sp.I))
-    push = [hb * sum(c[i, j] * sp.diff(th, P[j]) for j in range(2)) for i in range(2)]
-    print("  HW3  two coordinates: d_t n + div(n push) =",
-          sp.simplify(2 * r ** 2 * re + sum(sp.diff(r ** 2 * push[i], P[i]) for i in range(2))))
+    force = [hb * sum(c[i, j] * sp.diff(th, P[j]) for j in range(2)) for i in range(2)]
+    print("  HW3  two coordinates: d_t n + div(n force) =",
+          sp.simplify(2 * r ** 2 * re + sum(sp.diff(r ** 2 * force[i], P[i]) for i in range(2))))
     law = hb / 2 * sum(c[i, j] * (sp.diff(th, P[i]) * sp.diff(th, P[j]) + sp.diff(r, P[i], P[j]) / r) for i in range(2) for j in range(2))
     print("  HW3  two coordinates: clock along the path - L/hbar - (hbar/2) c (theta' theta' + r''/r) =",
-          sp.simplify(im + sum(push[i] * sp.diff(th, P[i]) for i in range(2)) - law))
-    print("  HW4  temperature (V'' - kappa) sigma^2 for V = 0, plus hbar Omega/2 =", sp.simplify(-K * s2 + hb * Om / 2))
+          sp.simplify(im + sum(force[i] * sp.diff(th, P[i]) for i in range(2)) - law))
+    print("  HW4  effective pressure per density, (V'' - kappa) sigma^2 for V = 0, plus hbar Omega/2 =", sp.simplify(-K * s2 + hb * Om / 2))
     print("  HW5  ground state: omega^2 - (c/m) sigma^2/(<x^2> + sigma^2) - omega Omega =",
           sp.simplify(w ** 2 - (m * w ** 2 - K) / m * s2 / (hb / (2 * m * w) + s2) - w * Om))
     y, u = sp.symbols("y u", real=True); lnA = sp.Function("lnA"); T = sp.symbols("T", positive=True); s = hb ** 2 / (4 * s2)
@@ -94,24 +96,24 @@ def rk4(f, t, z, dt):
     return z + dt / 6 * (a + 2 * b + 2 * c + d)
 
 
-def motion(S, push=True):
+def motion(S):
     """HW3: q' = p, p' = -k q + c theta', clock' = L + (c/2)(theta'^2 + r''/r)"""
     def f(t, z):
-        q, p, _ = z; _, d1, d2 = S.look(t, q, p); tp = d1.imag; c = (S.k - S.kap) * push
+        q, p, _ = z; _, d1, d2 = S.look(t, q, p); tp = d1.imag; c = S.k - S.kap
         return np.array([p, -S.k * q + c * tp, p * p / 2 - S.k * q * q / 2 + c / 2 * (2 * tp * tp + d2.real)])
     return f
 
 
 def times(T, first=.004, ratio=.004):
-    """steps `first` at the start, then a fixed share of the time"""
+    """steps `first` at the start, then a fixed fraction of the time"""
     t = [0.]
     while t[-1] < T - 1e-12:
         t.append(min(T, t[-1] + max(first, ratio * t[-1])))
     return np.array(t)
 
 
-def follow(S, z, marks, push=True, keep=0):
-    f = motion(S, push); out, path, t0 = {0.: z.copy()}, [], 0.
+def follow(S, z, marks, keep=0):
+    f = motion(S); out, path, t0 = {0.: z.copy()}, [], 0.
     for T in marks:
         ts = times(T); ts = np.concatenate([[t0], ts[ts > t0 + 1e-12]])
         for a, b in zip(ts[:-1], ts[1:]):
@@ -122,7 +124,7 @@ def follow(S, z, marks, push=True, keep=0):
 
 
 def misfit(q, S, t, blur, bins=60):
-    """rms of (count - density) / rms density, on bins; density |psi|^2 with a blur of variance `blur` (0: none)"""
+    """relative rms error of a histogram of q against |psi|^2 convolved with a Gaussian of variance `blur` (0: none); sampling noise"""
     R = np.quantile(abs(q), .999); x = np.linspace(-1.6 * R, 1.6 * R, 6401); d = x[1] - x[0]; r = abs(S.psi(t, x)) ** 2; r /= r.sum() * d
     if blur:
         k = 2 * np.pi * np.fft.fftfreq(len(x), d); r = np.fft.ifft(np.fft.fft(r) * np.exp(-blur * k * k / 2)).real
@@ -133,7 +135,7 @@ def misfit(q, S, t, blur, bins=60):
 
 # ---------------------------------------------------------------- B
 def part_B():
-    print("=== Part B: worlds alone, free flight, kappa = 4; 20000 worlds, nothing else stored ===")
+    print("=== Part B: self-consistent simulation of free flight, kappa = 4; 20000 worlds, nothing else stored ===")
     import opposite_worlds_minimal as M
     M.x = -16 + M.dx * np.arange(256); zero = lambda x: 0 * x; M.V, M.dV, M.psi0 = zero, zero, lambda x: np.exp(-(x - 1.5) ** 2) + np.exp(-(x + 1.5) ** 2)
     M.R = (-.5 * M.KAPPA * M.s ** 2)[None, :] * np.ones((256, 1)); S = Pulses((-1.5, 1.5)); z = M.start(20000, np.random.default_rng(1))
@@ -141,7 +143,7 @@ def part_B():
         z = M.step(*z)
         if i % 50 == 0:
             t = i * M.DT; a, b = M.company(*z), S.psi(t, M.x); o = abs(np.vdot(b, a)) ** 2 / np.vdot(a, a).real / np.vdot(b, b).real
-            c, n = misfit(z[0], S, t, .25, 30); print(f"  t = {t:.0f}: overlap with the exact state {o:.4f}; count - blurred |psi|^2 {c:.3f} (sampling {n:.3f})")
+            c, n = misfit(z[0], S, t, .25, 30); print(f"  t = {t:.0f}: overlap with the exact state {o:.4f}; relative rms error against the smoothed |psi|^2 {c:.3f} (sampling noise {n:.3f})")
 
 
 # ---------------------------------------------------------------- C, D
@@ -151,17 +153,17 @@ def long_flight(N=20000, seed=1, keep=0):
 
 
 def part_C(run):
-    print("=== Part C: free flight of two pulses at -2 and 2; 20000 worlds; rms of count - density, share of the density ===")
+    print("=== Part C: free flight of two pulses at -2 and 2; 20000 worlds; relative rms error of the distribution of worlds ===")
     S, q0, p0, (out, _) = run
     for t in (0., 1., 5., 20., 100., 500.):
         z = out[t]; a, n = misfit(z[0], S, t, 0); b, _ = misfit(z[0], S, t, .25); c, _ = misfit(q0 + p0 * t, S, t, 0)
         err = np.angle(np.exp(1j * (z[2] - S.w * t / 2 - S.look(t, z[0], z[1])[0].imag)))   # the partner alone turns every clock by Omega t/2
-        print(f"  t = {t:5.0f}: kappa = 4: from |psi|^2 {a:.3f}, from the blurred {b:.3f} (sampling {n:.3f}); clocks off by {np.median(abs(err)):.0e} (median)"
-              f" | kappa = 0: from |psi|^2 {c:.3f}")
+        print(f"  t = {t:5.0f}: kappa = 4: against |psi|^2 {a:.3f}, against the smoothed {b:.3f} (sampling noise {n:.3f}); clock error {np.median(abs(err)):.0e} (median)"
+              f" | kappa = 0: against |psi|^2 {c:.3f}")
 
 
 def part_D(run):
-    print("=== Part D: does a result settle? ===")
+    print("=== Part D: does the result of one world converge? ===")
     S, _, _, (out, _) = run; Y = {t: out[t][0] / t for t in out if t}; U = {t: out[t][1] - Y[t] for t in Y}; fr = lambda y: np.floor((y - np.pi / 4) / (np.pi / 2))
     for a, b in ((5., 20.), (20., 100.), (100., 500.)):
         print(f"  free, kappa = 4: from t = {a:.0f} to {b:.0f}: rms change of q/t {np.sqrt(((Y[b] - Y[a]) ** 2).mean()):.3f}; worlds in another fringe {(fr(Y[b]) != fr(Y[a])).mean():.4f}")
@@ -207,7 +209,7 @@ def part_F(N=20000, T=1.5, d=1.):
     rng = np.random.default_rng(3); S = Pair(d, 0.); z = np.concatenate([rng.uniform(-4, 4, (4, 60 * N))]); n = np.exp(2 * S.look(0, z)[0])
     z0 = z[:, rng.random(z.shape[1]) < n / n.max()][:, :N]; N = z0.shape[1]; end = {}
     w = np.array([[.5, .3, a, 0.] for a in (-1.5, 0., 1.5)]).T
-    print("  push on particle 1 at q1 = 0.5, p1 = 0.3, t = 0, when particle 2 is at rest at -1.5, 0, 1.5:", " ".join(f"{v:+.3f}" for v in S.rhs(0, w)[1]))
+    print("  inter-world force on world-particle 1 at q1 = 0.5, p1 = 0.3, t = 0, when world-particle 2 is at rest at -1.5, 0, 1.5:", " ".join(f"{v:+.3f}" for v in S.rhs(0, w)[1]))
     for name, k2 in (("free", 0.), ("in a well", 4.)):
         S = Pair(d, k2); z = z0.copy(); M = 1500
         for i in range(M):
@@ -218,7 +220,7 @@ def part_F(N=20000, T=1.5, d=1.):
     r = abs(L) ** 2 + abs(R) ** 2 + 2 * ov * (L * R.conj()).real; dx = x[1] - x[0]; r /= r.sum() * dx
     k = 2 * np.pi * np.fft.fftfreq(len(x), dx); r = np.fft.ifft(np.fft.fft(r) * np.exp(-.125 * k * k)).real; m = np.diff(np.interp(e, x, np.cumsum(r) * dx)) / (e[1] - e[0])
     rms = lambda v: np.sqrt((v * v).mean()); print(f"  {N} worlds at t = {T}: rms change of q1 when particle 2 is in a well instead of free {rms(a - b):.3f}")
-    print(f"  count of particle 1 - exact density of worlds: free {rms(h(a) - m) / rms(m):.3f}, in a well {rms(h(b) - m) / rms(m):.3f} (sampling {np.sqrt((m / N / (e[1] - e[0])).mean()) / rms(m):.3f})")
+    print(f"  relative rms error of the marginal of world-particle 1: free {rms(h(a) - m) / rms(m):.3f}, in a well {rms(h(b) - m) / rms(m):.3f} (sampling noise {np.sqrt((m / N / (e[1] - e[0])).mean()) / rms(m):.3f})")
 
 
 # ---------------------------------------------------------------- G
@@ -229,15 +231,15 @@ def part_G(run):
     S, q0, p0, (out, path) = run; blue, orange, ink, mute = "#2a78d6", "#eb6834", "#222222", "#8a8a86"
     fig, ax = plt.subplots(1, 3, figsize=(13, 4.1), constrained_layout=True)
     t = 5.; y = np.linspace(-3.5, 3.5, 1401); r = abs(S.psi(t, y * t)) ** 2; r /= r.sum() * (y[1] - y[0]); e = np.linspace(-3.5, 3.5, 71)
-    for a, v, c, name in ((ax[0], out[t][0] / t, blue, "(a) Worlds in focus ($\\kappa=4$), $t=5$"), (ax[1], (q0 + p0 * t) / t, orange, "(b) Worlds that do not interact ($\\kappa=0$), $t=5$")):
-        a.hist(v, e, density=True, color=c, alpha=.55, label="count of worlds"); a.plot(y, r, color=ink, lw=1.4, label=r"$|\psi|^2$"); a.set_title(name, fontsize=10.5, loc="left")
+    for a, v, c, name in ((ax[0], out[t][0] / t, blue, "(a) Husimi ensemble ($\\kappa=4$), $t=5$"), (ax[1], (q0 + p0 * t) / t, orange, "(b) Non-interacting worlds ($\\kappa=0$), $t=5$")):
+        a.hist(v, e, density=True, color=c, alpha=.55, label="distribution of worlds"); a.plot(y, r, color=ink, lw=1.4, label=r"$|\psi|^2$"); a.set_title(name, fontsize=10.5, loc="left")
         a.set_xlabel("$q/t$"); a.set_ylim(0, .95); a.legend(frameon=False, fontsize=9)
-    ax[0].set_ylabel("density of $q/t$"); T = path[:, 0]; ok = T > 1
+    ax[0].set_ylabel("probability density of $q/t$"); T = path[:, 0]; ok = T > 1
     for j in range(1, 41):
         ax[2].plot(T[ok], path[ok, j] / T[ok], color=blue, lw=.8, alpha=.6)
     for k in range(-2, 2):
         ax[2].axhline(np.pi / 4 + k * np.pi / 2, color=ink, lw=.8, ls=(0, (4, 3)))
-    ax[2].set_xscale("log"); ax[2].set_ylim(-3.2, 3.2); ax[2].set_xlabel("$t$"); ax[2].set_ylabel("$q/t$"); ax[2].set_title("(c) Forty worlds of (a); dashed: dark lines", fontsize=10.5, loc="left")
+    ax[2].set_xscale("log"); ax[2].set_ylim(-3.2, 3.2); ax[2].set_xlabel("$t$"); ax[2].set_ylabel("$q/t$"); ax[2].set_title("(c) Forty trajectories of (a); dashed: zeros of $|\\tilde\\psi|^2$", fontsize=10.5, loc="left")
     for a in ax:
         a.spines[["top", "right"]].set_visible(False); a.tick_params(colors=mute, labelcolor=ink)
     for f in (output_path("husimi_worlds_free_flight.png"), docs_path("husimi_worlds_free_flight.png")):
