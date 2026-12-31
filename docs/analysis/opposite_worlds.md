@@ -1128,21 +1128,22 @@ These are the Cauchy–Riemann equations: $`\Phi`$ is a Gaussian times an analyt
 
 *Proof.* The pointer's place is $`Y = Gx + y`$ with $`y`$ independent of $`x`$. OW15(b), for the coordinate of the pointer, adds an independent term of variance $`\sigma'^2`$. Divide by $`G`$. $`\square`$
 
-So the *fraction of worlds* in which the pointer shows a result tends to Born's probability as the gain grows. A blur of one cell does not matter on a dial. This is one step towards OW-SP8 and OW-SP6, and no more: it assumes the pointer's motion, and says nothing about what one observer finds in one run.
+So the *fraction of worlds* in which the pointer shows a result tends to Born's probability as the gain grows. A blur of one cell does not matter on a dial. The argument is known: Drummond and Reid (2020) use it for amplifiers and Friederich (2021) for the pointer of an apparatus, where the density is that of one real configuration and not of many worlds ([`husimi_literature.md`](../supplement/husimi_literature.md), §6). This is one step towards OW-SP8 and OW-SP6, and no more: it assumes the pointer's motion, and says nothing about what one observer finds in one run.
 
 ### 17.5 What was known
 
 | | what is there | what is not |
 |---|---|---|
 | Husimi 1940; Klauder 1963 | the blurred density, for a Gaussian and for any packet | parity |
+| Bopp 1956 | the function as a probability density in phase space, and its equation | parity; single paths |
 | Royer 1985, 1989 | OW15(a), and the two equations of OW16: the lowest level gives Husimi's function, all levels with alternating signs give $`W`$ | trajectories, worlds, the bound |
 | Banaszek & Wódkiewicz 1996 | builds on Royer; one weighted sum of counts for a whole family of functions, with $`W`$ at one value of a parameter; at another only the zero count is left, which is $`Q`$ (that last step is ours) | the same |
 | Koczor et al. 2023 | such functions as means of other displaced operators in place of the half turn | the same |
 | López, Martens & Donoso 2006 | interacting trajectories for Husimi's function, because it is positive | clocks; pairs that give $`W`$ |
-| Drummond & Reid 2020 | Husimi's function as the probability of what is real, with random paths that also depend on the future | clocks; Newton's motion with an exchange |
+| Drummond & Reid 2020; Friederich 2021 | Husimi's function as the probability of what is real, with random paths that also depend on the future; the argument of OW18 | clocks; Newton's motion with an exchange |
 | Auger, Chassande-Mottin & Flandrin 2012 | OW17, for signals | physics |
 
-So OW15 to OW17 are known mathematics, or a line away from it. In a short search we did not find the combination used here: worlds distributed by Husimi's function, each with a clock, whose opposite pairs give Royer's parity. That is not evidence that it is new. Of the papers in the table, Royer's were read in full. Husimi's and Klauder's are cited through Royer. The others were seen as abstracts, extracts or summaries only.
+So OW15 to OW18 are known, or a line away from what is known. A fuller review is in [`husimi_literature.md`](../supplement/husimi_literature.md). In a short search we did not find the combination used here: worlds distributed by Husimi's function, each with a clock, whose opposite pairs give Royer's parity. That is not evidence that it is new. Of the papers in the table, Royer's were read in full. Husimi's and Klauder's are cited through Royer. The others were seen as abstracts, extracts or summaries only.
 
 ### 17.6 Verification
 

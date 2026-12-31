@@ -956,6 +956,12 @@ and Dürr et al. (2003, 2004) under deterministic motion punctuated by stochasti
 - Lieb, E. H. — "Proof of an entropy conjecture of Wehrl." *Commun. Math. Phys.* **62**, 35–41
   (1978). https://doi.org/10.1007/BF01940328. Its Theorem 3 bounds how concentrated the
   density of worlds (the Husimi function) can be; used for Proposition WB2.
+- Husimi's function as a density of something real, its dynamics and its paths: the list, with how each
+  item was read, is in [`husimi_literature.md`](../docs/supplement/husimi_literature.md), §10 (Bopp 1956;
+  O'Connell and Wigner 1981; Takahashi 1989; Skodje et al. 1989; García de Polavieja 1996; Appleby 1999;
+  Trahan and Wyatt 2003; Veronez and de Aguiar 2013, 2016; Oliva et al. 2018; Zhdanov and Bondar 2020;
+  Drummond 2021; Friederich 2021, 2025; Reid and Drummond 2022, 2023; Gärttner et al. 2023; Friederich
+  and Tyagi 2026).
 - Husimi, K. — *Proc. Phys. Math. Soc. Jpn.* **22**, 264 (1940). The function that is the density of
   worlds for a Gaussian packet. Not read; cited through Royer (1985).
 - Klauder, J. R. — *J. Math. Phys.* **4**, 1055 (1963). The same for a packet of any shape. Not read;

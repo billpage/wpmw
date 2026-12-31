@@ -66,6 +66,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | ZG | supplement/zero_gap_superposition.md (ZG0–ZG8) | "Zero gap". A worked example for V1 and R2; no new postulate. |
 | RP | supplement/signs_as_parities.md (RP1, RP2, RP8, RP9, RP17 to RP19) | "Royer parity". Established physics. RP3 to RP7, RP10 to RP16 and RP-SP1 to RP-SP8 are retired; step 31 §12 lists their LW labels. |
 | PW | supplement/pairs_of_worlds.md (PW1 to PW3) | "Pairs of worlds". A tutorial for step 32. Not P of step 9, nor the pairs of the sea. |
+| HL | supplement/husimi_literature.md (HL1 to HL3) | "Husimi: literature". The exchange of step 32 split into a part that keeps the packet in shape and a quantum part, and the flow of worlds compared with other flows. |
 | WB | supplement/worlds_benchmarks.md (WB1, WB2) | "Worlds: benchmarks". Numerical tests of step 32, two particles, and the number of worlds needed. Not W of the Limkumnerd supplement, nor WC of step 25. |
 | Thm 1–4, Lem 0–5, Prop 1–3, Cor 4.x | steps 4 and 5 | Numbered without a letter; later notes cite them as 'Theorem 4', 'Lemma 4', 'Proposition 3'. |
 | F, H, J, T, W | supplement: four_action_foundations (F1–F4), holland_two_fluid_correspondence (H1–H7), emission_and_absorption (J1–J2), takabayasi_1954_stochastic_picture (T-series), limkumnerd_weighted_paths (W1–W5) | Cited from the analysis notes; see §9. |
@@ -621,7 +622,7 @@ No labelled results. See the note's own sections.
 | [Prop OW15](opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function) | 17.1 | At every time the density of worlds is W smoothed by the Wigner function of the partner packet (Husimi's function for a Gaussian); its marginal and its current are rho and j blurred by the packet. Not for an amplitude that is not a product. | known for the function (Royer 1985, (8)); proof in the note, a step in Lean (current_real_packet, commit d74fc99); measured in demo_density_of_worlds.py, Parts B, D |
 | [Prop OW16](opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function) | 17.2 | In Royer's well with the partner's stiffness, the chance of the lowest level is the number of worlds n, and all levels with alternating signs give (h/2)W; so (h/2)W >= 2n - 1, and W < 0 only where n < 1/2. | the two equations are Royer's (1985); bound proved in Lean for finitely many levels (parity_ge); measured in Part C |
 | [Prop OW17](opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function) | 17.3 | For a pure state and a Gaussian packet the slopes of ln n fix the slopes of the clock. | known in signal processing; proof in the note, its steps in Lean (window_analytic, clock_from_number); one state in SymPy; measured in Part B |
-| [Prop OW18](opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function) | 17.4 | Counting worlds by the place of a pointer moved by G x gives rho with a blur of variance proportional to 1/G^2. | proof in the note; random numbers in Part E |
+| [Prop OW18](opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function) | 17.4 | Counting worlds by the place of a pointer moved by G x gives rho with a blur of variance proportional to 1/G^2. | known (Drummond and Reid 2020, Friederich 2021); proof in the note; random numbers in Part E |
 
 ### Step 31 — [Leaning worlds](leaning_worlds.md)
 
