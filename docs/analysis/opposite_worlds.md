@@ -1142,6 +1142,7 @@ So the *fraction of worlds* in which the pointer shows a result tends to Born's 
 | Koczor et al. 2023 | such functions as means of other displaced operators in place of the half turn | the same |
 | López, Martens & Donoso 2006 | interacting trajectories for Husimi's function, because it is positive | clocks; pairs that give $`W`$ |
 | Drummond & Reid 2020; Friederich 2021 | Husimi's function as the probability of what is real, with random paths that also depend on the future; the argument of OW18 | clocks; Newton's motion with an exchange |
+| DeWitt & Feintzeig 2025 | the same without the future: many particles guided by the slope of the logarithm of their own smoothed density, with noise | clocks; parity |
 | Auger, Chassande-Mottin & Flandrin 2012 | OW17, for signals | physics |
 
 So OW15 to OW18 are known, or a line away from what is known. A fuller review is in [`husimi_literature.md`](../supplement/husimi_literature.md). In a short search we did not find the combination used here: worlds distributed by Husimi's function, each with a clock, whose opposite pairs give Royer's parity. That is not evidence that it is new. Of the papers in the table, Royer's were read in full. Husimi's and Klauder's are cited through Royer. The others were seen as abstracts, extracts or summaries only.

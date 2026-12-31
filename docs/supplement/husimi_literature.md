@@ -158,6 +158,8 @@ The right side looks like a diffusion. But a mixed derivative is half a diffusio
 
 **What others make of it.** Sharpening is diffusion run backwards. So Drummond and Reid let one combination of the coordinates run from the past and the other from the future, and take the reversed causation as a feature of nature. Friederich and Tyagi (2026) examine this and name a gap: it is not proved that every $`Q`$ can be written as a mixture of such paths.
 
+**A forward-time version with interacting particles.** DeWitt and Feintzeig (2025) replace the condition in the future by a guidance term, the slope of the logarithm of the density of position. They then obtain that term from $`N`$ particles that interact through their own smoothed density, and remark that this resembles the many interacting worlds of Hall, Deckert and Wiseman. Of what we found, this is the nearest to worlds distributed by Husimi's function. The differences, as we read the paper in extracts: the paths keep random noise; the derivation is for a diffusion without the mixed term, and the worked example is an amplifier; there is no phase or clock, and no link to parity. For the free particle they give Newton's term alone (their (10)). By HL2 a term $`-\kappa\sigma^2\,\partial_q\partial_p n`$ is missing there. Physically, a free packet spreads while the packet $`g`$ keeps its width. In Part B it is not small.
+
 **The same term as a push.** By HL1 and HL2 it is an ordinary flow, the one García de Polavieja uses, though he does not speak of diffusion. In step 32 each world is pushed by the slope of the clocks around it. Nothing is random, and nothing is fixed in the future.
 
 ![Worlds in an amplifier](https://raw.githubusercontent.com/billpage/wpmw/output/figures/husimi_amplifier.png)
@@ -168,7 +170,7 @@ The right side looks like a diffusion. But a mixed derivative is half a diffusio
 
 > **What the future supplies in their model, the phase supplies in García de Polavieja's and the clocks in ours.** The price is that a world is not alone. Its push depends on the crowd, that is, on the whole amplitude.
 
-**Limits.** HL2 covers the quadratic part of the exchange, so it is complete only for quadratic potentials. Beyond that the rest of $`R_\kappa`$ pushes too, and OW7 to OW9 give the rule. The fields treated by Drummond are not particles in a potential, and we compare the form of the equations, not the theories. In Part C the slope of the clocks is computed from the exact amplitude and not from the worlds. The two lines of work seem not to have been compared: the papers of Drummond, Reid and Friederich that we read do not discuss this motion, as far as our extracts show.
+**Limits.** HL2 covers the quadratic part of the exchange, so it is complete only for quadratic potentials. Beyond that the rest of $`R_\kappa`$ pushes too, and OW7 to OW9 give the rule. The fields treated by Drummond are not particles in a potential, and we compare the form of the equations, not the theories. In Part C the slope of the clocks is computed from the exact amplitude and not from the worlds. The papers of Drummond, Reid and Friederich that we read do not discuss this motion, as far as our extracts show. DeWitt and Feintzeig cite García de Polavieja as a theory that theirs generalizes, without a comparison in detail.
 
 ---
 
@@ -203,9 +205,9 @@ In step 32 the place where it fails is plain. The exchange acts between worlds a
 
 ## 8. What this means for a step on Husimi worlds
 
-**Known, to be cited and not claimed:** the density as something real (Bopp); its equation and the smoothing terms (O'Connell and Wigner, Takahashi); the freedom of paths (Skodje); the paths of step 32 on a line, the push HL1, their extension to many particles and their nonlocality (García de Polavieja); the traceless diffusion (Drummond); the Born rule by amplification (Drummond and Reid, Friederich); clocks from numbers (OW17: García de Polavieja, and signal processing); tests of entanglement (Gärttner and others).
+**Known, to be cited and not claimed:** the density as something real (Bopp); its equation and the smoothing terms (O'Connell and Wigner, Takahashi); the freedom of paths (Skodje); the paths of step 32 on a line, the push HL1, their extension to many particles and their nonlocality (García de Polavieja); the traceless diffusion (Drummond); many particles in the phase space of Husimi's function, guided forward in time by their own density (DeWitt and Feintzeig); the Born rule by amplification (Drummond and Reid, Friederich); clocks from numbers (OW17: García de Polavieja, and signal processing); tests of entanglement (Gärttner and others).
 
-**Not found in this search:** many real worlds distributed by Husimi's function, which make the wave themselves; a clock owned by each; Royer's parity read from pairs of them; the split of the push into a part that keeps the packet in shape and a part that changes parity; and the identity of the traceless diffusion with the push (HL2).
+**Not found in this search:** many real worlds distributed by Husimi's function that make the whole wave, phase included; a clock owned by each; Royer's parity read from pairs of them; the split of the push into a part that keeps the packet in shape and a part that changes parity; and the identity of the traceless diffusion with the push (HL2).
 
 **In one sentence:** HWMP is to García de Polavieja's theory what many interacting worlds (Hall, Deckert and Wiseman 2014) are to Bohm's, with clocks and with Royer's parity added.
 
@@ -308,6 +310,7 @@ HL3(b) is checked in SymPy (no divergence) and proved in the text. Part E checks
 - S. Friederich, "Introducing the Q-based interpretation of quantum theory" (2021, published 2024). [2106.13502](https://arxiv.org/abs/2106.13502)
 - M. D. Reid and P. D. Drummond, "Forward-backward stochastic simulations" (2022). [2205.06070](https://arxiv.org/abs/2205.06070)
 - M. D. Reid and P. D. Drummond, "Hidden causal loops, macroscopic realism and Einstein-Podolsky-Rosen-Bell correlations" (2023). [2303.02373](https://arxiv.org/abs/2303.02373). Authors and full title to be confirmed.
+- W. S. DeWitt and B. H. Feintzeig, "Forward-time equivalent of a 'retrocausal' diffusion hidden variable model for quantum mechanics" (2025). [2507.13593](https://arxiv.org/abs/2507.13593)
 - S. Friederich, "Sharp values for all dynamical variables via Anti-Wick quantization" (2025). [2512.07616](https://arxiv.org/abs/2512.07616)
 - S. Friederich and M. Tyagi, "Can quantum field theory be recovered from time-symmetric stochastic mechanics?", Parts I and II (2026). [2603.20399](https://arxiv.org/abs/2603.20399), [2603.28983](https://arxiv.org/abs/2603.28983)
 
