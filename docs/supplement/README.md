@@ -446,9 +446,10 @@ are defined in the [glossary](../GLOSSARY.md).
   Husimi's function for the density of something real (Bopp 1956, García de Polavieja, Drummond and
   Reid, Friederich) and of its equation, paths, Born rule, entanglement and Bell tests. It prepares a
   possible step on Husimi worlds, after step 32
-  ([`opposite_worlds.md`](../analysis/opposite_worlds.md)), §17. Proposition HL1 (Lean): the quadratic
-  part of the exchange is a push by the slope of the clock. It keeps the packet in shape and is not
-  quantum. Proposition HL2 (Lean): for a pure state it is the traceless diffusion for which others use
+  ([`opposite_worlds.md`](../analysis/opposite_worlds.md)), §17. García de Polavieja (1996) already has the paths of
+  step 32 on a line, for one particle and a guiding wave. Proposition HL1 (Lean; his, for a Gaussian
+  packet): the quadratic part of the exchange is a push by the slope of the clock. It keeps the packet
+  in shape and is not quantum. Proposition HL2 (Lean): for a pure state it is the traceless diffusion for which others use
   conditions in the future. In an amplifier 20 000 worlds, moved forward only, give the right
   chances. Proposition HL3: asking that velocity be momentum over mass fixes the flow on a line.
   Program `src/demo_husimi_literature.py`; figure on the `output` branch.

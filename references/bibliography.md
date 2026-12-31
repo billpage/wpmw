@@ -956,6 +956,9 @@ and Dürr et al. (2003, 2004) under deterministic motion punctuated by stochasti
 - Lieb, E. H. — "Proof of an entropy conjecture of Wehrl." *Commun. Math. Phys.* **62**, 35–41
   (1978). https://doi.org/10.1007/BF01940328. Its Theorem 3 bounds how concentrated the
   density of worlds (the Husimi function) can be; used for Proposition WB2.
+- García de Polavieja, G. — "A causal quantum theory in phase space." *Phys. Lett. A* **220**, 303–314
+  (1996). https://doi.org/10.1016/0375-9601(96)00523-3. One particle guided by a wave on phase space,
+  distributed by Husimi's function; on a line its motion is that of step 32 (OW9(a)). Read in full.
 - Husimi's function as a density of something real, its dynamics and its paths: the list, with how each
   item was read, is in [`husimi_literature.md`](../docs/supplement/husimi_literature.md), §10 (Bopp 1956;
   O'Connell and Wigner 1981; Takahashi 1989; Skodje et al. 1989; García de Polavieja 1996; Appleby 1999;

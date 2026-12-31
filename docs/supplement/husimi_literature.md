@@ -1,11 +1,13 @@
 # Husimi's function as a density of worlds: the literature, read from Royer's side
 
 **In step 32 the density of worlds is Husimi's function. Others have taken this function for the
-density of something real since 1956. This note reviews what they did: the equation it obeys, the paths
-proposed for it, the Born rule, entanglement. It finds that much of what we need is known. It also finds one
-link that may help both sides. The half-negative diffusion for which Drummond and Reid need conditions in the future is, in
-step 32, a push by the slope of the clock, and that acts in the present. And it corrects a tempting
-picture: not everything beyond Newton in the motion of worlds is quantum.**
+density of something real since 1956, and in 1996 García de Polavieja gave it the very paths that worlds
+have in step 32, for one particle guided by a wave. This note reviews that work: the equation of the
+function, the paths, the Born rule, entanglement. Much of what we need is known. What we add is a crowd
+of real worlds that makes the wave, Royer's parity read from pairs of them, and one link: the
+half-negative diffusion for which Drummond and Reid need conditions in the future is the push that García de
+Polavieja found, and that acts in the present. The note also corrects a tempting picture: not
+everything beyond Newton in the motion of worlds is quantum.**
 
 ---
 
@@ -27,7 +29,7 @@ picture: not everything beyond Newton in the motion of worlds is quantum.**
 
 Written on 31 December 2026 at Bill Page's request, to prepare a possible new step of the ladder with the working name *Husimi Worlds with Many Particles* (HWMP). It continues §17 of step 32, [`opposite_worlds.md`](../analysis/opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function).
 
-**What was read.** Royer's papers in full. Most of the others were read through extracts of their open versions, made with a question in mind, or as abstracts. §10 says which. So statements about other authors are this note's reading, and "we did not find" means only that.
+**What was read.** Royer's papers and García de Polavieja (1996) in full. Most of the others were read through extracts of their open versions, made with a question in mind, or as abstracts. §10 says which. So statements about other authors are this note's reading, and "we did not find" means only that.
 
 **Symbols.** $`n(q, p) = \lvert\Phi\rvert^2`$ is the number of worlds per cell $`h`$, $`\theta = \arg\Phi`$ their clock, $`g`$ the partner packet, a real Gaussian with $`\sigma^2 = \hbar/2\sqrt{m\kappa}`$ in position. $`Q = n/h`$ is Husimi's function. $`c(q) = V''(q) - \kappa`$.
 
@@ -52,14 +54,14 @@ The Husimi literature works with the first reading and does not mention the seco
 | | what is real | how many | what moves it |
 |---|---|---|---|
 | Bopp 1956 | points in phase space, as in statistical mechanics; waves are only the law of motion of the statistics | an ensemble | an equation for the density; no single paths |
-| García de Polavieja 1996 | a place and a momentum | one, as in Bohm | deterministic, from the phase of the coherent-state amplitude |
+| García de Polavieja 1996 | a wave on phase space, and a particle with a place and a momentum | one, as in Bohm | $`\dot q = p/m`$, and Newton's force with a push from the phase of the wave |
 | Drummond & Reid 2020 | a configuration of fields | one: many are possible, only one exists | random, with conditions in the past and in the future |
 | Friederich 2021, 2024; Friederich & Tyagi 2026 | a point in phase space at every time | one | left open; the work of Drummond is the candidate |
 | step 32 | worlds, each a place in phase space with a clock | all of them | Newton and an exchange at one position |
 
 - **Bopp came first.** He builds the density from displaced Gaussian packets, calls it the probability density in phase space, and derives its equation. He asks whether quantum mechanics is a special classical statistical mechanics. His answer is close to yes. What is special is that not every density can occur, only those that respect the uncertainty relation. That is our admissibility.
 - **One or many.** For Drummond, Reid and Friederich the density states what we do not know about one configuration. In step 32 it is a real crowd. This matters below, because a crowd can act on its members.
-- **Which width?** Nearly every author meets the free parameter $`\kappa`$ (our OW-SP2). Friederich and Tyagi ask that free motion be classical, which fixes it for each free oscillator. That is our Corollary OW5: with $`\kappa = V''`$ worlds do not interact. For a potential whose curvature changes from place to place no value does it. García de Polavieja's theory is likewise a family with one parameter (Appleby 1999).
+- **Which width?** Nearly every author meets the free parameter $`\kappa`$ (our OW-SP2). Friederich and Tyagi ask that free motion be classical, which fixes it for each free oscillator. That is our Corollary OW5: with $`\kappa = V''`$ worlds do not interact. For a potential whose curvature changes from place to place no value does it. García de Polavieja, following Torres-Vega and Frederick, holds that the equation on phase space selects the width. But it stays in his law of motion (his (12c)), and Appleby (1999) counts a family of theories with one parameter. We agree with Appleby.
 
 ---
 
@@ -72,13 +74,15 @@ Step 32 lets one see this in the motion of worlds. The exchange is $`R_\kappa(q,
 - **The odd part** starts with $`\tfrac16V'''s^3`$. It is Wigner's residual up to a factor 2 (step 32, §7), and it alone changes the parity carried along Newton's path (OW1). **It is the quantum part of the motion.**
 - **The even part** starts with $`\tfrac12c\,s^2`$. It changes no parity along Newton's path. **It keeps the packet in shape.**
 
-**Proposition HL1 (curvature is a push).** *For any amplitude $`\Phi`$, the part $`\tfrac12c\,\hat s^2`$ of the exchange changes the numbers as a flow in momentum with the velocity $`\hbar c\,\partial_p\theta`$:*
+**Proposition HL1 (curvature is a push; García de Polavieja 1996).** *For any amplitude $`\Phi`$, the part $`\tfrac12c\,\hat s^2`$ of the exchange changes the numbers as a flow in momentum with the velocity $`\hbar c\,\partial_p\theta`$:*
 
 ```math
 \partial_t n\big|_{s^2} = -\,\partial_p\bigl(n\;\hbar c\,\partial_p\theta\bigr) .
 ```
 
 *Proof.* $`-\tfrac i\hbar\,\tfrac c2\,\hat s^2\Phi = \tfrac{i\hbar c}2\,\partial_p^2\Phi`$. So $`\partial_t n = 2\,\mathrm{Re}(\Phi^*\,\tfrac{i\hbar c}2\,\partial_p^2\Phi) = -\hbar c\,\partial_p\,\mathrm{Im}(\Phi^*\partial_p\Phi)`$, and $`\mathrm{Im}(\Phi^*\partial_p\Phi) = n\,\partial_p\theta`$. $`\square`$
+
+With a Gaussian packet this is in García de Polavieja's paper. His $`\lambda`$ is our $`\sqrt{m\kappa}`$ and his $`S`$ our $`\hbar\theta`$. The part of his force with $`r = 2`$ in (12b) is $`V''\,\partial_pS`$, and (12c) is $`-\kappa\,\partial_pS`$. Together they are the push $`\hbar c\,\partial_p\theta`$. What the proposition adds is that it holds for every packet.
 
 It is the kinetic term of a Schrödinger equation in which momentum plays the part of position and $`1/c`$ that of the mass.
 
@@ -97,7 +101,27 @@ So it would be wrong to say that worlds move by classical mechanics but for a qu
 
 ## 4. Paths
 
-An equation for a density does not fix paths. Any swirl can be added to a flow without changing the density. For Husimi's function this freedom is known as Skodje's gauge (Skodje, Rohrs and VanBuskirk 1989). Zhdanov and Bondar (2020) show how strongly it changes the paths, and get Bohm's as one choice. Veronez and de Aguiar (2013, 2016) compute one flow in detail. They find that the zeros of $`Q`$ are saddles of it, each with a vortex beside it, and decline to speak of the paths of particles.
+**The paths of step 32 were found in 1996.** García de Polavieja writes the amplitude $`\langle q, p\,|\,\psi\rangle = R\,e^{iS/\hbar}`$, splits its Schrödinger equation as Bohm did, and postulates (his (13) and (14))
+
+```math
+\dot q = \frac pm , \qquad \dot p = -V'(q) + Z(q, p, t) .
+```
+
+$`Z`$ is all that the exchange does to the numbers: every order of $`R_\kappa`$, summed in momentum at one position. By HL3 below, on a line this is the same motion as Newton with the pushes of OW9(a).
+
+| | García de Polavieja 1996 | step 32 |
+|---|---|---|
+| what moves | one particle | every world |
+| what guides it | a wave, real in itself | the worlds at the same position; the wave is rebuilt from them (OW11) |
+| the phase | belongs to the wave | a clock of each world |
+| packet | Gaussian; he needs its relations (7), (8), which are OW17, to get $`\dot q = p/m`$ | any even packet (OW4) |
+| Wigner's function | only a remark on Wigner paths | from pairs of worlds |
+| many particles | yes, and nonlocal | yes, and nonlocal (OW10) |
+| measurement | left open, with two possibilities | pointers (OW18) |
+
+His reason was the classical limit. In Bohm's theory the particle stands still in a stationary state. Here it moves, and for an oscillator with the matching packet it moves by Newton. He also studied the parabolic barrier. Our push gives his figure 2 (Part E).
+
+An equation for a density does not fix paths. Any swirl can be added to a flow without changing the density. For Husimi's function this freedom is known as Skodje's gauge (Skodje, Rohrs and VanBuskirk 1989). García de Polavieja knew it, and called his choice the simplest. Zhdanov and Bondar (2020) show how strongly it changes the paths, and get Bohm's as one choice. Veronez and de Aguiar (2013, 2016) compute one flow in detail. They find that the zeros of $`Q`$ are saddles of it, each with a vortex beside it, and decline to speak of the paths of particles.
 
 **Proposition HL3 (the flow of step 32).** *For one particle on a line and any potential:*
 
@@ -107,10 +131,10 @@ An equation for a density does not fix paths. Any swirl can be added to a flow w
 
 *Proof.* (a) With the flow in $`q`$ given, the equation of continuity fixes $`\partial_p J_p`$ at each $`q`$, and the condition at infinity fixes the constant (Lean: `flow_unique`). (b) Smoothing $`\tfrac pm W`$ gives $`\tfrac pm n + \tfrac1m\sigma_p^2\,\partial_p n`$ with $`\sigma_p^2 = \hbar^2/4\sigma^2 = m\kappa\sigma^2`$. The difference of two flows of the same density has no divergence, so its other component is $`-\kappa\sigma^2\,\partial_q n`$. $`\square`$
 
-- **So asking that velocity be momentum over mass removes the gauge**, on a line. In more dimensions the push keeps some freedom (OW-SP7, WB1).
-- **The smoothed flow is hard to picture.** For the ground state of an oscillator it turns at half of Newton's rate, as Zhdanov and Bondar remark. The flow of step 32 with $`\kappa = V''`$ turns at Newton's.
+- **So asking that velocity be momentum over mass removes the gauge**, on a line. This turns García de Polavieja's simplest choice into the only one of its kind. In more dimensions the push keeps some freedom (OW-SP7, WB1).
+- **The smoothed flow is hard to picture.** It is García de Polavieja's alternative (47), (48). For a coherent state of an oscillator the worlds then turn about its centre at half of Newton's rate (his (51), (52); Zhdanov and Bondar remark the same). The flow of step 32 with $`\kappa = V''`$ turns at Newton's.
 
-**An objection.** Oliva, Kakofengitis and Steuernagel (2018) prove that anharmonic systems have no paths in phase space. The proof uses the velocity $`J/W`$, which is infinite where $`W`$ changes sign. It does not reach a density that is never negative. For Husimi's function they call paths implausible and give no proof. Ours are finite wherever $`n > 0`$. For a pure state and a Gaussian packet the zeros of $`n`$ are isolated points, as those of $`\psi`$ are for Bohm in two dimensions.
+**An objection.** Oliva, Kakofengitis and Steuernagel (2018) prove that anharmonic systems have no paths in phase space. The proof uses the velocity $`J/W`$, which is infinite where $`W`$ changes sign. It does not reach a density that is never negative. For Husimi's function they call paths implausible and give no proof. Ours are finite wherever $`n > 0`$. For a pure state and a Gaussian packet the zeros of $`n`$ are isolated points, as those of $`\psi`$ are for Bohm in two dimensions. García de Polavieja had already said that his paths escape the criticism of Wigner's.
 
 **Computed paths.** Trahan and Wyatt (2003) and López, Martens and Donoso (2006) moved ensembles of interacting trajectories, the latter with Husimi's function because it is positive. The force on each comes from derivatives of the density, fitted to the ensemble. There are no clocks in what we read.
 
@@ -128,13 +152,13 @@ For a Gaussian packet and a pure state the clocks follow from the numbers (OW17)
 
 *It also holds for the total of several populations with the same packet.*
 
-*Proof.* OW17 says $`\hbar\,n\,\partial_p\theta = -\sigma^2\,\partial_q n`$. The right side is linear in $`n`$, so it adds. $`\square`$
+*Proof.* OW17, which is García de Polavieja's (8), says $`\hbar\,n\,\partial_p\theta = -\sigma^2\,\partial_q n`$. The right side is linear in $`n`$, so it adds. $`\square`$
 
 The right side looks like a diffusion. But a mixed derivative is half a diffusion and half its opposite. In units of $`\sigma`$ and $`\hbar/2\sigma`$, along the two diagonals of phase space, it spreads the density in one direction and *sharpens* it in the other. Drummond (2021) proves that the equation of $`Q`$ has such a *traceless* diffusion for a wide class of quantum fields.
 
 **What others make of it.** Sharpening is diffusion run backwards. So Drummond and Reid let one combination of the coordinates run from the past and the other from the future, and take the reversed causation as a feature of nature. Friederich and Tyagi (2026) examine this and name a gap: it is not proved that every $`Q`$ can be written as a mixture of such paths.
 
-**What step 32 makes of it.** The same term, by HL1 and HL2, is an ordinary flow. Each world is pushed by the slope of the clocks around it. Nothing is random, and nothing is fixed in the future.
+**The same term as a push.** By HL1 and HL2 it is an ordinary flow, the one García de Polavieja uses, though he does not speak of diffusion. In step 32 each world is pushed by the slope of the clocks around it. Nothing is random, and nothing is fixed in the future.
 
 ![Worlds in an amplifier](https://raw.githubusercontent.com/billpage/wpmw/output/figures/husimi_amplifier.png)
 
@@ -142,9 +166,9 @@ The right side looks like a diffusion. But a mixed derivative is half a diffusio
 
 **A test (Part C).** Amplification is the case that Drummond and Reid use for measurement. Of 20 000 worlds, 0.699 end on the right, where the exact chance is 0.700 and the sampling error 0.003. The counts differ from $`\rho`$ by 0.018, with 0.020 expected from sampling. Newton alone gets the places wrong (1.2 in the same measure). For 4 % of the worlds the result is not the one that the sign of their own $`x + p`$ at the start would give.
 
-> **What the future supplies in their model, the clocks supply in ours.** The price is that a world is not alone. Its push depends on the crowd, that is, on the whole amplitude.
+> **What the future supplies in their model, the phase supplies in García de Polavieja's and the clocks in ours.** The price is that a world is not alone. Its push depends on the crowd, that is, on the whole amplitude.
 
-**Limits.** HL2 covers the quadratic part of the exchange, so it is complete only for quadratic potentials. Beyond that the rest of $`R_\kappa`$ pushes too, and OW7 to OW9 give the rule. The fields treated by Drummond are not particles in a potential, and we compare the form of the equations, not the theories. In Part C the slope of the clocks is computed from the exact amplitude and not from the worlds. García de Polavieja's paths also follow from the phase of the amplitude, so HL1 may be in his papers, which we have not seen.
+**Limits.** HL2 covers the quadratic part of the exchange, so it is complete only for quadratic potentials. Beyond that the rest of $`R_\kappa`$ pushes too, and OW7 to OW9 give the rule. The fields treated by Drummond are not particles in a potential, and we compare the form of the equations, not the theories. In Part C the slope of the clocks is computed from the exact amplitude and not from the worlds. The two lines of work seem not to have been compared: the papers of Drummond, Reid and Friederich that we read do not discuss this motion, as far as our extracts show.
 
 ---
 
@@ -152,6 +176,7 @@ The right side looks like a diffusion. But a mixed derivative is half a diffusio
 
 The marginal of $`Q`$ is not $`\lvert\psi\rvert^2`$. Each author has to say why this is not seen.
 
+- **García de Polavieja (1996)** leaves two possibilities. Either results follow the blurred density, which would differ slightly from quantum mechanics, or the measurement changes the system so that $`\lvert\psi\rvert^2`$ comes out. A detailed analysis he names as open.
 - **Friederich (2021)** models an apparatus as a large oscillator and gets the right weights for regions of the pointer. He calls the mismatch for the particle itself worrying.
 - **Drummond and Reid (2020), Reid and Drummond (2022)** use amplification. The value grows with the gain, and the blur stays as it was. So the blur vanishes from the result.
 - **Friederich (2025)** defines observables so that averages over $`Q`$ are exact, and notes that the discrepancies are of the order of $`\hbar`$.
@@ -178,9 +203,11 @@ In step 32 the place where it fails is plain. The exchange acts between worlds a
 
 ## 8. What this means for a step on Husimi worlds
 
-**Known, to be cited and not claimed:** the density as something real (Bopp); its equation and the smoothing terms (O'Connell and Wigner, Takahashi); the freedom of paths (Skodje); the traceless diffusion (Drummond); the Born rule by amplification (Drummond and Reid, Friederich); clocks from numbers (OW17, from signal processing); tests of entanglement (Gärttner and others).
+**Known, to be cited and not claimed:** the density as something real (Bopp); its equation and the smoothing terms (O'Connell and Wigner, Takahashi); the freedom of paths (Skodje); the paths of step 32 on a line, the push HL1, their extension to many particles and their nonlocality (García de Polavieja); the traceless diffusion (Drummond); the Born rule by amplification (Drummond and Reid, Friederich); clocks from numbers (OW17: García de Polavieja, and signal processing); tests of entanglement (Gärttner and others).
 
-**Not found in this search:** many real worlds distributed by Husimi's function; a clock for each; Royer's parity read from pairs of them; the traceless diffusion as a push by clocks (HL1 with HL2). García de Polavieja's papers have to be read before the last is claimed.
+**Not found in this search:** many real worlds distributed by Husimi's function, which make the wave themselves; a clock owned by each; Royer's parity read from pairs of them; the split of the push into a part that keeps the packet in shape and a part that changes parity; and the identity of the traceless diffusion with the push (HL2).
+
+**In one sentence:** HWMP is to García de Polavieja's theory what many interacting worlds (Hall, Deckert and Wiseman 2014) are to Bohm's, with clocks and with Royer's parity added.
 
 **A sketch of the step.**
 
@@ -209,9 +236,9 @@ In step 32 the place where it fails is plain. The exchange acts between worlds a
 | HL2 | `push_is_diffusion` | with the clock of OW17 the flow is $`-c\,\sigma^2\,\partial_q n`$ |
 | HL3(a) | `flow_unique` | two flows with the same slope in $`p`$ that agree at one $`p`$ are equal. The condition at infinity is replaced by agreement at a point |
 
-HL3(b) is checked in SymPy (no divergence) and proved in the text.
+HL3(b) is checked in SymPy (no divergence) and proved in the text. Part E checks García de Polavieja's (7), (8) and (12c) against OW17 and HL1, and follows his barrier trajectory: $`\ln q`$ goes from $`-2.30`$ to 2.02 at $`t = 5`$, where his figure shows about 2.05 as read by eye, and Newton gives 2.70 in both.
 
-**Numbers.** `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_husimi_literature.py`, commit `6e3f95a`, 31 December 2026, one minute. Part A is exact. The rest is numerical, with $`\hbar = m = 1`$ and fixed seeds.
+**Numbers.** `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_husimi_literature.py`, commit `8b2f4a2`, 31 December 2026, one minute. Part A is exact. The rest is numerical, with $`\hbar = m = 1`$ and fixed seeds.
 
 ```text
 === Part A: exact identities (SymPy) ===
@@ -248,6 +275,14 @@ HL3(b) is checked in SymPy (no divergence) and proved in the text.
       the start ===
   purity of one particle  t = 0: 1.0000, t = 1: 0.8944, t = 2: 0.8849, t = 3: 0.8829 
       (W moves by Newton throughout)
+=== Part E: Garcia de Polavieja 1996 ===
+  (7) - OW17: 0 | (8) - OW17: 0 | r = 2 term of (12b) + (12c) - HL1: 0
+  parabolic barrier, start (0.1, 0.1): ln q at t = 0 ... 5, Newton -2.30 -1.30 -0.30
+      +0.70 +1.70 +2.70
+                                                    with the push -2.30 -1.53 -0.77
+      +0.10 +1.04 +2.02
+  the same from (0.01, 0.01): at t = 0 -4.61, at t = 5 -0.28; growth rate at the end
+      0.978
 === Part F: figure ===
 ```
 
@@ -255,13 +290,16 @@ HL3(b) is checked in SymPy (no divergence) and proved in the text.
 
 ## 10. Sources, and how they were read
 
-**In full.** Royer (1985, 1989), listed in [`signs_as_parities.md`](signs_as_parities.md).
+**In full.**
+
+- Royer (1985, 1989), listed in [`signs_as_parities.md`](signs_as_parities.md).
+- G. García de Polavieja, "A causal quantum theory in phase space," *Phys. Lett. A* **220**, 303 (1996). [doi](https://doi.org/10.1016/0375-9601(96)00523-3). The start of the trajectory in his figure 2 is given as 0.01, but the axis begins at $`\ln 0.1`$. Near the origin the motion is linear, so this only shifts the curves.
 
 **Through extracts of the open version.**
 
 - F. Bopp, *Ann. Inst. H. Poincaré* **15**, 81 (1956). [numdam](https://www.numdam.org/item/AIHP_1956__15_2_81_0/)
 - K. Takahashi, *Prog. Theor. Phys. Suppl.* **98**, 109 (1989).
-- D. M. Appleby, "Generic Bohmian trajectories of an isolated particle" (1999). [quant-ph/9905003](https://arxiv.org/abs/quant-ph/9905003). Our source for García de Polavieja.
+- D. M. Appleby, "Generic Bohmian trajectories of an isolated particle" (1999). [quant-ph/9905003](https://arxiv.org/abs/quant-ph/9905003).
 - M. Veronez and M. A. M. de Aguiar, *J. Phys. A* **49**, 065301 (2016). [1507.07867](https://arxiv.org/abs/1507.07867). Of their paper of 2013 (*J. Phys. A* **46**, 485304, [1306.1502](https://arxiv.org/abs/1306.1502)) the abstract.
 - M. Oliva, D. Kakofengitis and O. Steuernagel, *Physica A* **502**, 201 (2018). [1611.03303](https://arxiv.org/abs/1611.03303)
 - P. D. Drummond and M. D. Reid, *Phys. Rev. Research* **2**, 033266 (2020). [1909.01798](https://arxiv.org/abs/1909.01798)
@@ -277,7 +315,7 @@ HL3(b) is checked in SymPy (no divergence) and proved in the text.
 
 - R. F. O'Connell and E. P. Wigner, *Phys. Lett. A* **85**, 121 (1981). Cited through [1011.3508](https://arxiv.org/abs/1011.3508), which credits them with the equation.
 - R. T. Skodje, H. W. Rohrs and J. VanBuskirk, *Phys. Rev. A* **40**, 2894 (1989). Through Zhdanov and Bondar.
-- G. García de Polavieja, *Phys. Lett. A* **220**, 303 (1996); *Found. Phys.* **26** (1996). Abstracts. **To be read before HL1 is claimed.**
+- G. García de Polavieja, *Found. Phys.* **26** (1996), on the classical limit. Abstract. He also cites a paper with M. S. Child on the instability of these flux lines, then submitted, which we have not seen.
 - C. J. Trahan and R. E. Wyatt, *J. Chem. Phys.* **119**, 7017 (2003).
 - H. López, C. C. Martens and A. Donoso, *J. Chem. Phys.* **125**, 154111 (2006).
 - M. Gärttner, T. Haas and J. Noll, *Phys. Rev. A* **108**, 042410 (2023). [2211.17165](https://arxiv.org/abs/2211.17165)

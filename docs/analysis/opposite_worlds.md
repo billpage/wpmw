@@ -372,7 +372,7 @@ OW7 says how the numbers change, not which world goes where. As in step 31 (LW10
 
 *Proof.* In (a) the flow is the one-dimensional rearrangement of the old column into the new. It exists because their totals are equal (OW7). In (b) the gain of $`i`$ from $`j`$, less its loss to $`j`$, is $`\max(J_{ij}, 0) - \max(-J_{ij}, 0) = J_{ij}`$ (Lean: `jumps_both_ways`). $`\square`$
 
-The rates in (b) are those that J. S. Bell gave for lattice field theory in 1986, called "minimal" by Dürr, Goldstein, Tumulka and Zanghì. The pushes in (a) are the first premise of step 30. Both were followed for 20 000 worlds over one tunnelling period of the double well. The histograms of position and momentum agree with $`n`$ about as well as a sample of that size can (Part F2).
+The rates in (b) are those that J. S. Bell gave for lattice field theory in 1986, called "minimal" by Dürr, Goldstein, Tumulka and Zanghì. The pushes in (a) are the first premise of step 30. On a line, and with a Gaussian packet, (a) is also the motion that García de Polavieja (1996) gave to a single particle guided by a wave on phase space ([`husimi_literature.md`](../supplement/husimi_literature.md), §4). Both were followed for 20 000 worlds over one tunnelling period of the double well. The histograms of position and momentum agree with $`n`$ about as well as a sample of that size can (Part F2).
 
 - **Jumps are rare enough to count:** 2.5 to 3.7 for each world in unit time, for $`\kappa`$ from 0.64 to 30 (Part F1). The net change alone would need only 0.3 to 0.6. The number does not depend on the momentum grid when the exchange has its natural reach.
 - **A short reach and few jumps exclude each other.** The short-reach kernels of §8 have large coefficients of alternating sign that nearly cancel. With those accurate to 0.01 or better, a world jumps from about a hundred to more than a million times in unit time (Part E). Pushes do not mind, since they depend only on the net change.
@@ -1114,7 +1114,7 @@ n(Z) = q_0(Z) ,\qquad \tfrac h2\,W(Z) = \sum_k(-1)^k\,q_k(Z) ,\qquad \tfrac h2\,
 
 *Proof.* $`\Phi(q, p) = \int g(x - q)\,\psi(x)\,e^{-ip(x - q)/\hbar}\,dx`$. Differentiating under the integral, $`\partial_q`$ brings down $`(x - q)/2\sigma^2 + ip/\hbar`$ and $`\partial_p`$ brings down $`-i(x - q)/\hbar`$. Hence $`\bigl(\partial_q - \tfrac{ip}\hbar - \tfrac{i\hbar}{2\sigma^2}\partial_p\bigr)\Phi = 0`$. Divide by $`\Phi`$, and take the real and the imaginary part of $`\ln\Phi = \tfrac12\ln n + i\theta`$. $`\square`$
 
-These are the Cauchy–Riemann equations: $`\Phi`$ is a Gaussian times an analytic function (Bargmann). In signal processing they are known as the phase–magnitude relations of a spectrogram with a Gaussian window.
+These are the Cauchy–Riemann equations: $`\Phi`$ is a Gaussian times an analytic function (Bargmann). García de Polavieja (1996) uses them as his (7) and (8). In signal processing they are known as the phase–magnitude relations of a spectrogram with a Gaussian window.
 
 - **A clock is not independent of the crowd.** For a pure state the numbers determine every clock, up to one setting common to all.
 - **That does not make clocks superfluous.** For two pulses at $`\pm d`$ the stripes of $`W`$ between them are weakened by $`e^{-d^2/2\sigma^2}`$ in $`n`$. With $`d = 3`$ and $`\sigma = \tfrac12`$ that is $`10^{-8}`$. No list of worlds shows it, and their clocks do. Also, the rule is linear in $`\Phi`$ and not in $`n`$.
@@ -1138,6 +1138,7 @@ So the *fraction of worlds* in which the pointer shows a result tends to Born's 
 | Bopp 1956 | the function as a probability density in phase space, and its equation | parity; single paths |
 | Royer 1985, 1989 | OW15(a), and the two equations of OW16: the lowest level gives Husimi's function, all levels with alternating signs give $`W`$ | trajectories, worlds, the bound |
 | Banaszek & Wódkiewicz 1996 | builds on Royer; one weighted sum of counts for a whole family of functions, with $`W`$ at one value of a parameter; at another only the zero count is left, which is $`Q`$ (that last step is ours) | the same |
+| García de Polavieja 1996 | OW17; Husimi's function as the density of one particle guided by a wave on phase space, with the motion of OW9(a) | many worlds, clocks of their own, parity |
 | Koczor et al. 2023 | such functions as means of other displaced operators in place of the half turn | the same |
 | López, Martens & Donoso 2006 | interacting trajectories for Husimi's function, because it is positive | clocks; pairs that give $`W`$ |
 | Drummond & Reid 2020; Friederich 2021 | Husimi's function as the probability of what is real, with random paths that also depend on the future; the argument of OW18 | clocks; Newton's motion with an exchange |

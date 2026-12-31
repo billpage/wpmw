@@ -1573,7 +1573,8 @@ see that directory's README for the ladder itself.
 - `demo_husimi_literature.py` — companion to `docs/supplement/husimi_literature.md` (HL1 to HL3). A: the
   quadratic part of the exchange as a push and as a traceless diffusion, exactly. B: how much of the
   motion of worlds is Newton's, the packet's and quantum, in four potentials. C: an amplifier, with
-  worlds that only move forward. D: entanglement without a residual. F: figure. A minute.
+  worlds that only move forward. D: entanglement without a residual. E: the barrier of García de Polavieja
+  (1996). F: figure. A minute.
 
 - `study_worlds_benchmarks.py` with `worlds.c` — companion to
   `docs/supplement/worlds_benchmarks.md` (WB1, WB2): worlds with their own clocks, compiled C
