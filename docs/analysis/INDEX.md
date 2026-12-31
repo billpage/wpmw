@@ -204,7 +204,7 @@ Kept apart from the results because a postulate is what everything else assumes,
 
 | ID | § | Says | Standing |
 |---|---|---|---|
-| [Def HW1](husimi_worlds.md#1-the-postulates) | 1 | Husimi worlds: a place in the phase space of N particles with one clock of its own; a crowd in focus; Newton, pushes at one configuration; results by counting, parity by pairs. | a proposal, draft; the clock is basic by the owner's decision (31 December 2026); equivalent to OW4 with OW11 |
+| [Def HW1](husimi_worlds.md#1-the-postulates) | 1 | Husimi worlds: a point in the phase space of N particles with one clock of its own; an ensemble that starts as a Husimi ensemble; Newton and an inter-world force at one configuration; probability as relative frequency, parity by pairs. | a proposal, draft; the clock is a primitive variable and the name stands for the general class, by the owner's decision (31 December 2026); equivalent to OW4 with OW11 |
 
 ### Step 32 — [Opposite worlds](opposite_worlds.md)
 
@@ -614,13 +614,13 @@ No labelled results. See the note's own sections.
 
 | ID | § | Says | Standing |
 |---|---|---|---|
-| [Prop HW2](husimi_worlds.md#2-a-crowd-in-focus) | 2 | The condition that numbers and clocks fit together, D Phi = 0, is kept by every potential, and the amount by which a crowd is out of focus is constant. | proved in Lean from the commutators (partner_lowering, focus_kept, commit fcf8376); SymPy to degree 5 |
-| [Prop HW3](husimi_worlds.md#3-the-push-and-the-clock) | 3 | For a potential at most quadratic: the push is hbar (V'' − kappa) times the slope of the clock in momentum, and the clock runs at L/hbar plus (hbar/2)(V'' − kappa)(slope squared + curvature of sqrt(n) over sqrt(n)). | proof in the note; clock in Lean (clock_along_path); SymPy for two coordinates; clocks right to 1e-8 at t = 500 (Part C) |
-| [Prop HW4](husimi_worlds.md#4-a-gas-that-pulls-together) | 4 | For a pure state in focus the push is that of a gas with k_B T = (V'' − kappa) sigma^2; in free flight −hbar Omega/2, drawing worlds into the crowd. | from HW3 and OW17; temperature_free in Lean |
-| [Prop HW5](husimi_worlds.md#5-oscillators) | 5 | In a ground state of frequency omega worlds turn at sqrt(omega Omega), Omega the partner's frequency; the same about the centre of a coherent state. | proof in the note, its algebra in Lean (ground_state_turns); measured in Part E |
-| [Prop HW6](husimi_worlds.md#6-free-flight-the-count-becomes-right) | 6 | After a long free flight the count of m q/t gives Born's probabilities for the momentum if the crowd is kept in focus; without interaction (kappa = 0) it keeps a fixed blur for ever. | proof in the note from OW15; measured in Parts B and C |
-| [Prop HW7](husimi_worlds.md#7-does-one-world-settle) | 7 | In the far field a world moves by Newton's law in ln t in the potential −(hbar/2 sigma)^2 ln of Born's density of the momentum: it does not settle, though the count does. | asymptotic; equations of motion in Lean (far_field_place, far_field_velocity); measured in Part D |
-| [Prop HW8](husimi_worlds.md#8-two-particles-without-a-force) | 8 | Two particles without a force between them: what is done to one never changes the count of the other; the push on one is independent of the other in every world only for a product state (kappa not V''). | proof in the note; measured in Part F |
+| [Prop HW2](husimi_worlds.md#2-the-husimi-ensemble) | 2 | Every potential preserves a Husimi ensemble: for any packet that keeps its shape, and for a Gaussian as the analyticity condition D Phi = 0, any deviation from which is constant in norm. | proved in Lean from the commutators (partner_lowering, packet_kept, husimi_kept, commit 0b441f9); SymPy to degree 5 |
+| [Prop HW3](husimi_worlds.md#3-the-inter-world-force-and-the-clock) | 3 | For a potential at most quadratic: the inter-world force is hbar (V'' − kappa) times the momentum gradient of the phase, and the clock runs at L/hbar plus (hbar/2)(V'' − kappa)(gradient squared + curvature of sqrt(n) over sqrt(n)). | proof in the note; clock in Lean (clock_along_path); SymPy for two coordinates; phases right to 1e-8 at t = 500 (Part C) |
+| [Prop HW4](husimi_worlds.md#4-a-gas-with-negative-pressure) | 4 | For a pure state and a Gaussian packet the inter-world force is −(1/n) dP/dq with the effective pressure P = (V'' − kappa) sigma^2 n; in free flight P = −(1/2) hbar Omega n, driving worlds towards higher density. | from HW3 and OW17; pressure_free in Lean |
+| [Prop HW5](husimi_worlds.md#5-oscillators) | 5 | In a ground state of frequency omega worlds orbit with the frequency sqrt(omega Omega), Omega the partner's; the same about the mean of a coherent state. | proof in the note, its algebra in Lean (ground_state_turns); measured in Part E |
+| [Prop HW6](husimi_worlds.md#6-time-of-flight-and-borns-probabilities) | 6 | After a long time of flight the relative frequencies of m q/t are Born's probabilities for the momentum in a Husimi ensemble; for non-interacting worlds (kappa = 0) they remain convolved with the momentum density of the packet. | proof in the note from OW15; measured in Parts B and C |
+| [Prop HW7](husimi_worlds.md#7-does-the-result-of-a-single-world-converge) | 7 | In the far field a world moves by Newton's law in ln t in the potential −(hbar/2 sigma)^2 ln of Born's density of the momentum: its result does not converge, though the distribution does. | asymptotic; equations of motion in Lean (far_field_place, far_field_velocity); measured in Part D |
+| [Prop HW8](husimi_worlds.md#8-two-particles-without-a-force) | 8 | Two particles without a force between them: the marginal of one never depends on what is done to the other (no signalling); the inter-world force on one is independent of the other in every world only for a product state (kappa not V''). | proof in the note; measured in Part F |
 
 ### Step 32 — [Opposite worlds](opposite_worlds.md)
 
@@ -1110,19 +1110,18 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 
 | ID | Question | Status | Related |
 |---|---|---|---|
-| [HW-SP1](husimi_worlds.md#11-open-items) | What fixes the stiffness kappa of the partner: a constant, the surroundings, or nothing? | open, the owner's choice; free motion argues for kappa > 0 (§9) | OW-SP2; Props HW6, HW7 |
-| [HW-SP2](husimi_worlds.md#11-open-items) | When does the result of a single world settle? Criterion: the integral of dt/G is finite. | open; an estimate and two runs | Prop HW7; Prop OW18 |
-| [HW-SP3](husimi_worlds.md#11-open-items) | What does the odd part of the exchange, the quantum residual, do to a crowd in focus and to the parity of pairs? | open; next part | Props OW1, OW7; HL1 |
-| [HW-SP4](husimi_worlds.md#11-open-items) | A Bell test by counting worlds after two amplifiers with late settings. | open | Prop HW8; supplement/worlds_benchmarks.md §3 |
-| [HW-SP5](husimi_worlds.md#11-open-items) | A model of a lasting record, in which worlds with different results stop meeting. | open | OW-SP6; OW-SP8 |
-| [HW-SP6](husimi_worlds.md#11-open-items) | One name or two: Husimi's function requires a Gaussian packet. | open, the owner's choice | Prop OW15 |
+| [HW-SP1](husimi_worlds.md#11-open-items) | What fixes the stiffness kappa of the partner: a constant, the environment, or a convention? | open by the owner's decision (31 December 2026), to be fixed later by analysis or by a physical assumption; free motion argues for kappa > 0 (§9) | OW-SP2; Props HW6, HW7 |
+| [HW-SP2](husimi_worlds.md#11-open-items) | When does the result of a single world converge? Criterion: the integral of dt/G is finite. | open; an estimate and two runs | Prop HW7; Prop OW18 |
+| [HW-SP3](husimi_worlds.md#11-open-items) | What does the odd part of the exchange, the quantum residual, do to a Husimi ensemble and to the parity of pairs? | open; next part | Props OW1, OW7; HL1 |
+| [HW-SP4](husimi_worlds.md#11-open-items) | A Bell test by relative frequencies of worlds after two amplifiers with late settings. | open | Prop HW8; supplement/worlds_benchmarks.md §3 |
+| [HW-SP5](husimi_worlds.md#11-open-items) | A model of a permanent record, in which worlds with different results stop interacting. | open | OW-SP6; OW-SP8 |
 
 ### Step 32 — [Opposite worlds](opposite_worlds.md#13-open-items)
 
 | ID | Question | Status | Related |
 |---|---|---|---|
 | [OW-SP1](opposite_worlds.md#13-open-items) | Who owns the clock: each world, with a law by which worlds at one place come into step, or the place? | answered in step 32 §16: with pushes each world, and no such law is needed (Props OW12, OW13); with jumps a newcomer has to take over the reading of its company | Defs OW3, OW11; Prop OW7 |
-| [OW-SP2](opposite_worlds.md#13-open-items) | What is the partner, and is one choice of kappa or of the packet singled out? | answered in part in step 33, §9: counting after a free flight needs kappa > 0; no value is singled out. The packet also says who is in a world's company (§16.5), and for a Gaussian the density of worlds is Husimi's function and fixes the clocks (§17) | Defs OW3, OW11; Props OW9, OW15, OW17 |
+| [OW-SP2](opposite_worlds.md#13-open-items) | What is the partner, and is one choice of kappa or of the packet singled out? | answered in part in step 33, §9: relative frequencies after a time of flight need kappa > 0; no value is singled out. The packet also says who is in a world's company (§16.5), and for a Gaussian the density of worlds is Husimi's function and fixes the clocks (§17) | Defs OW3, OW11; Props OW9, OW15, OW17 |
 | [OW-SP3](opposite_worlds.md#13-open-items) | Is there a reason, or an action, for the sine law of exchange? | open | Prop OW7; IL-SP5; IL-SP6 |
 | [OW-SP4](opposite_worlds.md#13-open-items) | Does carrying the remainder remove the bias that rounding makes with whole worlds? | open | Prop LW5 |
 | [OW-SP5](opposite_worlds.md#13-open-items) | Whole numbers of worlds for more than one particle: how many are needed? | answered in part: at least about 2^d for d degrees of freedom, times 1/error (WB2, supplement/worlds_benchmarks.md), and run for up to four particles; open for spreading states | Prop OW10; LW-SP5; WB2 |

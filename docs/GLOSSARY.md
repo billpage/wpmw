@@ -741,6 +741,21 @@ $`\tau`$ can be local and two-body.
 
 ## I
 
+### Husimi ensemble
+
+In step 33: an ensemble of worlds whose density and [clocks](#clock) both come from one wave function
+and one [partner packet](#partner-packet) that keeps its shape. For a Gaussian packet its density is
+Husimi's function, and the condition is Bargmann's analyticity condition $`D\Phi = 0`$. Every potential
+preserves it. *Husimi worlds* names the general class, for any such packet; a text says so when it
+needs the Gaussian.
+
+An *ensemble* here is the population of all worlds. They are real and interact, unlike the imagined
+copies of Gibbs's ensemble in statistical mechanics.
+
+- **Defined:** [`husimi_worlds.md` §§1 and 2](analysis/husimi_worlds.md#2-the-husimi-ensemble),
+  Definition HW1 and Proposition HW2.
+- **Not to confuse with:** the ensembles E1 and E2 of step 13 ([ensemble](#ensemble-e1-e2)).
+
 ### identity rule
 
 A way of dividing a realisation's signed current into worlds (Definition FL9).
@@ -751,15 +766,6 @@ is closed through an [aligned pair](#aligned-pair) (Proposition WC6). The rules
 give the same current and the same observables (Proposition FL10).
 
 - **Defined:** [`flux_lines_and_identity.md` §4](analysis/flux_lines_and_identity.md#4-identity-rules).
-
-### in focus
-
-In step 33: said of a crowd of worlds whose numbers and [clocks](#clock) fit together, so that both come
-from one wave function and one Gaussian [partner packet](#partner-packet). Its number is then Husimi's
-function. Every potential keeps a crowd in focus, and nothing brings one into focus.
-
-- **Defined:** [`husimi_worlds.md` §2](analysis/husimi_worlds.md#2-a-crowd-in-focus), Proposition HW2.
-- **Not to confuse with:** Cyganski's *Focus* and [Defocus](#defocus-focus), two of his four actions.
 
 ### integer sea
 
@@ -809,6 +815,15 @@ it, and vanishes where a positon is pushed into a negaton. No [sea](#sea) is nee
   a potential difference across a ket–bra pair; and the many-interacting-worlds model of
   Hall, Deckert and Wiseman, whose worlds repel in configuration space.
 
+
+### inter-world force
+
+In step 33: the force on a world from other worlds in the same configuration, through the exchange
+$`R_\kappa`$. For a potential that is at most quadratic it is $`\hbar(V'' - \kappa)\,\partial_p\theta`$. Steps 30
+and 32 call it the *push*.
+
+- **Defined:** [`husimi_worlds.md` §3](analysis/husimi_worlds.md#3-the-inter-world-force-and-the-clock), Proposition HW3.
+- **Not to confuse with:** the forces between the particles of one world, which are part of $`V`$.
 
 ### interworld coupling
 
