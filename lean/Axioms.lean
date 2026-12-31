@@ -106,3 +106,9 @@ import Wpmw
 #print axioms Wpmw.SeveralParticles.swap_eq_relative_halfTurn
 #print axioms Wpmw.SeveralParticles.joint_answers
 #print axioms Wpmw.SeveralParticles.joint_bounds
+#print axioms Wpmw.DensityOfWorlds.current_real_packet
+#print axioms Wpmw.DensityOfWorlds.parity_ge
+#print axioms Wpmw.DensityOfWorlds.window_q
+#print axioms Wpmw.DensityOfWorlds.window_p
+#print axioms Wpmw.DensityOfWorlds.window_analytic
+#print axioms Wpmw.DensityOfWorlds.clock_from_number
