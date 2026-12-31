@@ -52,6 +52,11 @@ def part_A():
     law = hb / 2 * sum(c[i, j] * (sp.diff(th, P[i]) * sp.diff(th, P[j]) + sp.diff(r, P[i], P[j]) / r) for i in range(2) for j in range(2))
     print("  HW3  two coordinates: clock along the path - L/hbar - (hbar/2) c (theta' theta' + r''/r) =",
           sp.simplify(im + sum(force[i] * sp.diff(th, P[i]) for i in range(2)) - law))
+    U, tf = sp.Function("V")(q), sp.Function("theta")(q, p, t); al, be = hb * sp.diff(tf, q) - p, hb * sp.diff(tf, p)   # beta = al dq + be dp
+    rate = (p ** 2 / (2 * m) - U) / hb - p / m * sp.diff(tf, q) + sp.diff(U, q) * sp.diff(tf, p)                    # d_t theta, clocks at L/hbar
+    al_t, be_t = hb * sp.diff(rate, q), hb * sp.diff(rate, p); fl = lambda f: p / m * sp.diff(f, q) - sp.diff(U, q) * sp.diff(f, p)
+    print("  sec. 3  hbar dtheta - p dq along Newton's flow, any V, changes by",
+          (sp.simplify(al_t + fl(al) - be * sp.diff(U, q, 2)), sp.simplify(be_t + fl(be) + al / m)))
     print("  HW4  effective pressure per density, (V'' - kappa) sigma^2 for V = 0, plus hbar Omega/2 =", sp.simplify(-K * s2 + hb * Om / 2))
     print("  HW5  ground state: omega^2 - (c/m) sigma^2/(<x^2> + sigma^2) - omega Omega =",
           sp.simplify(w ** 2 - (m * w ** 2 - K) / m * s2 / (hb / (2 * m * w) + s2) - w * Om))
