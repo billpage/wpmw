@@ -2,7 +2,7 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
@@ -47,6 +47,7 @@ theorem partner_lowering {A : Type*} [Ring A] [Algebra ℂ A] (s π : A) (ħ m �
 theorem packet_kept {A : Type*} [Ring A] [Algebra ℂ A] (HS HP : A) (ħ E : ℂ) (h : HS * HP = HP * HS) :
     ((-(I / ħ)) • (HS - HP)) * (HP - E • (1 : A)) = (HP - E • (1 : A)) * ((-(I / ħ)) • (HS - HP)) := by
   simp only [smul_mul_assoc, mul_smul_comm, sub_mul, mul_sub, mul_one, one_mul, h]
+  module
 
 theorem husimi_kept {A : Type*} [Ring A] [Algebra ℂ A] (HS HP D : A) (ħ Ω : ℂ) (hħ : ħ ≠ 0)
     (hS : HS * D = D * HS) (hP : HP * D - D * HP = (-(ħ * Ω)) • D) :
