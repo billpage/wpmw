@@ -781,7 +781,7 @@ A short search found these parts, but not the split of OW4 with an exchange conf
 
 *with its amplitude $`\hat\Phi`$ on phase space (OW3), and $`n_k = |\hat\Phi(q_k, p_k)|^2`$.*
 
-Each world adds one partner packet, turned by its clock. A packet covers about one cell of area $`h`$, so the company of a world is its *neighbourhood*, not only the worlds at exactly its place. The weight $`1/\sqrt{n_k}`$ corrects for the crowd: where worlds are dense each counts for less. If worlds are drawn with the density $`n/h`$ and their clocks read $`\arg\Phi`$, the mean of $`\hat\psi`$ is $`\psi`$, because $`\psi(x) = \int\Phi(q, p)\,g^*(x - q)\,e^{ip(x - q)/\hbar}\,dq\,dp/h`$.
+Each world adds one partner packet, turned by its clock. A packet covers about one cell of area $`h`$, so the company of a world is its *neighbourhood*, not only the worlds at exactly its place. The weight $`1/\sqrt{n_k}`$ corrects for the density: where worlds are dense each counts for less. If worlds are drawn with the density $`n/h`$ and their clocks read $`\arg\Phi`$, the mean of $`\hat\psi`$ is $`\psi`$, because $`\psi(x) = \int\Phi(q, p)\,g^*(x - q)\,e^{ip(x - q)/\hbar}\,dq\,dp/h`$.
 
 $`\hat\psi`$ is made afresh from the worlds at every step. It is never carried over from one step to the next, so the only memory is in the worlds.
 
@@ -1055,11 +1055,11 @@ Times are left out and lines are broken. "rms P(x>0)" is the rms error of the ch
 
 30 December 2026, asked for by Bill Page, and checked the same day against Royer's own text (1985, 1989). §3 says in one line that $`n`$ is Husimi's function when $`g`$ is a Gaussian. That line deserves more, because it says what the trajectories of this note are trajectories *of*, and because it leads back to Royer.
 
-**In short.** $`W`$ and the density of worlds are two readings of one experiment of Royer's. The density of worlds is $`W`$ out of focus by one cell $`h`$. Its marginal is the probability density $`\rho`$, blurred. For a pure state it already fixes the clocks. And counting worlds does give the probabilities, once a result has been amplified.
+**In short.** $`W`$ and the density of worlds are two readings of one experiment of Royer's. The density of worlds is $`W`$ smoothed over one cell $`h`$. Its marginal is the probability density $`\rho`$, blurred. For a pure state it already fixes the clocks. And counting worlds does give the probabilities, once a result has been amplified.
 
 **Symbols.** $`g`$ is real and Gaussian unless stated, with $`\sigma^2 = \langle s^2\rangle = \hbar/2\sqrt{m\kappa}`$. $`G(u, v)`$ is its Wigner function, with variance $`\sigma^2`$ in $`u`$ and $`\hbar^2/4\sigma^2`$ in $`v`$. $`\rho = \lvert\psi\rvert^2 = \int W\,dP`$, and $`j`$ is Schrödinger's current. $`Q = n/h`$ is Husimi's function with $`\int Q\,dq\,dp = 1`$.
 
-### 17.1 Out of focus
+### 17.1 Smoothed over a cell
 
 **Proposition OW15 (the density of worlds).** *Let $`\Phi`$ be made from a wave function $`\psi`$ with one packet $`g`$ (OW3). Then at every time, and for any potential:*
 
@@ -1101,9 +1101,9 @@ n(Z) = q_0(Z) ,\qquad \tfrac h2\,W(Z) = \sum_k(-1)^k\,q_k(Z) ,\qquad \tfrac h2\,
 
 - **The number of worlds at a place is the chance that the particle is found at rest at the bottom of a well put there.** That is Royer's classical recipe for "how often is the particle at $`(X, P)`$?". He names the result for a harmonic well, Husimi's distribution, and goes on to the parity because it is sharp. The two readings side by side are his (1985, last page). What step 32 adds is a place for both: worlds are *distributed* by the first reading, and *pairs* of worlds give the second (OW6).
 - **From a chance to a population.** Royer remarks that a classical density is a *population*, and the blurred function only a transition probability (1989, p. 26). In step 32 it *is* a population: of worlds. His classical physicist believes in sharp positions and momenta behind the blur, removes the blur, and finds negative numbers. Here the worlds have sharp places, and it is their number itself that is blurred, so nothing has to be removed and nothing is negative.
-- **Where worlds are crowded, $`W`$ is positive.** It can be negative only where $`n < \tfrac12`$. So negative values belong to thinly populated places, as in the gap of figure 2.
+- **Where the density of worlds is high, $`W`$ is positive.** It can be negative only where $`n < \tfrac12`$. So negative values belong to places of low density, as in the gap of figure 2.
 
-### 17.3 The crowd fixes the clocks
+### 17.3 The density fixes the clocks
 
 **Proposition OW17 (clocks from numbers).** *For a pure state and a real Gaussian $`g`$, wherever $`n > 0`$,*
 
@@ -1116,7 +1116,7 @@ n(Z) = q_0(Z) ,\qquad \tfrac h2\,W(Z) = \sum_k(-1)^k\,q_k(Z) ,\qquad \tfrac h2\,
 
 These are the Cauchy–Riemann equations: $`\Phi`$ is a Gaussian times an analytic function (Bargmann). García de Polavieja (1996) uses them as his (7) and (8). In signal processing they are known as the phase–magnitude relations of a spectrogram with a Gaussian window.
 
-- **A clock is not independent of the crowd.** For a pure state the numbers determine every clock, up to one setting common to all.
+- **A clock is not independent of the density of worlds.** For a pure state the density determines every clock, up to one setting common to all.
 - **That does not make clocks superfluous.** For two pulses at $`\pm d`$ the stripes of $`W`$ between them are weakened by $`e^{-d^2/2\sigma^2}`$ in $`n`$. With $`d = 3`$ and $`\sigma = \tfrac12`$ that is $`10^{-8}`$. No list of worlds shows it, and their clocks do. Also, the rule is linear in $`\Phi`$ and not in $`n`$.
 - **What the numbers contain.** Royer notes that for a Gaussian packet the blurred function determines the state, pure or mixed (1989, (60)), by a deconvolution that he calls delicate. So with one packet $`g`$ the clocks hold no *measurable* fact that the numbers lack. They hold it in a usable form. For a mixture made of several populations OW17 applies to each of them, and not to the total.
 
