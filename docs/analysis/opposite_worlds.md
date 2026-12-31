@@ -35,7 +35,12 @@
 > With two particles every world holds two world-particles and has one clock,
 > and parity belongs to a pair of worlds (§10); a question about one particle is
 > answered by pairs of worlds in which the other world-particles are at the same
-> place (**Proposition OW14**, Lean in part). Open: what the partner is (OW-
+> place (**Proposition OW14**, Lean in part). **Addendum** (§17): the density of
+> worlds is Husimi's function, `W` blurred by one cell (**Proposition OW15**). It is
+> the first level of Royer's well, whose levels together give the parity
+> (**Proposition OW16**); for a pure state it fixes the clocks (**Proposition OW17**);
+> and counting worlds gives Born's probabilities for an amplified result
+> (**Proposition OW18**). Open: what the partner is (OW-
 > SP2), and how fast such errors build up (OW-SP9).
 
 *Ladder abstract — see the [full list](README.md#the-ladder).*
@@ -61,6 +66,7 @@
 14. [Verification](#14-verification)
 15. [Sources](#15-sources)
 16. [Addendum: worlds that own their clocks](#16-addendum-worlds-that-own-their-clocks)
+17. [Addendum: the density of worlds is Husimi's function](#17-addendum-the-density-of-worlds-is-husimis-function)
 
 ## 0. What this note asks, settles and leaves open
 
@@ -73,7 +79,7 @@
 
 **Inherits.** Royer's identity (RP1 of the supplement). The phase clock that winds at the Lagrangian rate: postulate P1 of step 4, given to the world and not to the particle by WC1 of step 25. The chord action (CA1, CA2). From step 30, the premise that worlds at the same position push each other in momentum (Definition IL0(a)). The test problems of steps 30 and 31.
 
-**Settles.** Definitions OW3 and OW11, Propositions OW1, OW2, OW4, OW6 to OW10 and OW12 to OW14, Corollary OW5. It gives IL-SP7 a second answer: the sign of $`W`$ is a parity, but it belongs to pairs of worlds. It answers IL-SP4 for this rule (§10), and IL-SP6 in part: the flow depends on clocks, though its strength is still read from $`V`$.
+**Settles.** Definitions OW3 and OW11, Propositions OW1, OW2, OW4, OW6 to OW10 and OW12 to OW18, Corollary OW5. It gives IL-SP7 a second answer: the sign of $`W`$ is a parity, but it belongs to pairs of worlds. It answers IL-SP4 for this rule (§10), and IL-SP6 in part: the flow depends on clocks, though its strength is still read from $`V`$.
 
 **Relaxes, in this direction only.** The rule that a world has a sign (WC0, WC6). Here every world counts as one.
 
@@ -83,7 +89,7 @@
 
 **Leaves open.** OW-SP2 to OW-SP9 (§13). OW-SP1 is answered in §16.
 
-**Companions.** `src/demo_opposite_worlds.py`; engine `src/wpmwlib/opposite_worlds.py`; Maple script `src/opposite_worlds_check.mpl`; Lean file `lean/Wpmw/OppositeWorlds.lean`. For §16: `src/study_own_clocks.py`. A tutorial on pairs and on the algorithm, with a short program printed in full: [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md). For §10: `src/demo_several_particles.py`, `lean/Wpmw/SeveralParticles.lean`.
+**Companions.** For §17: `src/demo_density_of_worlds.py`, `lean/Wpmw/DensityOfWorlds.lean`. `src/demo_opposite_worlds.py`; engine `src/wpmwlib/opposite_worlds.py`; Maple script `src/opposite_worlds_check.mpl`; Lean file `lean/Wpmw/OppositeWorlds.lean`. For §16: `src/study_own_clocks.py`. A tutorial on pairs and on the algorithm, with a short program printed in full: [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md). For §10: `src/demo_several_particles.py`, `lean/Wpmw/SeveralParticles.lean`.
 
 **Symbols.** $`(q, p)`$ is the position and momentum of a world. $`Z = (X, P)`$ is a point about which parity is asked. $`x`$ is the position of the particle in the sense of quantum mechanics. $`s`$ is a distance from $`q`$, conjugate to $`p`$. $`m`$ is the mass, $`V`$ the potential, $`h = 2\pi\hbar`$. $`\kappa`$ is the stiffness of the partner (§4), a new sense of that letter.
 
@@ -170,7 +176,7 @@ What is $`g`$? A wave function has one variable and phase space has two, so some
 and those of the second, the *partner*, are $`\hat s`$ and $`p - \hat P`$. Each pair has the commutator $`i\hbar`$, and each operator of one pair commutes with each of the other (Lean: `functions_commutators`, `system_partner_commute`; Part A1). So a world's place is a comparison between the system and the partner: $`q = \hat x - \hat s`$ and $`p = \hat P + (p - \hat P)`$. The partner plays the part of a ruler. Nothing measurable depends on it:
 
 - Any $`g`$ will do, and so will any $`\Phi`$ at all. If $`\Phi`$ is not a product, the system is in a mixed state. Part B3 runs a mixture.
-- When $`g`$ is a Gaussian, $`n`$ is Husimi's function, which is never negative. For any $`g`$, $`n`$ is at most 1, by the Cauchy–Schwarz inequality.
+- When $`g`$ is a Gaussian, $`n`$ is Husimi's function, which is never negative. What this means is taken up in §17. For any $`g`$, $`n`$ is at most 1, by the Cauchy–Schwarz inequality.
 
 **Position.** The chance of finding the particle at $`x`$ adds amplitudes over the momenta at one $`q`$, and then numbers over $`q`$:
 
@@ -178,7 +184,7 @@ and those of the second, the *partner*, are $`\hat s`$ and $`p - \hat P`$. Each 
 \rho(x) = \int\bigl|f(x - s, s)\bigr|^2\,ds ,\qquad f(q, s) = \frac1h\int\Phi(q, p)\,e^{ips/\hbar}\,dp .
 ```
 
-Merely counting the worlds at $`q`$ gives $`\rho`$ blurred by $`|g|^2`$. The clocks are needed to undo the blur.
+Merely counting the worlds at $`q`$ gives $`\rho`$ blurred by $`|g|^2`$. In practice the clocks are needed to undo the blur (§17.3).
 
 ---
 
@@ -493,7 +499,7 @@ In the terms of step 25, the *generator* of the ladder reads the misalignment of
 - **Where does the exchange come from?** Its strength is read from the potential at a distance $`s`$ from the world, within the partner packet. IL-SP6 asked for it to come from a relation between worlds, and that is not done.
 - **What is the partner?** Predictions do not depend on it, and paths do. A thing that can be chosen at will is a convention. Then the number of worlds at a place is a convention too, and only relations such as OW6 are facts.
 - **Whose clock is it?** In all the runs of §8 the worlds at a place share one clock, and a newcomer adopts it. §16 gives each world its own. With jumps, an extra rule for newcomers remains necessary.
-- **The number of worlds is not the density.** Counting worlds on the right gives 0.900 at a time when the particle is there with the chance 0.914, and 0.094 when it is 0.061 (Part E).
+- **The number of worlds is not the density.** Counting worlds on the right gives 0.900 at a time when the particle is there with the chance 0.914, and 0.094 when it is 0.061 (Part E). The difference is a blur of one packet (OW15), and it does not matter for an amplified result (OW18).
 - **Bell's inequality** is not explained. Worlds are whole configurations, so what happens to one particle depends at once on the place of the other. That the worlds do violate it, by the right amount, is shown in [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md), §3.4.
 - **Measurement.** Royer's experiment asks one question of one system and gets one answer. OW6 says what the fractions are, as the bright and dark outputs of pairs. It does not say what happens in one run (OW-SP6).
 
@@ -508,7 +514,7 @@ In the terms of step 25, the *generator* of the ladder reads the misalignment of
 - **OW-SP5.** *More particles with whole numbers of worlds.* How does the number of worlds needed grow? With own clocks: how many share a cell of configurations (§16.6)? **Answered in part** in [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md): for independent worlds and any weights the number about doubles, at the least, with every degree of freedom (WB2), and single worlds were run for up to four particles. Open for states that go on spreading.
 - **OW-SP6.** *Measurement.* Royer's experiment (supplement §2.5) with opposite worlds: a kick, a harmonic well, half a period. In the well the worlds need not interact (OW5), and after half a period each is at the place opposite to where it was.
 - **OW-SP7.** *Pushes in more dimensions.* Keeping the order in momentum defines the push on a line. In more dimensions the flow is not unique. Is there a natural one? The ownership of clocks does not depend on it (OW12), the paths do. For forces between pairs of particles there is one that pushes the two by opposite amounts (WB1 in [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md)). It is not the only one.
-- **OW-SP8.** *The oldest question.* Why does probability come from $`|\Phi|^2`$? With positive numbers of worlds it is no longer an excess (step 31, §10), but the clocks still have to be added before the count.
+- **OW-SP8.** *The oldest question.* Why does probability come from $`|\Phi|^2`$? With positive numbers of worlds it is no longer an excess (step 31, §10), but the clocks still have to be added before the count. For the reading of a pointer, counting is enough (OW18).
 - **OW-SP9.** *How long do own clocks last?* Errors of worlds that share nothing build up slowly (§16.4). Do they vanish in the limit of many worlds and small steps, and in what order? Is there a law, neutral for the exact state, that would hold the worlds in step?
 
 ---
@@ -1041,4 +1047,165 @@ Times are left out and lines are broken. "rms P(x>0)" is the rms error of the ch
       1832 worlds, no error: 0.987 +- 0.003 0.956 +- 0.011 0.914 +- 0.003
   100000 worlds, error 2.5: 0.769 +- 0.034 0.698 +- 0.026 0.458 +- 0.028
       193 worlds, no error: 0.931 +- 0.021 0.853 +- 0.027 0.673 +- 0.080
+```
+
+---
+
+## 17. Addendum: the density of worlds is Husimi's function
+
+30 December 2026, asked for by Bill Page, and checked the same day against Royer's own text (1985, 1989). §3 says in one line that $`n`$ is Husimi's function when $`g`$ is a Gaussian. That line deserves more, because it says what the trajectories of this note are trajectories *of*, and because it leads back to Royer.
+
+**In short.** $`W`$ and the density of worlds are two readings of one experiment of Royer's. The density of worlds is $`W`$ out of focus by one cell $`h`$. Its marginal is the probability density $`\rho`$, blurred. For a pure state it already fixes the clocks. And counting worlds does give the probabilities, once a result has been amplified.
+
+**Symbols.** $`g`$ is real and Gaussian unless stated, with $`\sigma^2 = \langle s^2\rangle = \hbar/2\sqrt{m\kappa}`$. $`G(u, v)`$ is its Wigner function, with variance $`\sigma^2`$ in $`u`$ and $`\hbar^2/4\sigma^2`$ in $`v`$. $`\rho = \lvert\psi\rvert^2 = \int W\,dP`$, and $`j`$ is Schrödinger's current. $`Q = n/h`$ is Husimi's function with $`\int Q\,dq\,dp = 1`$.
+
+### 17.1 Out of focus
+
+**Proposition OW15 (the density of worlds).** *Let $`\Phi`$ be made from a wave function $`\psi`$ with one packet $`g`$ (OW3). Then at every time, and for any potential:*
+
+*(a)* $`n(q, p) = h\int W(X, P)\,G(q - X,\,p - P)\,dX\,dP`$.
+
+*(b) The place $`q`$ of a world and the place $`x = q + s`$ of the particle have the joint density $`\lvert g(x - q)\rvert^2\,\rho(x)`$. Its marginal in $`x`$ is $`\rho`$, and its marginal in $`q`$ is the density of worlds,*
+
+```math
+\int n\,\frac{dp}h = \int\lvert g(x - q)\rvert^2\,\rho(x)\,dx .
+```
+
+*(c) If $`g`$ keeps its shape, the flow of worlds is $`j`$ with the same blur, $`\int\tfrac pm\,n\,\tfrac{dp}h = \int\lvert g(x - q)\rvert^2\,j(x)\,dx`$.*
+
+*Proof.* (a) $`n = \lvert\Phi\rvert^2`$ is the squared overlap of $`\psi`$ with the packet at $`(q, p)`$, and the squared overlap of two states is $`h`$ times the integral of the product of their Wigner functions. (b) $`\hat x`$ and $`\hat q = \hat x - \hat s`$ commute, and the amplitude in $`(q, s)`$ is $`g(s)\,\psi(q + s)`$ (OW3). Parseval's theorem turns the sum over $`p`$ into one over $`s`$. (c) In the same way $`\int p\,n\,dp/h = \hbar\int\mathrm{Im}\,(f^*\partial_s f)\,ds`$ with $`f = g(s)\,\psi(q + s)`$, and a real $`g`$ drops out of the imaginary part. By OW4 all this stays true as $`\psi`$ evolves. $`\square`$
+
+Part (a) is Royer's equation (8) of 1985 and (59) of 1989, for a packet of any shape. He calls the blurred function *fuzzy* and $`W`$ *sharp*, and credits the general packet to Klauder (1963).
+
+![One joint density, two marginals](https://raw.githubusercontent.com/billpage/wpmw/output/figures/opposite_worlds_husimi.png)
+
+**Figure 9.** *Two packets that meet in free flight ($`\kappa = 0`$, $`t = 1`$; the packet has spread to the variance 1.25). (a) Gray: the joint density of OW15(b). Added up over $`q`$ it gives $`\rho`$, added up over $`x`$ the density of worlds. (b) 200 000 worlds on straight lines. Counted (bars) they give the blurred $`\rho`$, and the stripes are gone. Added with their clocks (circles) the same worlds give $`\rho`$.*
+
+- **The mean velocity of the worlds at $`q`$** is a local average of Bohm's velocity $`j/\rho`$, weighted by $`\lvert g\rvert^2\rho`$.
+- **Spread.** The variance of $`q`$ is that of $`x`$ plus $`\sigma^2`$. Stripes $`\cos Kx`$ in $`\rho`$ are weakened by $`e^{-K^2\sigma^2/2}`$ in the count.
+- **With $`\kappa = 0`$** the packet spreads and is no longer real. (a) and (b) hold with the packet of that moment, a stretched and tilted cell of the same area. (c) then has an extra term from the spreading.
+- **Mixed states.** If the worlds form separate populations, one for each wave function of the mixture and all with the same $`g`$, the numbers add and (a) to (c) hold for the whole. If instead one $`\Phi`$ is used that is not a product, as in Part B3, they do not: $`n`$ then has cross terms and is not Husimi's function of the system.
+- **No choice of $`g`$ avoids the blur.** A density that is bilinear in the state and has both marginals right must be negative for some states (Wigner 1971). $`W`$ keeps the marginals, $`n`$ keeps the sign.
+
+### 17.2 Royer's well
+
+Royer's experiment (§2.5 of the [supplement](../supplement/signs_as_parities.md#25-the-experiment-1985)) kicks the particle by $`-P`$, switches on a well with its bottom at $`X`$, and asks for the level. Let $`q_k(Z)`$ be the chance of level $`k`$.
+
+**Proposition OW16 (two readings of one experiment).** *Let the well be harmonic with the stiffness $`\kappa`$ of the partner. Then*
+
+```math
+n(Z) = q_0(Z) ,\qquad \tfrac h2\,W(Z) = \sum_k(-1)^k\,q_k(Z) ,\qquad \tfrac h2\,W(Z) \ge 2\,n(Z) - 1 .
+```
+
+*Proof.* $`g`$ is the ground state of that well, so $`q_0`$ is the squared overlap of OW15(a). The second is Royer's formula. For the third, level 0 is even, so $`p_+ \ge q_0`$, and $`\tfrac h2W = 2p_+ - 1`$. $`\square`$
+
+- **The number of worlds at a place is the chance that the particle is found at rest at the bottom of a well put there.** That is Royer's classical recipe for "how often is the particle at $`(X, P)`$?". He names the result for a harmonic well, Husimi's distribution, and goes on to the parity because it is sharp. The two readings side by side are his (1985, last page). What step 32 adds is a place for both: worlds are *distributed* by the first reading, and *pairs* of worlds give the second (OW6).
+- **From a chance to a population.** Royer remarks that a classical density is a *population*, and the blurred function only a transition probability (1989, p. 26). In step 32 it *is* a population: of worlds. His classical physicist believes in sharp positions and momenta behind the blur, removes the blur, and finds negative numbers. Here the worlds have sharp places, and it is their number itself that is blurred, so nothing has to be removed and nothing is negative.
+- **Where worlds are crowded, $`W`$ is positive.** It can be negative only where $`n < \tfrac12`$. So negative values belong to thinly populated places, as in the gap of figure 2.
+
+### 17.3 The crowd fixes the clocks
+
+**Proposition OW17 (clocks from numbers).** *For a pure state and a real Gaussian $`g`$, wherever $`n > 0`$,*
+
+```math
+\frac{\partial\theta}{\partial p} = -\frac{\sigma^2}\hbar\,\frac{\partial\ln n}{\partial q} ,\qquad
+\frac{\partial\theta}{\partial q} = \frac p\hbar + \frac\hbar{4\sigma^2}\,\frac{\partial\ln n}{\partial p} .
+```
+
+*Proof.* $`\Phi(q, p) = \int g(x - q)\,\psi(x)\,e^{-ip(x - q)/\hbar}\,dx`$. Differentiating under the integral, $`\partial_q`$ brings down $`(x - q)/2\sigma^2 + ip/\hbar`$ and $`\partial_p`$ brings down $`-i(x - q)/\hbar`$. Hence $`\bigl(\partial_q - \tfrac{ip}\hbar - \tfrac{i\hbar}{2\sigma^2}\partial_p\bigr)\Phi = 0`$. Divide by $`\Phi`$, and take the real and the imaginary part of $`\ln\Phi = \tfrac12\ln n + i\theta`$. $`\square`$
+
+These are the Cauchy–Riemann equations: $`\Phi`$ is a Gaussian times an analytic function (Bargmann). In signal processing they are known as the phase–magnitude relations of a spectrogram with a Gaussian window.
+
+- **A clock is not independent of the crowd.** For a pure state the numbers determine every clock, up to one setting common to all.
+- **That does not make clocks superfluous.** For two pulses at $`\pm d`$ the stripes of $`W`$ between them are weakened by $`e^{-d^2/2\sigma^2}`$ in $`n`$. With $`d = 3`$ and $`\sigma = \tfrac12`$ that is $`10^{-8}`$. No list of worlds shows it, and their clocks do. Also, the rule is linear in $`\Phi`$ and not in $`n`$.
+- **What the numbers contain.** Royer notes that for a Gaussian packet the blurred function determines the state, pure or mixed (1989, (60)), by a deconvolution that he calls delicate. So with one packet $`g`$ the clocks hold no *measurable* fact that the numbers lack. They hold it in a usable form. For a mixture made of several populations OW17 applies to each of them, and not to the total.
+
+### 17.4 When counting is right
+
+§12 says that the number of worlds is not the density. That stands for the particle itself. It does not stand for a recorded result.
+
+**Proposition OW18 (counting pointers).** *Let a second particle, the pointer, be moved by $`Gx`$, a gain $`G`$ times the place $`x`$ of the first. Let its own spread before that be $`\varsigma`$, and $`\sigma'`$ the width of its partner packet. Then the places of its world-particles, divided by $`G`$, have the density $`\rho`$ blurred with the variance $`(\varsigma^2 + \sigma'^2)/G^2`$.*
+
+*Proof.* The pointer's place is $`Y = Gx + y`$ with $`y`$ independent of $`x`$. OW15(b), for the coordinate of the pointer, adds an independent term of variance $`\sigma'^2`$. Divide by $`G`$. $`\square`$
+
+So the *fraction of worlds* in which the pointer shows a result tends to Born's probability as the gain grows. A blur of one cell does not matter on a dial. This is one step towards OW-SP8 and OW-SP6, and no more: it assumes the pointer's motion, and says nothing about what one observer finds in one run.
+
+### 17.5 What was known
+
+| | what is there | what is not |
+|---|---|---|
+| Husimi 1940; Klauder 1963 | the blurred density, for a Gaussian and for any packet | parity |
+| Royer 1985, 1989 | OW15(a), and the two equations of OW16: the lowest level gives Husimi's function, all levels with alternating signs give $`W`$ | trajectories, worlds, the bound |
+| Banaszek & Wódkiewicz 1996 | builds on Royer; one weighted sum of counts for a whole family of functions, with $`W`$ at one value of a parameter; at another only the zero count is left, which is $`Q`$ (that last step is ours) | the same |
+| Koczor et al. 2023 | such functions as means of other displaced operators in place of the half turn | the same |
+| López, Martens & Donoso 2006 | interacting trajectories for Husimi's function, because it is positive | clocks; pairs that give $`W`$ |
+| Drummond & Reid 2020 | Husimi's function as the probability of what is real, with random paths that also depend on the future | clocks; Newton's motion with an exchange |
+| Auger, Chassande-Mottin & Flandrin 2012 | OW17, for signals | physics |
+
+So OW15 to OW17 are known mathematics, or a line away from it. In a short search we did not find the combination used here: worlds distributed by Husimi's function, each with a clock, whose opposite pairs give Royer's parity. That is not evidence that it is new. Of the papers in the table, Royer's were read in full. Husimi's and Klauder's are cited through Royer. The others were seen as abstracts, extracts or summaries only.
+
+### 17.6 Verification
+
+**Lean** (4.36.0, Mathlib v4.36.0), `lean/Wpmw/DensityOfWorlds.lean`, commit `d74fc99`, 30 December 2026, status ok (build log `20261230-193629-build-wpmw/build.out`). Axioms at most `propext`, `Classical.choice` and `Quot.sound` (`20261230-193643-density-of-worlds-axioms`).
+
+| result | theorem | what it says |
+|---|---|---|
+| OW15(c) | `current_real_packet` | for real $`g`$, the imaginary part of $`f^*\partial_s f`$ with $`f = g\,\psi`$ is $`g^2`$ times that of $`\psi^*\partial\psi`$, at each $`s`$ |
+| OW16 | `parity_ge` | for finitely many levels with chances $`q_k \ge 0`$: $`\sum(-1)^kq_k \ge 2q_0 - \sum q_k`$ |
+| OW17 | `window_q`, `window_p`, `window_analytic` | the derivatives of the window $`e^{-(x - q)^2/4\sigma^2 - ip(x - q)/\hbar}`$, and the linear equation they obey |
+| OW17 | `clock_from_number` | the real and the imaginary part of that equation for $`\ln\Phi`$ are the two relations |
+
+Not formalised: the integrals over $`x`$ and $`s`$, the product rule for Wigner functions in OW15(a), Royer's sum over infinitely many levels, and OW18. For those there are the proofs in the text and the numbers below.
+
+**Numbers.** `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_density_of_worlds.py`, commit `d74fc99`, 30 December 2026, in the workspace, a few minutes. Part A is exact, for one state with complex coefficients and any $`\sigma`$. Everything else is numerical, with $`\hbar = m = 1`$ and fixed seeds. Long lines are broken.
+
+- *Part B* tests OW15 and OW17 on the exact amplitude. The mixture in its last line is written as one $`\Phi`$ that is not a product, and there OW15 fails, as it says it does.
+- *Part D* uses the minimal program of [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md). Differences between densities are $`\int\lvert a - b\rvert\,dx`$. Six of the 20 000 worlds reached the edge of its lookup grid and were dropped.
+- *Part E* draws random numbers from the densities of OW18. It does not simulate a measurement.
+
+```text
+=== Part A: the clock from the numbers (SymPy) ===
+  (d_q - i p/hbar - (i hbar/2 sigma^2) d_p) ln Phi = 0
+=== Part B: the exact amplitude, double well, kappa = 4: largest errors ===
+  t =  0.0: n - h W*G 5e-15 | density - blurred rho 6e-16 (- rho 0.23)
+      | current - blurred j 7e-17 | clock from n 7e-13
+  t =  2.0: n - h W*G 1e-06 | density - blurred rho 4e-10 (- rho 0.17)
+      | current - blurred j 5e-10 | clock from n 2e-05
+  t =  6.0: n - h W*G 1e-06 | density - blurred rho 2e-10 (- rho 0.12)
+      | current - blurred j 7e-10 | clock from n 2e-05
+  t = 10.0: n - h W*G 9e-07 | density - blurred rho 2e-10 (- rho 0.15)
+      | current - blurred j 6e-10 | clock from n 2e-05
+  a mixture 0.7/0.3 as one amplitude, two partner states: n differs from Husimi's
+      function by up to 0.48
+=== Part C: Royer's well of stiffness kappa = 4, double well at t = 10 ===
+  (+0.00, +0.0): n 0.1194, lowest level 0.1194
+      | signs of 100 levels +0.0111, (h/2) W +0.0111 | 2n - 1 = -0.7611
+  (+0.00, +0.4): n 0.1623, lowest level 0.1623
+      | signs of 100 levels +0.7956, (h/2) W +0.7956 | 2n - 1 = -0.6753
+  (+0.00, -0.4): n 0.0631, lowest level 0.0631
+      | signs of 100 levels -0.6581, (h/2) W -0.6581 | 2n - 1 = -0.8739
+  (-1.35, +0.0): n 0.7076, lowest level 0.7076
+      | signs of 100 levels +0.6754, (h/2) W +0.6754 | 2n - 1 = +0.4151
+  (+1.35, +0.4): n 0.2370, lowest level 0.2370
+      | signs of 100 levels +0.2683, (h/2) W +0.2683 | 2n - 1 = -0.5259
+  t = 1, 2, ... 21, all places: smallest (h/2) W - (2n - 1) +0.0043; largest n where
+      W < 0: 0.404
+=== Part D: 20000 worlds with their own clocks, double well; bins of 0.25 ===
+  t =  2.0: count - blurred rho 0.021 (sampling 0.025), count - rho 0.250, with
+      clocks - rho 0.022 | var q - var x +0.227 (0.250)
+  t =  6.0: count - blurred rho 0.025 (sampling 0.027), count - rho 0.208, with
+      clocks - rho 0.027 | var q - var x +0.252 (0.250)
+  t = 10.0: count - blurred rho 0.035 (sampling 0.028), count - rho 0.284, with
+      clocks - rho 0.063 | var q - var x +0.266 (0.250)
+  worlds dropped at the edge of the lookup grid: 6
+=== Part E: stripes cos(6x) in rho, by counting worlds ===
+  strength in rho 0.999; in the count of worlds by their own place 0.010 (law 0.011)
+  by the place of a pointer moved by   1 x: 0.003 (law 0.000)
+  by the place of a pointer moved by   3 x: 0.370 (law 0.368)
+  by the place of a pointer moved by  10 x: 0.914 (law 0.914)
+  by the place of a pointer moved by  30 x: 0.989 (law 0.990)
+  by the place of a pointer moved by 100 x: 0.998 (law 0.999)
+=== Part F: two packets that meet in free flight, kappa = 0 ===
+  largest error (peak 0.71): count - blurred rho 0.0063, with clocks - rho 0.0042;
+      stripes: rho 1.0000, with clocks 0.9999, count 0.0048 (sampling about 0.004)
 ```

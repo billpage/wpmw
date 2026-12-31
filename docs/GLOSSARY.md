@@ -1187,6 +1187,8 @@ stiffness $`\kappa`$.
 
 - **Defined:** [`opposite_worlds.md` §§3 and 4](analysis/opposite_worlds.md#3-worlds-with-clocks),
   Definition OW3 and Proposition OW4.
+- **What it does to the density of worlds:** a Gaussian packet makes it Husimi's function, $`W`$ blurred over
+  one cell ([§17](analysis/opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function), Proposition OW15).
 - **Not to confuse with:** the two *partners* of a sea [pair](#pair).
 
 ### population

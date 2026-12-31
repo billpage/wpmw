@@ -55,7 +55,12 @@ bottom up. Each note states in its §0 what it inherits and what it retracts.
   With two particles every world holds two world-particles and has one clock,
   and parity belongs to a pair of worlds (§10); a question about one particle is
   answered by pairs of worlds in which the other world-particles are at the same
-  place (**Proposition OW14**, Lean in part). Open: what the partner is (OW-
+  place (**Proposition OW14**, Lean in part). **Addendum** (§17): the density of
+  worlds is Husimi's function, `W` blurred by one cell (**Proposition OW15**). It is
+  the first level of Royer's well, whose levels together give the parity
+  (**Proposition OW16**); for a pure state it fixes the clocks (**Proposition OW17**);
+  and counting worlds gives Born's probabilities for an amplified result
+  (**Proposition OW18**). Open: what the partner is (OW-
   SP2), and how fast such errors build up (OW-SP9).
 - **31.** **[`leaning_worlds.md`](leaning_worlds.md)** \
   First note of a new branch, which starts from Royer's reading of the Wigner

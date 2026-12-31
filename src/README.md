@@ -1564,6 +1564,12 @@ see that directory's README for the ladder itself.
   particles or about one, with 3000 worlds (needs `gcc`). F: figure of two particles, two worlds
   and one parity. Two minutes.
 
+- `demo_density_of_worlds.py` — companion to §17 of step 32, `docs/analysis/opposite_worlds.md` (OW15
+  to OW18): the density of worlds is Husimi's function. A: the clock from the numbers, exactly. B: `W`
+  smoothed, and blurred density and current, on the exact amplitude of the double well. C: Royer's
+  well, its lowest level and all levels with signs. D: 20 000 worlds counted, and added with their
+  clocks. E: counting by a pointer. F: figure. A few minutes.
+
 - `study_worlds_benchmarks.py` with `worlds.c` — companion to
   `docs/supplement/worlds_benchmarks.md` (WB1, WB2): worlds with their own clocks, compiled C
   (needs `gcc`), one or two degrees of freedom on a grid or any number of particles without one.
