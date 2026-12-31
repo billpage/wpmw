@@ -19,6 +19,32 @@ Newest first: the most recent step is at the top, and the list runs back to
 step 1 at the bottom. To follow the argument from its beginning, read from the
 bottom up. Each note states in its §0 what it inherits and what it retracts.
 
+- **33.** **[`husimi_worlds.md`](husimi_worlds.md)** \
+  A draft that continues step 32, with the crowd of worlds as its subject. The
+  density of worlds is Husimi's function, and the clock of a world is basic.
+  **Definition HW1** collects the postulates: a world is a place in the phase
+  space of all particles, with one clock; every world counts as one; worlds move
+  by Newton and by pushes between worlds in the same configuration; the chance of
+  a recorded result is the fraction of worlds that record it. This draft treats
+  the motions without a quantum residual. **Proposition HW2** (Lean): numbers and
+  clocks fit together if the crowd is "in focus", and every potential keeps it so.
+  **Proposition HW3** (Lean in part): the push and the rate of the clock for a
+  potential that is at most quadratic. **Proposition HW4**: for a pure state the
+  push is that of a gas, and in free flight its temperature is negative, `-hbar
+  Omega/2`, so worlds are drawn into the crowd. **Proposition HW5** (Lean): in the
+  ground state of an oscillator `omega` worlds turn at the frequency `sqrt(omega
+  Omega)`, with `Omega` that of the partner. **Proposition HW6**: after a long
+  free flight a plain count of worlds gives Born's probabilities for the momentum,
+  fringes included, if the crowd is kept in focus; if worlds do not act on each
+  other it never does. **Proposition HW7** (Lean in part): the count settles, but
+  a single world does not: it moves for ever inside its fringe, by Newton's law in
+  the logarithm of the time. **Proposition HW8**: for two entangled particles
+  without a force between them, what is done to one changes the paths of the other
+  and not the count. All are equivalent to Schrödinger's equation and do not
+  derive it. Measured with 20 000 worlds: count against `|psi|^2` 0.029 in focus
+  (sampling 0.032) and 0.615 without interaction. Open: what fixes the stiffness
+  of the partner (HW-SP1), the residual (HW-SP3), and Bell's inequality by
+  counting (HW-SP4).
 - **32.** **[`opposite_worlds.md`](opposite_worlds.md)** \
   A second step from Royer's parity, in another direction than step 31. There a
   world at a point holds the answer, yes or no, to whether the state is unchanged

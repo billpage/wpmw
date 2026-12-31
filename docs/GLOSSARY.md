@@ -752,6 +752,15 @@ give the same current and the same observables (Proposition FL10).
 
 - **Defined:** [`flux_lines_and_identity.md` §4](analysis/flux_lines_and_identity.md#4-identity-rules).
 
+### in focus
+
+In step 33: said of a crowd of worlds whose numbers and [clocks](#clock) fit together, so that both come
+from one wave function and one Gaussian [partner packet](#partner-packet). Its number is then Husimi's
+function. Every potential keeps a crowd in focus, and nothing brings one into focus.
+
+- **Defined:** [`husimi_worlds.md` §2](analysis/husimi_worlds.md#2-a-crowd-in-focus), Proposition HW2.
+- **Not to confuse with:** Cyganski's *Focus* and [Defocus](#defocus-focus), two of his four actions.
+
 ### integer sea
 
 The sea as it is, a random configuration of whole aligned pairs, rather than a

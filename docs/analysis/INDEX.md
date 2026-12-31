@@ -59,6 +59,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | RL | step 29 (RL0–RL5) | "Rate law". Third note of the branch of step 27. Not R of step 6, nor L of step 22. |
 | IL | step 30 (IL0–IL6) | "Interacting lines". Fourth note of the branch of step 27. Not I of step 12, nor L of step 22. |
 | LW | step 31 (LW1–LW12) | "Leaning worlds". First note of the branch that starts from Royer's parity. Not L of step 22. |
+| HW | step 33 (HW1–HW8) | "Husimi worlds". Continues OW; not HL of the supplement on the literature. |
 | OW | step 32 (OW1–OW18) | "Opposite worlds". Starts from Royer's parity in another direction than step 31. Not O of step 11, nor WC of step 25. |
 | CX | supplement/world_crossings.md (CX1–CX6) | "Crossing". Cited from step 26 (PC-SP4); see §9. |
 | HJ | supplement/jordan_lifting_and_pair_chemistry.md (HJ1–HJ5) | "Hahn–Jordan". Not H (Holland supplement) or J (emission and absorption supplement). |
@@ -198,6 +199,12 @@ Kept apart from the results because a postulate is what everything else assumes,
 | [Def IL0](interacting_lines.md#4-the-push-and-the-equations-of-motion) | 4 | The branch's premises: (a) at equal time and position, a world pushes in momentum the worlds within its chord, with strength Theta_V(X, xi) and the sign of the pushing crossing; (b) a fold is one world turning in time (rule (L) of FL9). | the owner's decisions, 23 December 2026; for this branch only |
 | [Def IL2](interacting_lines.md#4-the-push-and-the-equations-of-motion) | 4 | Equations of motion: dt/ds = W, dX/ds = (P/m) W, dP/ds = sum Theta_V N_xi, with W and the straddle counts N_xi counted from all worlds at the same t; i_v Omega_C = 0 for the flux form built from the worlds. | December 2026 |
 | [Def IL4](interacting_lines.md#5-the-rule-for-finitely-many-worlds) | 5 | The rule for finitely many worlds: units cross momentum faces at the rate N0 h_x abs(J_P); each is a positon's step, a negaton's step back, a pair vanishing, or, if there is nothing to move, a pair born. | December 2026; a numerical realisation of IL2 while it needs cells (IL-SP2) |
+
+### Step 33 — [Husimi worlds](husimi_worlds.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Def HW1](husimi_worlds.md#1-the-postulates) | 1 | Husimi worlds: a place in the phase space of N particles with one clock of its own; a crowd in focus; Newton, pushes at one configuration; results by counting, parity by pairs. | a proposal, draft; the clock is basic by the owner's decision (31 December 2026); equivalent to OW4 with OW11 |
 
 ### Step 32 — [Opposite worlds](opposite_worlds.md)
 
@@ -602,6 +609,18 @@ No labelled results. See the note's own sections.
 | [Prop LT5](lines_that_turn_in_time.md#13-addendum-a-turn-as-a-moving-mirror) | 13 | A turn as a moving mirror: Delta P = 2(P' − P_in) (hbar k for a single mode), elastic in the parent's frame, Delta T = v'.Delta P in the laboratory, for kinks and folds alike; in (t, x) the parent's line bisects the incoming and outgoing velocities. | proved in Lean (Wpmw.MovingMirror.mirror_elastic, mirror_energy_mass, commit 6c79bc9); measured: reflection law to 9e-16 at 368 795 events |
 | [Prop LT6](lines_that_turn_in_time.md#13-addendum-a-turn-as-a-moving-mirror) | 13 | Per unit parent weight the full kernel's turns move the mean momentum at −grad V and the mean kinetic energy at −v'.grad V = −dV/dt along the flight; the compensated kernel's at neither; Delta T varies turn by turn; along a line of step 27 dH/ds = (P/m) J^Q_P. | mean = v'.(mean transfer) proved in Lean (mean_energy); first moments exact (SymPy, Moyal series to hbar^6); measured: +0.320 from events, −0.315 in flight, cosine basin |
 | [Prop LT7](lines_that_turn_in_time.md#13-addendum-a-turn-as-a-moving-mirror) | 13 | Pair potential V(x1 − x2): every turn and every line conserves P1 + P2 exactly; Delta T = Delta P1.(v1' − v2'), Galilean invariant, equal in the mean to −dV(r)/dt. | proved in Lean (pair_force_cancel, two_body_energy, rel_velocity_boost); kernel support exact (SymPy); measured: P1 + P2 unchanged to 12 digits |
+
+### Step 33 — [Husimi worlds](husimi_worlds.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Prop HW2](husimi_worlds.md#2-a-crowd-in-focus) | 2 | The condition that numbers and clocks fit together, D Phi = 0, is kept by every potential, and the amount by which a crowd is out of focus is constant. | proved in Lean from the commutators (partner_lowering, focus_kept, commit fcf8376); SymPy to degree 5 |
+| [Prop HW3](husimi_worlds.md#3-the-push-and-the-clock) | 3 | For a potential at most quadratic: the push is hbar (V'' − kappa) times the slope of the clock in momentum, and the clock runs at L/hbar plus (hbar/2)(V'' − kappa)(slope squared + curvature of sqrt(n) over sqrt(n)). | proof in the note; clock in Lean (clock_along_path); SymPy for two coordinates; clocks right to 1e-8 at t = 500 (Part C) |
+| [Prop HW4](husimi_worlds.md#4-a-gas-that-pulls-together) | 4 | For a pure state in focus the push is that of a gas with k_B T = (V'' − kappa) sigma^2; in free flight −hbar Omega/2, drawing worlds into the crowd. | from HW3 and OW17; temperature_free in Lean |
+| [Prop HW5](husimi_worlds.md#5-oscillators) | 5 | In a ground state of frequency omega worlds turn at sqrt(omega Omega), Omega the partner's frequency; the same about the centre of a coherent state. | proof in the note, its algebra in Lean (ground_state_turns); measured in Part E |
+| [Prop HW6](husimi_worlds.md#6-free-flight-the-count-becomes-right) | 6 | After a long free flight the count of m q/t gives Born's probabilities for the momentum if the crowd is kept in focus; without interaction (kappa = 0) it keeps a fixed blur for ever. | proof in the note from OW15; measured in Parts B and C |
+| [Prop HW7](husimi_worlds.md#7-does-one-world-settle) | 7 | In the far field a world moves by Newton's law in ln t in the potential −(hbar/2 sigma)^2 ln of Born's density of the momentum: it does not settle, though the count does. | asymptotic; equations of motion in Lean (far_field_place, far_field_velocity); measured in Part D |
+| [Prop HW8](husimi_worlds.md#8-two-particles-without-a-force) | 8 | Two particles without a force between them: what is done to one never changes the count of the other; the push on one is independent of the other in every world only for a product state (kappa not V''). | proof in the note; measured in Part F |
 
 ### Step 32 — [Opposite worlds](opposite_worlds.md)
 
@@ -1087,12 +1106,23 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 | [IL-SP6](interacting_lines.md#10-open-items) | Can the push strength be derived from a relation between worlds, such as their clocks, instead of being read from V? | open; in step 32 the flow depends on the angle between clocks, and its strength is still read from V (Prop OW7) | CA3; steps 20 to 23 |
 | [IL-SP7](interacting_lines.md#10-open-items) | Is the sign of a world a parity (Royer 1977), and a push an exchange of signs in a phase space filled at density 2/h? No births and no turns; the background returns. | developed and simulated in step 31 ([`leaning_worlds.md`](leaning_worlds.md)), a proposal, not adopted; it would replace both premises of IL0. Step 32 ([`opposite_worlds.md`](opposite_worlds.md)) answers differently: the parity belongs to pairs of opposite worlds | Def IL0; Prop FL10; step 16 §2 (W as a mean parity) |
 
+### Step 33 — [Husimi worlds](husimi_worlds.md#11-open-items)
+
+| ID | Question | Status | Related |
+|---|---|---|---|
+| [HW-SP1](husimi_worlds.md#11-open-items) | What fixes the stiffness kappa of the partner: a constant, the surroundings, or nothing? | open, the owner's choice; free motion argues for kappa > 0 (§9) | OW-SP2; Props HW6, HW7 |
+| [HW-SP2](husimi_worlds.md#11-open-items) | When does the result of a single world settle? Criterion: the integral of dt/G is finite. | open; an estimate and two runs | Prop HW7; Prop OW18 |
+| [HW-SP3](husimi_worlds.md#11-open-items) | What does the odd part of the exchange, the quantum residual, do to a crowd in focus and to the parity of pairs? | open; next part | Props OW1, OW7; HL1 |
+| [HW-SP4](husimi_worlds.md#11-open-items) | A Bell test by counting worlds after two amplifiers with late settings. | open | Prop HW8; supplement/worlds_benchmarks.md §3 |
+| [HW-SP5](husimi_worlds.md#11-open-items) | A model of a lasting record, in which worlds with different results stop meeting. | open | OW-SP6; OW-SP8 |
+| [HW-SP6](husimi_worlds.md#11-open-items) | One name or two: Husimi's function requires a Gaussian packet. | open, the owner's choice | Prop OW15 |
+
 ### Step 32 — [Opposite worlds](opposite_worlds.md#13-open-items)
 
 | ID | Question | Status | Related |
 |---|---|---|---|
 | [OW-SP1](opposite_worlds.md#13-open-items) | Who owns the clock: each world, with a law by which worlds at one place come into step, or the place? | answered in step 32 §16: with pushes each world, and no such law is needed (Props OW12, OW13); with jumps a newcomer has to take over the reading of its company | Defs OW3, OW11; Prop OW7 |
-| [OW-SP2](opposite_worlds.md#13-open-items) | What is the partner, and is one choice of kappa or of the packet singled out? | open; the packet also says who is in a world's company (§16.5), and for a Gaussian the density of worlds is Husimi's function and fixes the clocks (§17) | Defs OW3, OW11; Props OW9, OW15, OW17 |
+| [OW-SP2](opposite_worlds.md#13-open-items) | What is the partner, and is one choice of kappa or of the packet singled out? | answered in part in step 33, §9: counting after a free flight needs kappa > 0; no value is singled out. The packet also says who is in a world's company (§16.5), and for a Gaussian the density of worlds is Husimi's function and fixes the clocks (§17) | Defs OW3, OW11; Props OW9, OW15, OW17 |
 | [OW-SP3](opposite_worlds.md#13-open-items) | Is there a reason, or an action, for the sine law of exchange? | open | Prop OW7; IL-SP5; IL-SP6 |
 | [OW-SP4](opposite_worlds.md#13-open-items) | Does carrying the remainder remove the bias that rounding makes with whole worlds? | open | Prop LW5 |
 | [OW-SP5](opposite_worlds.md#13-open-items) | Whole numbers of worlds for more than one particle: how many are needed? | answered in part: at least about 2^d for d degrees of freedom, times 1/error (WB2, supplement/worlds_benchmarks.md), and run for up to four particles; open for spreading states | Prop OW10; LW-SP5; WB2 |
