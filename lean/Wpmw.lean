@@ -10,3 +10,4 @@ import Wpmw.PairsOfWorlds
 import Wpmw.WorldsBenchmarks
 import Wpmw.SeveralParticles
 import Wpmw.DensityOfWorlds
+import Wpmw.HusimiFlow

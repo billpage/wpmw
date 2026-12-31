@@ -112,3 +112,7 @@ import Wpmw
 #print axioms Wpmw.DensityOfWorlds.window_p
 #print axioms Wpmw.DensityOfWorlds.window_analytic
 #print axioms Wpmw.DensityOfWorlds.clock_from_number
+#print axioms Wpmw.HusimiFlow.push_from_curvature
+#print axioms Wpmw.HusimiFlow.slope_of_clock
+#print axioms Wpmw.HusimiFlow.push_is_diffusion
+#print axioms Wpmw.HusimiFlow.flow_unique
