@@ -956,6 +956,22 @@ and Dürr et al. (2003, 2004) under deterministic motion punctuated by stochasti
 - Lieb, E. H. — "Proof of an entropy conjecture of Wehrl." *Commun. Math. Phys.* **62**, 35–41
   (1978). https://doi.org/10.1007/BF01940328. Its Theorem 3 bounds how concentrated the
   density of worlds (the Husimi function) can be; used for Proposition WB2.
+- Husimi, K. — *Proc. Phys. Math. Soc. Jpn.* **22**, 264 (1940). The function that is the density of
+  worlds for a Gaussian packet. Not read; cited through Royer (1985).
+- Klauder, J. R. — *J. Math. Phys.* **4**, 1055 (1963). The same for a packet of any shape. Not read;
+  cited through Royer (1985).
+- López, H.; Martens, C. C.; Donoso, A. — "Entangled trajectory dynamics in the Husimi
+  representation." *J. Chem. Phys.* **125**, 154111 (2006). https://doi.org/10.1063/1.2222368.
+  Interacting trajectories for a positive density. Abstract read.
+- Drummond, P. D.; Reid, M. D. — "Retrocausal model of reality for quantum fields." *Phys. Rev.
+  Research* **2**, 033266 (2020). https://arxiv.org/abs/1909.01798. The Husimi (Q) function as the
+  probability of what is real. Extracts read.
+- Auger, F.; Chassande-Mottin, É.; Flandrin, P. — "On Phase-Magnitude Relationships in the
+  Short-Time Fourier Transform." *IEEE Signal Process. Lett.* **19**(5), 267–270 (2012).
+  https://doi.org/10.1109/LSP.2012.2190279. Proposition OW17 for signals. Abstract read.
+- Janssen, A. J. E. M. — "Bilinear phase-plane distribution functions and positivity." *J. Math.
+  Phys.* **26**, 1986 (1985). https://doi.org/10.1063/1.526868. States Wigner's theorem (1971) that a
+  bilinear density with the right marginals must be negative for some states. Abstract read.
 - Grossmann, F. — "Coupled coherent states method for tunneling dynamics: an interpretative
   study" (2024). https://arxiv.org/abs/2402.13847. Tunnelling from paths that go over the barrier.
 - Shalashilin, D. V.; Child, M. S. — *J. Chem. Phys.* **113**, 10028 (2000). Coupled coherent

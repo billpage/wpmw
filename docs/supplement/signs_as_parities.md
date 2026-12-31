@@ -188,7 +188,9 @@ many times.
 
 **What the recipe gives in quantum mechanics.** The chance of finding the particle in the lowest level
 of the well. As a function of $`(X, P)`$ this is a true probability, but a blurred one: a smoothed
-$`W`$, known as Husimi's function when the well is harmonic. Royer imagines a classical physicist
+$`W`$, which Royer calls Husimi's distribution when the well is harmonic (1985, p. 2747; the smoothing is
+his (8)). In step 32 it is the density of worlds
+([§17](../analysis/opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function)). Royer imagines a classical physicist
 who believes in a sharp distribution behind the blur and calculates it. He gets $`W`$, and
 finds "to his dismay" that it is negative in places.
 

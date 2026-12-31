@@ -59,7 +59,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | RL | step 29 (RL0–RL5) | "Rate law". Third note of the branch of step 27. Not R of step 6, nor L of step 22. |
 | IL | step 30 (IL0–IL6) | "Interacting lines". Fourth note of the branch of step 27. Not I of step 12, nor L of step 22. |
 | LW | step 31 (LW1–LW12) | "Leaning worlds". First note of the branch that starts from Royer's parity. Not L of step 22. |
-| OW | step 32 (OW1–OW14) | "Opposite worlds". Starts from Royer's parity in another direction than step 31. Not O of step 11, nor WC of step 25. |
+| OW | step 32 (OW1–OW18) | "Opposite worlds". Starts from Royer's parity in another direction than step 31. Not O of step 11, nor WC of step 25. |
 | CX | supplement/world_crossings.md (CX1–CX6) | "Crossing". Cited from step 26 (PC-SP4); see §9. |
 | HJ | supplement/jordan_lifting_and_pair_chemistry.md (HJ1–HJ5) | "Hahn–Jordan". Not H (Holland supplement) or J (emission and absorption supplement). |
 | CA | supplement/chord_action.md (CA0–CA7) | "Chord action". Restates WC7; not the channel or cell symbols of the demos. |
@@ -618,6 +618,10 @@ No labelled results. See the note's own sections.
 | [Prop OW12](opposite_worlds.md#16-addendum-worlds-that-own-their-clocks) | 16 | With Newton and pushes, worlds at one place have always been together, and a clock that turns with the phase of its company keeps the right reading. | proof in the note; measured in src/study_own_clocks.py, set C |
 | [Prop OW13](opposite_worlds.md#16-addendum-worlds-that-own-their-clocks) | 16 | The exchange does not pull clocks into step: an error stays as it is, or sqrt(n) times it does under the cosine law with the clock's own reading. | proved in Lean (own_clock_error, error_times_root, commit 5babcbe); measured in set N |
 | [Prop OW14](opposite_worlds.md#10-more-than-one-particle) | 10.3 | The parity of some of the particles is read from pairs of worlds whose world-particles of those kinds are opposite and whose other world-particles are at the same place. | proof in the note; the step for single worlds in Lean (packet_halfTurnOn, commit 65d9998); measured with 3000 worlds |
+| [Prop OW15](opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function) | 17.1 | At every time the density of worlds is W smoothed by the Wigner function of the partner packet (Husimi's function for a Gaussian); its marginal and its current are rho and j blurred by the packet. Not for an amplitude that is not a product. | known for the function (Royer 1985, (8)); proof in the note, a step in Lean (current_real_packet, commit d74fc99); measured in demo_density_of_worlds.py, Parts B, D |
+| [Prop OW16](opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function) | 17.2 | In Royer's well with the partner's stiffness, the chance of the lowest level is the number of worlds n, and all levels with alternating signs give (h/2)W; so (h/2)W >= 2n - 1, and W < 0 only where n < 1/2. | the two equations are Royer's (1985); bound proved in Lean for finitely many levels (parity_ge); measured in Part C |
+| [Prop OW17](opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function) | 17.3 | For a pure state and a Gaussian packet the slopes of ln n fix the slopes of the clock. | known in signal processing; proof in the note, its steps in Lean (window_analytic, clock_from_number); one state in SymPy; measured in Part B |
+| [Prop OW18](opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function) | 17.4 | Counting worlds by the place of a pointer moved by G x gives rho with a blur of variance proportional to 1/G^2. | proof in the note; random numbers in Part E |
 
 ### Step 31 — [Leaning worlds](leaning_worlds.md)
 
@@ -1087,13 +1091,13 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 | ID | Question | Status | Related |
 |---|---|---|---|
 | [OW-SP1](opposite_worlds.md#13-open-items) | Who owns the clock: each world, with a law by which worlds at one place come into step, or the place? | answered in step 32 §16: with pushes each world, and no such law is needed (Props OW12, OW13); with jumps a newcomer has to take over the reading of its company | Defs OW3, OW11; Prop OW7 |
-| [OW-SP2](opposite_worlds.md#13-open-items) | What is the partner, and is one choice of kappa or of the packet singled out? | open; the packet also says who is in a world's company (§16.5) | Defs OW3, OW11; Prop OW9 |
+| [OW-SP2](opposite_worlds.md#13-open-items) | What is the partner, and is one choice of kappa or of the packet singled out? | open; the packet also says who is in a world's company (§16.5), and for a Gaussian the density of worlds is Husimi's function and fixes the clocks (§17) | Defs OW3, OW11; Props OW9, OW15, OW17 |
 | [OW-SP3](opposite_worlds.md#13-open-items) | Is there a reason, or an action, for the sine law of exchange? | open | Prop OW7; IL-SP5; IL-SP6 |
 | [OW-SP4](opposite_worlds.md#13-open-items) | Does carrying the remainder remove the bias that rounding makes with whole worlds? | open | Prop LW5 |
 | [OW-SP5](opposite_worlds.md#13-open-items) | Whole numbers of worlds for more than one particle: how many are needed? | answered in part: at least about 2^d for d degrees of freedom, times 1/error (WB2, supplement/worlds_benchmarks.md), and run for up to four particles; open for spreading states | Prop OW10; LW-SP5; WB2 |
 | [OW-SP6](opposite_worlds.md#13-open-items) | Royer's experiment with opposite worlds: what happens in one run? | open | Cor OW5; LW-SP8 |
 | [OW-SP7](opposite_worlds.md#13-open-items) | Pushes in more than one dimension: is there a natural flow? | answered in part: a natural one for forces between pairs (WB1, supplement/worlds_benchmarks.md); ownership of the clocks does not depend on it | Props OW9, OW12; WB1 |
-| [OW-SP8](opposite_worlds.md#13-open-items) | Why does probability come from the square of the amplitude? | open | step 31 §10 |
+| [OW-SP8](opposite_worlds.md#13-open-items) | Why does probability come from the square of the amplitude? | open; for the reading of a pointer, counting worlds is enough (§17.4) | Prop OW18; step 31 §10 |
 | [OW-SP9](opposite_worlds.md#13-open-items) | How long do own clocks last: do the errors of worlds that share nothing vanish with many worlds and small steps, and in what order? | open | Props OW12, OW13 |
 
 ### Step 31 — [Leaning worlds](leaning_worlds.md#11-open-items)
