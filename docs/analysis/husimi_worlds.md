@@ -176,6 +176,14 @@ Suppose first that $`V`$ is at most quadratic. Then $`R_\kappa = \tfrac12\sum c_
 
 The derivatives compare worlds in one configuration at neighbouring momenta. So the interaction is local in phase space: a world needs the gradient of the phase and the curvature of the density around it, and nothing else. For a general potential these are the terms of second order in $`s`$. The rest of $`R_\kappa`$ adds more, and its odd part is the quantum residual, which this draft leaves out.
 
+**Clock, action and Hamilton's principal function.** Without an inter-world force a clock gains the action of its trajectory over $`\hbar`$, by postulate. That does not make $`\hbar\theta`$ Hamilton's principal function $`S`$, which is a field on configuration space with $`\partial S/\partial q = p`$. The difference is the 1-form
+
+```math
+\beta = \hbar\,d\theta - p\cdot dq ,
+```
+
+which vanishes where $`\hbar\theta`$ is such a function. It cannot vanish on an open part of phase space, because $`d\beta = \sum dq_i\wedge dp_i`$ is not zero. So it can vanish only on a surface $`p = \partial S/\partial q`$, with one momentum at each position, and worlds fill phase space. Newton's motion, with clocks at the rate $`\mathcal L/\hbar`$, carries $`\beta`$ along unchanged, for any potential and any number of coordinates. For along the flow $`d\theta`$ changes at the rate $`d\mathcal L/\hbar`$, and by Cartan's formula $`p\cdot dq`$ changes at the rate $`d(p\cdot\dot q) - dH = d\mathcal L`$ (SymPy for one coordinate and any $`V`$, Part A). For a pure state and a Gaussian packet OW17 gives $`\beta = \frac{\hbar^2}{4\sigma^2}\frac{\partial\ln n}{\partial p}\,dq - \sigma^2\frac{\partial\ln n}{\partial q}\,dp`$. With an inter-world force the clock gains more than the action, by HW3. The words are told apart in the [glossary](../GLOSSARY.md#hamiltons-functions).
+
 **None of this is quantum in Wigner's sense.** For a quadratic potential $`W`$ moves by Newton alone. The inter-world force of this section keeps the partner packet in shape (`husimi_literature.md`, §3).
 
 For one particle the force is that of García de Polavieja (1996), for a particle guided by a wave.
@@ -370,7 +378,7 @@ Answered: the name. "Husimi worlds" stands for the general class (Bill Page, 31 
 
 HW6 and HW8 are proved in the text. The far-field form of $`n`$ in HW7 is an approximation, tested in Part D.
 
-**Numbers.** `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_husimi_worlds.py`, commit `794ce47`, 31 December 2026, about seven minutes. Part A is exact. The rest is numerical, with $`\hbar = m = 1`$ and fixed seeds.
+**Numbers.** `WPMW_OUTPUT=<dir> PYTHONPATH=src python3 -u src/demo_husimi_worlds.py`, commit `794ce47`, 31 December 2026, about seven minutes. The line on §3 in Part A was added at commit `416863f`, and Part A was run again there. Part A is exact. The rest is numerical, with $`\hbar = m = 1`$ and fixed seeds.
 
 ```text
 === Part A: exact identities (SymPy) ===
@@ -378,6 +386,7 @@ HW6 and HW8 are proved in the text. The far-field form of $`n`$ in HW7 is an app
   HW3  two coordinates: d_t n + div(n force) = 0
   HW3  two coordinates: clock along the path - L/hbar - (hbar/2) c (theta' theta' +
       r''/r) = 0
+  sec. 3  hbar dtheta - p dq along Newton's flow, any V, changes by (0, 0)
   HW4  effective pressure per density, (V'' - kappa) sigma^2 for V = 0, plus hbar
       Omega/2 = 0
   HW5  ground state: omega^2 - (c/m) sigma^2/(<x^2> + sigma^2) - omega Omega = 0

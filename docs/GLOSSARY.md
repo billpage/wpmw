@@ -75,6 +75,18 @@ absorptive fraction is $`f`$; $`f = 1/2`$ is the sinkless case, not a law
   radiates; the words name the sign of the sea's change. See
   [recombination](#recombination).
 
+### action
+
+For one world and a stretch of its trajectory, the number $`\int\mathcal L\,dt = \int(p\cdot dq - H\,dt)`$, with
+the Lagrangian $`\mathcal L`$ of the whole configuration. It belongs to a trajectory and not to a point.
+Divided by $`\hbar`$ it is what the world's [clock](#clock) gains, as long as no other world acts on it.
+
+- **Defined:** P1 in [`phase_resonance_microdynamics.md` §2](analysis/phase_resonance_microdynamics.md#2-postulates);
+  for a world of $`N`$ particles, [`world_clocks.md` §3](analysis/world_clocks.md#3-what-is-a-clock).
+- **Not to confuse with:** the [chord action](#chord-action), which is the difference between two worlds;
+  Hamilton's principal function, a field ([Hamilton's functions](#hamiltons-functions)); an *action* of
+  the [four actions](#four-actions), which is a collision rule.
+
 ### admissibility
 
 Postulate (A) of step 17: the ensembles that occur are exactly those whose
@@ -257,20 +269,34 @@ FL5(d)).
 
 ### clock
 
-Two different things. The **phase clock** $`\theta`$ of postulate P1 winds
-along a world's worldline at the Lagrangian rate, $`\dot\theta = \mathcal L/\hbar`$;
-its absolute value is a gauge, and what is physical is the misalignment of two
-clocks carried to a common point by a [lever](#lever). It belongs to the
-world, not to a [world-particle](#world-particle): an interaction's energy is the
-configuration's, and world-particle clocks either count it twice (reading the
-Newtonian force) or each carry only a share (reading a fraction of it); no
-shares give both (Proposition WC1(d)). A world clock gives both, and with the
-world's banks it is all the generator reads (Proposition WC8). The **counting clock** of Proposition Q11 is an
-[integrate-and-fire](#integrate-and-fire) integrator: it counts, it does not
-wind. The two are linked through chords: phase clocks, then misalignments
-across chords, then a reader's interference sum, then a rate, then a count.
-In step 32 the phase clock is turned by contact as well, and with pushes each
-world owns its clock (Proposition OW12).
+Two different things.
+
+**Phase clock** $`\theta`$. A variable that one world owns (step 25; steps 32 and 33). It shows a
+[phase](#phase). By postulate P1 it runs along the world's trajectory at the rate
+
+```math
+\dot\theta = \frac{\mathcal L}\hbar = \frac{p\cdot\dot q - H}\hbar .
+```
+
+So $`\hbar\theta`$ grows by the [action](#action) of the trajectory. The clock does not run at the rate
+$`H/\hbar`$, and $`\hbar\theta`$ is not Hamilton's principal function
+(see [Hamilton's functions](#hamiltons-functions)). In steps 32 and 33 the exchange with other worlds adds
+to the rate (Propositions OW12, HW3), and then $`\hbar\Delta\theta`$ is no longer the action.
+
+- **It does not tell time.** Its rate varies along the trajectory, and it runs backwards where $`V`$
+  exceeds the kinetic energy. The name goes back to de Broglie's internal clock, with the phase
+  $`-mc^2\tau/\hbar`$ for the proper time $`\tau`$. At low speed and without the constant rest energy, what
+  remains is $`\int\mathcal L\,dt/\hbar`$.
+- **Its absolute value is a gauge.** A constant added to $`V`$ changes the rate of every clock alike. What is
+  physical is the misalignment of two clocks carried to a common point by a [lever](#lever).
+- **It belongs to the world, not to a [world-particle](#world-particle).** An interaction's energy is the
+  configuration's. Clocks of world-particles either count it twice (reading the Newtonian force) or each
+  carry only a share (reading a fraction of it); no shares give both (Proposition WC1(d)). A world clock
+  gives both, and with the world's banks it is all the generator reads (Proposition WC8).
+
+**Counting clock.** The [integrate-and-fire](#integrate-and-fire) integrator of Proposition Q11. It counts and
+has no phase. The two are linked through chords: phase clocks, then misalignments across chords, then a
+reader's interference sum, then a rate, then a count.
 
 - **Defined:** P1 in [`phase_resonance_microdynamics.md` §2](analysis/phase_resonance_microdynamics.md#2-postulates);
   Q11 in [`force_blind_sea.md` §9.3](analysis/force_blind_sea.md#93-proposition-q11-the-resonance-condition-and-its-clock);
@@ -577,8 +603,8 @@ and the notes use both.
 
 - **Optical (Hamilton–Jacobi).** The full phase function $`S`$ of geometrical
   optics, $`\lvert\nabla S\rvert^2 = n^2`$; for a particle, Hamilton's principal
-  function along the true, *curved* path. This is what an unpaired world's clock carries
-  under postulate (S).
+  function, which grows by the [action](#action) along the true, *curved* path. An unpaired world's clock
+  gains the same under postulate (S).
 - **Straight-line (Glauber).** The phase a plane wave gains from the potential
   along the *unbent* line, $`-\hbar^{-1}\int V\,dt`$. In scattering it is an
   approximation, valid when $`E \gg \lvert V\rvert`$. For a sea pair under (S′)
@@ -739,7 +765,32 @@ $`\tau`$ can be local and two-body.
 
 ---
 
-## I
+### Hamilton's functions
+
+Two functions carry the name.
+
+- **The Hamiltonian** $`H(q, p)`$ is the energy, a function on phase space. It generates Newton's motion
+  within a world, by $`\dot q = \partial H/\partial p`$ and $`\dot p = -\partial H/\partial q`$. In the rate of the
+  [clock](#clock) it is one of two terms: $`\hbar\dot\theta = p\cdot\dot q - H`$.
+- **Hamilton's principal function** $`S(q, t)`$ is a field on *configuration* space. It obeys the
+  Hamilton–Jacobi equation $`\partial_tS + H(q, \partial_qS) = 0`$ and gives each configuration one momentum,
+  $`p = \partial S/\partial q`$. Along a trajectory of that family it grows by the [action](#action).
+
+**Why $`\hbar\theta`$ is not $`S`$.** Both grow by the action along a trajectory. But worlds at one position have
+many momenta, each with a clock of its own, so $`\theta`$ is a field on *phase* space. Its gradient is not
+the momentum: for a Husimi ensemble of a pure state with a Gaussian packet
+
+```math
+\hbar\frac{\partial\theta}{\partial q} = p + \frac{\hbar^2}{4\sigma^2}\frac{\partial\ln n}{\partial p} ,\qquad
+\hbar\frac{\partial\theta}{\partial p} = -\sigma^2\,\frac{\partial\ln n}{\partial q}
+```
+
+(OW17). The two could agree only on a surface with one momentum at each position, and worlds fill phase
+space. Newton's motion carries the difference $`\hbar\,d\theta - p\cdot dq`$ along unchanged.
+
+- **Defined:** [`husimi_worlds.md` §3](analysis/husimi_worlds.md#3-the-inter-world-force-and-the-clock) for the
+  difference; [`opposite_worlds.md` §17.3](analysis/opposite_worlds.md#173-the-density-fixes-the-clocks) for OW17.
+- **Not to confuse with:** $`S`$ for the number of sea pairs in a cell; the [eikonal](#eikonal).
 
 ### Husimi ensemble
 
@@ -755,6 +806,8 @@ copies of Gibbs's ensemble in statistical mechanics.
 - **Defined:** [`husimi_worlds.md` §§1 and 2](analysis/husimi_worlds.md#2-the-husimi-ensemble),
   Definition HW1 and Proposition HW2.
 - **Not to confuse with:** the ensembles E1 and E2 of step 13 ([ensemble](#ensemble-e1-e2)).
+
+## I
 
 ### identity rule
 
@@ -1214,6 +1267,21 @@ stiffness $`\kappa`$.
 - **What it does to the density of worlds:** a Gaussian packet makes it Husimi's function, $`W`$ blurred over
   one cell ([§17](analysis/opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function), Proposition OW15).
 - **Not to confuse with:** the two *partners* of a sea [pair](#pair).
+
+### phase
+
+An angle, defined up to $`2\pi`$. The notes use the word for four things.
+
+- **Of a world:** what its [clock](#clock) shows, $`\theta`$.
+- **Of the ensemble, on phase space:** $`\arg\Phi(q, p)`$, for the amplitude of steps 32 and 33. The clock of a
+  world shows its value at the point where the world is (Proposition OW12).
+- **Of the wave function, on configuration space:** $`\arg\psi(x)`$. No single clock shows it. It is made by all
+  the worlds together (Definition OW11).
+- **Between two worlds:** a difference, such as the misalignment $`\mu`$ ([μ, the two](#mu-the-two)) or the angle
+  between the clocks of a pair. Only differences are physical.
+
+- **Not to confuse with:** *phase space*, the space of positions and momenta, which has nothing to do with
+  an angle.
 
 ### population
 

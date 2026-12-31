@@ -430,7 +430,7 @@ which sense in its notation paragraph. New notes should avoid adding senses.
 | $`B`$ | (1) sea background $`2/h`$; (2) reference kernel $`B(\xi)`$; (3) birth rate in $`dM/dt`$ | (2) has an argument |
 | $`M`$ | (1) symbol $`M(x, s)`$; (2) cell counts $`M_x`$, $`M_p`$ (the code's `M` is $`M_x`$); (3) moments $`M_k`$; (4) total mass; (5) negative mass $`M(t)`$ | subscript and argument |
 | $`N`$ | (1) unpaired-world density; (2) number of particles; (3) the code's momentum cell count `N`, which is $`M_p`$, not the rung count $`N_p`$ | (3) is a code name only |
-| $`S`$ | (1) sea pairs; (2) an action (four-action notes) | — |
+| $`S`$ | (1) sea pairs; (2) an action (four-action notes); (3) Hamilton's principal function ([glossary](GLOSSARY.md#hamiltons-functions)) | — |
 | $`a`$ | (1) rung spacing; (2) width of a $`\mathrm{sech}^2`$ potential; (3) period of a periodic potential in the (H)/(P) table; (4) $`\hbar k/2`$ in the event-branching code | the note's parameter list |
 | $`L`$ | (1) domain length and period; (2) $`L_c`$, the horizon; (3) a Lagrangian $`\mathcal L`$ | (3) is calligraphic |
 | $`J`$ | (1) phase-space current; (2) pair-collision flux; (3) a coupling in [`supplement/what_the_reach_is.md`](supplement/what_the_reach_is.md) | — |
