@@ -1,25 +1,26 @@
 # Signs as parities: what the Wigner function measures at a point
 
-**The Wigner function at a point of phase space is the chance that the state
-is even about that point, minus the chance that it is odd, times 2/h (Royer
-1977). Both chances lie between 0 and 1, so nothing negative is left except a
-difference. This note summarises Royer's three papers and what later authors
-made of them, and uses them to say what sits in the gap of D. Cyganski's zero-gap
-state and why a kick by Q shows up at Q/2.**
+**The Wigner function at a point of phase space equals 2/h times the
+difference between two probabilities: that the state is even about that point,
+and that it is odd (Royer 1977). Each probability lies between 0 and 1, so a
+negative value is nothing more mysterious than a negative difference. This note
+summarises Royer's three papers and what later authors made of them, and uses
+them to explain what is in the gap of D. Cyganski's zero-gap state and why a
+momentum kick Q first shows up at Q/2.**
 
 ---
 
 ## 0. Status, and how to read this
 
-A summary of published work, written so that it can be read without the ladder. Everything here is established physics, or follows from it in a line or two. Companion demo:
+This is a summary of published work that can be read without knowing the ladder. Everything in it is established physics, or follows from established physics in a line or two. Companion demo:
 `src/demo_signs_as_parities.py`, Parts A and I; for §9, `src/demo_several_particles.py`, Part A.
 
-**What it is for.** Royer's yes and no suggest a model in which worlds give those answers. That model was developed in this note from 24 to 27 December 2026. It is now step 31 of the ladder,
+**Purpose.** Royer's two outcomes, even ("yes") and odd ("no"), suggest a model in which worlds give those answers. That model was developed in this note from 24 to 27 December 2026. It is now step 31 of the ladder,
 [`leaning_worlds.md`](../analysis/leaning_worlds.md), a proposal of its own standing. §6 says how the two connect.
 
-**What was read.** Royer's three papers (1977, 1985, 1989), in full. Of the later work by
-others, the open versions, in part or through extracts, and of Grossmann's paper the
-abstract only. The statements about other authors here are this note's reading of them.
+**What was read.** Royer's three papers (1977, 1985, 1989) were read in full. Later work by
+others was read in part, or as extracts, from openly available versions; of Grossmann's paper
+only the abstract. Statements about other authors are this note's interpretation.
 
 **Labels** RP1 (§2.3), RP8 (§2.6), RP2 (§4), RP9 (§5), and RP17 to RP19 in the addendum on several particles (§9). The labels RP3 to RP7, RP10 to RP16 and RP-SP1 to RP-SP8 were used here for the model. They are retired, and
 [step 31 §12](../analysis/leaning_worlds.md#12-how-the-conclusions-changed) lists what replaced them.
@@ -33,7 +34,7 @@ abstract only. The statements about other authors here are this note's reading o
 | $`W(X, P)`$ | Wigner's function, normalised so that $`\int W\,dX\,dP = 1`$ |
 | half turn | rotation of phase space by 180° about a chosen point |
 | even, odd | unchanged, or changed only in sign, by the half turn |
-| yes, no | the two outcomes, even and odd, of a measurement of parity about a point |
+| yes, no | the two outcomes of a measurement of parity about a point: yes means even, no means odd |
 | QLE | the quantum Liouville equation, Schrödinger's equation written for $`W`$ |
 
 ---
@@ -44,13 +45,13 @@ On 10 November 2026 David Cyganski proposed this state: two raised-cosine pulses
 centred at $`x = \pm d`$, with a stretch between them where the wave function is
 *exactly* zero ([`zero_gap_superposition.md`](zero_gap_superposition.md)). The
 particle is never found in the gap. Yet $`W`$ is not zero there. It has a band of
-stripes, positive and negative, as strong as $`W`$ can ever be.
+alternately positive and negative stripes, as large in magnitude as $`W`$ can ever be.
 
-What is that band a property *of*? It is not a probability of being there. Royer's
-paper gives a direct answer. Take the middle of the gap and turn the state through half
-a turn about it. The two pulses change places. If they are in phase the state looks
-exactly as before, and it is even about that point. If they are in opposite phase it
-comes back reversed, and it is odd.
+What is that band a property *of*? It does not describe a probability of the particle being
+there. Royer's work gives a direct answer. Rotate the state in phase space by half a turn
+about the middle of the gap. The two pulses change places. If they are in phase, the state
+is exactly as before: it is even about that point. If they are in opposite phase, it returns
+with its sign reversed: it is odd.
 
 ![The half turn, and the zero-gap state turned about the middle of the gap](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_mirror.png)
 
@@ -58,10 +59,11 @@ comes back reversed, and it is odd.
 turned about the middle of the gap. Solid: the state. Dashed: the same state after the
 half turn. (d) About a point with the state on one side only, the two do not overlap.*
 
-So the band records a relation between the two pulses, their relative phase, and it is
-stored at their midpoint because the midpoint is where the half turn carries one onto the
-other. In numbers (Part A2 of the demo), with $`p_+`$ the chance of finding the state even
-about the point, $`p_-`$ odd, and $`\theta`$ the relative phase:
+So the band records a relation between the two pulses, namely their relative phase, and it
+appears at their midpoint because a half turn about the midpoint carries each pulse onto the
+other. The table gives numbers (Part A2 of the demo). Here $`p_+`$ and $`p_-`$ are the
+probabilities of finding the state even or odd about the point, and $`\theta`$ is the
+relative phase of the pulses.
 
 | turned about | $`\theta`$ | $`p_+`$ | $`p_-`$ |
 |---|---|---|---|
@@ -82,20 +84,20 @@ point and $`f(r, p)`$ for the function. Here they are $`X, P`$ and $`W`$.
 
 ### 2.1 His question
 
-Wigner's function was introduced in 1932 by the formula (1),
+Wigner introduced his function in 1932 through the formula (1),
 
 ```math
 W(X, P) = \frac{2}{h}\int dY\, e^{-2iPY/\hbar}\,\psi^*(X - Y)\,\psi(X + Y) .
 ```
 
-Royer remarks that this form, and its twin in momentum (2), look arbitrary. Moyal's
-expression (3), which presents $`W`$ as the Fourier transform of a "characteristic
-function", is better motivated, but still indirect. His point is that $`W`$ has a much
+Royer remarks that this formula, and its counterpart in momentum space (2), look arbitrary.
+Moyal's expression (3), which presents $`W`$ as the Fourier transform of a "characteristic
+function", is better motivated but still indirect. Royer's point is that $`W`$ has a much
 more direct meaning.
 
 ### 2.2 The half turn
 
-He rewrites the formula as a mean value (4), and reads off the operator (5):
+He rewrites the formula as an expectation value (4), and so identifies the operator (5):
 
 ```math
 W(X, P) = \frac{2}{h}\,\langle\psi|\Pi_{XP}|\psi\rangle ,\qquad
@@ -110,20 +112,20 @@ On a wave function this is
 
 - At the origin, $`\Pi`$ takes $`\psi(x)`$ to $`\psi(-x)`$ (6), and reverses both the
   position and the momentum operator (7). It is the ordinary parity operator.
-- At another point it is the same operator carried there by a displacement,
-  $`\Pi_{XP} = D\,\Pi\,D^{-1}`$ (8), where $`D`$ is Glauber's shift of phase space (9), (10).
+- At any other point it is the same operator moved there by a displacement,
+  $`\Pi_{XP} = D\,\Pi\,D^{-1}`$ (8), where $`D`$ is Glauber's displacement operator (9), (10).
 - It reflects position about $`X`$ *and* momentum about $`P`$ (11). In phase space, two
   reflections at once are a half turn.
-- Done twice it does nothing (12).
+- Applied twice, it is the identity (12).
 
-His first conclusion is that $`W`$ at a point is $`2/h`$ times the mean parity about that
-point. Equivalently, it is proportional to the overlap of $`\psi`$ with its own mirror
-image, and so it measures how well the state is *centred* there.
+His first conclusion is that $`W`$ at a point is $`2/h`$ times the expectation value of the
+parity about that point. Equivalently, it is proportional to the overlap of $`\psi`$ with its
+own image after the half turn, and so it measures how well the state is *centred* there.
 
 ### 2.3 Even and odd parts
 
-The second half of the paper matters most for us. Because $`\Pi_{XP}^2 = 1`$, its only
-values are $`\pm1`$ (13). Any state splits, about any point, into an even and an odd part,
+The second half of the paper matters most for us. Because $`\Pi_{XP}^2 = 1`$, the only
+eigenvalues of $`\Pi_{XP}`$ are $`\pm1`$ (13). Any state splits, about any point, into an even and an odd part,
 $`\psi = \psi^+ + \psi^-`$ with $`\psi^\pm = \tfrac12(1 \pm \Pi_{XP})\psi`$ (15), (19),
 (20). Then
 
@@ -138,8 +140,8 @@ From this he draws three consequences.
   inequality.
 - **When it is reached.** At the lower end if and only if $`\psi`$ is odd about the
   point, at the upper end if and only if it is even.
-- **Any value is possible.** For any point and any number in that range there is a state
-  with that value of $`W`$ there (25).
+- **Every value in that range is possible.** For any point and any number in the range there
+  is a state for which $`W`$ at that point takes that value (25).
 
 *A misprint.* The sentence after (24) says "antisymmetric" for both ends. The upper end
 needs a *symmetric* state, as (22) shows.
@@ -162,10 +164,10 @@ integrand (`halfTurn_wigner`). $`\square`$
 
 ### 2.4 What the first paper does not say
 
-- It calls $`\lVert\psi^\pm\rVert^2`$ squared norms, not probabilities. That word is a
-  short step, and others took it (§3).
-- It does not discuss negative values. They need no discussion once (22) is seen: "odd" is
-  then more likely than "even".
+- It calls $`\lVert\psi^\pm\rVert^2`$ squared norms, not probabilities. Calling them
+  probabilities is a short step, and others took it (§3).
+- It does not discuss negative values. Given (22) they need no discussion: a negative value
+  simply means that "odd" is more likely than "even".
 - It has nothing on how $`W`$ changes in time, or on more than one particle.
 - It does not say how to measure $`W`$. He came back to that eight years later.
 - Worlds do not appear in it.
@@ -175,34 +177,34 @@ integrand (`halfTurn_wigner`). $`\square`$
 "Measurement of the Wigner Function," *Phys. Rev. Lett.* **55**, 2745–2748. The longer paper of
 1989 (*Found. Phys.* **19**, 3–32) repeats the argument and reviews earlier proposals.
 
-**What can be measured.** Not the state of one particle, because one measurement tells too little and
-spoils the rest. What can be measured is the state that a given *procedure* prepares, by repeating it
-many times.
+**What can be measured.** The state of a single particle cannot be measured, because one measurement
+reveals too little and disturbs the rest. What can be measured is the state produced by a given
+preparation *procedure*, by repeating the procedure many times.
 
-**The classical recipe.** How often is a particle at position $`X`$ with momentum $`P`$?
+**The classical recipe.** How often is a particle found at position $`X`$ with momentum $`P`$?
 
-1. Give it a sudden kick $`-P`$.
-2. At once, switch on a potential well with its bottom at $`X`$.
-3. If the particle now lies at rest at the bottom, it was at $`(X, P)`$. A charged one would show it by not
-   radiating.
+1. Give it a sudden impulse $`-P`$.
+2. Immediately switch on a potential well with its minimum at $`X`$.
+3. If the particle is now at rest at the minimum, it was at $`(X, P)`$. A charged particle would reveal this
+   by not radiating.
 
-**What the recipe gives in quantum mechanics.** The chance of finding the particle in the lowest level
-of the well. As a function of $`(X, P)`$ this is a true probability, but a blurred one: a smoothed
-$`W`$, which Royer calls Husimi's distribution when the well is harmonic (1985, p. 2747; the smoothing is
-his (8)). In step 32 it is the density of worlds
+**What the recipe gives in quantum mechanics.** It gives the probability of finding the particle in the lowest
+energy level of the well. As a function of $`(X, P)`$ this is a true probability distribution, but a blurred one:
+a smoothed $`W`$, which Royer calls Husimi's distribution when the well is harmonic (1985, p. 2747; the smoothing
+is his (8)). In step 32 it is the density of worlds
 ([§17](../analysis/opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function)). Royer imagines a classical physicist
 who believes in a sharp distribution behind the blur and calculates it. He gets $`W`$, and
 finds "to his dismay" that it is negative in places.
 
-**The complete experiment.** Read *which* level the particle is in, not only whether it is the lowest. The levels
-of a symmetric well are even and odd in turn, so the level answers the question of §2.2:
+**The complete experiment.** Measure *which* energy level the particle is in, not only whether it is the lowest.
+The energy levels of a symmetric well are alternately even and odd, so the level found answers the question of §2.2:
 
 ```math
 W(X, P) = \frac{2}{h}\sum_n (-1)^n\,q_n ,
 ```
 
-with $`q_n`$ the chance of level $`n`$ after the kick (1989, (64); Lean for finitely many levels: `royer_levels`).
-*An even level is a yes, an odd level a no.* Nothing has to be unblurred.
+where $`q_n`$ is the probability of level $`n`$ after the impulse (1989, (64); Lean for finitely many levels: `royer_levels`).
+*An even level is a yes, an odd level a no.* No deconvolution of the blur is needed.
 
 ![Royer's experiment on the zero-gap state](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_well.png)
 
@@ -210,30 +212,31 @@ with $`q_n`$ the chance of level $`n`$ after the kick (1989, (64); Lean for fini
 each level when the well stands in the middle of the gap ($`P = 0`$), for the two phases $`\theta = 0`$ (up) and
 $`\theta = \pi`$ (down). (c) The same for $`\theta = 0`$ and any $`P`$: all levels against the lowest one alone.*
 
-- **Any symmetric well will do,** as he points out. Two harmonic wells and a quartic one give very different chances
-  for each level, and the same chances of yes and no to four digits (Part I1).
-- **The blurred function misses the stripes.** In the middle of the gap the lowest level is found less than 2 per cent of the time.
-- **A harmonic well does the turning itself.** In half a period everything in it goes to the opposite point, and the
-  wave function becomes $`-i\,\Pi_{X0}\psi`$, the half turn about $`(X, 0)`$ (Lean: `half_period`; Part I2). So the half turn is not only a mathematical
-  operation. It is what happens if one waits.
+- **Any symmetric well will do,** as he points out. Two harmonic wells and a quartic one give very different probabilities
+  for the individual levels, but the same probabilities of yes and no to four digits (Part I1).
+- **The blurred function misses the stripes.** With the well in the middle of the gap, the lowest level is found less than 2 per cent of the time.
+- **A harmonic well performs the half turn itself.** After half a period every point of phase space has moved to the opposite
+  point, and the wave function has become $`-i\,\Pi_{X0}\psi`$, the half turn about $`(X, 0)`$ (Lean: `half_period`; Part I2). So the half turn is not only a
+  mathematical operation. It is what happens if one waits.
 
-**What he says it means.** $`W`$ and the blurred function each have half of what a classical distribution has.
-$`W`$ is sharp, but it is not a probability of being in any state. The blurred one is a probability, but it is not
-sharp. He adds a warning that matters for step 31 (§10 there): to be *found* in a state does not mean having been in it before.
+**Royer's interpretation.** $`W`$ and the blurred function each have only one of the two properties of a classical
+distribution. $`W`$ is sharp, but it is not the probability of being in any state. The blurred function is a probability,
+but it is not sharp. He adds a warning that matters for step 31 (§10 there): that a particle is *found* in a state does
+not mean that it was in that state before.
 
 ### 2.6 Two slits (1989)
 
-One remark in the longer paper bears directly on this project. Royer mentions another way to measure $`W`$, and leaves it
-for the simpler one above. Let the particle pass two narrow slits at equal distances either side of $`X`$, and measure its
-momentum. The count at momentum $`P`$, added over all distances between the slits, is proportional to
+One remark in the longer paper bears directly on this project. Royer mentions another way to measure $`W`$, which he sets
+aside in favour of the simpler one above. Let the particle pass through two narrow slits equidistant from $`X`$, and measure
+its momentum. The count at momentum $`P`$, summed over all slit separations, is proportional to
 
 ```math
 \frac{1}{\pi\hbar} + W(X, P) \;=\; \frac{2}{h} + W(X, P)
 ```
 
 (his p. 27, where the momentum is printed as $`-p`$; with his own (44) and (53) it should be $`+p`$). This is the
-combination that David Cyganski pointed out as a non-negative solution of the QLE (call of 10 November 2026). Here it is the count of an experiment, so it *cannot* be negative. With $`Y`$ for the
-half-distance, the same calculation gives both chances separately.
+combination that David Cyganski pointed out as a non-negative solution of the QLE (call of 10 November 2026). Here it is a count in an experiment, so it *cannot* be negative. Writing $`Y`$ for
+half the slit separation, the same calculation gives the two probabilities separately.
 
 **Proposition RP8 (yes and no as two-slit counts).** *Let $`a = e^{-iPY/\hbar}\psi(X + Y)`$ and
 $`b = e^{iPY/\hbar}\psi(X - Y)`$ be the amplitudes that reach a distant detector in the direction of $`P`$ from slits at
@@ -248,24 +251,24 @@ p_- = \int_0^\infty dY\;\tfrac12\lvert a - b\rvert^2 .
 difference is $`2\,\mathrm{Re}(b^* a)`$ (Lean: `two_slits_sum`, `two_slits_diff`). It is even in $`Y`$ and is
 the integrand of Wigner's formula plus its conjugate, so its integral is $`\tfrac h2 W`$. RP1 does the rest. $`\square`$
 
-So *yes* is what a pair of slits passes with nothing in the way, and *no* is what it passes with a half-wave plate behind one of
-them. Wigner's half-chord $`Y`$ is half the distance between the slits.
+So the count for *yes* is what a pair of slits transmits as it stands, and the count for *no* is what it transmits with a
+half-wave plate behind one slit. Wigner's half-chord $`Y`$ is half the distance between the slits.
 
 ![Yes and no as two-slit counts](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_slits.png)
 
-**Figure 3.** *(a) The arrangement. (b) What each distance contributes for the zero-gap state, about the centre of one pulse. Narrow
-pairs have both slits on that pulse, in phase, and say yes. Wide pairs have one slit on the other pulse and the other on nothing,
-and are undecided. In all, 0.75 and 0.25, as in the table of §1.*
+**Figure 3.** *(a) The arrangement. (b) The contribution of each slit separation for the zero-gap state, about the centre of one pulse. With a
+small separation both slits lie on that pulse, are in phase, and give "yes". With a large separation one slit lies on the other pulse and
+the second slit on empty space, so "yes" and "no" are equally likely. In total the probabilities are 0.75 and 0.25, as in the table of §1.*
 
 ---
 
 ## 3. What others made of it
 
-Measurements in the spirit of Royer's proposal were made from 1996 on, by several routes. The works used here, by subject:
+From 1996 on, measurements in the spirit of Royer's proposal were made by several methods. The table lists the works used here.
 
 | who | what they did | what it adds here |
 |---|---|---|
-| Grossmann 1976 | found the same operators in the same year, from the mathematics of quantisation: the half turn is what a spike at one point of phase space becomes | the name *Grossmann–Royer operators* |
+| Grossmann 1976 | found the same operators at about the same time, from the mathematics of quantisation: a delta function at one point of phase space is quantised as the half turn about that point | the name *Grossmann–Royer operators* |
 | Leibfried et al. 1996, 1998 | measured $`W`$ of a trapped ion; explained it to a general audience with mirrors | the clearest popular account; a negative value was measured |
 | Banaszek & Wódkiewicz 1996; Banaszek et al. 1999 | measured $`W`$ of light point by point: shift the state, count photons, compare even with odd counts | each point of $`W`$ is an experiment of its own |
 | Lutterbach & Davidovich 1997; Bertet et al. 2002 | the same for a microwave field in a cavity, one atom reading the parity | one atom, one answer: yes or no |
@@ -280,31 +283,31 @@ Measurements in the spirit of Royer's proposal were made from 1996 on, by severa
 
 ### 3.1 It is measured, one answer at a time
 
-The laboratory methods share Royer's plan. Shift the state so that the chosen point sits at the
-origin, then ask for its parity. For light in one mode, or an ion in a trap, the level $`n`$ of §2.5 is the
-number of quanta, so an even count is a yes and an odd count a no. Banaszek and
+The laboratory methods follow Royer's plan: displace the state so that the chosen point is at the
+origin, then measure its parity. For a single mode of light, or an ion in a trap, the level $`n`$ of §2.5 is the
+number of quanta, so an even number is a yes and an odd number a no. Banaszek and
 co-workers scanned 800 points this way with 8000 counting intervals at each. Leibfried and
 co-workers used about 24 million preparations for one state of the ion. For that state, the
-first excited one, the mirror image about the origin is the state reversed, so $`W`$ is
-negative there.
+first excited state, the half turn about the origin reverses the sign of the wave function, so
+$`W`$ is negative there.
 
-The interferometer is the most literal version. It splits a beam, turns one copy over and
+The interferometer is the most literal version. It splits a beam, inverts one copy and
 recombines the two. The even part of the light leaves by one port and the odd part by the
-other. The difference of the two counts is $`W`$.
+other. The difference between the two counts is proportional to $`W`$.
 
 ![An interferometer that sorts the even part from the odd part](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_sorter.png)
 
 **Figure 4.** *Schematic of the parity-sorting interferometer (after Mukamel et al. and
 Smith et al.). A real one is folded into a loop so that both copies share one path.*
 
-Two things are worth noting. Each run gives a single yes or no, never a
-fraction and never a negative number. And at a point where $`W = 0`$ the counters are not
-silent: they click equally often.
+Two points are worth noting. Each run of the experiment gives a single yes or no, never a
+fraction and never a negative number. And at a point where $`W = 0`$ the detectors are not
+silent: the two fire equally often.
 
 ### 3.2 A field of probabilities
 
-Ozorio de Almeida makes the half turns $`R_x`$ and the shifts of phase space the two basic
-operations, and finds their algebra: two half turns make a shift. He writes the
+Ozorio de Almeida takes the half turns $`R_x`$ and the translations of phase space as the two basic
+operations, and works out their algebra; for example, two half turns make a translation. He writes the
 projections $`P_\pm = \tfrac12(1 \pm R_x)`$, calls their mean values the probabilities of the two
 outcomes, and gets
 
@@ -316,8 +319,8 @@ which is RP1, since $`1/\pi\hbar = 2/h`$. He describes $`W`$ as a "field of prob
 parity decompositions". Of a superposition of two packets he notes, as in §1, that the value at
 the midpoint is the largest or the least possible, because the state is even or odd about it.
 
-That phrase is as near as this literature comes to the model of step 31. The probabilities are
-there, at every point. What is missing is anything for them to be fractions *of*.
+That phrase is the closest this literature comes to the model of step 31. There are probabilities
+at every point. What is missing is a population for them to be fractions *of*.
 
 ### 3.3 Three warnings from the foundations
 
@@ -327,22 +330,22 @@ there, at every point. What is missing is anything for them to be fractions *of*
 W(X_1, P_1, X_2, P_2) = \Bigl(\frac{2}{h}\Bigr)^2\,\langle\Pi_{X_1P_1}\otimes\Pi_{X_2P_2}\rangle .
 ```
 
-It is the *joint* parity that counts, the product of the two answers. Wang and co-workers prepared
+What matters is the *joint* parity, the product of the two answers. Wang and co-workers prepared
 two cavities in a shared superposition. The parity of each cavity alone was random, while the joint
 parity was nearly certain (measured mean $`-0.81`$). So a sign belongs to the
 pair and not to either member. In this project's terms it belongs to the world and not to a
 particle, the conclusion reached for phase in step 25 (Proposition WC8).
 
-**Positive is not the same as classical.** Bell had argued that a state with $`W \ge 0`$ everywhere
+**A positive $`W`$ does not imply classical behaviour.** Bell had argued that a state with $`W \ge 0`$ everywhere
 allows a local classical model for measurements of position and momentum. Banaszek and Wódkiewicz took such a state, a squeezed pair close to that
 of Einstein, Podolsky and Rosen, and let the two observers ask about parity, each at one of two
-points. The four mean values combine to $`2.19`$, above Bell's limit of 2. Part A6 repeats this with the
-chances of a joint yes: $`1`$, $`0.897`$, $`0.897`$ and $`0.698`$.
+points. The four expectation values combine to $`2.19`$, above Bell's bound of 2. Part A6 repeats this using the
+probabilities of a joint yes: $`1`$, $`0.897`$, $`0.897`$ and $`0.698`$.
 
 **Negative means contextual.** Booth, Chabaud and Emeriau proved that, for two or more modes and for
 measurements of position, momentum and their combinations, a state fits a hidden-variable model that
-ignores the context of measurement exactly when its $`W`$ is integrable and nowhere negative. Parity itself lies outside
-their theorem, which is how it fits with the previous result.
+is non-contextual exactly when its $`W`$ is integrable and nowhere negative. Their theorem does not cover parity
+measurements, which is why it is consistent with the previous result.
 
 The mathematics for several particles is in the addendum, §9. What this means for a model with worlds is said in [step 31 §10](../analysis/leaning_worlds.md#10-what-this-does-not-explain).
 
@@ -352,11 +355,11 @@ The mathematics for several particles is in the addendum, §9. What this means f
 
 On 17 November David asked why a potential $`\cos kx`$ moves the wave function
 $`\psi(p)`$ by whole steps $`Q = \hbar k`$, while $`W`$ changes at half a step. The parity reading answers
-this in one line.
+this question in one line.
 
 **Proposition RP2.** *A half turn about $`(X, P)`$ exchanges the momenta $`P + K`$ and $`P - K`$. So
-when a state holds two momenta $`Q`$ apart, their relation is recorded midway, and as $`X`$ varies the
-answer there alternates between yes and no with period $`2\pi\hbar/Q`$.*
+when a state contains two momenta differing by $`Q`$, their relation is recorded midway between them, and as
+$`X`$ varies the answer there alternates between yes and no with period $`2\pi\hbar/Q`$.*
 
 *Proof.* $`\Pi_{XP}`$ takes the plane wave of momentum $`P + K`$ to that of $`P - K`$ times
 $`e^{2iKX/\hbar}`$ (Lean: `halfTurn_planeWave`). With $`K = Q/2`$ the phase turns once as $`X`$ advances
@@ -373,15 +376,15 @@ by a quarter.*
   mean parity at $`Q/2`$ swings between $`+0.198`$ and $`-0.186`$, which is first order in $`c`$ (Part A3).
 - **That is why $`W`$ responds first at the half step.** The relation between the old and the new momentum
   appears before the new momentum has any noticeable probability.
-- **It is the cross-term of signal analysis.** In the Wigner–Ville distribution of a signal, two
-  tones have an oscillating term midway between them. It is often called an artefact. Here it is the
+- **It is the cross-term familiar from signal analysis.** In the Wigner–Ville distribution of a signal,
+  two tones produce an oscillating term midway between them. It is often called an artefact. Here it is the
   definite answer to a definite question.
 
 ---
 
 ## 5. Points on opposite sides agree
 
-For a pure state, how *definite* the parity is at one point can be read from $`W`$ at pairs of other points.
+For a pure state, how *definite* the parity is about one point can be obtained from the values of $`W`$ at pairs of other points.
 
 **Proposition RP9 (opposite points).** *Let the state be pure. For any point $`Z`$ of phase space, write $`z'`$ for the point opposite
 $`z`$ about $`Z`$. Then*
@@ -397,23 +400,23 @@ RP1 gives the left side. $`\square`$
 The identity is known. Saraceno and Ozorio de Almeida (2015) have it as their (84), and credit it to Chountasis and Vourdas (1998) and to Ozorio de Almeida, Vallejos and
 Saraceno (2005).
 
-- **It gives the strength of the answer and not its direction.** Where $`W`$ has the same sign at most opposite points, the parity at the centre is definite. Part I5 confirms it by sampling 23 million pairs.
-- **It holds for pure states only.** For an even mixture of the two pulses of §1, the right side at the middle of the gap is 0.48, while the parity there is undecided (Part I4). So it is a test for purity.
+- **It gives the magnitude of the expected value of parity but not its sign.** Where opposite points mostly carry values of $`W`$ with the same sign, the parity about the centre is definite. Part I5 confirms the identity by sampling 23 million pairs.
+- **It holds for pure states only.** For an equal mixture of the two pulses of §1, the right side at the middle of the gap is 0.48, while the expected value of parity there is zero (Part I4). So the identity can be used as a test of purity.
 
 ---
 
 ## 6. Where this leads: step 31
 
-Royer's two numbers are chances, at every point of phase space. Add them and nothing is left of the state: $`p_+ + p_- = 1`$ everywhere. Subtract them and one has $`W`$.
+Royer's two numbers are probabilities, defined at every point of phase space. Their sum says nothing about the state, since $`p_+ + p_- = 1`$ everywhere. Their difference gives $`W`$.
 
-Step 31 ([`leaning_worlds.md`](../analysis/leaning_worlds.md)) takes the chances to be fractions of *worlds* that fill phase space evenly, each with its own answer, yes or no. That is a step which none of the authors above
-takes, and Royer would not have taken it: for him an outcome does not tell what was there before (§2.5). The step asks what the QLE then says about the worlds, and tests the result by simulation. It is a proposal and has not been adopted. It carries over three things from here:
+Step 31 ([`leaning_worlds.md`](../analysis/leaning_worlds.md)) takes these probabilities to be fractions of *worlds* that fill phase space evenly, each with its own answer, yes or no. None of the authors above
+takes that step, and Royer would not have taken it: for him an outcome does not show what was there before (§2.5). Step 31 asks what the QLE then implies for the worlds, and tests the result by simulation. It is a proposal and has not been adopted. It takes three things from this note:
 
 - the background, $`2/h`$, which is the sum of the two densities and not a free number;
 - the warnings of §3.3, that one sign belongs to all particles together, and that a positive $`W`$ does not make a state classical;
 - an open question: how does one yes or no in the laboratory (§2.5) relate to worlds at that point?
 
-Step 32 ([`opposite_worlds.md`](../analysis/opposite_worlds.md)) goes from Royer in another direction. No world gives an answer there. Worlds carry clocks, and the parity about a point is read from the angle between the clocks of worlds opposite each other about it. That gives RP9 with its sign: the parity itself is a sum over opposite places, of amplitudes in place of $`W`$ (OW6).
+Step 32 ([`opposite_worlds.md`](../analysis/opposite_worlds.md)) develops Royer's result in another direction. There no single world gives an answer. Each world carries a clock, and the parity about a point is obtained from the angles between the clocks of worlds that are opposite each other about that point. This strengthens RP9 by supplying the sign: the expected value of parity itself is a sum over opposite places, with amplitudes in place of values of $`W`$ (OW6).
 
 ---
 
@@ -522,7 +525,7 @@ Full entries are in [`../../references/bibliography.md`](../../references/biblio
 
 *Addendum of 30 December 2026, asked for by Bill Page.* Royer's 1977 paper has nothing on more than one particle. The extension is standard and is used by several of the papers of §3. It is written out here because step 32 needs it, and because it shows what a parity belongs to. This section speaks of particles and wave functions only. What it means for worlds is in [step 32 §10](../analysis/opposite_worlds.md#10-more-than-one-particle).
 
-Every particle $`i`$ has a phase plane of its own, with places $`Z_i = (X_i, P_i)`$. For $`N`$ particles on a line, $`Z = (Z_1, \dots, Z_N)`$ is one place in a phase space of $`2N`$ dimensions. (In space, let $`i`$ count the $`3N`$ coordinates. One particle in space then has one half turn that reverses three coordinates and three momenta, and still one answer.)
+Each particle $`i`$ has its own phase plane, with points $`Z_i = (X_i, P_i)`$. For $`N`$ particles on a line, $`Z = (Z_1, \dots, Z_N)`$ is one place in a phase space of $`2N`$ dimensions. (In space, let $`i`$ count the $`3N`$ coordinates. One particle in space then has one half turn that reverses three coordinates and three momenta, and still one answer.)
 
 ### 9.1 The half turn of some of the particles
 
@@ -547,11 +550,11 @@ E_A = \langle\Pi_A\rangle = \Bigl(\frac h2\Bigr)^{|A|}\,W_A(Z_A) .
 
 *Proof.* (a) and (b) are proved in Lean for any number of coordinates (`halfTurnOn_involutive`, `halfTurnOn_union`, `halfTurnOn_comm`). (c) is §2.2 for each particle in $`A`$, with the others summed over. That sum is what defines the reduced state, whose Wigner function is $`W_A`$. Equivalently $`W_1(Z_1) = \int W(Z_1, Z_2)\,dZ_2`$, because $`\int\Pi_Z\,dZ = h/2`$ (Part A4 of the demo). $`\square`$
 
-So a value of $`W`$ is still a chance of *even* less a chance of *odd*, and there is still one sign. For two particles the sign belongs to neither. It is the sign of the two together.
+So a value of $`W`$ is still the probability of *even* minus the probability of *odd*, and it still has a single sign. For two particles this sign does not belong to either particle. It belongs to the two together.
 
 ### 9.2 Joint answers
 
-Since half turns of different particles commute, every particle can be asked at once, each about its own place. Let $`s_i = \pm1`$ be the answer of particle $`i`$, even or odd.
+Since half turns of different particles commute, all particles can be measured at once, each about its own point. Let $`s_i = \pm1`$ be the answer of particle $`i`$, even or odd.
 
 **Proposition RP18 (joint answers).** *The chance of the answers $`s_1, \dots, s_N`$ is*
 
@@ -568,9 +571,9 @@ p(s_1, s_2) = \tfrac14\,(1 + s_1E_1 + s_2E_2 + s_1s_2E_{12}) ,
 
 *Proof.* The chance is the mean of $`\prod_i\frac12(1 + s_i\Pi_i)`$. Multiply out and use RP17(b). For two particles the two bounds say that no chance is negative (Lean: `joint_answers`, `joint_bounds`). $`\square`$
 
-So the values of $`W`$ and of all the reduced Wigner functions at $`Z_1, \dots, Z_N`$ are together the same thing as a table of the chances of $`2^N`$ joint answers. Nothing in that table is negative.
+So the values at $`Z_1, \dots, Z_N`$ of $`W`$ and of all the reduced Wigner functions are together equivalent to a table of the probabilities of the $`2^N`$ joint answers. Nothing in that table is negative.
 
-**The empty gap with two particles.** Take the pulses of §1, one on the left and one on the right with nothing between. Let one particle be on the left and the other on the right, without its being settled which:
+**The empty gap with two particles.** Take the pulses of §1, one on the left and one on the right with nothing between. Put one particle in the left pulse and the other in the right, in a superposition of the two ways of doing so:
 
 ```math
 \psi = \tfrac1{\sqrt2}\bigl(\lvert\text{left, right}\rangle + e^{i\theta}\,\lvert\text{right, left}\rangle\bigr) .
@@ -585,11 +588,11 @@ Ask both particles about the middle of the gap, at rest (Part A1):
 | $`\pi/2`$ | 0 | 0 | 0 | 0.25 | 0.25 | 0.25 | 0.25 |
 | $`\pi`$ | 0 | 0 | −1 | 0 | 0.5 | 0.5 | 0 |
 
-**Each particle alone answers like a tossed coin, whatever $`\theta`$ is.** With one particle, the band in the gap recorded the relative phase (§1). Now neither particle has such a band: $`W_1 = 0`$ in the middle of the gap. The phase is recorded only in the *joint* parity, $`E_{12} = \cos\theta`$. This is what Wang and co-workers measured (§3.3).
+**Each particle on its own answers like a tossed coin, whatever the value of $`\theta`$.** With one particle, the band in the gap recorded the relative phase (§1). Here neither particle has such a band: $`W_1 = 0`$ in the middle of the gap. The phase is recorded only in the *joint* parity, $`E_{12} = \cos\theta`$. This is what Wang and co-workers measured (§3.3).
 
-It goes on in the same way. For three particles in $`\lvert\text{left, left, left}\rangle - \lvert\text{right, right, right}\rangle`$ the parity of any one is 0, that of any two is 0, and that of all three is $`-1`$ (Part A2). A question that leaves out even one of the particles sees nothing.
+The same pattern continues. For three particles in $`\lvert\text{left, left, left}\rangle - \lvert\text{right, right, right}\rangle`$ the parity of any one is 0, that of any two is 0, and that of all three is $`-1`$ (Part A2). A question that leaves out even one of the particles sees nothing.
 
-**What this says about interference.** It does not vanish when particles become entangled. It moves to a question about all of them. Someone who can ask only some of the particles finds even and odd equally often, which is the same as if there were no interference. This is the core of what is called decoherence.
+**What this says about interference.** Interference does not vanish when particles become entangled. It becomes visible only in a joint measurement on all of them. An observer with access to only some of the particles finds even and odd equally often, just as if there were no interference. This is the core of what is called decoherence.
 
 ### 9.3 Exchange is a parity
 
@@ -603,11 +606,11 @@ It goes on in the same way. For three particles in $`\lvert\text{left, left, lef
 
 *Proof.* Write $`\psi`$ in terms of the centre $`(x_1 + x_2)/2`$ and the distance $`x_1 - x_2`$. The exchange leaves the first and reverses the second (Lean: `swap_eq_relative_halfTurn`). RP1 for the relative motion gives the first equation. For the second, sum over the motion of the centre: at distance zero and relative momentum zero both particles are at one place $`z = (x, p)`$, and $`dX\,dP = 2\,dz`$ for the centre $`X = x`$ and the total momentum $`P = 2p`$. $`\square`$
 
-So for two identical particles, whose wave function is symmetric or antisymmetric, the relative motion is *certainly even* or *certainly odd* about rest at distance zero. $`W_{\rm rel}`$ has there the largest or the smallest value it can have, $`\pm2/h`$. Bosons and fermions are the two answers to one of Royer's questions. (Part A5: $`+1`$ and $`-1`$. For two different packets that are not symmetrised, 0.12. With spin this holds for the part of the wave function that depends on position.)
+So for two identical particles, whose wave function is symmetric or antisymmetric, the relative motion is *certainly even* or *certainly odd* about the point of zero separation and zero relative momentum. There $`W_{\rm rel}`$ takes the largest or the smallest value possible, $`\pm2/h`$. Bosons and fermions correspond to the two answers to one of Royer's questions. (Part A5: $`+1`$ and $`-1`$. For two different packets that are not symmetrised, 0.12. With spin this holds for the part of the wave function that depends on position.)
 
 ### 9.4 What is new here, and what is not
 
-Nothing in this section is offered as new physics. RP17 is how the Wigner function of several particles is used by Banaszek and Wódkiewicz (1998) and by Wang et al. (2016). RP18 is two lines of algebra. RP19 is a textbook fact, that exchange reverses the relative coordinate, put into Royer's words. We have not searched for earlier statements of RP18 and RP19 in this form.
+Nothing in this section is offered as new physics. RP17 describes how Banaszek and Wódkiewicz (1998) and Wang et al. (2016) use the Wigner function of several particles. RP18 is two lines of algebra. RP19 restates a textbook fact, that exchanging two particles reverses their relative coordinate, in Royer's language. We have not searched for earlier statements of RP18 and RP19 in this form.
 
 **A Bell test** needs only $`E_{12}`$ at four pairs of places (§3.3). It is carried out for two colliding particles in [`worlds_benchmarks.md` §3.4](worlds_benchmarks.md#34-where-the-entanglement-is-and-a-bell-test).
 

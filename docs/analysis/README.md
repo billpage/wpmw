@@ -20,79 +20,84 @@ step 1 at the bottom. To follow the argument from its beginning, read from the
 bottom up. Each note states in its §0 what it inherits and what it retracts.
 
 - **32.** **[`opposite_worlds.md`](opposite_worlds.md)** \
-  A second step from Royer's parity, in another direction than step 31. There a
-  world at a point holds the answer, yes or no, to whether the state is unchanged
-  by half a turn about that point. Here no world holds it: parity is a relation
-  between two worlds opposite each other about the point, and what a world carries
-  is the clock of postulate P1. A proposal. **Proposition OW1** (Lean): along
-  Newton's path the parity about the moving point changes only through the part of
-  the potential that is odd about it, beyond the force. **Proposition OW2** (Lean):
-  no flow can carry parity unchanged unless `V''' = 0`, so there must be an
-  interaction. **Definition OW3**: worlds at `(q, p)` have a number and a clock,
-  `Phi(q, p)`; `Phi` is the wave function together with a partner packet.
-  **Proposition OW4** (Lean, Maple): Schrödinger's equation is then exactly
-  Newton's motion, clocks that run at the Lagrangian rate, and an exchange between
-  worlds at the same position. The exchange vanishes when the potential is at most
-  quadratic (**Corollary OW5**). **Proposition OW6** (Lean): the parity at `Z`, and
-  so `W(Z)`, is read from exactly opposite worlds. No place has to be filled and no
-  world has a sign. **Proposition OW7** (Lean): the exchange moves number between
-  two groups at a rate that is the sine of the angle between their clocks, and
-  turns the clocks at a rate that is its cosine. **Proposition OW8** (Lean): the
-  clocks of an opposite pair differ by the chord action of CA1, which gives equation
-  (21) of Rios and Ozorio de Almeida. Single worlds can be moved by pushes or by
-  jumps (**Proposition OW9**), and the same rule holds for `N` particles
-  (**Proposition OW10**). Measured without solving Schrödinger's equation in the
-  rule: step 30's barrier transmits 0.4996 (exact 0.4997); two tunnelling periods of
-  a double well have an rms error of 0.0001, and 0.0028 with ten million whole
-  worlds and nothing else; two particles become entangled as they should (purity
-  0.5382, exact 0.5382). The rule is equivalent to Schrödinger's equation and does
-  not derive it. **Addendum** (§16): with pushes every world can own its clock
-  (**Definition OW11**), because worlds at one place have always been together
-  (**Proposition OW12**), and an error of a clock neither heals nor grows
-  (**Proposition OW13**, Lean). This is the preferred reading; with jumps a newcomer
-  has to take over the reading of its company. A hundred thousand worlds that share
-  nothing keep an overlap of 0.955 with the exact state over two tunnelling periods.
+  A second step from Royer's parity, in a different direction from step 31.
+  There a world at a point holds the answer, yes or no, to whether the state is
+  unchanged by half a turn about that point. Here no world holds the answer:
+  parity is a relation between two worlds opposite each other about the point,
+  and what a world carries is the clock of postulate P1. A proposal.
+  **Proposition OW1** (Lean): along Newton's path the parity about the moving
+  point changes only through the part of the potential that is odd about it,
+  beyond the force. **Proposition OW2** (Lean): no flow can carry parity
+  unchanged unless `V''' = 0`, so there must be an interaction. **Definition
+  OW3**: the worlds at `(q, p)` are described by their number and their clock
+  reading, combined in `Phi(q, p)`; `Phi` is built from the wave function and a
+  partner packet. **Proposition OW4** (Lean, Maple): Schrödinger's equation is
+  then exactly Newton's motion, clocks that run at the Lagrangian rate, and an
+  exchange between worlds at the same position. The exchange vanishes when the
+  potential is at most quadratic (**Corollary OW5**). **Proposition OW6**
+  (Lean): the parity at `Z`, and so `W(Z)`, is obtained from exactly opposite
+  worlds. Phase space need not be filled, and no world has a sign. **Proposition
+  OW7** (Lean): the exchange moves number between two groups at a rate that is
+  the sine of the angle between their clocks, and turns the clocks at a rate
+  that is its cosine. **Proposition OW8** (Lean): the clocks of an opposite pair
+  differ by the chord action of CA1, which gives equation (21) of Rios and
+  Ozorio de Almeida. Single worlds can be moved by pushes or by jumps
+  (**Proposition OW9**), and the same rule holds for `N` particles
+  (**Proposition OW10**). Numerical results, with no use of Schrödinger's
+  equation in the rule: step 30's barrier transmits 0.4996 (exact 0.4997); two
+  tunnelling periods of a double well have an rms error of 0.0001, and 0.0028
+  with ten million whole worlds and nothing else; two particles become entangled
+  as quantum mechanics requires (purity 0.5382, exact 0.5382). The rule is
+  equivalent to Schrödinger's equation and does not derive it. **Addendum**
+  (§16): with pushes every world can own its clock (**Definition OW11**),
+  because worlds at one place have always been together (**Proposition OW12**),
+  and an error of a clock neither heals nor grows (**Proposition OW13**, Lean).
+  This is the preferred version; with jumps a newly arrived world has to adopt
+  the clock reading of its company. A hundred thousand worlds that share nothing
+  keep an overlap of 0.955 with the exact state over two tunnelling periods.
   With two particles every world holds two world-particles and has one clock,
   and parity belongs to a pair of worlds (§10); a question about one particle is
   answered by pairs of worlds in which the other world-particles are at the same
   place (**Proposition OW14**, Lean in part). **Addendum** (§17): the density of
-  worlds is Husimi's function, `W` blurred by one cell (**Proposition OW15**). It is
-  the first level of Royer's well, whose levels together give the parity
-  (**Proposition OW16**); for a pure state it fixes the clocks (**Proposition OW17**);
-  and counting worlds gives Born's probabilities for an amplified result
-  (**Proposition OW18**). Open: what the partner is (OW-
-  SP2), and how fast such errors build up (OW-SP9).
+  worlds is Husimi's function, `W` blurred by one cell (**Proposition OW15**).
+  It corresponds to the lowest energy level in Royer's well, while all the
+  levels together give the parity (**Proposition OW16**); for a pure state it
+  fixes the clocks (**Proposition OW17**); and counting worlds gives Born's
+  probabilities for an amplified result (**Proposition OW18**). Open: what the
+  partner is (OW-SP2), and how fast such errors build up (OW-SP9).
 - **31.** **[`leaning_worlds.md`](leaning_worlds.md)** \
-  First note of a new branch, which starts from Royer's reading of the Wigner
-  function (supplement `signs_as_parities.md`): `W` at a point is `2/h` times the
-  chance that the state is even about that point minus the chance that it is odd.
-  A proposal, not adopted. It develops IL-SP7 and would replace both premises of
-  step 30: a push acts in opposite senses on the two kinds of world, and nothing
-  turns in time. **Definition LW1**: worlds fill phase space evenly, and each
-  answers yes (a positon) or no (a negaton); `W` is the excess of yes. Free
-  interference needs only straight lines and fixed answers (Remark LW2).
-  **Definition LW3**: one world for each site of a lattice; momentum rows drift by
-  whole sites, and a push changes answers, by a flow that every row of a column
-  takes part in. **Proposition LW4** (Lean): the filling stays even by
-  construction, and yes minus no is conserved together with the part of a change
-  still owed, the remainder. The remainder can belong to the worlds if it both
-  pushes and travels with them; it then counts as a fraction of an answer
-  (**Proposition LW5**, Lean). **Definition LW6** gives each world a second bit,
-  its leaning. **Proposition LW7** (Lean): if a leaning is worth half an answer, a
-  world has four evenly spaced values and counts for itself, and its answer
-  changes only when it already leans the new way. Measured, one particle on a
+  First note of a new branch, which starts from Royer's interpretation of the
+  Wigner function (supplement `signs_as_parities.md`): `W` at a point is `2/h`
+  times the chance that the state is even about that point minus the chance that
+  it is odd. A proposal, not adopted. It develops IL-SP7 and would replace both
+  premises of step 30: a push acts in opposite senses on the two kinds of world,
+  and no world turns in time. **Definition LW1**: worlds fill phase space
+  evenly, and each answers yes (a positon) or no (a negaton); `W` is the excess
+  of yes. Free interference needs only motion in straight lines with fixed
+  answers (Remark LW2). **Definition LW3**: one world at each site of a lattice;
+  each momentum row drifts by a whole number of sites, and a push changes
+  answers, through a flow to which every row of a column contributes.
+  **Proposition LW4** (Lean): the filling stays even by construction, and what
+  is conserved is yes minus no together with the part of a change still owed,
+  the remainder. The remainder can belong to the worlds if it both pushes and
+  travels with them; it then counts as a fraction of an answer (**Proposition
+  LW5**, Lean). **Definition LW6** gives each world a second bit, its leaning.
+  **Proposition LW7** (Lean): if a leaning is worth half an answer, a world has
+  four evenly spaced values and keeps its own count, and its answer changes only
+  when it already leans the new way. Numerical results for one particle on a
   line: a Gaussian barrier transmits 0.4998(1) with remainders and 0.4984(9) on
-  the ladder (exact 0.4997); the purity in step 28's well, which step 30 loses, is
-  kept to `t = 48`; two tunnelling periods of a double well are followed with rms
-  errors of 0.0077 and 0.0130, or 0.0064 when words of 64 worlds trade small
+  the ladder (exact 0.4997); the purity in step 28's well, which step 30 loses,
+  is kept to `t = 48`; two tunnelling periods of a double well are followed with
+  rms errors of 0.0077 and 0.0130, or 0.0064 when words of 64 worlds trade small
   answers of 1/8. On the ladder this works only if leaning worlds change first.
   The alternative, permanent answers and bent paths (**Propositions LW8, LW9**,
-  Lean), keeps the purity too but fails in the double well at Royer's `2/h`,
-  because nothing restores its filling (**Proposition LW11**, Lean); a background
-  twice as deep suffices there. Relaxes, in this branch, the rule that a world's
-  sign is permanent (WC6). Open: which leaning world changes, and what a leaning
-  is (LW-SP1, LW-SP2), long times (LW-SP3), more particles (LW-SP5) and what a
-  measurement does (LW-SP8).
+  Lean), also keeps the purity, but with the background at Royer's `2/h` it
+  fails in the double well, because nothing restores an even filling
+  (**Proposition LW11**, Lean); a background twice as deep suffices there.
+  Relaxes, in this branch, the rule that a world's sign is permanent (WC6).
+  Open: which leaning world changes, and what a leaning is (LW-SP1, LW-SP2),
+  long times (LW-SP3), more particles (LW-SP5) and what a measurement does
+  (LW-SP8).
 - **30.** **[`interacting_lines.md`](interacting_lines.md)** \
   Fourth note of the branch of step 27. Takes the density that a turning line
   needs from the other worlds, by counting them, instead of from a solved field,

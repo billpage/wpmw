@@ -1,35 +1,37 @@
 # Leaning worlds: worlds that answer yes or no, and change their answers
 
-> First note of a new branch, which starts from Royer's reading of the Wigner
-> function (supplement `signs_as_parities.md`): `W` at a point is `2/h` times the
-> chance that the state is even about that point minus the chance that it is odd.
-> A proposal, not adopted. It develops IL-SP7 and would replace both premises of
-> step 30: a push acts in opposite senses on the two kinds of world, and nothing
-> turns in time. **Definition LW1**: worlds fill phase space evenly, and each
-> answers yes (a positon) or no (a negaton); `W` is the excess of yes. Free
-> interference needs only straight lines and fixed answers (Remark LW2).
-> **Definition LW3**: one world for each site of a lattice; momentum rows drift by
-> whole sites, and a push changes answers, by a flow that every row of a column
-> takes part in. **Proposition LW4** (Lean): the filling stays even by
-> construction, and yes minus no is conserved together with the part of a change
-> still owed, the remainder. The remainder can belong to the worlds if it both
-> pushes and travels with them; it then counts as a fraction of an answer
-> (**Proposition LW5**, Lean). **Definition LW6** gives each world a second bit,
-> its leaning. **Proposition LW7** (Lean): if a leaning is worth half an answer, a
-> world has four evenly spaced values and counts for itself, and its answer
-> changes only when it already leans the new way. Measured, one particle on a
+> First note of a new branch, which starts from Royer's interpretation of the
+> Wigner function (supplement `signs_as_parities.md`): `W` at a point is `2/h`
+> times the chance that the state is even about that point minus the chance that
+> it is odd. A proposal, not adopted. It develops IL-SP7 and would replace both
+> premises of step 30: a push acts in opposite senses on the two kinds of world,
+> and no world turns in time. **Definition LW1**: worlds fill phase space
+> evenly, and each answers yes (a positon) or no (a negaton); `W` is the excess
+> of yes. Free interference needs only motion in straight lines with fixed
+> answers (Remark LW2). **Definition LW3**: one world at each site of a lattice;
+> each momentum row drifts by a whole number of sites, and a push changes
+> answers, through a flow to which every row of a column contributes.
+> **Proposition LW4** (Lean): the filling stays even by construction, and what
+> is conserved is yes minus no together with the part of a change still owed,
+> the remainder. The remainder can belong to the worlds if it both pushes and
+> travels with them; it then counts as a fraction of an answer (**Proposition
+> LW5**, Lean). **Definition LW6** gives each world a second bit, its leaning.
+> **Proposition LW7** (Lean): if a leaning is worth half an answer, a world has
+> four evenly spaced values and keeps its own count, and its answer changes only
+> when it already leans the new way. Numerical results for one particle on a
 > line: a Gaussian barrier transmits 0.4998(1) with remainders and 0.4984(9) on
-> the ladder (exact 0.4997); the purity in step 28's well, which step 30 loses, is
-> kept to `t = 48`; two tunnelling periods of a double well are followed with rms
-> errors of 0.0077 and 0.0130, or 0.0064 when words of 64 worlds trade small
+> the ladder (exact 0.4997); the purity in step 28's well, which step 30 loses,
+> is kept to `t = 48`; two tunnelling periods of a double well are followed with
+> rms errors of 0.0077 and 0.0130, or 0.0064 when words of 64 worlds trade small
 > answers of 1/8. On the ladder this works only if leaning worlds change first.
 > The alternative, permanent answers and bent paths (**Propositions LW8, LW9**,
-> Lean), keeps the purity too but fails in the double well at Royer's `2/h`,
-> because nothing restores its filling (**Proposition LW11**, Lean); a background
-> twice as deep suffices there. Relaxes, in this branch, the rule that a world's
-> sign is permanent (WC6). Open: which leaning world changes, and what a leaning
-> is (LW-SP1, LW-SP2), long times (LW-SP3), more particles (LW-SP5) and what a
-> measurement does (LW-SP8).
+> Lean), also keeps the purity, but with the background at Royer's `2/h` it
+> fails in the double well, because nothing restores an even filling
+> (**Proposition LW11**, Lean); a background twice as deep suffices there.
+> Relaxes, in this branch, the rule that a world's sign is permanent (WC6).
+> Open: which leaning world changes, and what a leaning is (LW-SP1, LW-SP2),
+> long times (LW-SP3), more particles (LW-SP5) and what a measurement does
+> (LW-SP8).
 
 *Ladder abstract — see the [full list](README.md#the-ladder).*
 
@@ -54,15 +56,15 @@
 ## 0. What this note asks, settles and leaves open
 
 **On the branch.** This note starts a new branch. The branch of steps 27 to 30 goes back to David Cyganski's slides and to
-Stueckelberg's lines that turn in time. This one goes back to a different source, A. Royer's reading of $`W`$ as a mean parity (1977), which the supplement
+Stueckelberg's lines that turn in time. This one goes back to a different source, A. Royer's interpretation of $`W`$ as the expected value of parity (1977), which the supplement
 [`signs_as_parities.md`](../supplement/signs_as_parities.md) summarises. Its seed is open item IL-SP7 of step 30
-([`interacting_lines.md`](interacting_lines.md)). §8 relates its objects to those of the other representations. Step 32
-([`opposite_worlds.md`](opposite_worlds.md)) starts from the same source in another direction: there parity is a relation between two opposite worlds, and no world holds an answer.
+([`interacting_lines.md`](interacting_lines.md)). §8 relates the objects of this note to those of the other representations. Step 32
+([`opposite_worlds.md`](opposite_worlds.md)) starts from the same source and goes in another direction: there parity is a relation between two opposite worlds, and no world holds an answer.
 
 **Asks.** Bill Page, December 2026: can Royer's yes and no be the signs of worlds? What then becomes of the trajectory, and how is
-interference represented? Can the state be held as an array of bits? Does what a world still owes belong to the world?
+interference represented? Can the state be stored as an array of bits? Does what a world still owes belong to the world?
 
-**Standing.** A proposal by Claude, with the leaning suggested by questions of Bill Page. It is tested on three problems with one particle on a line. Being a step of the ladder does not make it part of the
+**Standing.** A proposal by Claude, with the leaning suggested by questions of Bill Page. It is tested on three problems with one particle on a line. Its place as a step of the ladder does not make it part of the
 WPMW ontology. That is Bill Page's decision.
 
 **Inherits.** Royer's identity and its proof (RP1 of the supplement); the flux form and its current (FL5, step 27); the push as a count of worlds at one position
@@ -73,10 +75,10 @@ signs.
 
 **Replaces, in this branch only.** Both premises of step 30 (Definition IL0). A push acts in opposite senses on yes and no worlds, and no world turns in time.
 
-**Relaxes, in this branch only.** The rule that no event changes a world's sign (Proposition WC6, step 25). Here worlds keep their paths and change their signs. §7 has the version
-that keeps signs and bends paths.
+**Relaxes, in this branch only.** The rule that no event changes a world's sign (Proposition WC6, step 25). Here worlds keep their paths and change their signs. §7 gives the alternative version,
+in which worlds keep their signs and their paths bend.
 
-**Corrects nothing** in the ladder. What it corrects in its own earlier form is listed in §12, with the old labels.
+**Corrects nothing** in the ladder. Corrections to an earlier form of this material are listed in §12, with the old labels.
 
 **Leaves open.** LW-SP1 to LW-SP8 (§11).
 
@@ -90,14 +92,14 @@ that keeps signs and bends paths.
 One particle of mass $`m`$ on a line, in a potential $`V`$. $`X`$ and $`P`$ are position and momentum, $`h = 2\pi\hbar`$, and $`W(X, P)`$ is Wigner's function,
 normalised so that $`\int W\,dX\,dP = 1`$.
 
-Turn the whole state through half a turn of phase space about a point $`(X, P)`$. Any state is a sum of a part that comes back unchanged (*even*) and a part that comes back reversed
-(*odd*). Let $`p_+`$ and $`p_-`$ be the chances of finding it even or odd. Royer (1977) showed that (supplement, RP1)
+Rotate the whole state by half a turn in phase space about a point $`(X, P)`$. Any state is the sum of a part that is unchanged by this (*even*) and a part that changes sign
+(*odd*). Let $`p_+`$ and $`p_-`$ be the probabilities of finding the state even or odd. Royer (1977) showed that (supplement, RP1)
 
 ```math
 W = \frac{2}{h}\,(p_+ - p_-) ,\qquad p_+ + p_- = 1 .
 ```
 
-His $`p_\pm`$ are chances. The model takes them to be *fractions of worlds*.
+Royer's $`p_\pm`$ are probabilities. The model takes them to be *fractions of worlds*.
 
 **Definition LW1 (worlds that answer).** *Phase space is filled evenly with worlds, at a density $`N_0\times 2/h`$, where $`N_0`$ is a large number. Each world has a position, a momentum and an
 answer to the question "is the state unchanged by half a turn about me?" Of the worlds near $`(X, P)`$, the fraction $`p_+(X, P)`$ says yes and $`p_-(X, P)`$ says no. With $`n_\pm`$ the densities of the two kinds per unit $`N_0`$,*
@@ -111,62 +113,62 @@ n_+ - n_- = W ,\qquad n_+ + n_- = \frac{2}{h} .
 
 A yes world has the sign $`+1`$ and is this branch's *positon*. A no world has $`-1`$ and is its *negaton*.
 
-$`W`$ is then no longer a number of worlds that can go negative. It says how the worlds *answer*. $`W = 0`$ does not mean "nothing here". It means that opinion is evenly divided.
+$`W`$ is then no longer a number of worlds that somehow becomes negative. It describes how the worlds *answer*. $`W = 0`$ does not mean "nothing here". It means that the answers are evenly divided.
 
-A stadium is a fair picture. Every seat is taken, and everyone holds up a blue or an orange card. From a distance one sees an image. Grey areas are not empty; they are half blue and half orange.
+An analogy is a card display in a stadium. Every seat is taken, and everyone holds up a blue or an orange card. From a distance one sees an image. Grey areas are not empty; they are half blue and half orange.
 
 ![The model](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_model.png)
 
-**Figure 1.** *(a) Three regions with equal numbers of worlds. (b) An elementary step: a "yes" world and a "no" world, neighbours in momentum at one position, exchange signs. (c) Two readings: reading A,
-changing answers (§§3 to 6), and reading B, permanent answers (§7).*
+**Figure 1.** *(a) Three regions with equal numbers of worlds. (b) An elementary step: a "yes" world and a "no" world, neighbours in momentum at one position, exchange signs. (c) Two versions of the model: reading A,
+with changing answers (§§3 to 6), and reading B, with permanent answers (§7).*
 
-**The question refers to the state, not to the world.** An answer is a relation between one world and all the others. It is not a private property like a charge. For a pure state the relation can be put in worlds alone.
+**The question refers to the state, not to the world.** An answer is a relation between one world and all the others. It is not a private property like a charge. For a pure state the relation can be expressed in terms of worlds alone.
 Pair every world with one at the opposite point about $`Z`$, and count the pairs that agree minus the pairs that disagree. Four times that number, divided by $`N_0`$, is $`(p_+ - p_-)^2`$ at $`Z`$ (RP9 of the supplement).
 *How strongly the worlds at a place are of one mind is set by how well the worlds on either side of it agree.*
 
-**Each world answers only its own question.** Parities about different points do not commute, so no single system has definite answers to all of them. The model does not need that. It needs only that the worlds at one point split in the
+**Each world answers only its own question.** Parity operators about different points do not commute, so no single system has definite answers for all points. The model does not require that. It requires only that the worlds at each point divide in the
 proportion $`p_+ : p_-`$.
 
 ---
 
 ## 2. Interference without interaction
 
-When no force acts, the quantum Liouville equation (QLE) says only that $`W`$ is carried along straight lines, so $`n_+`$ and $`n_-`$ are too.
+When no force acts, the quantum Liouville equation (QLE) says only that $`W`$ is transported along straight lines, and therefore so are $`n_+`$ and $`n_-`$.
 
 **Remark LW2 (free motion).** *Every world keeps its answer and moves at its own velocity $`P/m`$, and nothing else happens.*
 
-In zero-gap terms this is Proposition ZG6, and Bill Page made the point about superpositions on 10 November 2026. What parity adds is what the stripes *are*.
+In zero-gap terms this is Proposition ZG6, and Bill Page made the same point about superpositions on 10 November 2026. Parity adds an explanation of what the stripes *are*.
 
 ![David's zero-gap state, carried by worlds in straight lines](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_free.png)
 
 **Figure 2.** *David Cyganski's zero-gap state ([`zero_gap_superposition.md`](../supplement/zero_gap_superposition.md)), sampled with 7.8 million worlds ($`N_0 = 10^5`$; time in units $`ma^2/\hbar`$). (a), (d) Fraction of worlds saying yes. (b), (e) The two
 counts. (c), (f) Their difference, and the exact density of Proposition ZG2. Dotted in (f): the same run with the worlds of the gap dealt half and half.*
 
-- **At $`t = 0`$ the gap holds as many worlds as anywhere else.** They answer in stripes. At any one position the "yes" and the "no" stripes balance, so the probability there is zero.
+- **At $`t = 0`$ the gap contains as many worlds as any other region.** Their answers form stripes. At each position in the gap the "yes" and "no" stripes balance, so the probability of finding the particle there is zero.
 - **Then the stripes separate.** They lie at different momenta, so they travel different distances. By $`t = 1.5`$ they are side by side in position, and *that* is the fringe pattern.
-- **Without the stripes there are no fringes.** If the worlds of the gap answer at random, the two pulses spread and merely overlap. That is a mixture.
-- **The match is as good as counting allows.** The distance from the exact density is $`0.175`$, and counting noise alone would give $`0.176`$ (Part B of `demo_signs_as_parities.py`).
+- **Without the stripes there are no fringes.** If the worlds in the gap answer at random, the two pulses spread and merely overlap, as for a statistical mixture.
+- **The agreement is as good as sampling allows.** The distance from the exact density is $`0.175`$, and counting noise alone would give $`0.176`$ (Part B of `demo_signs_as_parities.py`).
 
-So interference needs no wave travelling with the particle and no interaction between worlds. It needs a particular pattern of answers to begin with, and motion.
+So interference requires neither a wave travelling with the particle nor any interaction between worlds. It requires only a particular initial pattern of answers, and motion.
 
 ---
 
 ## 3. The rule: drift and push
 
-A force changes the pattern. The rule is simplest when every world has a site on a lattice, and one bit holds its answer: 0 for yes, 1 for no.
+A force changes the pattern of answers. The rule is simplest when every world occupies a site of a lattice and its answer is stored in one bit: 0 for yes, 1 for no.
 
-**The lattice.** Row $`j`$, with $`j`$ negative or positive, has the momentum $`p_j = j\,h_p`$. Along a row the sites are $`h_x = h_p\,\Delta t/m`$ apart. The first bits are dealt from $`W`$ with the chances of LW1, as evenly as possible, like the dots
-of a printed grey. After that $`W`$ is not used again. For counting, 64 neighbours in a row form a *word*, and the words at one position form a *column*. The boundaries of the words stay where they are, and the worlds move through them.
+**The lattice.** Row $`j`$, with $`j`$ negative or positive, has the momentum $`p_j = j\,h_p`$. Along a row the sites are $`h_x = h_p\,\Delta t/m`$ apart. The initial bits are assigned from $`W`$ according to the probabilities of LW1, as evenly as possible, like the dots
+in a printed grey tone. $`W`$ is not used again after that. For counting, 64 neighbours in a row form a *word*, and the words at one position form a *column*. The boundaries of the words stay where they are, and the worlds move through them.
 
 **Definition LW3 (one step).** *One step $`\Delta t`$ consists of a push and a drift.*
 
 1. *Vote.* $`N_j`$ is the number of yes minus the number of no in the word of row $`j`$.
-2. *Flow.* Through the face between rows $`f - 1`$ and $`f`$ passes the amount $`z_f = \sum_{j} g(f - j)\,N_{j}`$ of yes, counted in changes of answer. The sum is over all rows of the column. Positive is towards larger momentum.
+2. *Flow.* Through the face between rows $`f - 1`$ and $`f`$ passes the amount $`z_f = \sum_{j} g(f - j)\,N_{j}`$ of yes, counted in changes of answer. The sum is over all rows of the column. A positive flow is towards larger momentum.
 3. *Gain.* The word of row $`j`$ gains $`z_j - z_{j+1}`$, which is added to its *remainder* $`r_j`$.
 4. *Change.* When $`r_j`$ passes $`+\tfrac12`$, a no of the word becomes a yes and $`r_j`$ falls by 1. When it passes $`-\tfrac12`$, a yes becomes a no and $`r_j`$ rises by 1. If several changes are due, several are made.
 5. *Drift.* The whole row $`j`$ moves by $`j`$ sites, which is exactly $`p_j\Delta t/m`$.
 
-**Every world coasts for ever at constant momentum, and all force is in the changing answers.** Nothing is born, nothing vanishes, nothing turns in time, and no world ever tunnels. A yes that is stopped by a barrier is handed on to rows with enough
+**Every world moves for ever at constant momentum; the entire effect of the force is in the changing answers.** No world is created or destroyed, none turns in time, and no world ever tunnels. Where a "yes" meets a barrier it cannot cross, the answer is passed on to worlds in rows with enough
 momentum to cross.
 
 The weights are fixed by the potential. With $`n`$ rows, half-chords $`Y_k = \pi\hbar k/(n h_p)`$, $`0 < \lvert k\rvert < n/2`$, and a small step,
@@ -178,31 +180,31 @@ g(u) \approx -\frac{\Delta t}{4\hbar\,n}\sum_{k}\frac{V(X + Y_k) - V(X - Y_k)}{\
 The program uses the expression that is exact for a step of any length (Part A1 of `demo_parity_bits.py`). This is the current of Proposition IL1, with the whole force in it, classical part included.
 
 - **Newton.** If $`V`$ is at most quadratic the difference is $`2Y_kV'(X)`$, and the push only shifts the pattern of votes by $`-V'(X)\Delta t`$ (A2).
-- **What is quantum mechanical is the reach.** At a barrier, rows far from the face count too (figure 3b).
+- **The quantum mechanical feature is the range of the interaction.** At a barrier, rows far from the face also contribute (figure 3b).
 
 ![A column of words, the weights, and a remainder](https://raw.githubusercontent.com/billpage/wpmw/output/figures/parity_bits_push.png)
 
 **Figure 3.** *A Gaussian barrier (§6) at $`t = 7`$, position $`x = -0.52`$. (a) Rows near $`p = 1`$. (b) The weights $`g`$, each curve divided by its largest value. (c) The remainder of the marked word.*
 
-**The remainder is a debt.** In the column of figure 3 no word gains more than 0.12 of a change in that step (Part B). Leap years work the same way: a quarter of a day is owed each year, and a whole day is inserted when enough is owed.
+**The remainder is like a debt.** In the column of figure 3 no word gains more than 0.12 of a change in that step (Part B). Leap years work in a similar way: about a quarter of a day is owed each year, and a whole day is inserted when enough has accumulated.
 
 **Proposition LW4 (what a push keeps).** *(a) The number of worlds at a site is always one. (b) In each column $`\sum_j (N_j + 2r_j)`$ does not change. (c) The changes made in a word up to any time equal the gains it received, up to the change of its remainder,
 which is at most one as long as no word is full.*
 
 *Proof.* (a) No step moves a world to an occupied site. (b) A change alters $`N_j`$ by 2 and $`r_j`$ by $`-1`$, and the gains of a column add up to zero (Lean: `push_conserves`). (c) Lean: `flips_track`, `remainder_le_half`. $`\square`$
 
-Yes minus no *alone* is not conserved exactly. The remainders belong to the state. Whose they are is the next question.
+Yes minus no *alone* is not conserved exactly. The remainders are part of the state. The next question is what they belong to.
 
 ---
 
 ## 4. What is owed, and to whom
 
-In LW3 the remainder is *silent*, because the flow is made by the votes alone, and it *stays* at its place while the worlds drift past. Bill Page suspected that it belongs to the worlds. Two things can be changed.
+In LW3 the remainder is *silent*, because only the votes generate the flow, and it *stays* where it is while the worlds drift past. Bill Page suspected that it belongs to the worlds. Two features of the rule can be changed.
 
-- **It acts:** the flow is made by $`N_j + 2r_j`$, so that remainders push on other words as votes do.
+- **It acts:** the flow is generated by $`N_j + 2r_j`$, so that remainders affect other words as votes do.
 - **It is carried:** at each drift every world takes $`1/64`$ of the remainder of its word along.
 
-All four rules conserve $`\sum(N + 2r)`$ exactly. Part I ran each 16 times.
+All four combinations conserve $`\sum(N + 2r)`$ exactly. In Part I each was run 16 times.
 
 | the remainder | barrier, $`h_p, \Delta t`$ = 0.125, 0.02 | 0.0625, 0.02 | 0.0625, 0.01 | well: purity at $`t = 48`$, finest | double well: rms error, finest |
 |---|---|---|---|---|---|
@@ -214,27 +216,27 @@ All four rules conserve $`\sum(N + 2r)`$ exactly. Part I ran each 16 times.
 
 The exact values are 0.4997, 1 and 0. "Finest" is $`h_p = 0.0625`$ with $`\Delta t = 0.01`$ for the well and $`0.005`$ for the double well; §6 describes the problems.
 
-**Both or neither.** The two half-way rules have an error at the barrier that finer lattices do not remove, and the third row also gains purity that it should not have. The first and the last rule approach the exact values, and these tests do not choose
-between them. A plausible reason, not proved, is that a remainder that acts but stays pushes from a place its worlds have left, and one that travels in silence is missing from the force where its worlds now are.
+**Change both features or neither.** The two intermediate rules have an error at the barrier that finer lattices do not remove, and the third row also shows a spurious gain in purity. The first and last rules approach the exact values, and these tests do not decide
+between them. A plausible explanation, not proved, is that a remainder that acts but stays put acts from a position its worlds have left, while one that travels silently is missing from the force at the position its worlds have reached.
 
-So what is owed *can* belong to the worlds, if it does so completely. What it then is, follows from a line of algebra.
+So what is owed *can* belong to the worlds, provided it both acts and travels with them. A line of algebra then shows what kind of quantity it is.
 
 **Proposition LW5 (when the remainder acts, the changes do not).** *Let the flow be made by the totals $`a_j = N_j + 2r_j`$. Then a push changes $`a_j`$ to $`a_j + 2(z_j - z_{j+1})`$, whichever answers are changed.*
 
 *Proof.* A change adds 2 to $`N_j`$ and takes 1 from $`r_j`$ (Lean: `flips_invisible`). $`\square`$
 
-The remainder then counts in the same way as a vote and in the same units. Nothing in the rule makes it an energy or a pressure of another kind. It is a *fraction of an answer*. But it is still shared: the program averages it over the 64 worlds of a word at every step.
+The remainder then counts in the same way as a vote, and in the same units. Nothing in the rule makes it a different kind of quantity, such as an energy or a pressure. It is a *fraction of an answer*. It is still shared, however: at every step the program averages it over the 64 worlds of a word.
 
 ---
 
 ## 5. Leaning
 
-Can each world have its own fraction, at the price of one more bit? It can, and nothing is added to the storage, because the shared remainder already takes one 64-bit number for each word of 64 worlds.
+Can each world have its own fraction, at the price of one more bit? It can, and no extra storage is needed, because the shared remainder already takes a 64-bit number for each word of 64 worlds.
 
 **Definition LW6 (a large and a small answer).** *Each world has a large answer $`s = \pm1`$ and a small one $`c = \pm1`$, its* leaning. *Its value is $`v = s + c/K`$, with $`K`$ a power of 2. Both bits drift with the world, and the sum of the values in a word
 makes the flow, as votes do in LW3. The flow through each face is rounded at random to whole changes of a small answer. There is no other remainder.*
 
-What happens when leanings add up? Two kinds of rule were tried.
+What should happen when leanings accumulate? Two kinds of rule were tried.
 
 - **Trade in the word.** $`K`$ small changes are exchanged for one change of a large answer, like coins for a note. The trade is made *late*, when all 64 small answers are used up, or *when paid*, as soon as the small answers of the word are $`K`$ changes away from balance.
 - **The ladder.** With $`K = 2`$ the four values are evenly spaced, and no trade is needed. A world steps up or down *for itself* (figure 4a):
@@ -250,7 +252,7 @@ What happens when leanings add up? Two kinds of rule were tried.
 
 *Proof.* This is adding one in binary; there are three cases (Lean: `rung_stepUp`, `answer_changes`). $`\square`$
 
-One choice is left: which worlds of a word take the steps that are due. It can be *any* world, or *leaning worlds first*: for steps up, those that say no and lean to yes.
+One choice remains: which worlds of a word take the steps that are due. It can be *any* world, or *leaning worlds first*, meaning, for steps up, those that say no but lean to yes.
 
 ![The ladder, and the double well by rule](https://raw.githubusercontent.com/billpage/wpmw/output/figures/parity_bits_two.png)
 
@@ -273,22 +275,22 @@ The finest lattice, with words 0.02 wide (Part J, 16 runs). The shared remainder
 - **Where words trade, the leaning matters little.** With the late trade it could hardly matter at all, because by then all worlds of the word lean the same way.
 - **The smaller bit is not the better one.** At 1/32 the purity stays about five per cent low on every lattice tried, and the error in the double well hardly falls.
 
-*Why "any world" fails* is only partly understood. In a separate check (one run each, to $`t = 20`$, in Claude's workspace) the noise in the empty part of phase space grew faster with any world, to 15.0 against 10.8 out of 96 per word, and more steps were lost
+Why choosing *any world* fails is only partly understood. In a separate check (one run each, to $`t = 20`$, in Claude's workspace) the noise in the empty part of phase space grew faster with any world, to 15.0 against 10.8 out of 96 per word, and more steps were lost
 because a word was on its last rung, 557 against 32. In both cases the noise was still growing (LW-SP3).
 
 **What it costs.** One run of the ladder scatters by 0.004 at the barrier, more than ten times as much as with the shared remainder, because the flow is rounded to half answers.
 
-**Why not more bits?** If each world had a private remainder without rounding, a real number, its value would change only by the gains, and the gains depend only on the values (LW5). The answers would then influence nothing, and each world would in effect carry a
-value of $`W`$. That is the row "a real number at each site" of §4: an ordinary calculation with a wave function. With one coarse bit more, the answers still do most of the work.
+**Why not use more bits?** Suppose each world had its own remainder as an unrounded real number. Its value would change only through the gains, and the gains depend only on the values (LW5). The answers would then influence nothing, and each world would in effect carry a
+value of $`W`$. That is the row "a real number at each site" of §4, which is just an ordinary calculation with a wave function. With only one additional coarse bit, the answers still do most of the work.
 
-**Which world changes its mind?** The choice is no longer arbitrary: it is one that already leans the new way. What remains arbitrary is the choice among several that do, which is still pseudo-random, and the rounding of the flow (LW-SP1). The ladder is the version in
-which a leaning is most fully a world's own. The late trade is the more accurate one. Neither has been adopted.
+**Which world changes its answer?** The choice is no longer arbitrary: it is a world that already leans the new way. What remains arbitrary is the choice among several such worlds, which is still made pseudo-randomly, and the rounding of the flow (LW-SP1). The ladder is the version in
+which a leaning belongs most completely to an individual world. The late trade is the more accurate version. Neither has been adopted.
 
 ---
 
 ## 6. Does it work?
 
-**Three test problems,** $`\hbar = m = 1`$, all with one particle on a line. Schrödinger's equation is used only to deal the first answers and to check the end result.
+**Three test problems,** $`\hbar = m = 1`$, all with one particle on a line. Schrödinger's equation is used only to assign the initial answers and to check the final result.
 
 - *Barrier:* step 30's Gaussian, height 0.75 and width 0.5. The exact transmission is 0.4997, and Newton's law alone gives 0.251.
 - *Anharmonic well:* $`V = \tfrac12\omega^2x^2 + V_1\sin kx`$ with $`\omega = 0.4`$, $`V_1 = 0.5`$, $`k = 1`$ (steps 28 and 30). *Purity* is $`2\pi\hbar\int W^2`$ divided by its exact value. A fall means lost interference.
@@ -311,9 +313,9 @@ which a leaning is most fully a world's own. The late trade is the more accurate
 | no remainders, flow rounded at random | $`0.495 \pm 0.002`$ | 0.009 |
 | remainders thrown away | $`0.9233 \pm 0.0001`$ | 0.0003 |
 
-- *Without the remainder the barrier disappears.* In the last row no answer ever changes, and the packet moves freely.
-- *A memory is not strictly needed.* Whole changes drawn at random with the right mean also give the barrier, with ten times the scatter.
-- *The low noise is a technique.* It comes from the even start, not from the model.
+- *If remainders are discarded, the barrier disappears.* In the last row no answer ever changes, and the packet moves freely.
+- *A memory is not strictly necessary.* Whole changes drawn at random with the correct mean also reproduce the effect of the barrier, with ten times the scatter.
+- *The low noise is due to a numerical technique.* It comes from the even initial assignment, not from the model.
 
 **Anharmonic well** (Part D, 8 runs each, purity).
 
@@ -324,9 +326,9 @@ which a leaning is most fully a world's own. The late trade is the more accurate
 | 0.08 | 0.0625 | $`1.001 \pm 0.002`$ | $`0.995 \pm 0.002`$ | $`0.984 \pm 0.002`$ | $`0.936 \pm 0.004`$ |
 | 0.04 | 0.0625 | $`1.004 \pm 0.001`$ | $`1.002 \pm 0.002`$ | $`1.001 \pm 0.003`$ | $`0.988 \pm 0.001`$ |
 
-Step 30's rule gives 0.995, 0.904 and 0.821 at $`t = 6`$, 12 and 24. It loses interference because a positon and a negaton that share a cell are removed, along with whatever $`W`$ does inside the cell (IL-SP1). Here nothing is ever removed. Purity alone could hide a wrong state, so the overlap with the exact $`W`$ was measured too: 0.999 at $`t = 24`$ for the last row.
+By comparison, step 30's rule gives 0.995, 0.904 and 0.821 at $`t = 6`$, 12 and 24. It loses interference because a positon and a negaton that share a cell are removed, together with any variation of $`W`$ inside the cell (IL-SP1). Here nothing is ever removed. Since purity alone could conceal a wrong state, so the overlap with the exact $`W`$ was measured too: 0.999 at $`t = 24`$ for the last row.
 
-What loss remains comes from the place where a change lands. It cannot be at a wrong momentum, but it can be at a wrong place within its word, and the last loss shrinks with the width of the word. With a real number at each site in place of a bit, nothing is lost up to $`t = 48`$ (the ratio is
+The remaining loss comes from where a change is made. It cannot be at the wrong momentum, but it can be at the wrong position within its word, and this loss shrinks with the width of the word. With a real number at each site in place of a bit, nothing is lost up to $`t = 48`$ (the ratio is
 1.016 to 1.032, an error of the grid).
 
 **Double well** (Part F, 4 runs for each lattice, rule LW3).
@@ -339,18 +341,18 @@ What loss remains comes from the place where a change lands. It cannot be at a w
 | 0.04 | 0.0625 | 0.54 MB | 0.013 |
 | 0.02 | 0.0625 | 1.08 MB | 0.0077 |
 
-**The error about halves with the width of the word, and Royer's $`2/h`$ is enough.** The filling cannot become uneven, by LW4(a). §7 shows why that matters.
+**Halving the width of the word roughly halves the error, and a background at Royer's density $`2/h`$ is sufficient.** By LW4(a) the filling cannot become uneven. §7 shows why that matters.
 
 ![Purity by cell, and the double well](https://raw.githubusercontent.com/billpage/wpmw/output/figures/parity_bits_results.png)
 
 **Figure 6.** *(a) Purity in the anharmonic well, on the lattice and with worlds at free positions (§6.2). (b) The double well on the lattice.*
 
-**On a GPU** each word can be updated independently. The same integer arithmetic on a GTX 980 Ti gives the same bits as on the processor (Part G), at about $`10^{11}`$ worlds times steps per second, some 20 times as fast as twelve threads of that machine's processor. 2400 steps of the finest double well take 0.22 s.
+**On a GPU** the words can be updated independently. The same integer arithmetic on a GTX 980 Ti gives the same bits as on the processor (Part G), at about $`10^{11}`$ worlds times steps per second, some 20 times as fast as twelve threads of that machine's processor. 2400 steps of the finest double well take 0.22 s.
 
 ### 6.2 Worlds at free positions
 
-The first version of this reading had no lattice. Every world followed Newton's path, and the quantum part of the push was carried by exchanges of signs between neighbours in momentum (figure 1b; Lean: `exchange_net`, `exchange_number`), counted in cells. That version loses interference, and the loss is
-an error of the cells (Part E, 4 runs each, purity in the anharmonic well):
+The first version of reading A had no lattice. Every world followed Newton's path, and the quantum part of the push was carried by exchanges of signs between neighbours in momentum (figure 1b; Lean: `exchange_net`, `exchange_number`), counted in cells. That version loses interference, and the loss is
+a discretisation error due to the cells (Part E, 4 runs each, purity in the anharmonic well):
 
 | cells | worlds per cell | $`t = 6`$ | $`t = 12`$ | $`t = 24`$ |
 |---|---|---|---|---|
@@ -359,7 +361,7 @@ an error of the cells (Part E, 4 runs each, purity in the anharmonic well):
 | $`0.125\times0.0625`$ | 199 | $`0.917 \pm 0.002`$ | $`0.846 \pm 0.001`$ | $`0.757 \pm 0.001`$ |
 | $`0.0625\times0.03125`$ | 199 | $`0.9505 \pm 0.0002`$ | $`0.9066 \pm 0.0003`$ | $`0.844 \pm 0.001`$ |
 
-More worlds do not reduce it. Smaller cells do, by about a third for each halving. The cause is that each exchange hands a sign to a partner at a random place in the next cell, which is a small random step.
+Adding worlds does not reduce the loss. Smaller cells do, by about a third for each halving. The cause is that each exchange passes a sign to a partner at a random position in the neighbouring cell, which amounts to a small random step.
 
 *The same in the double well*, two tunnelling periods, 80 worlds in each cell (`src/study_double_well.py`, sets 3 and 4):
 
@@ -370,18 +372,18 @@ More worlds do not reduce it. Smaller cells do, by about a third for each halvin
 | $`0.0625\times0.05`$ | 4 | $`0.722 \pm 0.002`$ | $`0.389 \pm 0.005`$ | $`0.265 \pm 0.003`$ | 0.16 |
 | $`0.03125\times0.025`$ | 3 | $`0.835 \pm 0.002`$ | $`0.549 \pm 0.002`$ | $`0.379 \pm 0.009`$ | 0.11 |
 
-- **The loss shrinks with every halving, but recovery is not reached.** Two periods is a long time, and even the finest cells lose most of the purity by the end. At $`t = 15`$ the logarithm of the purity falls by 42 to 45 per cent for each of the last two halvings, close to the half that a loss proportional to the width would give.
+- **The loss shrinks with every halving, but full recovery is not reached.** Two periods is a long time, and even the finest cells lose most of the purity by the end. At $`t = 15`$ the logarithm of the purity falls by 42 to 45 per cent for each of the last two halvings, close to the half that a loss proportional to the width would give.
 - **More worlds do not help here either.** Four times as many on the second row give 0.224 in place of 0.220 at the same step.
 - **The step must shrink with the cells.** A cell cannot exchange more worlds than it holds. The table has a step of 0.005, except for 0.02 in the first row. At a step of 0.02 the force moves 2.4 of the finest cells in one step, and the error there is 0.15 in place of 0.11.
-- **Free positions are an expensive way to compute this.** The finest cells took 11 million worlds and more than two hours for each run, and reach 0.11. The coarsest lattice of §6.1, with 0.07 MB of bits, reaches 0.053.
+- **Using free positions is an expensive way to compute this.** The finest cells took 11 million worlds and more than two hours for each run, and reach 0.11. The coarsest lattice of §6.1, with 0.07 MB of bits, reaches 0.053.
 
-That the loss goes all the way to zero with free positions has not been shown.
+It has not been shown that with free positions the loss vanishes in the limit of small cells.
 
 ---
 
 ## 7. The alternative: permanent answers
 
-The rule of §3 gives up permanent signs. One can keep them, and bend the paths instead. Classically a force $`-V'(X)`$ carries every world. Quantum mechanics adds a further current of net sign in momentum, $`J_q`$: the current of IL1 less its classical part. It vanishes when the potential is at most
+The rule of §3 gives up permanent signs. One can instead keep the signs permanent and let the paths bend. Classically every world is moved by the force $`-V'(X)`$. Quantum mechanics adds a further current of net sign in momentum, $`J_q`$, equal to the current of IL1 minus its classical part. It vanishes when the potential is at most
 quadratic.
 
 ```math
@@ -400,31 +402,31 @@ quadratic.
 
 *Proof.* The two currents differ by $`-V'W + J_q`$ and add up to $`-V'(X)\,(2/h)`$, which does not depend on $`P`$ (Lean: `cur_diff`, `cur_sum`). $`\square`$
 
-These equations say how many worlds of each kind go where. They do not say which. There are two natural choices. In **reading A** the paths are given in advance and answers change (§§3 to 6). In **reading B** each kind of world flows at its own velocity and keeps its answer,
+These equations determine how many worlds of each kind go where, but not which individual worlds. There are two natural choices. In **reading A** the paths are fixed in advance and the answers change (§§3 to 6). In **reading B** each world keeps its answer, and each kind of world flows with its own velocity,
 
 ```math
 \frac{dX}{dt} = \frac{P}{m} ,\qquad
 \frac{dP}{dt} = -V'(X) \pm \frac{J_q}{2n_\pm} = -V'(X) \pm \frac{J_q}{2/h \pm W} .
 ```
 
-The last term is a quantum force that all the worlds at $`X`$ exert together, in opposite directions on "yes" and "no" worlds.
+The last term is a quantum force exerted collectively by all the worlds at $`X`$, acting in opposite directions on "yes" and "no" worlds.
 
 **Proposition LW9 (the force is finite).** *The quantum force on a "yes" ("no") world is finite except where $`p_+`$ ($`p_-`$) is zero, that is, where the state is exactly odd (even) about that very point.*
 
 *Proof.* RP1 with the formula above (Lean: `force`, `dens_pos`). $`\square`$
 
-A special state can have such points: the centre of a Gaussian packet is one, for "no" worlds. The usual way to give $`W`$ trajectories is $`dP/dt = J/W`$ (Donoso and Martens 2001), which is infinite on whole curves, wherever $`W = 0`$. For that reason Oliva, Kakofengitis and Steuernagel (2018) conclude that
-anharmonic systems have no trajectories in phase space. There is no conflict. Their trajectories would belong to $`W`$. These belong to $`n_+`$ and $`n_-`$, which do not vanish where $`W`$ does.
+Special states do have such points: for "no" worlds the centre of a Gaussian packet is one. The usual way to define trajectories for $`W`$ is $`dP/dt = J/W`$ (Donoso and Martens 2001), which is infinite on whole curves, wherever $`W = 0`$. For that reason Oliva, Kakofengitis and Steuernagel (2018) conclude that
+anharmonic systems have no trajectories in phase space. There is no conflict: the trajectories they consider belong to $`W`$, whereas those here belong to $`n_+`$ and $`n_-`$, which do not vanish where $`W`$ does.
 
 ![The same four worlds in the two readings](https://raw.githubusercontent.com/billpage/wpmw/output/figures/signs_as_parities_tracks.png)
 
 **Figure 7.** *Four worlds meeting a barrier, the same four in both panels, chosen to show the effect. In (b) the two "yes" worlds cross although Newton would turn them back, and the two "no" worlds are held back although Newton would let them cross.*
 
-That is tunnelling in reading B. Of 2809 "yes" worlds followed from the incoming packet, 32.0 per cent cross instead of Newton's 25.2; of 1191 "no" worlds, 20.2 instead of 32.6. Both raise the excess on the far side.
+This is how tunnelling appears in reading B. Of 2809 "yes" worlds followed from the incoming packet, 32.0 per cent cross instead of Newton's 25.2; of 1191 "no" worlds, 20.2 instead of 32.6. Both changes increase the excess of "yes" over "no" on the far side.
 
 **Remark LW10 (two of three).** *Of paths given in advance by Newton, permanent signs and quantum mechanics, one can have any two. All three hold together only when $`J_q = 0`$, for instance in free or harmonic motion.*
 
-So the trajectory does not disappear, but it is not unique either. More than that: some or all of the classical force can be moved from the motion into the push, and $`W`$ and the even filling stay the same. §3 moves all of it. No observation picks out *the* path of a world, much as none picks out a gauge. This agrees with Proposition FL10 of
+So trajectories do not disappear, but neither are they unique. Moreover, some or all of the classical force can be transferred from the motion to the push while $`W`$ and the even filling remain unchanged; §3 transfers all of it. No observation singles out *the* path of a world, much as none singles out a gauge. This agrees with Proposition FL10 of
 step 27.
 
 ### 7.1 For short times it works
@@ -434,7 +436,7 @@ step 27.
 **Figure 8.** *Worlds at free positions. (a) A packet after meeting a barrier. (b) The anharmonic well: purity. The lines for step 30's rule and for parent events, its predecessor, are taken from step 30 §7.4; all use cells $`0.25\times0.125`$, and by §6.2 the loss in reading A belongs to them. (c), (d) $`W`$ in that well after 24
 time units, exact and simulated; only the oval region was filled with worlds.*
 
-The classical force can act in flight or be part of the push. Transmission at the barrier (Part C, $`N_0 = 10^4`$, cells $`0.25\times0.0625`$), and purity in the anharmonic well (Part D, $`N_0 = 2\times10^4`$, 8 runs for B and 4 for A; there "whole force" means that of the sine):
+The classical force can act on worlds as they move ("in flight") or be included in the push. Transmission at the barrier (Part C, $`N_0 = 10^4`$, cells $`0.25\times0.0625`$), and purity in the anharmonic well (Part D, $`N_0 = 2\times10^4`$, 8 runs for B and 4 for A; there "whole force" means that of the sine):
 
 | | transmission | runs | purity, $`t = 6`$ | $`t = 12`$ | $`t = 24`$ |
 |---|---|---|---|---|---|
@@ -443,7 +445,7 @@ The classical force can act in flight or be part of the push. Transmission at th
 | A, classical force in flight | $`0.484 \pm 0.006`$ | 8 | $`0.962 \pm 0.007`$ | $`0.875 \pm 0.008`$ | $`0.783 \pm 0.003`$ |
 | A, whole force by exchange | $`0.495 \pm 0.006`$ | 8 | $`0.858 \pm 0.006`$ | $`0.754 \pm 0.006`$ | $`0.628 \pm 0.009`$ |
 
-Reading B keeps the interference, because nothing is removed and cells are used only for counting. It has two faults.
+Reading B preserves the interference, because nothing is removed and the cells are used only for counting. It has two shortcomings.
 
 - **Noise.** One barrier run with $`N_0 = 10^4`$ has 830 000 worlds, and its transmission scatters by about 0.013. Step 30's rule at $`N_0 = 10^5`$ uses about a fifth as many worlds and scatters by about 0.001.
 - **An error at finite size,** because $`2/h \pm W`$ has to be counted in cells. With the whole force by push it is the square of the cell width plus a term in one over the number $`n`$ of worlds per cell. With $`s`$ the cell area in units of the coarse cell, 2352 runs fit $`T = T_0 + 0.012\,s + 0.14/n`$ and give $`T_0 = 0.5008 \pm 0.0008`$. Without
@@ -459,7 +461,7 @@ The first column extrapolates to 0.4998. The second changes sign on the way and 
 
 ### 7.2 For long times its filling fails
 
-In the double well reading B is right for about half a period. Then the filling becomes uneven, $`\lvert W\rvert`$ exceeds $`2/h`$ in places, and at the end the packet is in the wrong well.
+In the double well reading B is accurate for about half a period. Then the filling becomes uneven, $`\lvert W\rvert`$ exceeds $`2/h`$ in places, and by the end of the run the packet is in the wrong well.
 
 **Proposition LW11 (an uneven filling).** *Let the worlds have density $`B + \sigma`$ instead of $`B = 2/h`$, so that $`n_\pm = \tfrac12(B + \sigma \pm W)`$, while the force on them is that of LW9, $`\pm J_q/(B \pm W)`$. Then*
 
@@ -470,9 +472,9 @@ In the double well reading B is right for about half a period. Then the filling 
 
 *Proof.* Multiply densities by forces and add or subtract (Lean: `uneven_net`, `uneven_sum`). $`\square`$
 
-So $`\sigma = 0`$ is a solution, but nothing restores it. An unevenness is carried along and squeezed together, and most strongly where $`\lvert W\rvert`$ is close to $`B`$. A packet at rest in a well is at that limit all the time.
+So $`\sigma = 0`$ is a solution, but nothing restores it. Any unevenness is carried along and compressed, most strongly where $`\lvert W\rvert`$ is close to $`B`$. A packet at rest in a well is at that limit all the time.
 
-**A deeper background helps.** Let the worlds fill phase space at $`\nu\cdot 2/h`$, with a fraction $`\tfrac12(1 + \tfrac{h}{2}W/\nu)`$ of yes. Then $`B`$ is replaced by $`\nu B`$, and $`W`$ never comes near it. Without noise, on cells $`0.125\times0.1`$:
+**A deeper background helps.** Let the worlds fill phase space with density $`\nu\cdot 2/h`$, with a fraction $`\tfrac12(1 + \tfrac{h}{2}W/\nu)`$ of yes. Then $`B`$ is replaced by $`\nu B`$, and $`W`$ never comes near it. Without noise, on cells $`0.125\times0.1`$:
 
 | depth $`\nu`$ | rms error of the chance on the right, two periods | the same, 4 times the lattice points |
 |---|---|---|
@@ -511,14 +513,14 @@ shrinks with the cells (§6.2), and on a lattice reading A follows the curve (fi
 
 At depth 4 the counted force gives 0.010 on the finer cells with 72 worlds in each. At depth 1 it does not help (0.47).
 
-**What this costs.** At depth 2 only half of the worlds answer Royer's question, and the rest in effect toss a coin. This is the question of the depth of the sea again (step 24), but only for those who want permanent signs with smooth paths. The need for a deeper background is a property of reading B and not of worlds that answer.
+**What this costs.** At depth 2 only half of the worlds effectively answer Royer's question, while the rest are as good as coin tosses. This raises again the question of the depth of the sea (step 24), but only if one wants permanent signs with smooth paths. The need for a deeper background is a property of reading B, not of the idea of worlds that answer.
 
 ### 7.3 The two readings on a lattice
 
 **Remark LW12 (two readings, one operation).** *Two bits of a column that are exchanged can be read as two worlds that swap answers, or as two worlds that swap places. The array cannot tell the difference.*
 
-The second is reading B with jumps in place of a bent path. So the choice between the readings is a choice of what a world *is*, and the numbers of §6.1 do not make it. They do say that the simple version, straight paths and changing answers, passes the test that permanent signs with a smooth force fail. With leaning (§5) even
-this choice narrows: a step on the ladder changes one world by itself, and is not an exchange of two.
+The second description is reading B with jumps instead of bent paths. So choosing between reading A and reading B means deciding what a world *is*, and the numbers of §6.1 do not decide it. They do show that the simpler version, with straight paths and changing answers, passes the test that permanent signs with a smooth force fail. With leaning (§5) the
+difference is less symmetric: a step on the ladder changes a single world and is not an exchange between two.
 
 ---
 
@@ -535,14 +537,14 @@ this choice narrows: a step on the ladder changes one world by itself, and is no
 | the background: $`2/h`$, set by $`\hbar`$; deeper for reading B | none | the sea of aligned pairs | a free number $`B`$ |
 | a world's sign: changes, when it leans the new way | is its direction of time | permanent (WC6) | permanent |
 
-The mean is the same in every column (FL10). The last column is this note's reading of David Cyganski's August 2026 memo, slides and call of 10 November. His observation that $`W + 2/h`$ is a non-negative solution of the QLE is one root of this model: $`W + 2/h = 2n_+`$. Royer came upon the same sum in 1989, as a two-slit count (supplement
-§2.6). What is new here is that parity gives the background a meaning, and that the negatons take part.
+The mean evolution is the same in every column (FL10). The last column is this note's reading of David Cyganski's August 2026 memo, slides and call of 10 November. His observation that $`W + 2/h`$ is a non-negative solution of the QLE is one of the origins of this model: $`W + 2/h = 2n_+`$. Royer encountered the same sum in 1989, as a two-slit count (supplement
+§2.6). What is new here is that parity gives the background a physical meaning, and that negatons participate.
 
 Beyond this repository:
 
-- **Hall, Deckert and Wiseman (2014)** also have permanent worlds with a force between them, but in ordinary space and without signs. Reading B is the nearer relative.
+- **Hall, Deckert and Wiseman (2014)** also have permanent worlds with forces between them, but in ordinary space and without signs. Of the two versions here, reading B is closer to theirs.
 - **Donoso and Martens (2001)** move an ensemble with $`J/W`$; see LW9.
-- **Lattice gases** share the form of LW3: bits that move by whole sites and then change by a rule. Theirs is local. Here a whole column takes part.
+- **Lattice gases** share the structure of LW3: bits move by whole sites and then change according to a rule. In lattice gases the rule is local; here a whole column takes part.
 
 A short search found no published model in which the even and odd populations have worlds of their own.
 
@@ -554,25 +556,25 @@ A short search found no published model in which the even and odd populations ha
 
 | picture | what fits | what does not |
 |---|---|---|
-| **A ball in a double well, shaken by noise** (Bill Page). Two valleys are the two answers. The leaning says which side of its valley the ball is on, and the push of the other worlds tilts the landscape. | A ball near the ridge crosses first, which is exactly "leaning worlds first". | The rule has no valley: a world that is left alone stays on its rung. Its only noise is the rounding of the flow. |
+| **A ball in a double well, shaken by noise** (Bill Page). Two valleys are the two answers. The leaning says which side of its valley the ball is on, and the push of the other worlds tilts the landscape. | A ball near the ridge crosses first, which is exactly "leaning worlds first". | The rule has no valleys: an undisturbed world stays on its rung. The only noise comes from the rounding of the flow. |
 | **A four-valued logic** (Bill Page): not possible, not certain, possible, certain; or known and not known. | Łukasiewicz's many-valued logics have evenly spaced truth values. With four, they are $`0, \tfrac13, \tfrac23, 1`$, and these are $`(v + \tfrac32)/3`$. | Belnap's better-known four values, true, false, both and neither, do not lie on a line. And no world here ever combines answers with "and" or "or". |
 | **Voters.** The large answer is the vote and the leaning is the mood. | Swing voters change first. The words *vote*, *yes* and *leaning* already belong to it. | Voters are not moved by a whole column at once, with weights computed from a potential. |
 | **A spin 3/2 in a magnetic field.** | Its four levels are $`-\tfrac32, -\tfrac12, +\tfrac12, +\tfrac32`$, and a transition is a step of 1. | The agreement is in the numbers only. No superposition of rungs occurs, and nothing rotates. |
 | **A counter in binary.** | It is exact (LW7): a change of the large answer is a carry. | It says how, and not why. |
 
-- **The first picture can be tested,** because it adds something. If leaning is a position in a potential, a world should relax towards the bottom of its valley when it is not pushed. A rule with such a relaxation would differ from LW6, and might curb the noise that still grows (LW-SP2).
-- **The second picture suggests a question.** Which of the four words describes a world that says no and leans to yes: "not certain", or "not known"? The first is about the world and the second about somebody who asks. An answer in LW1 is a relation to the whole state, so a leaning may be a statement about how far the *other* worlds have already moved.
+- **The first picture can be tested,** because it makes an additional prediction. If leaning is a position in a potential, an unpushed world should relax towards the bottom of its valley. A rule with such a relaxation would differ from LW6, and might curb the noise that still grows (LW-SP2).
+- **The second picture suggests a question.** Which of the four words describes a world that says no and leans to yes: "not certain", or "not known"? The first is a statement about the world and the second about someone who asks. Since an answer in LW1 is a relation to the whole state, a leaning may reflect how far the *other* worlds have already moved.
 
 ---
 
 ## 10. What this does not explain
 
-- **Why is probability an excess?** The rule "yes minus no" is a postulate. David Cyganski's objection to a sea of worlds that "don't count" is softened here, since background worlds take part and answer the same question as all the others, but it is not removed.
-- **What is a world asked, and by whom?** The laboratory asks one question at one point, and one system gives one answer. The model has every world hold its answer ready, whether or not anyone asks. That is an addition to quantum mechanics, and Royer would not have made it: for him the outcome does not tell what was there before (supplement §2.5).
-- **Does it explain Bell's inequality?** No. The four settings of the supplement's §3.3 are four points of the space of two particles, so they concern four different groups of worlds, and each group has the right fraction of yes. Nothing contradicts the $`2.19`$ found there. But a pair in the laboratory chooses its answer after the settings are chosen, and
-  the model has no account yet of how a measurement picks a world.
-- **Where does the push come from?** Its strength is still read from the potential across a chord (IL-SP6), and it depends on a whole column at once, over all momenta. That is the reach of the quantum term of the QLE, and no reading removes it.
-- **Not every pattern of answers is a quantum state.** The start has to be admissible, as in every model of this project.
+- **Why is probability given by an excess?** The rule "yes minus no" is a postulate. David Cyganski objects to a sea of worlds that "don't count". The objection is weaker here, since background worlds participate and answer the same question as all the others, but it is not removed.
+- **Who asks a world its question?** In the laboratory one asks one question about one point, and one system gives one answer. In the model every world has its answer ready, whether or not anyone asks. That is an addition to quantum mechanics, and Royer would not have made it: for him an outcome does not show what was there before (supplement §2.5).
+- **Does it explain Bell's inequality?** No. The four settings of the supplement's §3.3 are four points of the space of two particles, so they concern four different groups of worlds, and each group has the right fraction of yes. Nothing contradicts the $`2.19`$ found there. But in the laboratory a pair yields its answer only after the settings have been chosen, and
+  the model does not yet explain how a measurement selects a world.
+- **Where does the push come from?** Its strength is still determined by potential differences across a chord (IL-SP6), and it depends on a whole column at once, over all momenta. This reflects the non-local quantum term of the QLE, which neither version removes.
+- **Not every pattern of answers corresponds to a quantum state.** The initial pattern has to be admissible, as in every model of this project.
 
 ---
 
@@ -581,18 +583,18 @@ A short search found no published model in which the even and odd populations ha
 - **LW-SP1.** *Which leaning world changes?* Several worlds of a word usually lean the new way, and a pseudo-random choice picks among them. So does the rounding of the flow. If every world has a definite answer, what decides?
 - **LW-SP2.** *What is a leaning?* A position in a potential, a degree of certainty, or a count (§9)? A rule with relaxation would test the first. Is the ladder or the trade in the word the better model of it?
 - **LW-SP3.** *Long times.* The noise on the ladder was still growing at $`t = 20`$ under both choices of world. Does it level off? Why exactly does "any world" fail?
-- **LW-SP4.** *The leanest background.* Most of the noise comes from worlds far from the state. How much of phase space has to be filled?
-- **LW-SP5.** *More particles.* In $`n`$ dimensions the background has density $`(2/h)^n`$ and fills the whole space, which is worse than step 30. For two particles on a line the array is squared, about $`10^{13}`$ bits at the resolution of the barrier run, so a much coarser lattice is needed. There is one sign for each pair (supplement §3.3).
+- **LW-SP4.** *The smallest adequate background.* Most of the noise comes from worlds far from the region occupied by the state. How much of phase space has to be filled?
+- **LW-SP5.** *More particles.* In $`n`$ dimensions the background has density $`(2/h)^n`$ and fills the whole space, which is worse than step 30. For two particles on a line the size of the array is squared, to about $`10^{13}`$ bits at the resolution of the barrier run, so a much coarser lattice is needed. There is one sign for each pair (supplement §3.3).
 - **LW-SP6.** *Harder tests,* for both readings: two slits, more wells, and step 30's rule at equal cost.
 - **LW-SP7.** *Permanent signs.* Is there a restoring force that keeps the filling of reading B even at depth 1? If not, how deep must its background be, and is there a reason for that depth? Depth 1.5 is not enough over two periods. Why does the counted force fail on finer cells at depth 2? Does reading B have an action, the one sought in IL-SP5?
-- **LW-SP8.** *Measurement.* How does one yes or no in the laboratory relate to the worlds at that point? Royer's experiment (supplement §2.5) is the case to work out. The kick moves all worlds alike. In a harmonic well they then circle $`(X, P)`$ with their answers fixed, since there is no quantum force. The chance of level $`n`$ is an excess of yes over no, weighted by the
-  $`W`$ of that level. But no world *has* a level, so the model does not yet say what happens in a single run that ends in level 3.
+- **LW-SP8.** *Measurement.* How is a single yes or no in the laboratory related to the worlds at that point? Royer's experiment (supplement §2.5) is the case to work out. The impulse shifts all worlds equally. In a harmonic well they then circle $`(X, P)`$ with their answers fixed, since there is no quantum force. The chance of level $`n`$ is an excess of yes over no, weighted by the
+  $`W`$ of that level. But no individual world *has* an energy level, so the model does not yet say what happens in a single run that ends in level 3.
 
 ---
 
 ## 12. How the conclusions changed
 
-This model grew inside the supplement between 24 and 27 December 2026 and was moved here on 27 December. Several statements made on the way were wrong. They are listed because earlier versions, commit messages and reviews still contain them.
+This model was developed in the supplement between 24 and 27 December 2026 and was moved here on 27 December. Several statements made along the way were wrong. They are listed because earlier versions, commit messages and reviews still contain them.
 
 | what was said | what is the case | corrected in |
 |---|---|---|
