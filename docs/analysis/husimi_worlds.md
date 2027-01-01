@@ -1,31 +1,33 @@
 # Husimi worlds: free motion and oscillators
 
-> A draft that continues step 32, with the ensemble of worlds as its subject. The
-> density of worlds is Husimi's function, or one of its class, and the clock of a
-> world is a primitive variable. **Definition HW1** collects the postulates: a
-> world is a point in the phase space of all particles, with one clock; all worlds
-> are real and have the same weight; they move by Newton and by an inter-world
-> force between worlds in the same configuration; the probability of a recorded
-> result is its relative frequency in the ensemble. This draft treats the motions
-> without a quantum residual. **Proposition HW2** (Lean): density and clocks have
-> to be consistent, which defines a Husimi ensemble, and every potential preserves
-> this. **Proposition HW3** (Lean in part): the inter-world force and the rate of
-> the clock for a potential that is at most quadratic. **Proposition HW4**: for a
-> pure state the force is that of a gas, and in free flight its effective pressure
-> is negative, `P = -(1/2) hbar Omega n`, so worlds are driven towards higher
-> density. **Proposition HW5** (Lean): in the ground state of an oscillator
-> `omega` worlds orbit with the frequency `sqrt(omega Omega)`, with `Omega` that
-> of the partner. **Proposition HW6**: after a long time of flight the relative
-> frequencies of worlds are Born's probabilities for the momentum, interference
-> included, for a Husimi ensemble; for non-interacting worlds they never are.
-> **Proposition HW7** (Lean in part): the distribution converges, but the result
-> of a single world does not: it oscillates within its fringe, by Newton's law in
-> the logarithm of the time. **Proposition HW8**: two entangled particles without
-> a force between them have nonlocal trajectories, and their marginals obey
-> no-signalling. All this is equivalent to Schrödinger's equation and does not
-> derive it. Measured with 20 000 worlds: relative rms error against `|psi|^2`
-> 0.029 for a Husimi ensemble (sampling noise 0.032) and 0.615 without
-> interaction. Open: what fixes the stiffness of the partner (HW-SP1), the
+> A draft that continues step 32 and takes the ensemble of worlds as its subject.
+> The density of worlds is Husimi's function, or a function of the same class, and
+> the clock of a world is a primitive variable. **Definition HW1** states the
+> postulates: a world is a point in the phase space of all particles and carries
+> one clock; all worlds are real and have the same weight; they move according to
+> Newton's equations and an inter-world force acting between worlds in the same
+> configuration; and the probability of a recorded result is its relative
+> frequency in the ensemble. This draft treats only motions without a quantum
+> residual. **Proposition HW2** (Lean): density and clocks must be consistent with
+> each other, a condition that defines a Husimi ensemble and is preserved by every
+> potential. **Proposition HW3** (Lean in part) gives the inter-world force and
+> the rate of the clock for a potential that is at most quadratic. **Proposition
+> HW4**: for a pure state the force has the form of a pressure force in a gas, and
+> in free flight the effective pressure is negative, `P = -(1/2) hbar Omega n`, so
+> that worlds are driven towards higher density. **Proposition HW5** (Lean): in
+> the ground state of an oscillator of frequency `omega`, worlds orbit with the
+> frequency `sqrt(omega Omega)`, where `Omega` is the frequency of the partner.
+> **Proposition HW6**: after a long flight the relative frequencies of worlds in a
+> Husimi ensemble are Born's probabilities for the momentum, including
+> interference; for non-interacting worlds they never are. **Proposition HW7**
+> (Lean in part): although the distribution converges, the result of a single
+> world does not; it oscillates within its fringe, according to Newton's law in
+> the logarithm of the time. **Proposition HW8**: two entangled particles with no
+> force between them have nonlocal trajectories, while their marginals obey
+> no-signalling. The whole description is equivalent to Schrödinger's equation and
+> does not derive it. In a run with 20 000 worlds the relative rms error against
+> `|psi|^2` is 0.029 for a Husimi ensemble (sampling noise 0.032) and 0.615
+> without interaction. Open: what fixes the stiffness of the partner (HW-SP1), the
 > residual (HW-SP3), and a Bell test by relative frequencies (HW-SP4).
 
 *Ladder abstract — see the [full list](README.md#the-ladder).*
@@ -51,17 +53,17 @@
 
 ## 0. What this note asks, settles and leaves open
 
-**On the branch.** This note continues step 32 ([`opposite_worlds.md`](opposite_worlds.md)), and starts where its §17 ends: the density of worlds is Husimi's function. Step 32 looked at worlds from the side of parity. Here the ensemble of worlds itself is the subject.
+**On the branch.** This note continues step 32 ([`opposite_worlds.md`](opposite_worlds.md)). It starts from the result of §17 there: the density of worlds is Husimi's function. Step 32 was mainly concerned with parity. The subject here is the ensemble of worlds itself.
 
-**Asks.** Bill Page, 31 December 2026: can one take the view that the model is about *Husimi worlds with many particles* (working name HWMP), with Wigner's function and parity attached to the quantum residual, and explain the Born rule and entanglement in that setting?
+**Asks.** Bill Page, 31 December 2026: can the model be regarded as a theory of *Husimi worlds with many particles* (working name HWMP), in which Wigner's function and parity belong to the quantum residual? And can the Born rule and entanglement be explained in that setting?
 
-**Standing.** A draft by Claude. It covers the postulates and the motions without a quantum residual: free flight, oscillators, and particles without a force between them. The residual, entanglement by forces, and Bell's inequality are for later parts.
+**Standing.** A draft by Claude. It covers the postulates and those motions that have no quantum residual: free flight, oscillators, and particles with no force between them. The residual, entanglement produced by forces, and Bell's inequality are left for later parts.
 
 **Decided** by Bill Page, 31 December 2026:
 
 - The clock of a world is a primitive variable. It is not computed from the density of worlds, although for a pure state it could be (OW17).
-- "Husimi worlds" names a general class, for any partner packet that keeps its shape. Where a statement needs Husimi's function in the strict sense, a Gaussian packet, the note says so.
-- What fixes $`\kappa`$ stays open. The hope is to fix it later by analysis or by a physical assumption (HW-SP1).
+- "Husimi worlds" names a general class, for any partner packet that keeps its shape. Where a statement holds only for Husimi's function in the strict sense, that is, for a Gaussian packet, the note says so.
+- What determines the value of $`\kappa`$ remains an open question. The hope is to fix it later, by analysis or by a physical assumption (HW-SP1).
 
 **Inherits.** The rule OW4, own clocks and pushes (OW11, OW12), the words world, world-particle and particle (step 32, §10.1), and OW15, OW17, OW18. From the supplement [`husimi_literature.md`](../supplement/husimi_literature.md): HL1 to HL3 and the history.
 
@@ -73,7 +75,7 @@
 
 **Companions.** `src/demo_husimi_worlds.py`, `lean/Wpmw/HusimiWorlds.lean`.
 
-**Words.** An *ensemble* here is the whole population of worlds. It is not Gibbs's ensemble of imagined copies, which do not act on each other: every member is a world, all are real, and they interact. The *inter-world force* is what steps 30 and 32 call the push. *Trajectory* means the path of one world in the phase space of all its world-particles.
+**Words.** In this note an *ensemble* is the whole population of worlds. It differs from Gibbs's ensemble, whose members are imagined copies that do not act on each other. Here every member is a world, all are real, and they interact. The *inter-world force* is what steps 30 and 32 call the push. *Trajectory* means the path of one world in the phase space of all its world-particles.
 
 **Symbols.** As in step 32: $`(q, p)`$ is the phase-space point of a world, $`n`$ the density of worlds per cell $`h`$, normalised to one world in all, $`\theta`$ the phase that the clock shows, $`\Phi = \sqrt n\,e^{i\theta}`$, $`g`$ the partner packet, a real Gaussian with $`\sigma^2 = \langle s^2\rangle`$, $`\kappa`$ the stiffness of the partner. New here:
 
@@ -106,31 +108,31 @@
 
 *(c)* **Motion.** *World-particles move by Newton's equations in the potential $`V`$, which contains the forces between the particles of one world. Clocks run at the rate $`\mathcal L/\hbar`$. In addition, worlds in the same configuration interact through $`R_\kappa`$ (OW4). This gives an inter-world force and a contribution to the rate of the clock (OW12).*
 
-*(d)* **Reading.** *The probability of a recorded result is its relative frequency in the ensemble: the fraction of worlds in which it is recorded. A parity is read from pairs of opposite worlds and their clocks (OW6), and $`W`$ with it.*
+*(d)* **Probabilities.** *The probability of a recorded result is its relative frequency in the ensemble, that is, the fraction of worlds in which it is recorded. The expected value of parity, and with it $`W`$, is obtained from pairs of opposite worlds and their clocks (OW6).*
 
-These are the assumptions of step 32, collected, with the clock as a primitive variable. By OW4 they are equivalent to Schrödinger's equation. They do not derive it.
+These are the assumptions of step 32, gathered in one place, with the clock taken as a primitive variable. By OW4 they are equivalent to Schrödinger's equation; they do not provide a derivation of it.
 
-**Why is the clock a primitive variable?** For a pure state and a Gaussian packet the density fixes the clocks, up to one common phase (OW17). So a closed theory for the density $`n`$ alone is possible in principle. Three things speak for keeping the clocks.
+**Why is the clock a primitive variable?** For a pure state and a Gaussian packet the density determines the clocks, up to one common phase (OW17). A closed theory of the density $`n`$ alone is therefore possible in principle. There are three reasons for keeping the clocks.
 
-- **The law is linear in $`\Phi`$.** In $`n`$ alone it is not linear, except where the quantum residual vanishes (HL2).
-- **The clocks hold what a finite sample of $`n`$ cannot show.** Between two separate pulses the interference fringes of $`W`$ are present in $`n`$ with the weight $`e^{-d^2/2\sigma^2}`$, which can be $`10^{-8}`$ (step 32, §17.3). They are lost in the sampling noise of any ensemble of realistic size, but not in its clocks.
-- **Parity needs a phase for each world,** to be compared within a pair.
+- **The law of motion is linear in $`\Phi`$.** Written in $`n`$ alone it is not linear, except where the quantum residual vanishes (HL2).
+- **The clocks retain information that a finite sample of $`n`$ cannot show.** Between two separate pulses the interference fringes of $`W`$ are present in $`n`$ with the weight $`e^{-d^2/2\sigma^2}`$, which can be $`10^{-8}`$ (step 32, §17.3). In any ensemble of realistic size the fringes in the density are lost in the sampling noise, but the clocks still carry them.
+- **Parity requires a phase for each world,** so that the two worlds of a pair can be compared.
 
-The price is a consistency condition between density and clocks, which a theory for $`n`$ alone would not need. It is the condition that the ensemble is a Husimi ensemble. The next section shows that it has to be imposed only once.
+The price is that density and clocks must satisfy a consistency condition, which a theory of $`n`$ alone would not need. The condition is that the ensemble be a Husimi ensemble. The next section shows that it has to be imposed only once.
 
 ---
 
 ## 2. The Husimi ensemble
 
-**The condition for any packet.** In the coordinate $`s`$ the partner is a harmonic oscillator with the energy $`H_P = \hat\pi^2/2m + \tfrac12\kappa s^2`$, where $`\hat\pi`$ is the momentum conjugate to $`s`$. A packet that keeps its shape is an eigenfunction $`g`$ of $`H_P`$, with the eigenvalue $`E_g`$. For one coordinate the eigenvalues are not degenerate, so $`\Phi`$ is made from one $`\psi`$ and this $`g`$ exactly when $`H_P\Phi = E_g\Phi`$.
+**The condition for any packet.** In the coordinate $`s`$ the partner is a harmonic oscillator with the energy $`H_P = \hat\pi^2/2m + \tfrac12\kappa s^2`$, where $`\hat\pi`$ is the momentum conjugate to $`s`$. A packet that keeps its shape is an eigenfunction $`g`$ of $`H_P`$, with the eigenvalue $`E_g`$. For one coordinate the eigenvalues are not degenerate. Hence $`\Phi`$ is built from a single $`\psi`$ and this $`g`$ if and only if $`H_P\Phi = E_g\Phi`$.
 
-**The condition for a Gaussian.** For the ground state there is a condition of first order. With
+**The condition for a Gaussian.** A Gaussian is the ground state, and for it there is a first-order condition. With
 
 ```math
 D = \partial_q - \frac{ip}\hbar - \frac{i\hbar}{2\sigma^2}\,\partial_p
 ```
 
-it reads $`D\Phi = 0`$. For $`D`$ acts on the partner alone, and in $`s`$ the equation is $`(\partial_s + s/2\sigma^2)\,g = 0`$, whose only solution is the Gaussian. This is the *analyticity condition* of Bargmann (1961): it says that
+the condition is $`D\Phi = 0`$. The reason is that $`D`$ acts on the partner alone, and in the coordinate $`s`$ the equation becomes $`(\partial_s + s/2\sigma^2)\,g = 0`$, whose only solution is the Gaussian. This is the *analyticity condition* of Bargmann (1961): it says that
 
 ```math
 \Phi(q, p) = e^{-q^2/4\sigma^2 + ipq/\hbar}\,f(\zeta) ,\qquad \zeta = \frac q{2\sigma^2} - \frac{ip}\hbar ,
@@ -146,11 +148,11 @@ with $`f`$ analytic in the whole plane. OW17 is the same condition, written for 
 
 *Proof.* The generator is $`-\tfrac i\hbar(H_S - H_P)`$, with the energy $`H_S`$ of the system, whatever its potential. $`H_S`$ commutes with every operator of the partner. (a) So the generator commutes with $`H_P`$ (Lean: `packet_kept`). (b) $`D`$ is, up to a factor, the annihilation operator of the partner, so $`[H_P, D] = -\hbar\Omega\,D`$ (Lean: `partner_lowering`, `husimi_kept`; SymPy for a potential of degree 5). $`\mathsf L`$ is antihermitian, so it keeps the integral. $`\square`$
 
-- **It is an initial condition, like a preparation.** It does not have to be enforced along the way.
-- **It is neutrally stable.** A deviation, measured by $`\int\lvert D\Phi\rvert^2`$, neither grows nor decays. The same was found for errors of single clocks (OW13).
-- **Other ensembles are not meaningless.** Then $`\Phi`$ describes the system together with a partner that is not in the chosen state, possibly entangled with the system. The system still obeys quantum mechanics, in general as a mixture, but the density of worlds is not Husimi's function (OW15).
+- **It is an initial condition, comparable to the preparation of a state.** It does not have to be enforced later.
+- **It is neutrally stable.** A deviation from it, measured by $`\int\lvert D\Phi\rvert^2`$, neither grows nor decays. Errors in individual clocks behave in the same way (OW13).
+- **Other ensembles also have a meaning.** In that case $`\Phi`$ describes the system together with a partner that is not in the chosen state and may be entangled with the system. The system still obeys quantum mechanics, in general as a mixture, but the density of worlds is not Husimi's function (OW15).
 
-From here on the packet is Gaussian, unless something else is said.
+From here on the packet is Gaussian unless stated otherwise.
 
 ---
 
@@ -170,29 +172,29 @@ Suppose first that $`V`$ is at most quadratic. Then $`R_\kappa = \tfrac12\sum c_
  + \frac1{\sqrt n}\frac{\partial^2\sqrt n}{\partial p_i\,\partial p_j}\Bigr] ,
 ```
 
-*and then the density stays $`\lvert\Phi\rvert^2`$ and every clock keeps showing $`\arg\Phi`$. This holds for any packet.*
+*With this motion the density remains $`\lvert\Phi\rvert^2`$ and every clock continues to show $`\arg\Phi`$. This holds for any packet.*
 
-*Proof.* The second term of $`\dot p_i`$ is the inter-world force. It is HL1 for several coordinates: $`-\tfrac i{2\hbar}\sum c_{ij}\hat s_i\hat s_j\Phi`$ changes $`n`$ by minus the divergence in $`p`$ of the current $`n`$ times the force. For the clock, take OW12(b). The real part of $`R_\kappa\Phi/\Phi`$ gives $`\tfrac\hbar2c\,(\sqrt n''/\sqrt n - \theta'^2)`$, and the inter-world force times the momentum gradient of the phase gives $`\hbar c\,\theta'^2`$ (Lean: `clock_along_path`; SymPy for two coordinates). $`\square`$
+*Proof.* The second term of $`\dot p_i`$ is the inter-world force. It is the result HL1 extended to several coordinates: the term $`-\tfrac i{2\hbar}\sum c_{ij}\hat s_i\hat s_j\Phi`$ changes $`n`$ by minus the divergence in $`p`$ of the current $`n`$ times the force. The rate of the clock follows from OW12(b). The real part of $`R_\kappa\Phi/\Phi`$ gives $`\tfrac\hbar2c\,(\sqrt n''/\sqrt n - \theta'^2)`$, and the inter-world force times the momentum gradient of the phase gives $`\hbar c\,\theta'^2`$ (Lean: `clock_along_path`; SymPy for two coordinates). $`\square`$
 
-The derivatives compare worlds in one configuration at neighbouring momenta. So the interaction is local in phase space: a world needs the gradient of the phase and the curvature of the density around it, and nothing else. For a general potential these are the terms of second order in $`s`$. The rest of $`R_\kappa`$ adds more, and its odd part is the quantum residual, which this draft leaves out.
+The derivatives compare worlds in one configuration at neighbouring momenta. The interaction is therefore local in phase space: all that affects a world is the gradient of the phase and the curvature of the density in its neighbourhood. For a general potential these come from the terms of $`R_\kappa`$ of second order in $`s`$. The remaining terms of $`R_\kappa`$ contribute further effects. Their odd part is the quantum residual, which this draft leaves out.
 
-**Clock, action and Hamilton's principal function.** Without an inter-world force a clock gains the action of its trajectory over $`\hbar`$, by postulate. That does not make $`\hbar\theta`$ Hamilton's principal function $`S`$, which is a field on configuration space with $`\partial S/\partial q = p`$. The difference is the 1-form
+**Clock, action and Hamilton's principal function.** By postulate, in the absence of an inter-world force a clock advances by the action of its trajectory divided by $`\hbar`$. This does not make $`\hbar\theta`$ Hamilton's principal function $`S`$, which is a field on configuration space with $`\partial S/\partial q = p`$. The difference between the two is measured by the 1-form
 
 ```math
 \beta = \hbar\,d\theta - p\cdot dq ,
 ```
 
-which vanishes where $`\hbar\theta`$ is such a function. It cannot vanish on an open part of phase space, because $`d\beta = \sum dq_i\wedge dp_i`$ is not zero. So it can vanish only on a surface $`p = \partial S/\partial q`$, with one momentum at each position, and worlds fill phase space. Newton's motion, with clocks at the rate $`\mathcal L/\hbar`$, carries $`\beta`$ along unchanged, for any potential and any number of coordinates. For along the flow $`d\theta`$ changes at the rate $`d\mathcal L/\hbar`$, and by Cartan's formula $`p\cdot dq`$ changes at the rate $`d(p\cdot\dot q) - dH = d\mathcal L`$ (SymPy for one coordinate and any $`V`$, Part A). For a pure state and a Gaussian packet OW17 gives $`\beta = \frac{\hbar^2}{4\sigma^2}\frac{\partial\ln n}{\partial p}\,dq - \sigma^2\frac{\partial\ln n}{\partial q}\,dp`$. With an inter-world force the clock gains more than the action, by HW3. The words are told apart in the [glossary](../GLOSSARY.md#hamiltons-functions).
+which vanishes where $`\hbar\theta`$ is such a function. Because $`d\beta = \sum dq_i\wedge dp_i`$ is not zero, $`\beta`$ cannot vanish on an open region of phase space. It can vanish only on a surface $`p = \partial S/\partial q`$, which has one momentum at each position, whereas worlds fill phase space. Newton's motion, with clocks at the rate $`\mathcal L/\hbar`$, carries $`\beta`$ along unchanged, for any potential and any number of coordinates. For along the flow $`d\theta`$ changes at the rate $`d\mathcal L/\hbar`$, and by Cartan's formula $`p\cdot dq`$ changes at the rate $`d(p\cdot\dot q) - dH = d\mathcal L`$ (SymPy for one coordinate and any $`V`$, Part A). For a pure state and a Gaussian packet OW17 gives $`\beta = \frac{\hbar^2}{4\sigma^2}\frac{\partial\ln n}{\partial p}\,dq - \sigma^2\frac{\partial\ln n}{\partial q}\,dp`$. When there is an inter-world force, the clock advances by more than the action (HW3). The [glossary](../GLOSSARY.md#hamiltons-functions) distinguishes these terms.
 
-**None of this is quantum in Wigner's sense.** For a quadratic potential $`W`$ moves by Newton alone. The inter-world force of this section keeps the partner packet in shape (`husimi_literature.md`, §3).
+**None of this is quantum in Wigner's sense.** For a quadratic potential $`W`$ evolves by Newton's equations alone. The role of the inter-world force in this section is to keep the shape of the partner packet (`husimi_literature.md`, §3).
 
-For one particle the force is that of García de Polavieja (1996), for a particle guided by a wave.
+For a single particle this is the force that García de Polavieja (1996) obtained for a particle guided by a wave.
 
 ---
 
 ## 4. A gas with negative pressure
 
-For a pure state and a Gaussian packet the gradient of the phase follows from the density, and the force can be read in another way.
+For a pure state and a Gaussian packet the gradient of the phase is determined by the density, and this gives a second interpretation of the force.
 
 **Proposition HW4 (effective pressure).** *For a Husimi ensemble of a pure state, with a Gaussian packet, one particle on a line and $`V`$ at most quadratic,*
 
@@ -204,32 +206,32 @@ For a pure state and a Gaussian packet the gradient of the phase follows from th
 
 *Proof.* Put OW17, $`\partial_p\theta = -(\sigma^2/\hbar)\,\partial_q\ln n`$, into HW3. With $`V'' = 0`$, $`-\kappa\sigma^2 = -\tfrac12\hbar\Omega`$ (Lean: `pressure_free`). By OW15 the momenta of the worlds have the variance of the particle's plus $`\varsigma^2 = \tfrac12m\hbar\Omega`$. $`\square`$
 
-This is the equation of state of an ideal gas at constant temperature, $`P = n\,k_BT`$, with the energy $`(V'' - \kappa)\sigma^2`$ in place of $`k_BT`$. An ordinary gas has positive pressure, which drives molecules towards lower density. **In free flight the effective pressure is negative and drives worlds towards *higher* density.** Per world it is minus the zero-point energy of the partner.
+This is the equation of state of an ideal gas at constant temperature, $`P = n\,k_BT`$, with the energy $`(V'' - \kappa)\sigma^2`$ in place of $`k_BT`$. An ordinary gas has positive pressure, which drives molecules towards regions of lower density. **In free flight the effective pressure is negative and drives worlds towards *higher* density.** The pressure per world equals minus the zero-point energy of the partner.
 
-This is what the Husimi ensemble needs. By Newton's motion alone the packet $`g`$ would spread. The negative pressure compensates the spreading, and the packet keeps its width.
+A negative pressure is what is needed to maintain a Husimi ensemble. Under Newton's motion alone the packet $`g`$ would spread. The negative pressure counteracts the spreading, so that the packet keeps its width.
 
-The analogy has limits. The gradient is taken separately at each momentum, and the motion is deterministic. We do not speak of a negative *temperature*, which in statistical mechanics means an inverted population. DeWitt and Feintzeig (2025) find a similar attraction for an amplifier, in a model with stochastic trajectories.
+The analogy with a gas has limits: the gradient is taken separately at each momentum, and the motion is deterministic. Nor do we call this a negative *temperature*, a term which in statistical mechanics refers to an inverted population. DeWitt and Feintzeig (2025) find a similar attraction for an amplifier, in a model with stochastic trajectories.
 
 ---
 
 ## 5. Oscillators
 
-With $`\kappa = V''`$ worlds move by Newton and do not interact (OW5). With another $`\kappa`$ they do.
+If $`\kappa = V''`$, worlds move according to Newton's equations and do not interact (OW5). For any other value of $`\kappa`$ they do interact.
 
-**Proposition HW5 (worlds in a ground state).** *In the ground state of an oscillator with the frequency $`\omega`$, and with a Gaussian packet, every world moves on an ellipse with the frequency $`\sqrt{\omega\Omega}`$. In a coherent state the mean of the ensemble moves with the frequency $`\omega`$, and the worlds orbit about it with $`\sqrt{\omega\Omega}`$.*
+**Proposition HW5 (worlds in a ground state).** *In the ground state of an oscillator with the frequency $`\omega`$, and with a Gaussian packet, every world moves on an ellipse with the frequency $`\sqrt{\omega\Omega}`$. In a coherent state the mean of the ensemble oscillates with the frequency $`\omega`$, and the worlds orbit about the mean with the frequency $`\sqrt{\omega\Omega}`$.*
 
 *Proof.* $`n`$ is a Gaussian with the variance $`\hbar/2m\omega + \sigma^2`$ in $`q`$. The inter-world force of HW4 is then linear in $`q`$, and the force $`-m\omega^2q`$ becomes $`-m\omega\Omega\,q`$ (Lean: `ground_state_turns`). For a coherent state $`n`$ is the same Gaussian about the moving mean. $`\square`$
 
-Measured by following a world through one period, for $`\kappa`$ = 0.25, 1, 4 and 16 with $`\omega = 1`$: 0.7071, 1.0000, 1.4142 and 2.0000 (Part E).
+Frequencies measured by following a world through one period, for $`\kappa`$ = 0.25, 1, 4 and 16 with $`\omega = 1`$: 0.7071, 1.0000, 1.4142 and 2.0000 (Part E).
 
-- **Worlds in a ground state are not at rest,** as García de Polavieja saw. In Bohm's theory the particle is at rest.
-- **The orbital frequency depends on the partner.** It is not observable: the distribution is stationary.
+- **Worlds in a ground state are not at rest,** as García de Polavieja observed. In Bohm's theory the particle is at rest.
+- **The orbital frequency depends on the partner.** It cannot be observed, because the distribution is stationary.
 
 ---
 
 ## 6. Time of flight and Born's probabilities
 
-Step 32 found that worlds of a free particle, with $`\kappa = 0`$, show no interference in their density. The fringes are in the clocks (its figure 2). With $`\kappa > 0`$ this changes.
+Step 32 found that for a free particle with $`\kappa = 0`$ the density of worlds shows no interference; the fringes appear only in the clocks (figure 2 there). With $`\kappa > 0`$ the situation is different.
 
 **Proposition HW6 (time of flight).** *Let a particle fly freely for the time $`t`$, and consider $`mq/t`$, the momentum inferred from the time of flight of a world.*
 
@@ -251,16 +253,16 @@ The relative rms error of the distribution of worlds against $`\lvert\psi\rvert^
 | sampling noise | 0.036 | 0.044 | 0.033 | 0.033 | 0.032 | 0.032 |
 | non-interacting, $`\kappa = 0`$ | 0.269 | 0.299 | 0.593 | 0.614 | 0.615 | 0.615 |
 
-- **Interference appears in the relative frequencies of worlds.** No phases are added, and no apparatus is needed beyond a long flight. The inter-world force has moved the worlds towards the maxima of $`\lvert\tilde\psi\rvert^2`$.
-- **This is OW18 without a pointer.** The flight magnifies the momentum by $`t/m`$, and the width of the packet stays the same.
+- **Interference appears in the relative frequencies of worlds.** Obtaining it requires no addition of phases and no apparatus other than a long flight. The inter-world force has moved the worlds towards the maxima of $`\lvert\tilde\psi\rvert^2`$.
+- **This is the mechanism of OW18, without a pointer.** The flight magnifies the momentum by the factor $`t/m`$, while the width of the packet stays the same.
 - **The clocks stay consistent.** Each world integrated its own clock by HW3. At $`t = 500`$ the median error of the phase is $`10^{-8}`$ radian. In these runs the force is computed from the exact amplitude.
-- **A self-consistent simulation gives the same.** Here 20 000 worlds with clocks of their own are all that is stored, and the amplitude is reconstructed from them at each step (OW11). The overlap with the exact state is 0.998 at $`t = 3`$. The error against the smoothed density is 0.037, with a sampling noise of 0.025 (Part B).
+- **A self-consistent simulation gives the same result.** In it nothing is stored except 20 000 worlds with their clocks, and the amplitude is reconstructed from them at each step (OW11). The overlap with the exact state is 0.998 at $`t = 3`$. The error against the smoothed density is 0.037, with a sampling noise of 0.025 (Part B).
 
 ---
 
 ## 7. Does the result of a single world converge?
 
-The *distribution* of $`mq/t`$ converges. In Bohm's theory the value for each particle converges too, to a fixed momentum. Figure 1c shows that the value for a single world does not.
+The *distribution* of $`mq/t`$ converges. In Bohm's theory the value for each individual particle also converges, to a fixed momentum. Figure 1c shows that the value for a single world does not.
 
 **Proposition HW7 (the far field).** *Let $`y = mq/t`$ and $`u = p - y`$. When $`m\sigma/t`$ is small against the scale on which $`\tilde\psi`$ varies, a world of a Husimi ensemble with a Gaussian packet obeys*
 
@@ -272,26 +274,26 @@ The *distribution* of $`mq/t`$ converges. In Bohm's theory the value for each pa
 
 *Proof.* For large $`t`$, $`\psi(x, t)`$ is $`\sqrt{m/t}\;\tilde\psi(mx/t)\,e^{imx^2/2\hbar t}`$ up to a constant phase. Over the width of the packet $`\tilde\psi`$ is constant, so $`n`$ is proportional to $`\lvert\tilde\psi(y)\rvert^2e^{-u^2/2\varsigma^2}`$. HW4 gives the inter-world force $`\tfrac1t\bigl[u + \varsigma^2(\ln\lvert\tilde\psi\rvert^2)'(y)\bigr]`$, and the rest is calculus (Lean: `far_field_place`, `far_field_velocity`). The stationary density is the Maxwell-Boltzmann distribution for this potential, with $`\varsigma^2`$ in the place of $`k_BT`$. $`\square`$
 
-- **A zero of $`\tilde\psi`$ is a barrier.** There the potential is infinite, so worlds oscillate within one interference fringe. From $`t = 20`$ to 100, 0.24 per cent of the worlds change to another fringe, and from 100 to 500, 0.01 per cent (Part D). At earlier times the minima are not yet zeros.
-- **Within a fringe the oscillation does not decay.** From $`t = 100`$ to 500, $`q/t`$ still changes by 0.219 (rms). The motion is periodic in $`\ln t`$. So each period is longer than the last by a constant *factor*.
+- **A zero of $`\tilde\psi`$ acts as a barrier.** The potential is infinite there, so each world oscillates within one interference fringe. From $`t = 20`$ to 100, 0.24 per cent of the worlds change to another fringe, and from 100 to 500, 0.01 per cent (Part D). At earlier times the minima of the density have not yet become zeros.
+- **Within a fringe the oscillation does not decay.** From $`t = 100`$ to 500, $`q/t`$ still changes by 0.219 (rms). The motion is periodic in $`\ln t`$, so that in the time $`t`$ each period is longer than the one before by a constant *factor*.
 - **The law holds for single trajectories.** Newton's motion in $`\ln t`$ from $`t = 20`$ to 500, against the full motion: the median difference in $`q/t`$ is 0.002.
 
-**A criterion for convergence.** Let the result be $`y = q/G(t)`$ with a gain $`G`$. The packet's width in momentum leaves a deviation of fixed size, about $`\varsigma`$, between the momentum of a world and the one its position suggests. So $`\lvert\dot y\rvert`$ is about $`\varsigma/mG`$, and $`y`$ converges when $`\int dt/G`$ is finite.
+**A criterion for convergence.** Let the result be $`y = q/G(t)`$, where $`G`$ is a gain. Because the packet has a width in momentum, the momentum of a world differs from the momentum suggested by its position, by an amount of fixed size, about $`\varsigma`$. So $`\lvert\dot y\rvert`$ is about $`\varsigma/mG`$, and $`y`$ converges when $`\int dt/G`$ is finite.
 
 | | gain | $`\int dt/G`$ | result of one world |
 |---|---|---|---|
 | free flight | $`t`$ | infinite | oscillates in $`\ln t`$ |
 | amplifier, $`V'' < 0`$ | $`e^{\gamma t}`$ | finite | converges |
 
-In an inverted well with $`V'' = -1`$ ($`\gamma = 1`$) the rms change of $`q\,e^{-t}`$ is 0.133, 0.018 and 0.002 in the intervals 2 to 4, 4 to 6 and 6 to 8. It falls by about $`e^2`$ from each to the next (Part D). The criterion is an estimate and not a proof (HW-SP2).
+In an inverted well with $`V'' = -1`$ ($`\gamma = 1`$) the rms change of $`q\,e^{-t}`$ is 0.133, 0.018 and 0.002 in the intervals 2 to 4, 4 to 6 and 6 to 8. Each value is smaller than the previous one by a factor of about $`e^2`$ (Part D). The criterion is an estimate and not a proof (HW-SP2).
 
-So **free flight gives the right probabilities, but no lasting record in a single world.** An amplifier with exponential gain gives both, as long as it runs forward.
+Thus **free flight gives the correct probabilities, but no lasting record in a single world.** An amplifier with exponential gain gives both, for as long as it runs forward.
 
 ---
 
 ## 8. Two particles without a force
 
-Take two particles that interacted in the past and are entangled, with no force between them now.
+Consider two particles that interacted in the past and are now entangled, although no force acts between them.
 
 **Proposition HW8 (nonlocal trajectories, no signalling).** *Let $`V = V_1(q_1) + V_2(q_2)`$.*
 
@@ -307,15 +309,15 @@ Take two particles that interacted in the past and are entangled, with no force 
 - 20 000 worlds are followed to $`t = 1.5`$, once with particle 2 free and once with particle 2 in a harmonic well. The final position of world-particle 1 differs between the two by 0.30 (rms).
 - The marginal distribution of world-particle 1 agrees with the same exact density in both cases. The relative rms errors are 0.038 and 0.040, with a sampling noise of 0.040.
 
-**So the trajectories are nonlocal, and the marginals obey no-signalling,** already in free flight and without a quantum residual. García de Polavieja noted the nonlocality of his trajectories. The reason here is plain: the force on a world comes from worlds in the same *configuration*, and which worlds those are depends on both particles.
+**Thus the trajectories are nonlocal while the marginals obey no-signalling,** and this occurs already in free flight, without a quantum residual. García de Polavieja noted the nonlocality of his trajectories. In the present model the reason is simple: the force on a world comes from worlds in the same *configuration*, and which worlds these are depends on both particles.
 
-With $`\kappa = V_1''`$ there is no inter-world force on particle 1, and nothing nonlocal in its trajectory. Then the entanglement of free particles is entirely in the density and the clocks. So in free flight the nonlocality of the trajectories depends on the choice of the partner. Whether that remains so when results are recorded on both sides is the question of Bell, which this draft does not treat.
+If $`\kappa = V_1''`$, there is no inter-world force on particle 1 and nothing nonlocal in its trajectory. For free particles the entanglement then resides entirely in the density and the clocks. Hence in free flight the nonlocality of the trajectories depends on the choice of the partner. Whether this is still so when results are recorded on both sides is Bell's question, which this draft does not treat.
 
 ---
 
 ## 9. What free motion says about the stiffness
 
-OW-SP2 asks what fixes $`\kappa`$. Quantum mechanical predictions do not depend on it. Free motion shows what does.
+The open item OW-SP2 asks what determines $`\kappa`$. No quantum mechanical prediction depends on it. The table shows which properties of the worlds do depend on it in free motion.
 
 | | $`\kappa = 0`$ | $`\kappa > 0`$ |
 |---|---|---|
@@ -325,38 +327,38 @@ OW-SP2 asks what fixes $`\kappa`$. Quantum mechanical predictions do not depend 
 | result of one world | constant momentum | oscillates in $`\ln t`$ |
 | free entangled particles | independent trajectories | nonlocal trajectories |
 
-If relative frequencies of worlds are to be the probabilities after a time of flight, with no further apparatus, then $`\kappa`$ has to be positive. This is an argument for $`\kappa > 0`$, and none for a value. A free particle has no intrinsic length in non-relativistic mechanics, and $`\sigma`$ is one. It could be
+If the relative frequencies of worlds after a time of flight are to equal the probabilities without any further apparatus, then $`\kappa`$ must be positive. This argues for $`\kappa > 0`$ but not for any particular value. The difficulty is that $`\sigma`$ is a length, and in non-relativistic mechanics a free particle has no intrinsic length. The length $`\sigma`$ could be
 
 - a new constant of nature,
 - a property of the environment, for example of whatever records the result, or
-- a convention, in which case single trajectories are conventional too.
+- a convention, in which case individual trajectories are conventional too.
 
-This stays open. The hope is to fix $`\kappa`$ later, by analysis or by a physical assumption (HW-SP1).
+The question remains open. The hope is to fix $`\kappa`$ later, by analysis or by a physical assumption (HW-SP1).
 
 ---
 
 ## 10. Relative frequencies, and records
 
-By HW1(d) the probability of a result is its relative frequency in the ensemble. OW18 and HW6 say when this agrees with Born's rule: when the result has been magnified far beyond $`\sigma`$.
+By HW1(d) the probability of a result is its relative frequency in the ensemble. According to OW18 and HW6, this agrees with Born's rule when the result has been magnified to a scale much larger than $`\sigma`$.
 
-**An amplifier can be run backwards.** Then the initial state returns. Is that an objection to this reading of probability? It would be one if a measurement had to eliminate all results but one. Here none is eliminated. All results occur, each in its fraction of the worlds, and if the gain is undone those fractions no longer belong to recorded results.
+**An amplifier can be run backwards,** which restores the initial state. Is this an objection to interpreting probability in this way? It would be if a measurement had to eliminate all results except one. In this model no result is eliminated: all results occur, each in its own fraction of the worlds. If the gain is undone, those fractions simply cease to correspond to recorded results.
 
-Two things have to be kept apart.
+Two properties must be distinguished.
 
-1. **The relative frequencies are Born's.** Gain alone achieves this.
-2. **The record is permanent.** That needs decoherence: the result is copied into many degrees of freedom of the environment, and the copies cannot be recombined in practice. Worlds with different results then no longer share a configuration, and do not interact.
+1. **The relative frequencies are Born's.** Amplification alone achieves this.
+2. **The record is permanent.** This requires decoherence: the result is copied into many degrees of freedom of the environment, and the copies cannot be recombined in practice. Worlds with different results then no longer share a configuration, and do not interact.
 
-The first is shown here and in step 32. The second is the usual argument from decoherence, put in terms of worlds. It is not worked out (HW-SP5). And that a relative frequency of worlds should serve as a probability remains an assumption, HW1(d), as in every theory of many worlds (OW-SP8).
+The first is shown here and in step 32. The second is the usual argument from decoherence expressed in terms of worlds, and it has not been worked out in detail (HW-SP5). Moreover, that a relative frequency of worlds should play the role of a probability remains an assumption, HW1(d), as it does in every many-worlds theory (OW-SP8).
 
 ---
 
 ## 11. Open items
 
-- **HW-SP1.** *What fixes $`\kappa`$?* A constant, the environment, or a convention (§9)? The same $`\kappa`$ for all particles, or the same $`\sigma`$? Can it be derived, or does it need a physical assumption? Open by decision of 31 December 2026.
+- **HW-SP1.** *What fixes $`\kappa`$?* Is it a constant, a property of the environment, or a convention (§9)? Do all particles have the same $`\kappa`$, or the same $`\sigma`$? Can it be derived, or does it need a physical assumption? Open by decision of 31 December 2026.
 - **HW-SP2.** *When does the result of a single world converge?* Prove the criterion of §7. What does the oscillation in $`\ln t`$ mean for two detectors, one behind the other?
 - **HW-SP3.** *The quantum residual.* The motion with $`V''' \neq 0`$ in the terms of this note: what the odd part does to a Husimi ensemble, and to the parity of pairs.
 - **HW-SP4.** *A Bell test by relative frequencies.* Two particles, two amplifiers, settings chosen late. By HW8(a) the marginal on each side is independent of the setting on the other.
-- **HW-SP5.** *Records.* A model of a permanent record, in which worlds with different results stop interacting.
+- **HW-SP5.** *Records.* Construct a model of a permanent record, in which worlds with different results cease to interact.
 
 Answered: the name. "Husimi worlds" stands for the general class (Bill Page, 31 December 2026; §0). HW2(a), HW3, HW6(a) and HW8(a) hold for any packet that keeps its shape. HW2(b), HW4, HW5, HW7 and HW8(b) are for a Gaussian.
 

@@ -20,32 +20,34 @@ step 1 at the bottom. To follow the argument from its beginning, read from the
 bottom up. Each note states in its §0 what it inherits and what it retracts.
 
 - **33.** **[`husimi_worlds.md`](husimi_worlds.md)** \
-  A draft that continues step 32, with the ensemble of worlds as its subject. The
-  density of worlds is Husimi's function, or one of its class, and the clock of a
-  world is a primitive variable. **Definition HW1** collects the postulates: a
-  world is a point in the phase space of all particles, with one clock; all worlds
-  are real and have the same weight; they move by Newton and by an inter-world
-  force between worlds in the same configuration; the probability of a recorded
-  result is its relative frequency in the ensemble. This draft treats the motions
-  without a quantum residual. **Proposition HW2** (Lean): density and clocks have
-  to be consistent, which defines a Husimi ensemble, and every potential preserves
-  this. **Proposition HW3** (Lean in part): the inter-world force and the rate of
-  the clock for a potential that is at most quadratic. **Proposition HW4**: for a
-  pure state the force is that of a gas, and in free flight its effective pressure
-  is negative, `P = -(1/2) hbar Omega n`, so worlds are driven towards higher
-  density. **Proposition HW5** (Lean): in the ground state of an oscillator
-  `omega` worlds orbit with the frequency `sqrt(omega Omega)`, with `Omega` that
-  of the partner. **Proposition HW6**: after a long time of flight the relative
-  frequencies of worlds are Born's probabilities for the momentum, interference
-  included, for a Husimi ensemble; for non-interacting worlds they never are.
-  **Proposition HW7** (Lean in part): the distribution converges, but the result
-  of a single world does not: it oscillates within its fringe, by Newton's law in
-  the logarithm of the time. **Proposition HW8**: two entangled particles without
-  a force between them have nonlocal trajectories, and their marginals obey
-  no-signalling. All this is equivalent to Schrödinger's equation and does not
-  derive it. Measured with 20 000 worlds: relative rms error against `|psi|^2`
-  0.029 for a Husimi ensemble (sampling noise 0.032) and 0.615 without
-  interaction. Open: what fixes the stiffness of the partner (HW-SP1), the
+  A draft that continues step 32 and takes the ensemble of worlds as its subject.
+  The density of worlds is Husimi's function, or a function of the same class, and
+  the clock of a world is a primitive variable. **Definition HW1** states the
+  postulates: a world is a point in the phase space of all particles and carries
+  one clock; all worlds are real and have the same weight; they move according to
+  Newton's equations and an inter-world force acting between worlds in the same
+  configuration; and the probability of a recorded result is its relative
+  frequency in the ensemble. This draft treats only motions without a quantum
+  residual. **Proposition HW2** (Lean): density and clocks must be consistent with
+  each other, a condition that defines a Husimi ensemble and is preserved by every
+  potential. **Proposition HW3** (Lean in part) gives the inter-world force and
+  the rate of the clock for a potential that is at most quadratic. **Proposition
+  HW4**: for a pure state the force has the form of a pressure force in a gas, and
+  in free flight the effective pressure is negative, `P = -(1/2) hbar Omega n`, so
+  that worlds are driven towards higher density. **Proposition HW5** (Lean): in
+  the ground state of an oscillator of frequency `omega`, worlds orbit with the
+  frequency `sqrt(omega Omega)`, where `Omega` is the frequency of the partner.
+  **Proposition HW6**: after a long flight the relative frequencies of worlds in a
+  Husimi ensemble are Born's probabilities for the momentum, including
+  interference; for non-interacting worlds they never are. **Proposition HW7**
+  (Lean in part): although the distribution converges, the result of a single
+  world does not; it oscillates within its fringe, according to Newton's law in
+  the logarithm of the time. **Proposition HW8**: two entangled particles with no
+  force between them have nonlocal trajectories, while their marginals obey
+  no-signalling. The whole description is equivalent to Schrödinger's equation and
+  does not derive it. In a run with 20 000 worlds the relative rms error against
+  `|psi|^2` is 0.029 for a Husimi ensemble (sampling noise 0.032) and 0.615
+  without interaction. Open: what fixes the stiffness of the partner (HW-SP1), the
   residual (HW-SP3), and a Bell test by relative frequencies (HW-SP4).
 - **32.** **[`opposite_worlds.md`](opposite_worlds.md)** \
   A second step from Royer's parity, in a different direction from step 31.
