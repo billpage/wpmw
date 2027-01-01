@@ -400,8 +400,8 @@ RP1 gives the left side. $`\square`$
 The identity is known. Saraceno and Ozorio de Almeida (2015) have it as their (84), and credit it to Chountasis and Vourdas (1998) and to Ozorio de Almeida, Vallejos and
 Saraceno (2005).
 
-- **It gives the magnitude of the expected parity but not its sign.** Where opposite points mostly carry values of $`W`$ with the same sign, the parity about the centre is definite. Part I5 confirms the identity by sampling 23 million pairs.
-- **It holds for pure states only.** For an equal mixture of the two pulses of §1, the right side at the middle of the gap is 0.48, while the expected parity there is zero (Part I4). So the identity can be used as a test of purity.
+- **It gives the magnitude of the expected value of parity but not its sign.** Where opposite points mostly carry values of $`W`$ with the same sign, the parity about the centre is definite. Part I5 confirms the identity by sampling 23 million pairs.
+- **It holds for pure states only.** For an equal mixture of the two pulses of §1, the right side at the middle of the gap is 0.48, while the expected value of parity there is zero (Part I4). So the identity can be used as a test of purity.
 
 ---
 
@@ -416,7 +416,7 @@ takes that step, and Royer would not have taken it: for him an outcome does not 
 - the warnings of §3.3, that one sign belongs to all particles together, and that a positive $`W`$ does not make a state classical;
 - an open question: how does one yes or no in the laboratory (§2.5) relate to worlds at that point?
 
-Step 32 ([`opposite_worlds.md`](../analysis/opposite_worlds.md)) develops Royer's result in another direction. There no single world gives an answer. Each world carries a clock, and the parity about a point is obtained from the angles between the clocks of worlds that are opposite each other about that point. This strengthens RP9 by supplying the sign: the expected parity itself is a sum over opposite places, with amplitudes in place of values of $`W`$ (OW6).
+Step 32 ([`opposite_worlds.md`](../analysis/opposite_worlds.md)) develops Royer's result in another direction. There no single world gives an answer. Each world carries a clock, and the parity about a point is obtained from the angles between the clocks of worlds that are opposite each other about that point. This strengthens RP9 by supplying the sign: the expected value of parity itself is a sum over opposite places, with amplitudes in place of values of $`W`$ (OW6).
 
 ---
 

@@ -73,7 +73,7 @@
 
 ## 0. What this note asks, settles and leaves open
 
-**On the branch.** Step 31 ([`leaning_worlds.md`](leaning_worlds.md)) and this note both start from A. Royer's interpretation of $`W`$ as an expected parity (1977), which the supplement
+**On the branch.** Step 31 ([`leaning_worlds.md`](leaning_worlds.md)) and this note both start from A. Royer's interpretation of $`W`$ as the expected value of parity (1977), which the supplement
 [`signs_as_parities.md`](../supplement/signs_as_parities.md) summarises. They are two directions from one source, not two stages of one model. §11 compares the two with each other and with the rest of the ladder.
 
 **Asks.** Bill Page, 28 December 2026: is there a general principle by which particles that move according to the Liouville equation carry the parity information with them, perhaps with some interaction, so that the parity given by $`W`$ remains correct as $`W`$ evolves? And if so, is that interaction a simple rule between neighbouring worlds?
@@ -250,7 +250,7 @@ p_\pm = \int\Bigl|\tfrac12\bigl[\Phi(z) \pm e^{2iP(q - X)/\hbar}\,\Phi(z')\bigr]
 
 - **Only exactly opposite worlds contribute,** and each pair behaves like two slits: $`p_+`$ and $`p_-`$ correspond to the bright and dark outputs. Two equal groups on either side of $`Z`$, with clocks an angle $`\varphi`$ apart, give the parity $`\cos\varphi`$ (Part B1, with 2 per cent of the worlds within one unit of the middle).
 - **No world need be at $`Z`$.** In the empty gap of figure 2a, $`W`$ can reach its largest possible value although there are almost no worlds there and no background.
-- **It explains RP9.** For a pure state the square of the expected parity is $`h\int W(z)\,W(z')\,dz`$ over opposite points. That identity gives the magnitude of the parity but not its sign. OW6 gives both, because it involves amplitudes rather than their squares.
+- **It explains RP9.** For a pure state the square of the expected value of parity is $`h\int W(z)\,W(z')\,dz`$ over opposite points. That identity gives the magnitude of the parity but not its sign. OW6 gives both, because it involves amplitudes rather than their squares.
 - **The factor $`e^{2iP(q - X)/\hbar}`$** is needed to compare clocks located at different places. It is the *lever* of the ladder ([glossary](../GLOSSARY.md#lever)) in the present convention.
 
 The formula also holds for a mixed state whose partner states are all even (Part B3).
