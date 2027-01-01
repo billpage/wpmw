@@ -106,7 +106,7 @@
 
 *(b)* **The ensemble.** *There are very many worlds. $`n(q, p)`$ is their density per cell $`h^{dN}`$. Density and clocks make the amplitude $`\Phi = \sqrt n\,e^{i\theta}`$. At the start it is a* Husimi ensemble: *there is one wave function $`\psi`$ with $`\Phi(q, p) = \int g(s)\,\psi(q + s)\,e^{-ip\cdot s/\hbar}\,ds`$, for one partner packet $`g`$ that keeps its shape.*
 
-*(c)* **Motion.** *World-particles move by Newton's equations in the potential $`V`$, which contains the forces between the particles of one world. Clocks run at the rate $`\mathcal L/\hbar`$. In addition, worlds in the same configuration interact through $`R_\kappa`$ (OW4). This gives an inter-world force and a contribution to the rate of the clock (OW12).*
+*(c)* **Motion.** *World-particles move by Newton's equations in the potential $`V`$, which contains the forces between the particles of one world. Clocks run at the rate $`\mathcal L/\hbar`$. In addition, worlds in the same configuration interact through $`R_\kappa`$ (OW4). This gives an inter-world force and a contribution to the rate of the clock (OW12). For finitely many worlds "the same configuration" means a neighbourhood (§2).*
 
 *(d)* **Probabilities.** *The probability of a recorded result is its relative frequency in the ensemble, that is, the fraction of worlds in which it is recorded. The expected value of parity, and with it $`W`$, is obtained from pairs of opposite worlds and their clocks (OW6).*
 
@@ -152,9 +152,44 @@ with $`f`$ analytic in the whole plane. OW17 is the same condition, written for 
 - **It is neutrally stable.** A deviation from it, measured by $`\int\lvert D\Phi\rvert^2`$, neither grows nor decays. Errors in individual clocks behave in the same way (OW13).
 - **Other ensembles also have a meaning.** In that case $`\Phi`$ describes the system together with a partner that is not in the chosen state and may be entangled with the system. The system still obeys quantum mechanics, in general as a mixture, but the density of worlds is not Husimi's function (OW15).
 
-**Is the choice of $`\kappa`$ a choice of representation?** For the state, yes. $`\kappa`$ sets the width of the Gaussian that turns $`W`$ into Husimi's function $`Q`$. The smoothing can be undone, so $`Q`$ and $`W`$ carry the same information, and no prediction depends on $`\kappa`$. For the worlds, no. The density of worlds and their trajectories depend on $`\kappa`$. If worlds are only a representation, $`\kappa`$ is a convention and nothing needs to fix it. If worlds are real, as HW1(a) postulates, different values of $`\kappa`$ describe different things that exist, with the same predictions, and what fixes $`\kappa`$ is an open question (HW-SP1).
+**Is the choice of $`\kappa`$ a choice of representation?** For the state, yes. $`\kappa`$ sets the width of the Gaussian that turns $`W`$ into Husimi's function $`Q`$. The smoothing can be undone, so $`Q`$ and $`W`$ carry the same information, and in the limit of very many worlds no prediction depends on $`\kappa`$. For the worlds, no. The density of worlds and their trajectories depend on $`\kappa`$. If worlds are only a representation, $`\kappa`$ is a convention and nothing needs to fix it. If worlds are real, as HW1(a) postulates, different values of $`\kappa`$ describe different things that exist, with the same predictions, and what fixes $`\kappa`$ is an open question (HW-SP1).
 
 From here on the packet is Gaussian unless stated otherwise.
+
+### Partner, configuration and company
+
+- The **partner** is the second, fictitious system of step 32, with the coordinate $`s`$. It is held in a harmonic well of stiffness $`\kappa`$, and the partner packet $`g`$ is the ground state of that well, of variance $`\sigma^2 = \hbar/2\sqrt{m\kappa}`$.
+- The **configuration** of a world is the set of positions $`q`$ of its world-particles. In the law of motion (§3), what acts on a world is $`\Phi`$ at its configuration, across neighbouring momenta. This law describes the limit of very many worlds.
+- The **company** of a world (Definition OW11) is how a finite population supplies $`\Phi`$. No two worlds are at exactly the same configuration, so each world contributes one partner packet, turned by its clock:
+
+```math
+\hat\psi(x) = \frac1N\sum_k\frac{e^{i\theta_k}}{\sqrt{n_k}}\;g^*(x - q_k)\,e^{ip_k(x - q_k)/\hbar} ,\qquad n_k = \lvert\hat\Phi(q_k, p_k)\rvert^2 ,
+```
+
+where $`N`$ is here the number of worlds and $`\hat\Phi`$ is made from $`\hat\psi`$ and $`g`$. For one particle on a line, the size of the contribution of world $`k`$ to $`\hat\Phi(q, p)`$ is proportional to
+
+```math
+\exp\Bigl[-\frac{(q - q_k)^2}{8\sigma^2} - \frac{\sigma^2(p - p_k)^2}{2\hbar^2}\Bigr] .
+```
+
+So every world contributes, but appreciably only those within about $`\sigma`$ in position and $`\hbar/\sigma`$ in momentum. "Worlds in the same configuration" (HW1(c)) means, for a finite population, worlds in this neighbourhood.
+
+**Where $`\kappa`$ enters.** Through the packet it does three things: it sets the blur that turns $`W`$ into $`Q`$; it sets how much of the motion is Newton's and how much is due to other worlds (through $`R_\kappa`$); and it sets the *shape* of a world's neighbourhood. A larger $`\kappa`$ makes the neighbourhood narrower in position and longer in momentum. Its area stays about one cell $`h`$.
+
+**Does a finite population single out a value of $`\kappa`$?** In the limit of many worlds no prediction depends on $`\kappa`$, but the accuracy of a finite population can.
+
+- *At the start*, with every clock right and the exact weights, the mean of $`\hat\psi`$ is $`\psi`$ for every packet (step 32, after Definition OW11). Unlike the estimate of a density with a kernel, there is then no systematic error to trade against sampling noise, so the error should fall roughly as $`1/N`$ and the best $`\kappa`$ should depend on the state rather than on $`N`$. This is an argument, not a proof: worlds in the tails of the density carry large weights $`1/\sqrt{n_k}`$, which the program limits. In the runs (part A of §12) the packet matched to a Gaussian state is best or nearly so, and the others do worse by at most about a factor of 2.
+- *After a run*, the picture is less clear. In the double well at $`t = 5`$ (numerical, part B):
+
+| $`1 - \text{overlap}`$ | $`\kappa = 0.25`$ | $`\kappa = 1`$ | $`\kappa = 4`$ | $`\kappa = 16`$ |
+|---|---|---|---|---|
+| 1000 worlds | 0.0123 | 0.0178 | 0.0152 | 0.0336 |
+| 4000 worlds | 0.0065 | 0.0074 | 0.0050 | 0.0113 |
+| 16000 worlds | 0.0058 | 0.0030 | 0.0014 | 0.0024 |
+
+The smallest error is at $`\kappa = 0.25`$ for 1000 worlds and at $`\kappa = 4`$ for 4000 and 16000. For 1000 worlds the difference is within the scatter of three seeds, so this does not show that the best value moves with $`N`$. It could: an error that does not fall as $`N`$ grows, and that depends on $`\kappa`$, would move it. The run at $`\kappa = 0.25`$ seems to have such a floor, whose cause (the model, the time step or the grids) has not been identified.
+
+An optimal $`\kappa`$ for a given population is therefore a possibility, not an established result (HW-SP1). It would be a statement about how well a finite population does, which could matter for ontology only if the number of worlds is finite in nature.
 
 ---
 
@@ -356,7 +391,7 @@ The first is shown here and in step 32. The second is the usual argument from de
 
 ## 11. Open items
 
-- **HW-SP1.** *What fixes $`\kappa`$?* Is it a constant, a property of the environment, or a convention (§9)? Do all particles have the same $`\kappa`$, or the same $`\sigma`$? Can it be derived, or does it need a physical assumption? Open by decision of 31 December 2026.
+- **HW-SP1.** *What fixes $`\kappa`$?* Is it a constant, a property of the environment, or a convention (§9)? Do all particles have the same $`\kappa`$, or the same $`\sigma`$? Can it be derived, or does it need a physical assumption? Does the accuracy of a finite population single out a value (§2)? Open by decision of 31 December 2026.
 - **HW-SP2.** *When does the result of a single world converge?* Prove the criterion of §7. What does the oscillation in $`\ln t`$ mean for two detectors, one behind the other?
 - **HW-SP3.** *The quantum residual.* The motion with $`V''' \neq 0`$ in the terms of this note: what the odd part does to a Husimi ensemble, and to the parity of pairs.
 - **HW-SP4.** *A Bell test by relative frequencies.* Two particles, two amplifiers, settings chosen late. By HW8(a) the marginal on each side is independent of the setting on the other.
@@ -442,6 +477,27 @@ HW6 and HW8 are proved in the text. The far-field form of $`n`$ in HW7 is an app
       free 0.304
   relative rms error of the marginal of world-particle 1: free 0.038, in a well 0.040
       (sampling noise 0.040)
+```
+
+**Stiffness and population size** (§2). `PYTHONPATH=src python3 -u src/study_company_stiffness.py`, commit `3163f34`, 1 January 2027, workspace, about half an hour. Numerical, three seeds each, mean and standard error of 1 − overlap with the exact state. Part A was run with the same code for that part before the commit. Each line of part A is one population size.
+
+```text
+A  psi = exp(-0.5 x^2), matched by kappa = 1;   kappa = 0.25, 1, 4, 16
+    1000   0.0078  0.0055  0.0078  0.0082
+    4000   0.0016  0.0014  0.0019  0.0025
+    16000  0.0006  0.0004  0.0005  0.0006
+A  psi = exp(-x^2), matched by kappa = 4
+    1000   0.0091  0.0086  0.0049  0.0062
+    4000   0.0022  0.0024  0.0013  0.0018
+    16000  0.0006  0.0006  0.0005  0.0004
+A  psi = exp(-2 x^2), matched by kappa = 16
+    1000   0.0125  0.0071  0.0062  0.0080
+    4000   0.0028  0.0024  0.0023  0.0017
+    16000  0.0007  0.0007  0.0004  0.0004
+B  double well, t = 5, standard errors
+    1000   0.0019  0.0046  0.0036  0.0075
+    4000   0.0016  0.0020  0.0005  0.0025
+    16000  0.0004  0.0010  0.0001  0.0004
 ```
 
 ---

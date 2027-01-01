@@ -1266,6 +1266,8 @@ stiffness $`\kappa`$.
   Definition OW3 and Proposition OW4.
 - **What it does to the density of worlds:** a Gaussian packet makes it Husimi's function, $`W`$ blurred over
   one cell ([§17](analysis/opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function), Proposition OW15).
+- **What it does to a finite population:** it sets the shape of a world's company, the neighbourhood of worlds that
+  supplies its amplitude ([step 33 §2](analysis/husimi_worlds.md#partner-configuration-and-company)).
 - **Not to confuse with:** the two *partners* of a sea [pair](#pair).
 
 ### phase
