@@ -1576,6 +1576,11 @@ see that directory's README for the ladder itself.
   worlds that only move forward. D: entanglement without a residual. E: the barrier of García de Polavieja
   (1996). F: figure. A minute.
 
+- `demo_husimi_worlds.py` — companion to step 33, `docs/analysis/husimi_worlds.md` (HW2 to HW8). A: exact
+  identities. B: self-consistent simulation of free flight. C: long flights, distributions and clocks, for
+  two stiffnesses of the partner. D: does the result of one world converge? E: the ground state of an
+  oscillator. F: two entangled particles without a force. G: figure. About seven minutes.
+
 - `study_worlds_benchmarks.py` with `worlds.c` — companion to
   `docs/supplement/worlds_benchmarks.md` (WB1, WB2): worlds with their own clocks, compiled C
   (needs `gcc`), one or two degrees of freedom on a grid or any number of particles without one.

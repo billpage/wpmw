@@ -361,8 +361,8 @@ correlation of 1.0000.
 **Which eikonal.** The word has two senses, and (S) and (S′) carry one each.
 In geometrical optics the eikonal is the full phase function $`S`$, with
 $`\lvert\nabla S\rvert^2 = n^2`$ (Bruns 1895); for a particle it is
-Hamilton's principal function along the *true, curved* path, which is what
-P1 clocks carry under (S): Definition L0's phase field $`S/\hbar`$. In
+Hamilton's principal function, which grows by the action along the *true,
+curved* path, and P1 clocks gain the same under (S): Definition L0's phase field $`S/\hbar`$. In
 high-energy scattering the eikonal is the phase a plane wave gains from the
 potential along the *unbent* straight line,
 

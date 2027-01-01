@@ -335,6 +335,8 @@ $`\mu`$ of §3.
 | $`\Phi(q, p)`$ | amplitude of the worlds at a place, $`\sqrt{n}\,e^{i\theta}`$ (step 32); $`\int\lvert\Phi\rvert^2\,dq\,dp = h`$ | [`analysis/opposite_worlds.md`](analysis/opposite_worlds.md) OW3 | `F`, `Clocks.to_p(f)` | `amplitude` |
 | $`\hat\psi`$, $`\hat\Phi`$ | company of worlds that own their clocks: the wave function they make together, and its amplitude (step 32) | [`analysis/opposite_worlds.md`](analysis/opposite_worlds.md) OW11 | `psi`, `F` in `study_own_clocks.py` | — |
 | $`R_\kappa(q, s)`$ | exchange: $`V(q + s) - V(q) - V'(q)s - \tfrac12\kappa s^2`$; its odd part in $`s`$ is half of $`R(X, Y)`$ | [`analysis/opposite_worlds.md`](analysis/opposite_worlds.md) OW4 | `Clocks.R` | `remainder` |
+| $`\Omega`$ (partner), $`\varsigma`$ | $`\sqrt{\kappa/m}`$, frequency of the partner, with $`\sigma^2 = \hbar/2m\Omega`$; $`\varsigma = \hbar/2\sigma`$, the standard deviation of its momentum (step 33; not the $`\varsigma`$ of OW18) | [`analysis/husimi_worlds.md`](analysis/husimi_worlds.md) §0 | `w` | `Ω` |
+| $`D`$ (analyticity) | $`\partial_q - ip/\hbar - (i\hbar/2\sigma^2)\,\partial_p`$; $`D\Phi = 0`$ for a Husimi ensemble with a Gaussian packet | [`analysis/husimi_worlds.md`](analysis/husimi_worlds.md) HW2 | — | `D` |
 | $`\Phi_j`$ | transported phase $`\theta_j + (p_j(x - x_j) - E_j t)/\hbar`$ | [`analysis/phase_alignment_microdynamics.md`](analysis/phase_alignment_microdynamics.md) | — | — |
 | $`\mu`$ (pair) | misalignment $`\Phi_a - \Phi_b`$ of a pair's two members | [`analysis/phase_alignment_microdynamics.md`](analysis/phase_alignment_microdynamics.md); [glossary](GLOSSARY.md#mu-the-two) | — | — |
 | $`\mu`$ (ladder) | $`\arg\rho(X, X')`$ between two legs | [`analysis/position_pair_ladder.md`](analysis/position_pair_ladder.md); [glossary](GLOSSARY.md#mu-the-two) | — | — |
@@ -428,7 +430,7 @@ which sense in its notation paragraph. New notes should avoid adding senses.
 | $`B`$ | (1) sea background $`2/h`$; (2) reference kernel $`B(\xi)`$; (3) birth rate in $`dM/dt`$ | (2) has an argument |
 | $`M`$ | (1) symbol $`M(x, s)`$; (2) cell counts $`M_x`$, $`M_p`$ (the code's `M` is $`M_x`$); (3) moments $`M_k`$; (4) total mass; (5) negative mass $`M(t)`$ | subscript and argument |
 | $`N`$ | (1) unpaired-world density; (2) number of particles; (3) the code's momentum cell count `N`, which is $`M_p`$, not the rung count $`N_p`$ | (3) is a code name only |
-| $`S`$ | (1) sea pairs; (2) an action (four-action notes) | — |
+| $`S`$ | (1) sea pairs; (2) an action (four-action notes); (3) Hamilton's principal function ([glossary](GLOSSARY.md#hamiltons-functions)) | — |
 | $`a`$ | (1) rung spacing; (2) width of a $`\mathrm{sech}^2`$ potential; (3) period of a periodic potential in the (H)/(P) table; (4) $`\hbar k/2`$ in the event-branching code | the note's parameter list |
 | $`L`$ | (1) domain length and period; (2) $`L_c`$, the horizon; (3) a Lagrangian $`\mathcal L`$ | (3) is calligraphic |
 | $`J`$ | (1) phase-space current; (2) pair-collision flux; (3) a coupling in [`supplement/what_the_reach_is.md`](supplement/what_the_reach_is.md) | — |

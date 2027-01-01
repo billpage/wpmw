@@ -296,8 +296,9 @@ Lagrangian rate,
 \mathcal L = \sum_{i=1}^N \frac{p_i^2}{2m_i} - V(\mathbf x),
 ```
 
-so that $`\hbar\theta`$ is Hamilton's principal function accumulated along
-the world's own history. Lemma 0 of step 4 shows the rate is forced: P2
+so that $`\hbar\theta`$ grows by the action along the world's own trajectory.
+(It is not Hamilton's principal function, which is a field on configuration
+space; see the [glossary](../GLOSSARY.md#hamiltons-functions).) Lemma 0 of step 4 shows the rate is forced: P2
 extrapolates the phase at the world's own wavevector, and only the
 Lagrangian rate makes that extrapolation time-consistent, up to a constant.
 

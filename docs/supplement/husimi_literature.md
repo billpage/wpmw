@@ -232,7 +232,7 @@ In step 32 it is clear where locality fails. The exchange acts between worlds at
 - *The name* "Husimi worlds" is used for the general class, with any partner packet that keeps its shape. Where a statement needs Husimi's function in the strict sense, that is, a Gaussian packet, this is to be said.
 - *What fixes $`\kappa`$* remains open. The hope is to fix it later, by analysis or by a physical assumption.
 
-The step sketched here has since been drafted as step 33, *Husimi worlds* ([pull request 59](https://github.com/billpage/wpmw/pull/59), not yet merged).
+The step sketched here has since been drafted as step 33, [*Husimi worlds*](../analysis/husimi_worlds.md).
 
 ---
 
