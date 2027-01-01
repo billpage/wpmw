@@ -1,47 +1,50 @@
 # Opposite worlds: parity as a relation between worlds that carry clocks
 
-> A second step from Royer's parity, in another direction than step 31. There a
-> world at a point holds the answer, yes or no, to whether the state is unchanged
-> by half a turn about that point. Here no world holds it: parity is a relation
-> between two worlds opposite each other about the point, and what a world carries
-> is the clock of postulate P1. A proposal. **Proposition OW1** (Lean): along
-> Newton's path the parity about the moving point changes only through the part of
-> the potential that is odd about it, beyond the force. **Proposition OW2** (Lean):
-> no flow can carry parity unchanged unless `V''' = 0`, so there must be an
-> interaction. **Definition OW3**: worlds at `(q, p)` have a number and a clock,
-> `Phi(q, p)`; `Phi` is the wave function together with a partner packet.
-> **Proposition OW4** (Lean, Maple): Schrödinger's equation is then exactly
-> Newton's motion, clocks that run at the Lagrangian rate, and an exchange between
-> worlds at the same position. The exchange vanishes when the potential is at most
-> quadratic (**Corollary OW5**). **Proposition OW6** (Lean): the parity at `Z`, and
-> so `W(Z)`, is read from exactly opposite worlds. No place has to be filled and no
-> world has a sign. **Proposition OW7** (Lean): the exchange moves number between
-> two groups at a rate that is the sine of the angle between their clocks, and
-> turns the clocks at a rate that is its cosine. **Proposition OW8** (Lean): the
-> clocks of an opposite pair differ by the chord action of CA1, which gives equation
-> (21) of Rios and Ozorio de Almeida. Single worlds can be moved by pushes or by
-> jumps (**Proposition OW9**), and the same rule holds for `N` particles
-> (**Proposition OW10**). Measured without solving Schrödinger's equation in the
-> rule: step 30's barrier transmits 0.4996 (exact 0.4997); two tunnelling periods of
-> a double well have an rms error of 0.0001, and 0.0028 with ten million whole
-> worlds and nothing else; two particles become entangled as they should (purity
-> 0.5382, exact 0.5382). The rule is equivalent to Schrödinger's equation and does
-> not derive it. **Addendum** (§16): with pushes every world can own its clock
-> (**Definition OW11**), because worlds at one place have always been together
-> (**Proposition OW12**), and an error of a clock neither heals nor grows
-> (**Proposition OW13**, Lean). This is the preferred reading; with jumps a newcomer
-> has to take over the reading of its company. A hundred thousand worlds that share
-> nothing keep an overlap of 0.955 with the exact state over two tunnelling periods.
+> A second step from Royer's parity, in a different direction from step 31.
+> There a world at a point holds the answer, yes or no, to whether the state is
+> unchanged by half a turn about that point. Here no world holds the answer:
+> parity is a relation between two worlds opposite each other about the point,
+> and what a world carries is the clock of postulate P1. A proposal.
+> **Proposition OW1** (Lean): along Newton's path the parity about the moving
+> point changes only through the part of the potential that is odd about it,
+> beyond the force. **Proposition OW2** (Lean): no flow can carry parity
+> unchanged unless `V''' = 0`, so there must be an interaction. **Definition
+> OW3**: the worlds at `(q, p)` are described by their number and their clock
+> reading, combined in `Phi(q, p)`; `Phi` is built from the wave function and a
+> partner packet. **Proposition OW4** (Lean, Maple): Schrödinger's equation is
+> then exactly Newton's motion, clocks that run at the Lagrangian rate, and an
+> exchange between worlds at the same position. The exchange vanishes when the
+> potential is at most quadratic (**Corollary OW5**). **Proposition OW6**
+> (Lean): the parity at `Z`, and so `W(Z)`, is obtained from exactly opposite
+> worlds. Phase space need not be filled, and no world has a sign. **Proposition
+> OW7** (Lean): the exchange moves number between two groups at a rate that is
+> the sine of the angle between their clocks, and turns the clocks at a rate
+> that is its cosine. **Proposition OW8** (Lean): the clocks of an opposite pair
+> differ by the chord action of CA1, which gives equation (21) of Rios and
+> Ozorio de Almeida. Single worlds can be moved by pushes or by jumps
+> (**Proposition OW9**), and the same rule holds for `N` particles
+> (**Proposition OW10**). Numerical results, with no use of Schrödinger's
+> equation in the rule: step 30's barrier transmits 0.4996 (exact 0.4997); two
+> tunnelling periods of a double well have an rms error of 0.0001, and 0.0028
+> with ten million whole worlds and nothing else; two particles become entangled
+> as quantum mechanics requires (purity 0.5382, exact 0.5382). The rule is
+> equivalent to Schrödinger's equation and does not derive it. **Addendum**
+> (§16): with pushes every world can own its clock (**Definition OW11**),
+> because worlds at one place have always been together (**Proposition OW12**),
+> and an error of a clock neither heals nor grows (**Proposition OW13**, Lean).
+> This is the preferred version; with jumps a newly arrived world has to adopt
+> the clock reading of its company. A hundred thousand worlds that share nothing
+> keep an overlap of 0.955 with the exact state over two tunnelling periods.
 > With two particles every world holds two world-particles and has one clock,
 > and parity belongs to a pair of worlds (§10); a question about one particle is
 > answered by pairs of worlds in which the other world-particles are at the same
 > place (**Proposition OW14**, Lean in part). **Addendum** (§17): the density of
-> worlds is Husimi's function, `W` blurred by one cell (**Proposition OW15**). It is
-> the first level of Royer's well, whose levels together give the parity
-> (**Proposition OW16**); for a pure state it fixes the clocks (**Proposition OW17**);
-> and counting worlds gives Born's probabilities for an amplified result
-> (**Proposition OW18**). Open: what the partner is (OW-
-> SP2), and how fast such errors build up (OW-SP9).
+> worlds is Husimi's function, `W` blurred by one cell (**Proposition OW15**).
+> It corresponds to the lowest energy level in Royer's well, while all the
+> levels together give the parity (**Proposition OW16**); for a pure state it
+> fixes the clocks (**Proposition OW17**); and counting worlds gives Born's
+> probabilities for an amplified result (**Proposition OW18**). Open: what the
+> partner is (OW-SP2), and how fast such errors build up (OW-SP9).
 
 *Ladder abstract — see the [full list](README.md#the-ladder).*
 
@@ -70,12 +73,12 @@
 
 ## 0. What this note asks, settles and leaves open
 
-**On the branch.** Step 31 ([`leaning_worlds.md`](leaning_worlds.md)) and this note both start from A. Royer's reading of $`W`$ as a mean parity (1977), which the supplement
-[`signs_as_parities.md`](../supplement/signs_as_parities.md) summarises. They are two directions from one source, not two stages of one model. §11 compares them with each other and with the rest of the ladder.
+**On the branch.** Step 31 ([`leaning_worlds.md`](leaning_worlds.md)) and this note both start from A. Royer's interpretation of $`W`$ as an expected parity (1977), which the supplement
+[`signs_as_parities.md`](../supplement/signs_as_parities.md) summarises. They are two directions from one source, not two stages of one model. §11 compares the two with each other and with the rest of the ladder.
 
-**Asks.** Bill Page, 28 December 2026: is there a general principle by which particles that move in the Liouvillian sense carry the parity information with them, perhaps with some interaction, so that the parity of $`W`$ comes out right as $`W`$ evolves? And then: is that interaction a simple rule between neighbouring worlds?
+**Asks.** Bill Page, 28 December 2026: is there a general principle by which particles that move according to the Liouville equation carry the parity information with them, perhaps with some interaction, so that the parity given by $`W`$ remains correct as $`W`$ evolves? And if so, is that interaction a simple rule between neighbouring worlds?
 
-**Standing.** A proposal by Claude, developed in answer to those questions. Bill Page finds this direction more promising than step 31 (28 December 2026). It is not thereby adopted as the ontology of WPMW; that is his decision. Within this direction he prefers pushes, with a clock for each world, to jumps (§16). The mathematics is a rewriting of quantum mechanics, and parts of it are known (§15).
+**Standing.** A proposal by Claude, developed in answer to those questions. Bill Page finds this direction more promising than step 31 (28 December 2026). That preference does not make it part of the ontology of WPMW; that remains his decision. Within this direction he prefers pushes, with a clock for each world, to jumps (§16). Mathematically it is a reformulation of quantum mechanics, and parts of it are already known (§15).
 
 **Inherits.** Royer's identity (RP1 of the supplement). The phase clock that winds at the Lagrangian rate: postulate P1 of step 4, given to the world and not to the particle by WC1 of step 25. The chord action (CA1, CA2). From step 30, the premise that worlds at the same position push each other in momentum (Definition IL0(a)). The test problems of steps 30 and 31.
 
@@ -97,27 +100,27 @@
 
 ## 1. From Royer, in another direction
 
-Turn a state half a turn about a point $`Z`$ of phase space. If it comes back the same, it is even about $`Z`$. If it comes back reversed, it is odd. Royer showed that
+Rotate a state by half a turn about a point $`Z`$ of phase space. If the state is unchanged, it is even about $`Z`$. If it changes sign, it is odd. Royer showed that
 
 ```math
 W(Z) = \frac{2}{h}\,\langle\Pi_Z\rangle = \frac{2}{h}\,(p_+ - p_-) ,
 ```
 
-where $`\Pi_Z`$ is the operator that makes the half turn, and $`p_\pm`$ are the chances of finding the state even or odd.
+where $`\Pi_Z`$ is the operator that performs the half turn, and $`p_\pm`$ are the probabilities of finding the state even or odd.
 
 ![Three pictures of a parity](https://raw.githubusercontent.com/billpage/wpmw/output/figures/opposite_worlds_idea.png)
 
-**Figure 1.** *(a) Royer's question. (b) Step 31 gives the answer to a world at $`Z`$. (c) Here two worlds opposite each other about $`Z`$ hold it together, in the angle between their clocks, and no world need be at $`Z`$.*
+**Figure 1.** *(a) Royer's question. (b) In step 31 a world at $`Z`$ holds the answer. (c) Here two worlds opposite each other about $`Z`$ hold it jointly, in the angle between their clocks, and no world need be at $`Z`$.*
 
-A half turn compares what is on one side of $`Z`$ with what is on the other. Step 31 stores the result of the comparison at $`Z`$. The price is a phase space filled everywhere, since the question can be asked everywhere, and worlds that must change their answers.
+A half turn compares what is on one side of $`Z`$ with what is on the other. Step 31 stores the result of this comparison at $`Z`$. Since the question can be asked about any point, the price is that phase space must be filled everywhere, and that worlds must change their answers.
 
-This note stores nothing at $`Z`$. It asks what the worlds on the two sides must carry so that the comparison can be made whenever someone wants it. A parity is then like the distance between two people: a fact about both, owned by neither.
+This note stores nothing at $`Z`$. It asks what the worlds on the two sides must carry so that the comparison can be made whenever it is wanted. A parity is then like the distance between two people: a fact about both, owned by neither.
 
 ---
 
 ## 2. Can particles carry parity?
 
-First the obvious idea. Let a particle move by Newton's equations and carry the parity about its own place. How does that parity change?
+Consider first the obvious idea. Let a particle move according to Newton's equations and carry the parity about its own place in phase space. How does that parity change?
 
 **Proposition OW1 (the rate of parity along a path).** *Let $`Z(t) = (X, P)`$ move by Newton's equations. Then*
 
@@ -128,26 +131,26 @@ R(Y) = \tfrac12\bigl[V(X + Y) - V(X - Y)\bigr] - Y\,V'(X) ,
 
 *with $`Y`$ the distance from $`X`$.*
 
-*Proof.* A half turn done twice is the identity. If the energy is $`E + O`$, a part even about $`Z`$ and a part odd about it, then $`[E + O, \Pi_Z] = 2\,O\,\Pi_Z`$ (Lean: `odd_rate`). The odd part of $`\hat p^2/2m + V`$ is $`\tfrac{P}{m}(\hat p - P) + V'(X)(\hat x - X) + R`$. Moving the point changes $`\Pi_Z`$ at the rate $`\tfrac{2i}{\hbar}\bigl[\dot P(\hat x - X) - \dot X(\hat p - P)\bigr]\Pi_Z`$. With $`\dot X = P/m`$ and $`\dot P = -V'(X)`$ this cancels the first two terms, and $`R`$ is left. $`\square`$
+*Proof.* A half turn applied twice is the identity. If the energy is $`E + O`$, a part even about $`Z`$ and a part odd about it, then $`[E + O, \Pi_Z] = 2\,O\,\Pi_Z`$ (Lean: `odd_rate`). The odd part of $`\hat p^2/2m + V`$ is $`\tfrac{P}{m}(\hat p - P) + V'(X)(\hat x - X) + R`$. Moving the point changes $`\Pi_Z`$ at the rate $`\tfrac{2i}{\hbar}\bigl[\dot P(\hat x - X) - \dot X(\hat p - P)\bigr]\Pi_Z`$. With $`\dot X = P/m`$ and $`\dot P = -V'(X)`$ this cancels the first two terms, and only $`R`$ remains. $`\square`$
 
-- **Newton's equations come out; they are not put in.** They are the one motion of the point that cancels everything linear.
-- **The even part of the potential never matters.** If the potential looks the same on both sides of $`X`$ once the force is taken away, the parity rides along unchanged. So it does in free flight and in a harmonic well.
+- **Newton's equations are derived here, not assumed.** They are the only motion of the point that cancels all the linear terms.
+- **The even part of the potential never matters.** If, after the linear term due to the force is removed, the potential is the same on both sides of $`X`$, then the parity is carried along unchanged. This is the case in free flight and in a harmonic well.
 - **$`2R`$ is the residual** of step 14 and of CA2, $`V(X + Y) - V(X - Y) - 2Y\,V'(X)`$.
-- **The parity at a fixed place is not conserved,** and need not be. What has to be right is the match between the worlds and $`W`$.
+- **The parity about a fixed point is not conserved,** and need not be. What matters is that the worlds remain consistent with $`W`$.
 
 Could another motion do better than Newton's?
 
-**Proposition OW2 (parity is not cargo).** *Suppose that $`W`$ is carried along one and the same flow of phase space for every state, with or without a factor that depends on the place. Then $`V''' = 0`$ everywhere.*
+**Proposition OW2 (parity cannot simply be carried).** *Suppose that $`W`$ is carried along one and the same flow of phase space for every state, with or without a factor that depends on the place. Then $`V''' = 0`$ everywhere.*
 
-*Proof.* Being carried by a flow, with a factor, means $`\partial_t W = -v\cdot\nabla W + cW`$, with $`v`$ and $`c`$ independent of the state. The QLE has instead
+*Proof.* To be carried by a flow, with a factor, means $`\partial_t W = -v\cdot\nabla W + cW`$, with $`v`$ and $`c`$ independent of the state. The QLE has instead
 
 ```math
 \partial_t W = -\frac{P}{m}\,\partial_X W + V'\,\partial_P W - \frac{\hbar^2}{24}\,V'''\,\partial_P^3 W + \cdots
 ```
 
-Both are linear in $`W`$, and sums of Wigner functions approximate every smooth function that falls off fast, so the two right sides must agree on all of these. Take one that equals $`(P - P_0)^3`$ near $`(X_0, P_0)`$. At that point any first-order operator gives zero (Lean: `flow_kills_cube`), and the QLE gives $`-\tfrac{\hbar^2}{4}V'''(X_0)`$ (Lean: `third_derivative_cube`; Part A6). $`\square`$
+Both right-hand sides are linear in $`W`$, and sums of Wigner functions approximate every smooth rapidly decreasing function, so the two must agree on all such functions. Take one that equals $`(P - P_0)^3`$ near $`(X_0, P_0)`$. At that point any first-order operator gives zero (Lean: `flow_kills_cube`), and the QLE gives $`-\tfrac{\hbar^2}{4}V'''(X_0)`$ (Lean: `third_derivative_cube`; Part A6). $`\square`$
 
-So the answer to the first question has two parts. Parity itself can be carried only when no third derivative is present. In general there must be an interaction, and it is better to carry something else.
+So the answer to the first question has two parts. Parity itself can be carried unchanged only when the third derivative of the potential vanishes. In general there must be an interaction, and it is better to have the worlds carry something other than parity.
 
 ---
 
@@ -165,32 +168,32 @@ So the answer to the first question has two parts. Parity itself can be carried 
 \Phi(q, p) = \int g(s)\,\psi(q + s)\,e^{-ips/\hbar}\,ds .
 ```
 
-That worlds at one place share a reading is assumed here. With pushes it follows, if each world has a clock of its own (Proposition OW12, §16).
+That worlds at the same place share a clock reading is assumed here. In the version with pushes, where each world has its own clock, this can be derived (Proposition OW12, §16).
 
-What is $`g`$? A wave function has one variable and phase space has two, so something must fix the rest. Mathematically, functions of $`(q, p)`$ describe *two* systems with one coordinate each. The operators of the first, the *system*, are
+What is $`g`$? A wave function depends on one variable while phase space has two, so something more must be specified. Mathematically, functions of $`(q, p)`$ describe *two* systems with one coordinate each. The operators of the first, the *system*, are
 
 ```math
 \hat x = q + \hat s ,\qquad \hat P = -i\hbar\,\partial_q ,\qquad\text{with}\quad \hat s = i\hbar\,\partial_p ,
 ```
 
-and those of the second, the *partner*, are $`\hat s`$ and $`p - \hat P`$. Each pair has the commutator $`i\hbar`$, and each operator of one pair commutes with each of the other (Lean: `functions_commutators`, `system_partner_commute`; Part A1). So a world's place is a comparison between the system and the partner: $`q = \hat x - \hat s`$ and $`p = \hat P + (p - \hat P)`$. The partner plays the part of a ruler. Nothing measurable depends on it:
+and those of the second, the *partner*, are $`\hat s`$ and $`p - \hat P`$. Each pair has the commutator $`i\hbar`$, and each operator of one pair commutes with each of the other (Lean: `functions_commutators`, `system_partner_commute`; Part A1). So a world's place relates the system to the partner: $`q = \hat x - \hat s`$ and $`p = \hat P + (p - \hat P)`$. The partner serves as a reference, like a ruler. No measurable quantity depends on the choice of partner:
 
-- Any $`g`$ will do, and so will any $`\Phi`$ at all. If $`\Phi`$ is not a product, the system is in a mixed state. Part B3 runs a mixture.
-- When $`g`$ is a Gaussian, $`n`$ is Husimi's function, which is never negative. What this means is taken up in §17. For any $`g`$, $`n`$ is at most 1, by the Cauchy–Schwarz inequality.
+- Any $`g`$ can be used, and indeed any $`\Phi`$. If $`\Phi`$ is not of the product form, the system is in a mixed state. Part B3 runs a mixture.
+- When $`g`$ is a Gaussian, $`n`$ is Husimi's function, which is never negative. The significance of this is discussed in §17. For any $`g`$, $`n`$ is at most 1, by the Cauchy–Schwarz inequality.
 
-**Position.** The chance of finding the particle at $`x`$ adds amplitudes over the momenta at one $`q`$, and then numbers over $`q`$:
+**Position.** To obtain the probability of finding the particle at $`x`$, one adds amplitudes over the momenta at each $`q`$, and then adds the resulting densities over $`q`$:
 
 ```math
 \rho(x) = \int\bigl|f(x - s, s)\bigr|^2\,ds ,\qquad f(q, s) = \frac1h\int\Phi(q, p)\,e^{ips/\hbar}\,dp .
 ```
 
-Merely counting the worlds at $`q`$ gives $`\rho`$ blurred by $`|g|^2`$. In practice the clocks are needed to undo the blur (§17.3).
+Simply counting the worlds at $`q`$ gives $`\rho`$ blurred by $`|g|^2`$. In practice the clocks are needed to remove the blur (§17.3).
 
 ---
 
 ## 4. The rule
 
-Let the system follow Schrödinger's equation. The partner is ours to choose. Give it the energy $`(p - \hat P)^2/2m + \tfrac12\kappa\hat s^2`$, a harmonic well of stiffness $`\kappa`$, and let it run *backwards*. This changes nothing for the system, and it makes the kinetic energies cancel. If $`g`$ is the ground state of that well, a Gaussian with $`\langle s^2\rangle = \hbar/2\sqrt{m\kappa}`$, it keeps its shape. The runs below use it.
+Let the system obey Schrödinger's equation. We are free to choose the evolution of the partner. Give it the energy $`(p - \hat P)^2/2m + \tfrac12\kappa\hat s^2`$, a harmonic well of stiffness $`\kappa`$, and let it run *backwards* in time. This has no effect on the system, and it makes the kinetic energies cancel. If $`g`$ is the ground state of that well, a Gaussian with $`\langle s^2\rangle = \hbar/2\sqrt{m\kappa}`$, it keeps its shape. The runs below use it.
 
 **Proposition OW4 (the rule).** *Then, exactly and for every potential,*
 
@@ -205,7 +208,7 @@ R_\kappa(q, s) = V(q + s) - V(q) - V'(q)\,s - \tfrac12\kappa s^2 .
 
 *Conversely, if any $`\Phi(q, p)`$ obeys this equation, the $`W`$ of its system obeys the quantum Liouville equation.*
 
-*Proof.* The generator is $`\hat P^2/2m + V(q + \hat s) - (p - \hat P)^2/2m - \tfrac12\kappa\hat s^2`$. Since $`p`$ and $`\hat P`$ commute, $`\hat P^2 - (p - \hat P)^2 = 2p\hat P - p^2`$ (Lean: `kinetic_split`). That is the drift $`\tfrac pm\hat P`$ and the number $`-p^2/2m`$, with nothing left over. In the potential, $`q`$ and $`\hat s`$ commute, so $`V(q + \hat s)`$ is $`V(q) + V'(q)\,\hat s`$ plus the rest, and the term $`V'(q)\,\hat s = i\hbar V'(q)\,\partial_p`$ is Newton's force. The converse holds because the generator is a sum of one operator for the system and one for the partner. So the system by itself follows Schrödinger's equation, whether it is pure or mixed. $`\square`$
+*Proof.* The generator is $`\hat P^2/2m + V(q + \hat s) - (p - \hat P)^2/2m - \tfrac12\kappa\hat s^2`$. Since $`p`$ and $`\hat P`$ commute, $`\hat P^2 - (p - \hat P)^2 = 2p\hat P - p^2`$ (Lean: `kinetic_split`). That is the drift $`\tfrac pm\hat P`$ and the number $`-p^2/2m`$, with nothing left over. In the potential, $`q`$ and $`\hat s`$ commute, so $`V(q + \hat s)`$ is $`V(q) + V'(q)\,\hat s`$ plus the rest, and the term $`V'(q)\,\hat s = i\hbar V'(q)\,\partial_p`$ is Newton's force. The converse holds because the generator is a sum of one operator for the system and one for the partner. So the system by itself obeys Schrödinger's equation, whether its state is pure or mixed. $`\square`$
 
 Checked with SymPy for a general polynomial of degree 6 (Part A2) and with Maple for an arbitrary function $`V`$ (§14).
 
@@ -213,21 +216,21 @@ In words:
 
 1. **Every world moves by Newton's equations.** The left side is Liouville's.
 2. **Every clock runs at the rate $`\mathcal L/\hbar`$,** the Lagrangian over $`\hbar`$. This is postulate P1.
-3. **Worlds at the same position act on each other.** $`R_\kappa`$ contains $`\hat s`$, which connects different momenta, and it contains $`q`$ only as a number. So the exchange never reaches from one position to another.
+3. **Worlds at the same position act on each other.** $`R_\kappa`$ contains $`\hat s`$, which connects different momenta, while $`q`$ enters it only as a parameter. So the exchange never links one position with another.
 
 **Corollary OW5 (when worlds do not interact).** *If $`V`$ is quadratic with curvature $`\kappa`$, or linear with $`\kappa = 0`$, then $`R_\kappa = 0`$. Every world moves by Newton with its clock at $`\mathcal L/\hbar`$, and nothing else happens* (Lean: `remainder_quadratic`; Part C).
 
-Interference in free flight is the simplest case.
+The simplest example is interference in free flight.
 
 ![The zero-gap state in free flight](https://raw.githubusercontent.com/billpage/wpmw/output/figures/opposite_worlds_gap.png)
 
-**Figure 2.** *The zero-gap state of the supplement [`zero_gap_superposition.md`](../supplement/zero_gap_superposition.md). (a), (b) The number of worlds at $`t = 0`$ and $`t = 1`$. Each has moved in a straight line, and there is no sign of interference. (c) The density from the worlds with their clocks lies on Schrödinger's. Counting alone gives the dashed line.*
+**Figure 2.** *The zero-gap state of the supplement [`zero_gap_superposition.md`](../supplement/zero_gap_superposition.md). (a), (b) The number of worlds at $`t = 0`$ and $`t = 1`$. Each world has moved in a straight line, and the numbers show no sign of interference. (c) The density obtained from the worlds and their clocks coincides with the one from Schrödinger's equation. Counting alone gives the dashed line.*
 
-The fringes are not in the numbers of worlds. They are in the clocks.
+The interference fringes do not appear in the numbers of worlds. They are encoded in the clocks.
 
-**A cosine potential** shows the exchange at its plainest. For $`V = V_0\cos kq`$, the operator $`V(q + \hat s)`$ joins a world at $`p`$ to those at $`p - \hbar k`$ and $`p + \hbar k`$, at the same $`q`$ (Part A3). The step is a *full* quantum. In the QLE the same potential shows half steps $`\hbar k/2`$, because $`W`$ is read midway between two worlds of which one has stepped (compare RP2).
+**A cosine potential** shows the exchange in its simplest form. For $`V = V_0\cos kq`$, the operator $`V(q + \hat s)`$ joins a world at $`p`$ to those at $`p - \hbar k`$ and $`p + \hbar k`$, at the same $`q`$ (Part A3). The momentum step is a *full* quantum. In the QLE the same potential produces half steps $`\hbar k/2`$, because $`W`$ is evaluated midway between two worlds, only one of which has stepped (compare RP2).
 
-**Reach.** For a general potential the exchange reaches as far in momentum as the Fourier components of $`R_\kappa`$ do, about $`\hbar`$ over the smallest distance on which $`V`$ changes. $`R_\kappa`$ matters only where the partner packet is, so a kernel with a shorter reach can do the same work (§8).
+**Reach.** For a general potential the exchange reaches as far in momentum as the Fourier components of $`R_\kappa`$ do, about $`\hbar`$ over the smallest distance on which $`V`$ changes. $`R_\kappa`$ matters only within the extent of the partner packet, so a kernel with a shorter reach can achieve the same result (§8).
 
 ---
 
@@ -243,21 +246,21 @@ The fringes are not in the numbers of worlds. They are in the clocks.
 p_\pm = \int\Bigl|\tfrac12\bigl[\Phi(z) \pm e^{2iP(q - X)/\hbar}\,\Phi(z')\bigr]\Bigr|^2\,\frac{dq\,dp}{h} .
 ```
 
-*Proof.* The half turn takes $`\psi(x)`$ to $`e^{2iP(x - X)/\hbar}\,\psi(2X - x)`$. Put this into OW3 and change $`s`$ to $`-s`$. Since $`g`$ is even, the amplitude of the turned state is $`e^{2iP(q - X)/\hbar}\,\Phi(z')`$ (Lean, with the integral: `amplitude_halfTurn`). The first line is its overlap with $`\Phi`$. The second takes the sum and the difference of the two, and uses RP1. $`\square`$
+*Proof.* The half turn maps $`\psi(x)`$ to $`e^{2iP(x - X)/\hbar}\,\psi(2X - x)`$. Substitute this into OW3 and replace $`s`$ by $`-s`$. Since $`g`$ is even, the amplitude of the turned state is $`e^{2iP(q - X)/\hbar}\,\Phi(z')`$ (Lean, with the integral: `amplitude_halfTurn`). The first line is its overlap with $`\Phi`$. The second takes the sum and the difference of the two, and uses RP1. $`\square`$
 
-- **Only exactly opposite worlds take part,** and each pair does what two slits do: $`p_+`$ and $`p_-`$ are its bright and its dark output. Two equal groups on either side of $`Z`$, with clocks an angle $`\varphi`$ apart, give the parity $`\cos\varphi`$ (Part B1, with 2 per cent of the worlds within one unit of the middle).
-- **No world need be at $`Z`$.** In the empty gap of figure 2a, $`W`$ can be as large as it ever gets, with next to no worlds there and no background.
-- **It explains RP9.** For a pure state the square of the parity is $`h\int W(z)\,W(z')\,dz`$ over opposite points. That identity gives the strength of the answer without its direction. This one gives both, because it is about amplitudes and not their squares.
-- **The factor $`e^{2iP(q - X)/\hbar}`$** compares clocks kept at different places. It is the *lever* of the ladder ([glossary](../GLOSSARY.md#lever)) in the present convention.
+- **Only exactly opposite worlds contribute,** and each pair behaves like two slits: $`p_+`$ and $`p_-`$ correspond to the bright and dark outputs. Two equal groups on either side of $`Z`$, with clocks an angle $`\varphi`$ apart, give the parity $`\cos\varphi`$ (Part B1, with 2 per cent of the worlds within one unit of the middle).
+- **No world need be at $`Z`$.** In the empty gap of figure 2a, $`W`$ can reach its largest possible value although there are almost no worlds there and no background.
+- **It explains RP9.** For a pure state the square of the expected parity is $`h\int W(z)\,W(z')\,dz`$ over opposite points. That identity gives the magnitude of the parity but not its sign. OW6 gives both, because it involves amplitudes rather than their squares.
+- **The factor $`e^{2iP(q - X)/\hbar}`$** is needed to compare clocks located at different places. It is the *lever* of the ladder ([glossary](../GLOSSARY.md#lever)) in the present convention.
 
 The formula also holds for a mixed state whose partner states are all even (Part B3).
 
-**What a pair is, and is not.** Readers who come from worlds with a sign may want this spelled out. The supplement [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md) does it step by step, with examples.
+**What a pair is, and is not.** This may need spelling out for readers used to worlds that have a sign. The supplement [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md) explains it step by step, with examples.
 
-- **No pair is stored, prepared or followed.** What exists is worlds, each with $`(q, p)`$ and a clock. Any two of them are a pair, about the point half way between them. $`N`$ worlds have $`N(N-1)/2`$ pairs, and each world is in $`N - 1`$ of them.
-- **At the start** only worlds are drawn, one by one, from the density $`n = |\Phi|^2`$, and each clock is set to $`\arg\Phi`$. All pairs then have the right angles.
-- **They evolve** because each world does. The two worlds of a pair do not act on each other. Those that do act on each other are at the same *position* (§6), and that is another relation.
-- **They are counted** when $`W(Z)`$ is wanted. On a lattice, two places exactly opposite about $`Z`$ count as $`\sqrt{n\,n'}\cos\varphi`$. For single worlds, each pair whose middle is within a packet's width of $`Z`$ counts with the weight $`1/\sqrt{n_j n_k}`$ (Proposition PW1). A pair plays the part of one signed world at its middle, with the sign $`\cos\varphi`$. In a quadratic potential it also moves like one (Proposition PW2).
+- **No pair is stored, prepared or followed.** Only the worlds exist, each with $`(q, p)`$ and a clock. Any two of them form a pair, associated with the point half way between them. $`N`$ worlds have $`N(N-1)/2`$ pairs, and each world is in $`N - 1`$ of them.
+- **At the start** only individual worlds are drawn, one by one, from the density $`n = |\Phi|^2`$, and each clock is set to $`\arg\Phi`$. All pairs then have the right angles.
+- **They evolve** because each world does. The two worlds of a pair do not act on each other. Worlds do act on each other when they are at the same *position* (§6), which is a different relation.
+- **Pairs are counted only** when $`W(Z)`$ is wanted. On a lattice, two places exactly opposite about $`Z`$ count as $`\sqrt{n\,n'}\cos\varphi`$. For single worlds, each pair whose middle is within a packet's width of $`Z`$ counts with the weight $`1/\sqrt{n_j n_k}`$ (Proposition PW1). A pair plays the role of one signed world at its midpoint, with a sign given by $`\cos\varphi`$. In a quadratic potential it also moves like one (Proposition PW2).
 
 ---
 
@@ -283,33 +286,33 @@ Take all the worlds at one position and group them by momentum, $`\Phi_i = \sqrt
 
 **Figure 3.** *On the side of the barrier in the double well of §8, at $`t = 7`$. (a) Bars: numbers. Dials: clocks, relative to the largest group. Arrows: what each group is gaining or losing. (b) What makes them exchange.*
 
-- **This is the law of two coupled pendulums,** and of the current between two superconductors (Josephson). What flows depends on how far apart the clocks are. When the angle, with $`\alpha_{ij}`$ added, is zero, nothing flows and the two groups only turn each other's clocks.
-- **It is not a collision rate.** The flow goes as $`\sqrt{n_i n_j}`$, neither as $`n_i`$ nor as $`n_i n_j`$. That is why the no-go results for rates fixed by one world's own place (RL3, step 29) and for products of occupancies (step 2) do not apply to it.
-- **Clocks cannot be left alone.** One might hope that a clock runs at $`\mathcal L/\hbar`$ for ever and that only numbers change. The second equation excludes it: contact turns clocks even when nothing flows. And a world that changes its momentum by a jump comes among worlds whose clocks differ from its own. It has to take over their reading. A world that is only pushed keeps its company, and can keep its clock (§16).
+- **This is the same law as for two coupled pendulums,** or for the current between two superconductors (Josephson). The flow depends on the difference between the clock readings. When this angle, with $`\alpha_{ij}`$ added, is zero, no worlds are transferred and the two groups only advance each other's clocks.
+- **It is not a collision rate.** The flow is proportional to $`\sqrt{n_i n_j}`$, not to $`n_i`$ or to $`n_i n_j`$. That is why the no-go results for rates fixed by one world's own place (RL3, step 29) and for products of occupancies (step 2) do not apply to it.
+- **The clocks are affected too.** One might hope that each clock runs at $`\mathcal L/\hbar`$ for ever and that only the numbers change. The second equation rules this out: contact changes the clock rates even when there is no flow. Moreover, a world that changes its momentum by a jump arrives among worlds whose clocks differ from its own, and it has to adopt their reading. A world that is only pushed keeps the same company, and can keep its own clock (§16).
 
 ---
 
 ## 7. Two tips of a chord
 
-Rios and Ozorio de Almeida (2002) asked where the values of a semiclassical $`W`$ go. Their answer: not along Newton's path from the point $`Z`$. One must move the two *tips* of the chord centred on $`Z`$, each by Newton, and read the new value at the new midpoint. In the present picture this could not be otherwise. The tips are the worlds, and $`Z`$ is only where they are compared.
+Rios and Ozorio de Almeida (2002) asked how the values of a semiclassical $`W`$ are propagated. Their answer is that a value does not travel along the Newtonian path starting at the point $`Z`$. Instead one must move each of the two *tips* of the chord centred on $`Z`$ according to Newton, and evaluate the new value at the new midpoint. In the present picture this is natural: the tips are the worlds, and $`Z`$ is only the point where they are compared.
 
 **Proposition OW8 (the clocks of a pair).** *While there is no exchange, the clocks of two worlds at $`q_+`$ and $`q_-`$ drift apart at the rate $`(\mathcal L_+ - \mathcal L_-)/\hbar`$, so that the angle between them grows by their chord action (Definition CA1) over $`\hbar`$. For $`H = \tfrac14(q^2 + p^2)^2`$, that action and the change in the area of the triangle formed by the two worlds and the origin add up to equation (21) of Rios and Ozorio de Almeida.*
 
 *Proof.* The first statement is OW4 with $`R_\kappa`$ left out, applied to each world. For the second, $`\int\bigl[\tfrac12(p\,dq - q\,dp) - H\,dt\bigr] = \tfrac14r^4t`$ on the circle of radius $`r`$, and a triangle with sides $`r_+`$, $`r_-`$ from the origin has the area $`\tfrac12r_+r_-`$ times the sine of the angle between them (Lean: `rios_ozorio_21`; SymPy, Part A4; Maple). $`\square`$
 
-Dittrich, Viviescas and Sandoval (2006) and Dittrich, Gómez and Pachón (2010) made this into a propagator for any state: every pair of Newton trajectories contributes at its midpoint, with a cosine. How it compares with step 32 is in [§9 of the supplement](../supplement/pairs_of_worlds.md#9-what-was-known-before).
+Dittrich, Viviescas and Sandoval (2006) and Dittrich, Gómez and Pachón (2010) made this into a propagator for any state: every pair of Newton trajectories contributes at its midpoint, with a cosine. A comparison with step 32 is given in [§9 of the supplement](../supplement/pairs_of_worlds.md#9-what-was-known-before).
 
-These prescriptions are semiclassical, and leave out what OW7 adds. How much that is depends on the problem. In the double well it is nearly everything (§8).
+These prescriptions are semiclassical and omit the exchange described by OW7. How important the omission is depends on the problem. In the double well the exchange accounts for nearly all of the tunnelling (§8).
 
-The link with the ladder is short. By CA2 the chord action has a part linear in the chord, which is Liouville streaming, and the residual $`R(X, Y)`$, which is the whole quantum part of the QLE. The odd part of $`R_\kappa(q, s)`$ in $`s`$ is that same residual, up to a factor 2 (Lean: `odd_part`). The ladder reads the residual at the middle of a chord between two worlds. Here each end has a remainder of its own.
+The link with the ladder is simple. By CA2 the chord action has a part linear in the chord, which is Liouville streaming, and the residual $`R(X, Y)`$, which is the whole quantum part of the QLE. The odd part of $`R_\kappa(q, s)`$ in $`s`$ is that same residual, up to a factor 2 (Lean: `odd_part`). The ladder evaluates the residual at the midpoint of a chord between two worlds. Here each end of the chord has its own remainder term.
 
 ---
 
 ## 8. Does it work?
 
-The engine moves worlds, turns clocks and exchanges numbers, all by OW4, on a lattice of positions and momenta. It never solves Schrödinger's equation. The exact values come from separate programs. $`\hbar = m = 1`$.
+The program moves worlds, advances clocks and transfers numbers of worlds, all according to OW4, on a lattice of positions and momenta. It never solves Schrödinger's equation. The exact values come from separate programs. $`\hbar = m = 1`$.
 
-**What is computed.** Four programs are used in this note, and only the last moves worlds that depend on nothing but each other:
+**What is computed.** Four programs are used in this note. Only the last moves individual worlds that depend on nothing but one another:
 
 | program | what is stored | used in |
 |---|---|---|
@@ -318,7 +321,7 @@ The engine moves worlds, turns clocks and exchanges numbers, all by OW4, on a la
 | `follow` | $`\Phi`$ on the lattice, and 20 000 single worlds that follow it without acting back | §9 |
 | `run` in `study_own_clocks.py` | a list of worlds with their own clocks, and nothing else | §16 |
 
-One step of `Clocks.run` is: (1) half a step of force, clock $`-V`$ and exchange, which multiplies the Fourier transform of $`\Phi`$ in $`p`$ by $`e^{-\frac i2 dt\,[V(q) + V'(q)s + R_\kappa(q, s)]}`$, at each position by itself; (2) a step of drift, $`q \to q + p\,dt`$, with the clock $`\tfrac12p^2`$; (3) the other half of (1). No pairs are formed in any of these programs. They are formed when a parity is read (`Clocks.parity`). The step for single worlds is written out in [§6 of the supplement](../supplement/pairs_of_worlds.md#6-the-algorithm).
+One step of `Clocks.run` is: (1) half a step of force, clock $`-V`$ and exchange, which multiplies the Fourier transform of $`\Phi`$ in $`p`$ by $`e^{-\frac i2 dt\,[V(q) + V'(q)s + R_\kappa(q, s)]}`$, at each position by itself; (2) a step of drift, $`q \to q + p\,dt`$, with the clock $`\tfrac12p^2`$; (3) the other half of (1). None of these programs forms pairs during the evolution. Pairs are formed only when a parity is evaluated (`Clocks.parity`). The step for single worlds is written out in [§6 of the supplement](../supplement/pairs_of_worlds.md#6-the-algorithm).
 
 ![One world, and two tunnelling periods](https://raw.githubusercontent.com/billpage/wpmw/output/figures/opposite_worlds_double_well.png)
 
@@ -337,7 +340,7 @@ One step of `Clocks.run` is: (1) half a step of force, clock $`-V`$ and exchange
 
 The stiffness $`\kappa`$ of the partner may be 1, 4 or 13.2. The error in the double well is 0.0001 each time.
 
-**Only worlds.** Now each place holds a whole number of worlds and one clock, and nothing else is stored. After every step the numbers are rounded at random, without bias. The exchange is computed from them alone (`counts_only`).
+**Only worlds.** Here each place holds a whole number of worlds and one clock, and nothing else is stored. After every step the numbers are rounded at random, without bias. The exchange is computed from them alone (`counts_only`).
 
 | worlds | barrier, transmitted (exact 0.4997) | anharmonic well, purity at $`t = 24`$ and 48 | double well, rms error |
 |---|---|---|---|
@@ -350,37 +353,37 @@ The stiffness $`\kappa`$ of the partner may be 1, 4 or 13.2. The error in the do
 
 **Figure 5.** *The double well by number of worlds, for three lattices. The curves level off where the error of the time step takes over.*
 
-- **The error is a bias, and it falls about as $`1/N`$.** Four seeds agree to one or two per cent of it, so it is a loss of interference and not scatter.
-- **It comes from the rounding.** Smaller steps and more places make it *worse*, because there is more to round. With twice the places and twice the steps, three times as many worlds are needed for the same error. This is a price of the bookkeeping. Step 31 met something similar, where throwing the remainder away did the damage. Carrying a remainder along has not been tried here (OW-SP4).
-- **Compared with step 31.** On the same double well step 31 reaches 0.0077 with one bit for each of 8.6 million places. The rule here reaches 0.0028 with ten million worlds, but each of 41 000 places also stores an angle as a real number. So the two are not like for like.
+- **The error is a bias, which decreases roughly as $`1/N`$.** Four seeds give the same error to within one or two per cent, so it is a systematic loss of interference and not statistical scatter.
+- **The bias comes from the rounding.** Smaller time steps and more places make it *worse*, because there is more to round. With twice the places and twice the steps, three times as many worlds are needed for the same error. This is a cost of keeping whole numbers. Step 31 met a similar problem, where discarding the remainder did the damage. Carrying a remainder along has not been tried here (OW-SP4).
+- **Compared with step 31.** On the same double well step 31 reaches 0.0077 with one bit for each of 8.6 million places. The rule here reaches 0.0028 with ten million worlds, but each of 41 000 places also stores an angle as a real number. So the comparison is not between equal resources.
 
-**How far must the exchange reach?** Take the best kernel that is cut off at a given distance in momentum (Part E). On a momentum grid of 0.4 the rms error is 0.15 at a reach of 0.8, 0.006 at 1.2 and 0.0007 at 1.6. On a grid of 0.2 it is 0.16 at 0.4, 0.011 at 0.6 and 0.0010 at 0.8. The spread of the partner packet in momentum is 1. So neighbours in momentum suffice, and nearer ones on a finer grid, as for a differential operator. The price of a short reach shows in §9.
+**How far must the exchange reach?** Take the best kernel that is truncated at a given distance in momentum (Part E). On a momentum grid of 0.4 the rms error is 0.15 at a reach of 0.8, 0.006 at 1.2 and 0.0007 at 1.6. On a grid of 0.2 it is 0.16 at 0.4, 0.011 at 0.6 and 0.0010 at 0.8. The spread of the partner packet in momentum is 1. So exchange between neighbouring momenta suffices, and on a finer grid the required reach is shorter, as for a differential operator. A short reach has a cost, discussed in §9.
 
 ---
 
 ## 9. What one world does
 
-OW7 says how the numbers change, not which world goes where. As in step 31 (LW10) there is a choice. Since the addendum (§16), (a) is the preferred reading and (b) the alternative.
+OW7 says how the numbers of worlds change, not which world goes where. As in step 31 (LW10) there is a choice. Since the addendum (§16), version (a) has been preferred, with (b) as the alternative.
 
-**Proposition OW9 (two readings).** *Let worlds move by Newton and, in addition, at each position, either*
+**Proposition OW9 (pushes or jumps).** *Let worlds move by Newton and, in addition, at each position, either*
 
 *(a)* **pushes:** *flow continuously in momentum so that the worlds at one position keep their order; or*
 
 *(b)* **jumps:** *jump from $`p_i`$ to $`p_j`$ at the rate $`\max(J_{ji}, 0)/n_i`$.*
 
-*In both cases worlds distributed as $`n`$ stay distributed as $`n`$.*
+*In both cases worlds distributed according to $`n`$ remain distributed according to $`n`$.*
 
-*Proof.* In (a) the flow is the one-dimensional rearrangement of the old column into the new. It exists because their totals are equal (OW7). In (b) the gain of $`i`$ from $`j`$, less its loss to $`j`$, is $`\max(J_{ij}, 0) - \max(-J_{ij}, 0) = J_{ij}`$ (Lean: `jumps_both_ways`). $`\square`$
+*Proof.* In (a) the flow is the order-preserving (one-dimensional) rearrangement of the old column into the new. It exists because their totals are equal (OW7). In (b) the gain of $`i`$ from $`j`$, minus its loss to $`j`$, is $`\max(J_{ij}, 0) - \max(-J_{ij}, 0) = J_{ij}`$ (Lean: `jumps_both_ways`). $`\square`$
 
-The rates in (b) are those that J. S. Bell gave for lattice field theory in 1986, called "minimal" by Dürr, Goldstein, Tumulka and Zanghì. The pushes in (a) are the first premise of step 30. On a line, and with a Gaussian packet, (a) is also the motion that García de Polavieja (1996) gave to a single particle guided by a wave on phase space ([`husimi_literature.md`](../supplement/husimi_literature.md), §4). Both were followed for 20 000 worlds over one tunnelling period of the double well. The histograms of position and momentum agree with $`n`$ about as well as a sample of that size can (Part F2).
+The rates in (b) are those that J. S. Bell gave for lattice field theory in 1986, called "minimal" by Dürr, Goldstein, Tumulka and Zanghì. The pushes in (a) are the first premise of step 30. On a line, and with a Gaussian packet, (a) is also the motion that García de Polavieja (1996) gave to a single particle guided by a wave on phase space ([`husimi_literature.md`](../supplement/husimi_literature.md), §4). Both were followed for 20 000 worlds over one tunnelling period of the double well. The histograms of position and momentum agree with $`n`$ about as closely as can be expected for a sample of that size (Part F2).
 
-- **Jumps are rare enough to count:** 2.5 to 3.7 for each world in unit time, for $`\kappa`$ from 0.64 to 30 (Part F1). The net change alone would need only 0.3 to 0.6. The number does not depend on the momentum grid when the exchange has its natural reach.
-- **A short reach and few jumps exclude each other.** The short-reach kernels of §8 have large coefficients of alternating sign that nearly cancel. With those accurate to 0.01 or better, a world jumps from about a hundred to more than a million times in unit time (Part E). Pushes do not mind, since they depend only on the net change.
-- **Between exchanges a path is Newton's.** For a quadratic $`V`$ it is Newton's altogether.
+- **Jumps are infrequent:** there are 2.5 to 3.7 per world per unit time, for $`\kappa`$ from 0.64 to 30 (Part F1). The net change alone would need only 0.3 to 0.6. The number does not depend on the momentum grid when the exchange has its natural reach.
+- **A short reach and infrequent jumps are incompatible.** The short-reach kernels of §8 have large coefficients of alternating sign that nearly cancel. With kernels of this kind accurate to 0.01 or better, a world jumps between about a hundred and more than a million times per unit time (Part E). Pushes are unaffected, since they depend only on the net change.
+- **Between exchanges a world follows a Newtonian path.** For a quadratic $`V`$ its whole path is Newtonian.
 
-**Tunnelling without a tunnel.** Exchange leaves a world where it is. So a world can only get past the barrier by moving there, and at the top, $`q = 0`$, its energy $`p^2/2m + V(q)`$ cannot be less than the barrier's. In figure 4a a world with an energy of 1.63 is lifted by the others at its position to 3.17, goes over the top (3), and is let down again to 1.52. In the mean, worlds cross with an energy of 5.1 (Part F2). The mean energy of the particle does not change. A world's energy does.
+**Tunnelling without a tunnel.** Exchange does not change the position of a world. So a world can get past the barrier only by moving over it, and at the top, $`q = 0`$, its energy $`p^2/2m + V(q)`$ cannot be less than the height of the barrier. In figure 4a the pushes from the other worlds at its position raise the energy of one world from 1.63 to 3.17; it passes over the top of the barrier (height 3), and its energy is then lowered to 1.52. On average, worlds cross with an energy of 5.1 (Part F2). The mean energy of the particle is conserved, but the energy of an individual world is not.
 
-Grossmann (2024) saw the same from the side of the calculation. In a double well treated with Gaussian packets on classical paths, paths that start in one well and stay in it cannot describe tunnelling, while paths with energy above the barrier can. Here one sees why: nothing else can bring an amplitude to the other side.
+Grossmann (2024) found a corresponding result in numerical calculations. In a double well treated with Gaussian packets on classical paths, paths that start in one well and stay in it cannot describe tunnelling, whereas paths with energy above the barrier can. The present picture shows why: there is no other way for amplitude to reach the other side.
 
 ---
 
@@ -392,40 +395,40 @@ Grossmann (2024) saw the same from the side of the calculation. In a double well
 
 ### 10.1 World, world-particle, particle
 
-*§§10.1 to 10.4 were added on 30 December 2026.* With one particle, a world contains one world-particle, and the two words are easily mixed up. With two particles the difference matters. The words are those of Definition WC0 of step 25, without the sign.
+*§§10.1 to 10.4 were added on 30 December 2026.* With one particle, a world contains one world-particle, and the terms are easily confused. With two particles the difference matters. The terms are those of Definition WC0 of step 25, without the sign.
 
 | word | what it is, for two particles on a line | what it has |
 |---|---|---|
 | **world** | one place $`z = (q_1, p_1, q_2, p_2)`$ in the phase space of the whole configuration | one clock $`\theta`$ |
 | **world-particle** | particle $`i`$ in that world | a position $`q_i`$ and a momentum $`p_i`$, and no clock |
-| **particle** | what recurs in every world | a mass, and the forces it exerts and feels; what is observed of it is a summary over all worlds |
+| **particle** | what recurs in every world | a mass, and the forces it exerts and experiences; what is observed of it is a summary over all worlds |
 
 *Every world contains every particle.* With two particles there are two world-particles in each world, always. They share the clock of their world, and each has its own momentum (Bill Page, 30 December 2026).
 
-**How a world moves.** Its world-particles move by Newton, with the forces they exert on each other *in that world*. Its clock runs at $`\mathcal L/\hbar`$, where $`\mathcal L`$ is the Lagrangian of the whole world. Worlds in the same configuration, that is with *all* world-particles at the same positions, push each other when their momenta differ. The angle between their clocks sets the direction and the size of the push, and the potential sets its scale (OW7). For a force between two particles a push changes $`p_1`$ and $`p_2`$ by opposite amounts (WB1 of [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md)). So quantum mechanics acts between worlds, and reaches the world-particles through the world they are in.
+**How a world moves.** Its world-particles move by Newton, with the forces they exert on each other *in that world*. Its clock runs at $`\mathcal L/\hbar`$, where $`\mathcal L`$ is the Lagrangian of the whole world. Worlds in the same configuration, that is, with *all* their world-particles at the same positions, push each other when their momenta differ. The angle between their clocks determines the direction and size of the push, and the potential determines its overall strength (OW7). For a force between two particles a push changes $`p_1`$ and $`p_2`$ by opposite amounts (WB1 of [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md)). So the quantum effects act between worlds, and affect the world-particles only through the world that contains them.
 
 ### 10.2 Two worlds, one parity
 
-A parity belongs to a pair of worlds. It does not belong to a world-particle, nor to a pair of world-particles.
+A parity is a property of a pair of worlds, not of a world-particle or of a pair of world-particles.
 
 ![Two particles, two worlds, one parity](https://raw.githubusercontent.com/billpage/wpmw/output/figures/two_particles_one_pair_of_worlds.png)
 
 **Figure 6.** *Two particles, so two phase planes. World A is the pair of blue dots, its two world-particles, and has one clock. World B is the pair of orange dots. The centre $`Z = (Z_1, Z_2)`$ is half way between the worlds: $`Z_1`$ is half way between their world-particles 1, and $`Z_2`$ half way between their world-particles 2. The open circles are a place, and no world need be there.*
 
-Two worlds $`j`$ and $`k`$ are *opposite about $`Z`$* when their world-particles 1 are opposite about $`Z_1`$ **and** their world-particles 2 are opposite about $`Z_2`$. The pair then counts with the cosine of one angle,
+Two worlds $`j`$ and $`k`$ are *opposite about $`Z`$* when their world-particles 1 are opposite about $`Z_1`$ **and** their world-particles 2 are opposite about $`Z_2`$. The pair then contributes the cosine of a single angle,
 
 ```math
 \varphi_{jk} = \theta_k - \theta_j - \frac1\hbar\sum_{i=1}^{2}P_i\,\bigl(q_i^{(k)} - q_i^{(j)}\bigr) ,
 \qquad P_i = \tfrac12\bigl(p_i^{(j)} + p_i^{(k)}\bigr) ,
 ```
 
-where $`q_i^{(j)}`$ and $`p_i^{(j)}`$ are the position and momentum of world-particle $`i`$ in world $`j`$. This is the angle of the tutorial [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md), §2, with a sum. **The clocks enter once for each world, and the momenta once for each world-particle.** The parity at $`Z`$ is made of the contributions of all pairs. One pair gives one of them.
+where $`q_i^{(j)}`$ and $`p_i^{(j)}`$ are the position and momentum of world-particle $`i`$ in world $`j`$. This is the angle of the tutorial [`pairs_of_worlds.md`](../supplement/pairs_of_worlds.md), §2, with a sum. **The clocks enter once for each world, and the momenta once for each world-particle.** The parity at $`Z`$ is the sum of the contributions of all such pairs, and each pair supplies one term.
 
-*A point of wording.* The parity is not that of "the world at the centre". In step 31 a world sat at $`Z`$ and held the answer. Here $`Z`$ may be empty, and the answer is held by pairs.
+*A point of wording.* One should not speak of the parity of "the world at the centre". In step 31 a world at $`Z`$ held the answer. Here there may be no world at $`Z`$, and the answer is held by pairs.
 
 ### 10.3 Questions about one particle
 
-One may ask about particle 1 alone. The half turn then acts on particle 1 only (RP17 in the [addendum on several particles](../supplement/signs_as_parities.md#9-addendum-several-particles) to the summary of Royer's papers). Which pairs of worlds answer?
+One may also ask about particle 1 alone. The half turn then acts on particle 1 only (RP17 in the [addendum on several particles](../supplement/signs_as_parities.md#9-addendum-several-particles) to the summary of Royer's papers). Which pairs of worlds then contribute?
 
 **Proposition OW14 (questions about some of the particles).** *Let $`A`$ be a set of particles, and let the partner packet be even in the coordinates of each particle. For a world at $`z`$ let $`z^A`$ be the place where the world-particles in $`A`$ are opposite about $`(X_i, P_i)`$ and the others are where they were. Then the parity of the particles in $`A`$ is*
 
@@ -435,16 +438,16 @@ E_A = \int\Phi^*(z)\;\exp\Bigl(\frac{2i}\hbar\sum_{i\in A}P_i\,(q_i - X_i)\Bigr)
 
 *Proof.* The proof of OW6, for the components in $`A`$ only. For single worlds the corresponding step is that the half turn takes the packet of a world at $`z`$ to a packet at $`z^A`$, times a phase (Lean: `packet_halfTurnOn`, for any number of coordinates). $`\square`$
 
-| question | which pairs of worlds answer |
+| question | which pairs of worlds contribute |
 |---|---|
 | parity of both particles about $`(Z_1, Z_2)`$ | world-particles 1 opposite about $`Z_1`$, and world-particles 2 opposite about $`Z_2`$ |
 | parity of particle 1 alone about $`Z_1`$ | world-particles 1 opposite about $`Z_1`$, and world-particles 2 at the *same* place |
 
 (With finitely many worlds and packets of the size of a cell, "opposite" and "the same" hold to within about a cell.)
 
-**Even a question about one particle is answered by pairs of whole worlds.** In this sense a particle, as observed, is a derived thing.
+**Even a question about one particle is answered by pairs of whole worlds.** In this sense a particle, as observed, is a derived concept.
 
-*Test* (`src/demo_several_particles.py`, Part B). The two particles of `worlds_benchmarks.md`, §3, after they have met, with 3000 worlds. In about half the worlds the world-particles have passed each other, and in the others they have bounced.
+*Test* (`src/demo_several_particles.py`, Part B). The two particles of `worlds_benchmarks.md`, §3, after they have met, with 3000 worlds. In about half the worlds the world-particles have passed each other, and in the rest they have bounced.
 
 | parity | from the wave function of the worlds | from pairs of worlds |
 |---|---|---|
@@ -453,17 +456,17 @@ E_A = \int\Phi^*(z)\;\exp\Bigl(\frac{2i}\hbar\sum_{i\in A}P_i\,(q_i - X_i)\Bigr)
 | particle 2 alone, about $`b`$ | +0.0010 | +0.0010 |
 | particle 1 alone, about $`(2, 0)`$ | +0.1864 | +0.1863 |
 
-About $`a`$ and $`b`$ the joint parity is strong, and that of each particle alone is almost nothing. The picture says why. Take a world where they passed and a world where they bounced. Their world-particles 1 are on opposite sides, and so are their world-particles 2. Such a pair answers the question about both. It cannot answer the question about particle 1 alone, because its world-particles 2 are far apart.
+About $`a`$ and $`b`$ the joint parity is large, while that of each particle alone is almost zero. The picture explains why. Take a world in which the particles passed and a world in which they bounced. Their world-particles 1 are on opposite sides, and so are their world-particles 2. Such a pair contributes to the question about both particles. It cannot contribute to the question about particle 1 alone, because its two world-particles 2 are far apart.
 
 ### 10.4 Entanglement and identical particles, in these words
 
-**Entanglement.** The state is a product when the number of worlds at $`(z_1, z_2)`$ is a product, $`n = n_1(z_1)\,n_2(z_2)`$, *and* the reading of the clock is a sum, $`\theta = \theta_1(z_1) + \theta_2(z_2)`$. Otherwise the particles are entangled. So entanglement is a fact about all the worlds together, about which positions, momenta and clock readings occur in one world. No single world shows it.
+**Entanglement.** The state is a product when the number of worlds at $`(z_1, z_2)`$ is a product, $`n = n_1(z_1)\,n_2(z_2)`$, *and* the reading of the clock is a sum, $`\theta = \theta_1(z_1) + \theta_2(z_2)`$. Otherwise the particles are entangled. So entanglement is a property of all the worlds taken together: it concerns which positions, momenta and clock readings occur together in one world. No single world exhibits it.
 
-**Identical particles.** Let two worlds differ only in that their two world-particles have changed places, $`(z_1, z_2)`$ and $`(z_2, z_1)`$. For a symmetric or antisymmetric wave function, and the same packet for both particles, $`\Phi(z_2, z_1) = \pm\Phi(z_1, z_2)`$. Both places then have the same number of worlds, and their clocks agree (bosons) or are half a turn apart (fermions). This is a relation between worlds, as step 25 expected (WC-SP7). The rule preserves it when the potential does not distinguish the particles.
+**Identical particles.** Let two worlds differ only in that their two world-particles have exchanged places, $`(z_1, z_2)`$ and $`(z_2, z_1)`$. For a symmetric or antisymmetric wave function, and the same packet for both particles, $`\Phi(z_2, z_1) = \pm\Phi(z_1, z_2)`$. Both places then have the same number of worlds, and their clocks agree (bosons) or are half a turn apart (fermions). This is a relation between worlds, as step 25 anticipated (WC-SP7). The rule preserves it when the potential does not distinguish the particles.
 
 ### 10.5 The rule entangles two particles
 
-*Test* (Part H of `src/demo_opposite_worlds.py`). Two particles on a line, in a harmonic trap, run into each other and repel by a Gaussian of height 1.5. They start in a product state.
+*Test* (Part H of `src/demo_opposite_worlds.py`). Two particles on a line, in a harmonic trap, collide while repelling each other through a Gaussian potential of height 1.5. They start in a product state.
 
 | at $`t = 6`$ | purity of one particle | overlap with the exact state | four joint parities |
 |---|---|---|---|
@@ -471,7 +474,7 @@ About $`a`$ and $`b`$ the joint parity is strong, and that of each particle alon
 | exact | 0.5382 | 1 | +0.0036, +0.2099, +0.2843, −0.1181 |
 | without the exchange | 0.8488 | 0.6914 | +0.0076, +0.0197, +0.0005, −0.0599 |
 
-The rule entangles the particles as it should, and most of that is the work of the exchange. The cost is the usual one: the amplitude has $`2dN`$ arguments, which makes 9.4 million places here on a coarse lattice. This test keeps $`\Phi`$ on a lattice. Single worlds with their own clocks have since been run for two, three and four particles, with a Bell test: [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md), §§3 and 4.
+The rule entangles the particles as quantum mechanics requires, and most of the entanglement is due to the exchange. The cost is the usual one: the amplitude has $`2dN`$ arguments, which amounts here to 9.4 million places even on a coarse lattice. This test keeps $`\Phi`$ on a lattice. Single worlds with their own clocks have since been run for two, three and four particles, with a Bell test: [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md), §§3 and 4.
 
 ---
 
@@ -487,35 +490,35 @@ The rule entangles the particles as it should, and most of that is the work of t
 | background | none | $`2/h`$ everywhere | none | the sea |
 | what is linear | $`\Phi`$ | $`W`$ | $`W`$ | $`W`$ |
 
-The other three represent $`W`$, and have to put its negative values somewhere: into signs, answers or directions of time. This note represents something of which $`W`$ is a product. That is the whole difference. It is also the objection, taken up next.
+The other three represent $`W`$ itself, and must therefore account for its negative values, through signs, answers or directions of time. This note represents something from which $`W`$ is obtained as a product. That is the essential difference. It also gives rise to an objection, taken up next.
 
-In the terms of step 25, the *generator* of the ladder reads the misalignment of clocks across a chord. Here the same misalignment is $`W`$ itself (OW6), and the generator acts on each world's clock and number without asking about the chord (OW4).
+In the language of step 25, the *generator* of the ladder depends on the misalignment of clocks across a chord. Here the same misalignment gives $`W`$ itself (OW6), and the generator acts on each world's clock and number without reference to any chord (OW4).
 
 ---
 
 ## 12. What this does not explain
 
-- **It is the wave function in another form.** $`\Phi`$ contains $`\psi`$, no more and no less, and the rule is linear in $`\Phi`$. What is offered is a reading: Newton's motion, P1's clock, and an exchange at one position. It does not derive quantum mechanics from anything simpler. What would count as a derivation is a reason for the law of OW7.
-- **Where does the exchange come from?** Its strength is read from the potential at a distance $`s`$ from the world, within the partner packet. IL-SP6 asked for it to come from a relation between worlds, and that is not done.
-- **What is the partner?** Predictions do not depend on it, and paths do. A thing that can be chosen at will is a convention. Then the number of worlds at a place is a convention too, and only relations such as OW6 are facts.
-- **Whose clock is it?** In all the runs of §8 the worlds at a place share one clock, and a newcomer adopts it. §16 gives each world its own. With jumps, an extra rule for newcomers remains necessary.
-- **The number of worlds is not the density.** Counting worlds on the right gives 0.900 at a time when the particle is there with the chance 0.914, and 0.094 when it is 0.061 (Part E). The difference is a blur of one packet (OW15), and it does not matter for an amplified result (OW18).
-- **Bell's inequality** is not explained. Worlds are whole configurations, so what happens to one particle depends at once on the place of the other. That the worlds do violate it, by the right amount, is shown in [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md), §3.4.
-- **Measurement.** Royer's experiment asks one question of one system and gets one answer. OW6 says what the fractions are, as the bright and dark outputs of pairs. It does not say what happens in one run (OW-SP6).
+- **It is the wave function in another form.** $`\Phi`$ contains $`\psi`$, no more and no less, and the rule is linear in $`\Phi`$. What is offered is an interpretation: Newton's motion, P1's clock, and an exchange between worlds at one position. It does not derive quantum mechanics from anything simpler. A derivation would require an independent reason for the law of OW7.
+- **Where does the exchange come from?** Its strength is determined by the potential at distances $`s`$ from the world, within the extent of the partner packet. IL-SP6 asked for it to arise from a relation between worlds, and that has not been achieved.
+- **What is the partner?** Predictions do not depend on it, but paths do. Something that can be chosen at will is a convention. The number of worlds at a place is then a convention too, and only relations such as OW6 are physical facts.
+- **Whose clock is it?** In all the runs of §8 the worlds at one place share a clock, and a newly arrived world adopts its reading. §16 gives each world its own clock. With jumps, an extra rule for newcomers remains necessary.
+- **The density of worlds is not the probability density of the particle's position.** Counting worlds on the right gives 0.900 at a time when the probability of finding the particle there is 0.914, and 0.094 when it is 0.061 (Part E). The difference is due to a blur of the width of one packet (OW15), and it does not matter for an amplified result (OW18).
+- **Bell's inequality** is not explained. Worlds are whole configurations, so what happens to one particle depends instantaneously on the position of the other. That the worlds do violate the inequality, by very nearly the right amount, is shown in [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md), §3.4.
+- **Measurement.** In Royer's experiment one question is asked of one system and one answer is obtained. OW6 gives the probabilities of the answers, as the bright and dark outputs of pairs. It does not say what happens in a single run (OW-SP6).
 
 ---
 
 ## 13. Open items
 
-- **OW-SP1.** *Who owns the clock?* **Answered in §16.** With pushes, each world can: no law that brings clocks into step is needed, and the exchange does not provide one. With jumps, a newcomer has to take over the reading of its company, or fall into step with it about forty times faster than it jumps.
-- **OW-SP2.** *What is the partner?* Is there a choice of $`\kappa`$, or of another even packet, that is singled out, by the fewest jumps or the weakest push for example? Between $`\kappa = 1`$ and 8 the number of jumps hardly changes. The packet also decides who counts as the company of a world (§16.5).
-- **OW-SP3.** *The law of exchange.* Is there a reason for $`\sqrt{n_i n_j}\,\sin(\theta_j - \theta_i + \alpha_{ij})`$ in terms of worlds that meet? Is there an action, with worlds as its subject, whose extremals are OW4 and OW7 (IL-SP5)?
+- **OW-SP1.** *Who owns the clock?* **Answered in §16.** With pushes, each world can own one: no law that brings clocks into step is needed, and the exchange does not provide one. With jumps, a newly arrived world has to adopt the clock reading of its company, or synchronise with it at a rate about forty times its jump rate.
+- **OW-SP2.** *What is the partner?* Is some choice of $`\kappa`$, or of another even packet, singled out, for example by giving the fewest jumps or the weakest push? Between $`\kappa = 1`$ and 8 the number of jumps hardly changes. The packet also determines which worlds belong to the company of a given world (§16.5).
+- **OW-SP3.** *The law of exchange.* Can $`\sqrt{n_i n_j}\,\sin(\theta_j - \theta_i + \alpha_{ij})`$ be explained in terms of encounters between worlds? Is there an action principle for worlds whose extremals are OW4 and OW7 (IL-SP5)?
 - **OW-SP4.** *Rounding.* Does a remainder, carried along as in step 31, remove the bias of §8, and how few worlds are then enough? With pushes and own clocks nothing is rounded, and $`10^4`$ to $`10^5`$ worlds do about what $`10^6`$ do in §8 (§16.4). For numbers kept at places the question stands.
 - **OW-SP5.** *More particles with whole numbers of worlds.* How does the number of worlds needed grow? With own clocks: how many share a cell of configurations (§16.6)? **Answered in part** in [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md): for independent worlds and any weights the number about doubles, at the least, with every degree of freedom (WB2), and single worlds were run for up to four particles. Open for states that go on spreading.
 - **OW-SP6.** *Measurement.* Royer's experiment (supplement §2.5) with opposite worlds: a kick, a harmonic well, half a period. In the well the worlds need not interact (OW5), and after half a period each is at the place opposite to where it was.
 - **OW-SP7.** *Pushes in more dimensions.* Keeping the order in momentum defines the push on a line. In more dimensions the flow is not unique. Is there a natural one? The ownership of clocks does not depend on it (OW12), the paths do. For forces between pairs of particles there is one that pushes the two by opposite amounts (WB1 in [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md)). It is not the only one.
-- **OW-SP8.** *The oldest question.* Why does probability come from $`|\Phi|^2`$? With positive numbers of worlds it is no longer an excess (step 31, §10), but the clocks still have to be added before the count. For the reading of a pointer, counting is enough (OW18).
-- **OW-SP9.** *How long do own clocks last?* Errors of worlds that share nothing build up slowly (§16.4). Do they vanish in the limit of many worlds and small steps, and in what order? Is there a law, neutral for the exact state, that would hold the worlds in step?
+- **OW-SP8.** *The oldest question.* Why is probability given by $`|\Phi|^2`$? With non-negative numbers of worlds it is no longer an excess of one kind over another (step 31, §10), but amplitudes, with their clock phases, still have to be added before squaring. For the reading of a pointer, counting worlds is enough (OW18).
+- **OW-SP9.** *How long do separate clocks remain accurate?* With worlds that share nothing, errors accumulate slowly (§16.4). Do they vanish in the limit of many worlds and small time steps, and in what order should the limits be taken? Is there a law that has no effect on the exact state but would keep the worlds' clocks in step?
 
 ---
 
@@ -745,13 +748,13 @@ Not formalised: that $`\Phi`$ obeys OW4 as a differential equation. For that the
 
 ## 15. Sources
 
-Full entries are in [`../../references/bibliography.md`](../../references/bibliography.md). Statements about the papers are this note's reading of them.
+Full entries are in [`../../references/bibliography.md`](../../references/bibliography.md). Statements about the papers are this note's interpretation.
 
 - **Royer, A.** *Phys. Rev. A* **15**, 449 (1977). https://doi.org/10.1103/PhysRevA.15.449
 - **Rios, P. P. de M.; Ozorio de Almeida, A. M.** "On the propagation of semiclassical Wigner functions." *J. Phys. A* **35**, 2609 (2002). https://arxiv.org/abs/math-ph/0111012. Read in full. §7.
 - **Dittrich, T.; Viviescas, C.; Sandoval, L.** "Semiclassical propagator of the Wigner function." *Phys. Rev. Lett.* **96**, 070403 (2006). https://arxiv.org/abs/quant-ph/0508057. Read in full. §7.
 - **Dittrich, T.; Gómez, E. A.; Pachón, L. A.** "Semiclassical propagation of Wigner functions." *J. Chem. Phys.* **132**, issue 21 (2010). https://arxiv.org/abs/0911.3871. Read in full. §7. Both papers were found after this note was written, and added on 29 December 2026.
-- **Grossmann, F.** "Coupled coherent states method for tunneling dynamics: an interpretative study" (2024). https://arxiv.org/abs/2402.13847. Read in full. §9. The method is that of Shalashilin and Child, *J. Chem. Phys.* **113**, 10028 (2000): Gaussian packets on Newton's paths, with coupled amplitudes. It is the nearest relative of OW4 among numerical methods. There the packets are few and overlap, so the coupling is not confined to one position.
+- **Grossmann, F.** "Coupled coherent states method for tunneling dynamics: an interpretative study" (2024). https://arxiv.org/abs/2402.13847. Read in full. §9. The method is that of Shalashilin and Child, *J. Chem. Phys.* **113**, 10028 (2000): Gaussian packets on Newton's paths, with coupled amplitudes. It is the nearest relative of OW4 among numerical methods. In that method the packets are few and overlap, so the coupling is not confined to one position.
 - **Torres-Vega, G.; Frederick, J. H.** *J. Chem. Phys.* **93**, 8862 (1990); **98**, 3103 (1993). Wave functions on phase space. Not read. The operators of §3 are attributed to them by **de Gosson, M. A.** (2005), https://arxiv.org/abs/math-ph/0505073, who treats the packet $`g`$ in general and shows that $`|\Phi|^2`$ has blurred densities as its marginals (extracts read).
 - **Spence, C. D.** "Classical and semi-classical limits in phase space" (2023). https://arxiv.org/abs/2305.18644. Extracts read. Newton's transport with the action as phase, as a first approximation. There, second-order terms remain even for a harmonic oscillator. The backward partner of §4 is what removes them here.
 - **Van Hove, L.** (1951), as presented by **Gay-Balmaz, F.; Tronci, C.** (2021), https://arxiv.org/abs/2104.13185. Extracts read. Newton's motion with a phase that runs at $`\mathcal L/\hbar`$, as a unitary motion of functions on phase space, is classical mechanics in the form of Koopman and van Hove. So OW4 can be read as *classical mechanics with clocks, plus one exchange*.
@@ -759,7 +762,7 @@ Full entries are in [`../../references/bibliography.md`](../../references/biblio
 - In this repository: step 4 ([`phase_resonance_microdynamics.md`](phase_resonance_microdynamics.md), P1), step 25 ([`world_clocks.md`](world_clocks.md), WC0 and WC1), step 30 ([`interacting_lines.md`](interacting_lines.md)), step 31 ([`leaning_worlds.md`](leaning_worlds.md)), and the supplements [`signs_as_parities.md`](../supplement/signs_as_parities.md), [`chord_action.md`](../supplement/chord_action.md) and
   [`zero_gap_superposition.md`](../supplement/zero_gap_superposition.md).
 
-A short search found these parts, but not the split of OW4 with an exchange confined to one position. That is not evidence that it is new.
+A brief search found these individual elements, but not the decomposition of OW4, with its exchange confined to one position. That does not show that it is new.
 
 ---
 
@@ -769,7 +772,7 @@ A short search found these parts, but not the split of OW4 with an exchange conf
 
 **In short.** With *pushes*, yes. Worlds that are at one place have always been together, so no world arrives with a foreign clock. With *jumps*, a world lands among worlds it has never been with, and has to take over their reading or fall into step with them quickly.
 
-**The preferred reading** of this note is therefore pushes with own clocks. Jumps remain as the alternative. This is Bill Page's choice (28 December 2026). It is a choice within this direction, which is still a proposal (§0).
+**The preferred version** of the model in this note is therefore pushes with own clocks. Jumps remain as the alternative. This is Bill Page's choice (28 December 2026). It is a choice within this direction, which is still a proposal (§0).
 
 ### 16.1 Each world alone
 
@@ -781,15 +784,15 @@ A short search found these parts, but not the split of OW4 with an exchange conf
 
 *with its amplitude $`\hat\Phi`$ on phase space (OW3), and $`n_k = |\hat\Phi(q_k, p_k)|^2`$.*
 
-Each world adds one partner packet, turned by its clock. A packet covers about one cell of area $`h`$, so the company of a world is its *neighbourhood*, not only the worlds at exactly its place. The weight $`1/\sqrt{n_k}`$ corrects for the density: where worlds are dense each counts for less. If worlds are drawn with the density $`n/h`$ and their clocks read $`\arg\Phi`$, the mean of $`\hat\psi`$ is $`\psi`$, because $`\psi(x) = \int\Phi(q, p)\,g^*(x - q)\,e^{ip(x - q)/\hbar}\,dq\,dp/h`$.
+Each world contributes one partner packet, with a phase given by its clock. A packet covers about one cell of area $`h`$, so the company of a world consists of its whole *neighbourhood*, not only the worlds at exactly its place. The weight $`1/\sqrt{n_k}`$ compensates for the density: where worlds are dense, each counts for less. If worlds are drawn with the density $`n/h`$ and their clocks read $`\arg\Phi`$, the mean of $`\hat\psi`$ is $`\psi`$, because $`\psi(x) = \int\Phi(q, p)\,g^*(x - q)\,e^{ip(x - q)/\hbar}\,dq\,dp/h`$.
 
-$`\hat\psi`$ is made afresh from the worlds at every step. It is never carried over from one step to the next, so the only memory is in the worlds.
+$`\hat\psi`$ is reconstructed from the worlds at every step. It is never carried over from one step to the next, so the only memory is in the worlds.
 
-### 16.2 Why pushes allow it
+### 16.2 Why pushes allow own clocks
 
 **Proposition OW12 (pushes bring no strangers).** *Let the worlds move by Newton and by pushes, with any velocity field on phase space that is smooth where $`n > 0`$ and carries $`n`$ along (OW9(a) on a line).*
 
-*(a) Two worlds that are at one place at one time are together at all times.*
+*(a) Two worlds that are at the same place at one time are at the same place at all times.*
 
 *(b) Let $`F`$ be the push on a world, in addition to $`-V'`$. If its clock runs at the rate*
 
@@ -801,24 +804,24 @@ $`\hat\psi`$ is made afresh from the worlds at every step. It is never carried o
 
 *Proof.* (a) Paths of a smooth velocity field do not cross. (b) The rate is the derivative of $`\arg\Phi`$ along the path. By OW4 the derivative along Newton's path is $`\mathrm{Im}\bigl(\tfrac i\hbar[\mathcal L - R_\kappa]\Phi/\Phi\bigr)`$, the first two terms. The push adds $`F\,\partial_p\arg\Phi`$, and $`\mathrm{Re}(\hat s\,\Phi/\Phi) = -\hbar\,\partial_p\arg\Phi`$ because $`\hat s = i\hbar\,\partial_p`$. $`\square`$
 
-- **The sharing of OW3 need not be postulated.** If clocks at one place agree at the start, they agree for ever. No rule has to bring them into step.
-- **What a clock feels.** The first term is P1's. The second is the cosine law of OW7. The third is new, and it has a simple meaning: $`\mathrm{Re}(\hat s\,\Phi/\Phi)`$ is the mean distance of the particle from the world, $`x - q`$. A push on a world whose particle is, on average, somewhere else turns the clock by force times distance.
-- **It does not depend on which pushes.** (a) and (b) hold for every such flow, in any number of dimensions. OW-SP7 asks which flow is the natural one. The answer changes the paths and not the ownership of the clocks.
-- **Zeros of $`n`$ are excluded.** There a reading has no meaning and the velocity may be infinite.
+- **The shared reading assumed in OW3 need not be postulated.** If clocks at one place agree at the start, they agree for ever. No rule is needed to synchronise them.
+- **What affects a clock.** The first term is P1's. The second is the cosine law of OW7. The third is new, and it has a simple meaning: $`\mathrm{Re}(\hat s\,\Phi/\Phi)`$ is the mean distance of the particle from the world, $`x - q`$. When a world is pushed and its particle is, on average, at a different position from the world, its clock advances at a rate given by force times distance.
+- **It does not depend on which pushes.** (a) and (b) hold for every such flow, in any number of dimensions. OW-SP7 asks which flow is the natural one. The answer affects the paths, not the fact that each world can own its clock.
+- **Zeros of $`n`$ are excluded.** There a clock reading has no meaning and the velocity may be infinite.
 
 ![Pushes keep company, jumps bring strangers](https://raw.githubusercontent.com/billpage/wpmw/output/figures/own_clocks_readings.png)
 
 **Figure 7.** *(a) With pushes, neighbours stay neighbours and their clocks turn together. (b) A jump keeps the position and changes the company. (c) The double well of §8 with 20 000 worlds, each with its own clock.*
 
-### 16.3 Errors neither heal nor grow
+### 16.3 Clock errors are neither corrected nor amplified
 
-Two pendulum clocks on one wall pull each other into step. Does the exchange do that?
+Two pendulum clocks on the same wall tend to synchronise each other. Does the exchange synchronise the clocks of worlds?
 
-**Proposition OW13 (no pull into step).** *(a) Under OW12(b), with the company given, an error $`\delta`$ of one clock stays as it is. (b) If instead a clock is turned by the cosine law of OW7 with its* own *reading in it, then a small error changes at the rate $`\dot\delta = -\tfrac12(\dot n/n)\,\delta`$, where $`\dot n`$ is what its group gains, so that $`\sqrt n\,\delta`$ is constant.*
+**Proposition OW13 (no synchronisation).** *(a) Under OW12(b), with the company given, an error $`\delta`$ of one clock stays as it is. (b) If instead a clock is turned by the cosine law of OW7 with its* own *reading in it, then a small error changes at the rate $`\dot\delta = -\tfrac12(\dot n/n)\,\delta`$, where $`\dot n`$ is what its group gains, so that $`\sqrt n\,\delta`$ is constant.*
 
 *Proof.* (a) The rate does not contain the reading of the clock. (b) Lean: `own_clock_error` (the rate, to first order in $`\delta`$) and `error_times_root`. $`\square`$
 
-So the law of exchange is neutral. In (b) an error shrinks where a group grows and grows where it shrinks, which is bookkeeping and not friction. If something brings clocks into step, it is an addition to quantum mechanics. Pushes do not need it.
+So the law of exchange neither restores nor destroys synchrony. In (b) an error shrinks when a group grows and grows when the group shrinks; this is simply averaging with newcomers or losing members, not a damping force. Any mechanism that synchronised the clocks would be an addition to quantum mechanics. With pushes none is needed.
 
 **What an error costs.** Clocks were given random errors with standard deviation $`\sigma`$ at the start, with $`10^5`$ worlds and pushes:
 
@@ -829,9 +832,9 @@ So the law of exchange is neutral. In (b) an error shrinks where a group grows a
 | clocks in step with their company, $`t = 5`$ | 1.000 | 0.883 | 0.609 | 0.329 | 0.141 | 0.049 |
 | the same, $`t = 30`$ | 0.998 | 0.881 | 0.609 | 0.332 | 0.147 | 0.049 |
 
-"In step" is $`|\langle e^{i(\theta_k - \arg\hat\Phi)}\rangle|`$. It stays near $`e^{-\sigma^2/2}`$ (0.88, 0.61, 0.32, 0.14, 0.04): the errors do not change. And they do little harm, since they average out over the company. With $`10^5`$ worlds, an error of one radian in every clock costs less than 0.01 in overlap at $`t = 30`$.
+"In step" is $`|\langle e^{i(\theta_k - \arg\hat\Phi)}\rangle|`$. It stays near $`e^{-\sigma^2/2}`$ (0.88, 0.61, 0.32, 0.14, 0.04), which shows that the errors do not change. They also do little harm, since they average out over the company. With $`10^5`$ worlds, an error of one radian in every clock costs less than 0.01 in overlap at $`t = 30`$.
 
-One would expect worlds with errors $`\sigma`$ to do as well as $`Ne^{-\sigma^2}`$ worlds with right clocks, because the sum of $`N`$ turned packets is smaller by $`e^{-\sigma^2/2}`$ and its scatter is about the same. The comparison, with three seeds each:
+One would expect worlds with errors $`\sigma`$ to do as well as $`Ne^{-\sigma^2}`$ worlds with right clocks, because random phase errors reduce the sum of $`N`$ packets by the factor $`e^{-\sigma^2/2}`$ while leaving its statistical scatter about the same. The comparison, with three seeds each:
 
 | $`N`$ | $`\sigma`$ | with errors, $`t = 5`$ | 15 | 30 | $`Ne^{-\sigma^2}`$ | that many, right clocks, $`t = 5`$ | 15 | 30 |
 |---|---|---|---|---|---|---|---|---|
@@ -844,7 +847,7 @@ One would expect worlds with errors $`\sigma`$ to do as well as $`Ne^{-\sigma^2}
 | 100000 | 2.0 | $`0.980 \pm 0.003`$ | $`0.916 \pm 0.011`$ | $`0.867 \pm 0.022`$ | 1832 | $`0.987 \pm 0.003`$ | $`0.956 \pm 0.011`$ | $`0.914 \pm 0.003`$ |
 | 100000 | 2.5 | $`0.769 \pm 0.034`$ | $`0.698 \pm 0.026`$ | $`0.458 \pm 0.028`$ | 193 | $`0.931 \pm 0.021`$ | $`0.853 \pm 0.027`$ | $`0.673 \pm 0.080`$ |
 
-Up to 1.5 radian this is right at $`t = 5`$. Later, and for larger errors, it is too kind: worlds with errors fall further behind. A likely reason, not tested, is that a few worlds with right clocks stay in step with the company they make, while worlds with large errors never are in step with theirs.
+For errors up to 1.5 radians this estimate is right at $`t = 5`$. At later times, and for larger errors, it is too optimistic: worlds with errors do worse than predicted. A likely explanation, not tested, is that a few worlds with correct clocks remain in step with the company that they make up, whereas worlds with large errors are never in step with theirs.
 
 ![Errors, and company](https://raw.githubusercontent.com/billpage/wpmw/output/figures/own_clocks_company.png)
 
@@ -870,22 +873,22 @@ The double well of §8 over two tunnelling periods, with pushes and own clocks. 
 
 *One seed for each row. The two rows without a value at $`t = 120`$ stop at $`t = 60`$, so their rms errors cover one period and cannot be compared with the others.*
 
-- **Few worlds are enough.** With a step of 0.01 or less, ten thousand worlds that share nothing do as well in the rms error (0.015 to 0.03) as a million worlds that share a reading at each of 41 000 places (0.031, §8). There are two reasons. Nothing is rounded here, since a world moves by any amount. And a company of the size of a cell $`h`$ contains far more worlds than a place of the lattice does.
-- **It takes both more worlds and smaller steps.** Up to $`t = 30`$ the number decides: the loss of overlap is about 0.1, 0.03, 0.007 and 0.003 for $`10^3`$ to $`10^6`$ worlds, and hardly depends on the step. Later the step matters too. For $`10^5`$ worlds the loss at $`t = 120`$ is 0.202, 0.091 and 0.045, halving with the step. This does not go on for ever: at $`t = 60`$ it is 0.039, 0.021, 0.013 and 0.015, so in these single runs nothing more is gained below a step of 0.005, and what remains is presumably due to the number of worlds.
-- **The rms error is the less reliable measure.** It is not monotonic in the table, because it follows one number that can be right by accident. Five seeds with $`10^4`$ worlds and a step of 0.01 give 0.012 to 0.034 up to $`t = 60`$, while their overlap at $`t = 60`$ is 0.923 to 0.951.
-- **One path is not reproducible, the statistics are.** The same program with the same seed was run on two computers with different numbers of threads. The overlaps agree to about 0.001 up to $`t = 30`$ for these runs, and then drift apart: 0.947 and 0.923 at $`t = 60`$ for the first seed. That is as much as two seeds differ. The likely reason is that sums are rounded in a different order and the paths of single worlds are sensitive to it.
-- **Errors build up.** The overlap falls with time. Since nothing pulls the worlds back (OW13), an error made once stays. That it vanishes in the limit of many worlds and small steps is suggested by the table and is not proved (OW-SP9).
+- **Relatively few worlds are enough.** With a time step of 0.01 or less, ten thousand worlds that share nothing achieve an rms error (0.015 to 0.03) as small as that of a million worlds sharing a reading at each of 41 000 places (0.031, §8). There are two reasons. Nothing is rounded here, since a world can move by any amount. And a company occupying a cell of area $`h`$ contains far more worlds than one place of the lattice does.
+- **Accuracy requires both more worlds and smaller time steps.** Up to $`t = 30`$ the number of worlds is decisive: the loss of overlap is about 0.1, 0.03, 0.007 and 0.003 for $`10^3`$ to $`10^6`$ worlds, and hardly depends on the step. Later the step matters too. For $`10^5`$ worlds the loss at $`t = 120`$ is 0.202, 0.091 and 0.045, halving with the step. The improvement with smaller steps does not continue indefinitely: at $`t = 60`$ it is 0.039, 0.021, 0.013 and 0.015, so in these single runs nothing more is gained below a step of 0.005, and what remains is presumably due to the number of worlds.
+- **The rms error is the less reliable measure.** It does not vary monotonically in the table, because it tracks a single quantity, which can be correct by chance. Five seeds with $`10^4`$ worlds and a step of 0.01 give 0.012 to 0.034 up to $`t = 60`$, while their overlap at $`t = 60`$ is 0.923 to 0.951.
+- **Individual paths are not reproducible, but the statistics are.** The same program with the same seed was run on two computers with different numbers of threads. The overlaps agree to about 0.001 up to $`t = 30`$ for these runs, and then drift apart: 0.947 and 0.923 at $`t = 60`$ for the first seed. This is as large as the difference between two seeds. The likely reason is that sums are accumulated, and hence rounded, in a different order, and that the paths of individual worlds are sensitive to this.
+- **Errors accumulate.** The overlap decreases with time. Since nothing restores synchrony (OW13), an error once made persists. The table suggests that the error vanishes in the limit of many worlds and small time steps, but this is not proved (OW-SP9).
 
 ### 16.5 The alternative: jumps
 
-With jumps a world arrives in company that it has not been with. How far out of step is it? In the exact amplitude of the double well, the mean of $`e^{i(\text{own clock} - \text{reading at the new place})}`$ over all jumps is
+With jumps a world arrives in a company that it has not belonged to before. How far out of step with that company is it? In the exact amplitude of the double well, the mean of $`e^{i(\text{own clock} - \text{reading at the new place})}`$ over all jumps is
 
 | | $`t = 5`$ | 10 | 20 | 30 |
 |---|---|---|---|---|
 | it keeps its reading | $`0.75 + 0.08i`$ | $`0.79 + 0.08i`$ | $`0.75 + 0.07i`$ | $`0.82 + 0.10i`$ |
 | it also adds the phase of the exchange, $`\alpha_{ij} - \pi/2`$ | $`0.65 - 0.04i`$ | $`0.62 - 0.06i`$ | $`0.66 - 0.02i`$ | $`0.63 - 0.07i`$ |
 
-So a newcomer is partly in step. This corrects §6, which first said that it would be a quarter turn wrong. (The flow is largest at a quarter turn between $`\theta_j + \alpha_{ij}`$ and $`\theta_i`$, not between the clocks themselves.) But a world jumps about 2.5 times in unit time, and the errors add up jump by jump. With 20 000 worlds and a step of 0.01:
+So a newly arrived world is partly in step. This corrects §6, which originally said that it would be out by a quarter turn. (The flow is largest at a quarter turn between $`\theta_j + \alpha_{ij}`$ and $`\theta_i`$, not between the clocks themselves.) But a world jumps about 2.5 times per unit time, and the errors accumulate from jump to jump. With 20 000 worlds and a step of 0.01:
 
 | what the newcomer does | overlap at $`t = 5`$ | 15 | 30 |
 |---|---|---|---|
@@ -899,22 +902,22 @@ So a newcomer is partly in step. This corrects §6, which first said that it wou
 | $`\gamma = 1`$ | 0.928 | 0.703 | 0.489 |
 | keeps its reading, $`\gamma = 0`$ | 0.931 | 0.242 | 0.017 |
 
-Falling into step means $`\dot\delta = -\gamma\sin\delta`$ relative to the company. To do as well as at once, it has to be about forty times faster than the jumps. So jumps are possible, at the price of one more rule: either a world gives up its clock whenever it jumps, or something outside OW4 and OW7 pulls clocks into step.
+Here "falling into step" means that the error $`\delta`$ relative to the company obeys $`\dot\delta = -\gamma\sin\delta`$. To do as well as immediate adoption of the reading, the rate $`\gamma`$ has to be about forty times the jump rate. So jumps are possible, at the price of an extra rule: either a world gives up its clock reading whenever it jumps, or something outside OW4 and OW7 synchronises the clocks.
 
-**In step with whom?** Take a particle on a circle with $`V = 2\cos x`$, whose worlds go round at whole momenta and jump by one quantum. Each keeps its reading when it jumps, and then falls into step at once, either with the worlds at exactly the same place $`(q, p)`$ or with the company of OW11.
+**In step with which worlds?** Take a particle on a circle with $`V = 2\cos x`$, whose worlds move round the circle with integer momenta and jump by one quantum. Each keeps its reading when it jumps, and then falls into step at once, either with the worlds at exactly the same place $`(q, p)`$ or with the company of OW11.
 
 | overlap with the exact amplitude | $`t = 0.8`$ | 1.6 | 3.1 | 6.3 |
 |---|---|---|---|---|
 | in step with the same place | 0.791 | 0.771 | 0.308 | 0.054 |
 | in step with the company | 1.000 | 0.999 | 0.998 | 0.992 |
 
-Agreement at each place is not enough. Clocks have to fit together over a whole packet, because only such amplitudes $`\Phi`$ belong to a wave function (OW3). This bears on OW-SP2: the partner packet, which looked like a convention, also says who counts as company.
+Agreement at each place separately is not enough. The clocks have to be consistent over the extent of a whole packet, because only such amplitudes $`\Phi`$ correspond to a wave function (OW3). This bears on OW-SP2: the partner packet, which appeared to be a convention, also determines which worlds belong to a company.
 
 ### 16.6 What this does not settle
 
-- **It is still a wave function.** $`\hat\psi`$ is rebuilt from the worlds, but each world reads it to know how to move and how to turn. The first bullet of §12 stands.
-- **One particle.** For $`N`$ particles a company is a cell in the phase space of *configurations*, and worlds that share one become rare. How many are needed is OW-SP5, which now matters more. (Since done for up to four particles, see [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md).)
-- **One potential** has been tried in this section with worlds alone, the double well, and with one partner, $`\kappa = 4`$. The same supplement adds the benchmarks of Dittrich, Gómez and Pachón (2010).
+- **A wave function is still involved.** $`\hat\psi`$ is reconstructed from the worlds, but each world depends on it to determine how to move and how to advance its clock. The first point of §12 still applies.
+- **Only one particle was treated.** For $`N`$ particles a company occupies a cell in the phase space of *configurations*, and worlds sharing a cell become rare. How many are needed is OW-SP5, which now matters more. (Since done for up to four particles, see [`worlds_benchmarks.md`](../supplement/worlds_benchmarks.md).)
+- **Only one potential** has been tried in this section with worlds alone, the double well, and with only one partner, $`\kappa = 4`$. The same supplement adds the benchmarks of Dittrich, Gómez and Pachón (2010).
 
 ### 16.7 Verification
 
@@ -1053,9 +1056,9 @@ Times are left out and lines are broken. "rms P(x>0)" is the rms error of the ch
 
 ## 17. Addendum: the density of worlds is Husimi's function
 
-30 December 2026, asked for by Bill Page, and checked the same day against Royer's own text (1985, 1989). §3 says in one line that $`n`$ is Husimi's function when $`g`$ is a Gaussian. That line deserves more, because it says what the trajectories of this note are trajectories *of*, and because it leads back to Royer.
+Added on 30 December 2026 at Bill Page's request, and checked the same day against Royer's own text (1985, 1989). §3 states in one line that $`n`$ is Husimi's function when $`g`$ is a Gaussian. The statement deserves more attention, because it tells us what the trajectories of this note are trajectories *of*, and because it leads back to Royer.
 
-**In short.** $`W`$ and the density of worlds are two readings of one experiment of Royer's. The density of worlds is $`W`$ smoothed over one cell $`h`$. Its marginal is the probability density $`\rho`$, blurred. For a pure state it already fixes the clocks. And counting worlds does give the probabilities, once a result has been amplified.
+**In short.** $`W`$ and the density of worlds can both be obtained from one experiment of Royer's. The density of worlds is $`W`$ smoothed over one cell $`h`$. Its position marginal is a blurred version of the probability density $`\rho`$. For a pure state it already determines the clocks. And counting worlds does give the correct probabilities once a result has been amplified.
 
 **Symbols.** $`g`$ is real and Gaussian unless stated, with $`\sigma^2 = \langle s^2\rangle = \hbar/2\sqrt{m\kappa}`$. $`G(u, v)`$ is its Wigner function, with variance $`\sigma^2`$ in $`u`$ and $`\hbar^2/4\sigma^2`$ in $`v`$. $`\rho = \lvert\psi\rvert^2 = \int W\,dP`$, and $`j`$ is Schrödinger's current. $`Q = n/h`$ is Husimi's function with $`\int Q\,dq\,dp = 1`$.
 
@@ -1065,45 +1068,45 @@ Times are left out and lines are broken. "rms P(x>0)" is the rms error of the ch
 
 *(a)* $`n(q, p) = h\int W(X, P)\,G(q - X,\,p - P)\,dX\,dP`$.
 
-*(b) The place $`q`$ of a world and the place $`x = q + s`$ of the particle have the joint density $`\lvert g(x - q)\rvert^2\,\rho(x)`$. Its marginal in $`x`$ is $`\rho`$, and its marginal in $`q`$ is the density of worlds,*
+*(b) The position $`q`$ of a world and the position $`x = q + s`$ of the particle have the joint density $`\lvert g(x - q)\rvert^2\,\rho(x)`$. Its marginal in $`x`$ is $`\rho`$, and its marginal in $`q`$ is the density of worlds,*
 
 ```math
 \int n\,\frac{dp}h = \int\lvert g(x - q)\rvert^2\,\rho(x)\,dx .
 ```
 
-*(c) If $`g`$ keeps its shape, the flow of worlds is $`j`$ with the same blur, $`\int\tfrac pm\,n\,\tfrac{dp}h = \int\lvert g(x - q)\rvert^2\,j(x)\,dx`$.*
+*(c) If $`g`$ keeps its shape, the current of worlds is $`j`$ with the same blur, $`\int\tfrac pm\,n\,\tfrac{dp}h = \int\lvert g(x - q)\rvert^2\,j(x)\,dx`$.*
 
 *Proof.* (a) $`n = \lvert\Phi\rvert^2`$ is the squared overlap of $`\psi`$ with the packet at $`(q, p)`$, and the squared overlap of two states is $`h`$ times the integral of the product of their Wigner functions. (b) $`\hat x`$ and $`\hat q = \hat x - \hat s`$ commute, and the amplitude in $`(q, s)`$ is $`g(s)\,\psi(q + s)`$ (OW3). Parseval's theorem turns the sum over $`p`$ into one over $`s`$. (c) In the same way $`\int p\,n\,dp/h = \hbar\int\mathrm{Im}\,(f^*\partial_s f)\,ds`$ with $`f = g(s)\,\psi(q + s)`$, and a real $`g`$ drops out of the imaginary part. By OW4 all this stays true as $`\psi`$ evolves. $`\square`$
 
-Part (a) is Royer's equation (8) of 1985 and (59) of 1989, for a packet of any shape. He calls the blurred function *fuzzy* and $`W`$ *sharp*, and credits the general packet to Klauder (1963).
+Part (a) is Royer's equation (8) of 1985 and (59) of 1989, for a packet of any shape. Royer calls the blurred function *fuzzy* and $`W`$ *sharp*, and credits the general packet to Klauder (1963).
 
 ![One joint density, two marginals](https://raw.githubusercontent.com/billpage/wpmw/output/figures/opposite_worlds_husimi.png)
 
-**Figure 9.** *Two packets that meet in free flight ($`\kappa = 0`$, $`t = 1`$; the packet has spread to the variance 1.25). (a) Gray: the joint density of OW15(b). Added up over $`q`$ it gives $`\rho`$, added up over $`x`$ the density of worlds. (b) 200 000 worlds on straight lines. Counted (bars) they give the blurred $`\rho`$, and the stripes are gone. Added with their clocks (circles) the same worlds give $`\rho`$.*
+**Figure 9.** *Two packets that meet in free flight ($`\kappa = 0`$, $`t = 1`$; the packet has spread to the variance 1.25). (a) Gray: the joint density of OW15(b). Added up over $`q`$ it gives $`\rho`$, added up over $`x`$ the density of worlds. (b) 200 000 worlds on straight lines. Counting them (bars) gives the blurred $`\rho`$, without the interference stripes. Adding their amplitudes, including the clock phases (circles), gives $`\rho`$ itself.*
 
 - **The mean velocity of the worlds at $`q`$** is a local average of Bohm's velocity $`j/\rho`$, weighted by $`\lvert g\rvert^2\rho`$.
 - **Spread.** The variance of $`q`$ is that of $`x`$ plus $`\sigma^2`$. Stripes $`\cos Kx`$ in $`\rho`$ are weakened by $`e^{-K^2\sigma^2/2}`$ in the count.
 - **With $`\kappa = 0`$** the packet spreads and is no longer real. (a) and (b) hold with the packet of that moment, a stretched and tilted cell of the same area. (c) then has an extra term from the spreading.
-- **Mixed states.** If the worlds form separate populations, one for each wave function of the mixture and all with the same $`g`$, the numbers add and (a) to (c) hold for the whole. If instead one $`\Phi`$ is used that is not a product, as in Part B3, they do not: $`n`$ then has cross terms and is not Husimi's function of the system.
-- **No choice of $`g`$ avoids the blur.** A density that is bilinear in the state and has both marginals right must be negative for some states (Wigner 1971). $`W`$ keeps the marginals, $`n`$ keeps the sign.
+- **Mixed states.** If the worlds form separate populations, one for each wave function in the mixture and all with the same $`g`$, the numbers add and (a) to (c) hold for the total. If instead a single $`\Phi`$ that is not a product is used, as in Part B3, (a) to (c) do not hold: $`n`$ then has cross terms and is not Husimi's function of the system.
+- **No choice of $`g`$ avoids the blur.** A density that is bilinear in the state and has both correct marginals must be negative for some states (Wigner 1971). $`W`$ keeps the correct marginals; $`n`$ keeps non-negativity.
 
 ### 17.2 Royer's well
 
-Royer's experiment (§2.5 of the [supplement](../supplement/signs_as_parities.md#25-the-experiment-1985)) kicks the particle by $`-P`$, switches on a well with its bottom at $`X`$, and asks for the level. Let $`q_k(Z)`$ be the chance of level $`k`$.
+Royer's experiment (§2.5 of the [supplement](../supplement/signs_as_parities.md#25-the-experiment-1985)) gives the particle an impulse $`-P`$, switches on a well with its minimum at $`X`$, and measures which energy level of the well the particle is in. Let $`q_k(Z)`$ be the probability of level $`k`$.
 
-**Proposition OW16 (two readings of one experiment).** *Let the well be harmonic with the stiffness $`\kappa`$ of the partner. Then*
+**Proposition OW16 (the density of worlds and $`W`$ from one experiment).** *Let the well be harmonic with the stiffness $`\kappa`$ of the partner. Then*
 
 ```math
 n(Z) = q_0(Z) ,\qquad \tfrac h2\,W(Z) = \sum_k(-1)^k\,q_k(Z) ,\qquad \tfrac h2\,W(Z) \ge 2\,n(Z) - 1 .
 ```
 
-*Proof.* $`g`$ is the ground state of that well, so $`q_0`$ is the squared overlap of OW15(a). The second is Royer's formula. For the third, level 0 is even, so $`p_+ \ge q_0`$, and $`\tfrac h2W = 2p_+ - 1`$. $`\square`$
+*Proof.* $`g`$ is the ground state of that well, so $`q_0`$ is the squared overlap of OW15(a). The second relation is Royer's formula. For the third, level 0 is even, so $`p_+ \ge q_0`$, and $`\tfrac h2W = 2p_+ - 1`$. $`\square`$
 
-- **The number of worlds at a place is the chance that the particle is found at rest at the bottom of a well put there.** That is Royer's classical recipe for "how often is the particle at $`(X, P)`$?". He names the result for a harmonic well, Husimi's distribution, and goes on to the parity because it is sharp. The two readings side by side are his (1985, last page). What step 32 adds is a place for both: worlds are *distributed* by the first reading, and *pairs* of worlds give the second (OW6).
-- **From a chance to a population.** Royer remarks that a classical density is a *population*, and the blurred function only a transition probability (1989, p. 26). In step 32 it *is* a population: of worlds. His classical physicist believes in sharp positions and momenta behind the blur, removes the blur, and finds negative numbers. Here the worlds have sharp places, and it is their number itself that is blurred, so nothing has to be removed and nothing is negative.
-- **Where the density of worlds is high, $`W`$ is positive.** It can be negative only where $`n < \tfrac12`$. So negative values belong to places of low density, as in the gap of figure 2.
+- **The number of worlds at a place is the probability that the particle is found in the lowest level of a well placed there.** This is the quantum counterpart of Royer's classical recipe for "how often is the particle at $`(X, P)`$?". He identifies the result for a harmonic well as Husimi's distribution, and goes on to the parity because it gives the sharp function. Presenting both results side by side is due to him (1985, last page). What step 32 adds is a role for both: worlds are *distributed* according to Husimi's function, and *pairs* of worlds give $`W`$ (OW6).
+- **From a probability to a population.** Royer remarks that a classical density describes a *population*, whereas the blurred function is only a transition probability (1989, p. 26). In step 32 the blurred function *is* the density of a population, namely of worlds. Royer's classical physicist believes that there are sharp positions and momenta behind the blur, removes the blur, and obtains negative numbers. Here the worlds have sharp places, and it is their density itself that is the blurred function, so nothing has to be removed and nothing is negative.
+- **Where the density of worlds is high, $`W`$ is positive.** $`W`$ can be negative only where $`n < \tfrac12`$. So negative values occur only in regions of relatively low density, as in the gap of figure 2.
 
-### 17.3 The density fixes the clocks
+### 17.3 The density determines the clocks
 
 **Proposition OW17 (clocks from numbers).** *For a pure state and a real Gaussian $`g`$, wherever $`n > 0`$,*
 
@@ -1112,23 +1115,23 @@ n(Z) = q_0(Z) ,\qquad \tfrac h2\,W(Z) = \sum_k(-1)^k\,q_k(Z) ,\qquad \tfrac h2\,
 \frac{\partial\theta}{\partial q} = \frac p\hbar + \frac\hbar{4\sigma^2}\,\frac{\partial\ln n}{\partial p} .
 ```
 
-*Proof.* $`\Phi(q, p) = \int g(x - q)\,\psi(x)\,e^{-ip(x - q)/\hbar}\,dx`$. Differentiating under the integral, $`\partial_q`$ brings down $`(x - q)/2\sigma^2 + ip/\hbar`$ and $`\partial_p`$ brings down $`-i(x - q)/\hbar`$. Hence $`\bigl(\partial_q - \tfrac{ip}\hbar - \tfrac{i\hbar}{2\sigma^2}\partial_p\bigr)\Phi = 0`$. Divide by $`\Phi`$, and take the real and the imaginary part of $`\ln\Phi = \tfrac12\ln n + i\theta`$. $`\square`$
+*Proof.* We have $`\Phi(q, p) = \int g(x - q)\,\psi(x)\,e^{-ip(x - q)/\hbar}\,dx`$. Differentiating under the integral, $`\partial_q`$ brings down $`(x - q)/2\sigma^2 + ip/\hbar`$ and $`\partial_p`$ brings down $`-i(x - q)/\hbar`$. Hence $`\bigl(\partial_q - \tfrac{ip}\hbar - \tfrac{i\hbar}{2\sigma^2}\partial_p\bigr)\Phi = 0`$. Divide by $`\Phi`$, and take the real and the imaginary part of $`\ln\Phi = \tfrac12\ln n + i\theta`$. $`\square`$
 
 These are the Cauchy–Riemann equations: $`\Phi`$ is a Gaussian times an analytic function (Bargmann). García de Polavieja (1996) uses them as his (7) and (8). In signal processing they are known as the phase–magnitude relations of a spectrogram with a Gaussian window.
 
-- **A clock is not independent of the density of worlds.** For a pure state the density determines every clock, up to one setting common to all.
-- **That does not make clocks superfluous.** For two pulses at $`\pm d`$ the stripes of $`W`$ between them are weakened by $`e^{-d^2/2\sigma^2}`$ in $`n`$. With $`d = 3`$ and $`\sigma = \tfrac12`$ that is $`10^{-8}`$. No list of worlds shows it, and their clocks do. Also, the rule is linear in $`\Phi`$ and not in $`n`$.
-- **What the numbers contain.** Royer notes that for a Gaussian packet the blurred function determines the state, pure or mixed (1989, (60)), by a deconvolution that he calls delicate. So with one packet $`g`$ the clocks hold no *measurable* fact that the numbers lack. They hold it in a usable form. For a mixture made of several populations OW17 applies to each of them, and not to the total.
+- **The clocks are not independent of the density of worlds.** For a pure state the density determines every clock, up to a constant common to all.
+- **That does not make clocks superfluous.** For two pulses at $`\pm d`$ the stripes of $`W`$ between them are suppressed by the factor $`e^{-d^2/2\sigma^2}`$ in $`n`$. With $`d = 3`$ and $`\sigma = \tfrac12`$ that is about $`10^{-8}`$. No finite list of world positions would reveal so small an effect, whereas the clocks show it. Moreover, the rule is linear in $`\Phi`$ but not in $`n`$.
+- **What the numbers contain.** Royer notes that for a Gaussian packet the blurred function determines the state, pure or mixed (1989, (60)), by a deconvolution that he calls delicate. So with a single packet $`g`$ the clocks contain no *measurable* information that the numbers lack, but they contain it in a usable form. For a mixture made of several populations OW17 applies to each of them, and not to the total.
 
 ### 17.4 When counting is right
 
-§12 says that the number of worlds is not the density. That stands for the particle itself. It does not stand for a recorded result.
+§12 says that the density of worlds is not the probability density of the particle. That remains true of the particle itself, but not of a recorded measurement result.
 
-**Proposition OW18 (counting pointers).** *Let a second particle, the pointer, be moved by $`Gx`$, a gain $`G`$ times the place $`x`$ of the first. Let its own spread before that be $`\varsigma`$, and $`\sigma'`$ the width of its partner packet. Then the places of its world-particles, divided by $`G`$, have the density $`\rho`$ blurred with the variance $`(\varsigma^2 + \sigma'^2)/G^2`$.*
+**Proposition OW18 (counting pointers).** *Let a second particle, the pointer, be displaced by $`Gx`$, that is, by a gain $`G`$ times the position $`x`$ of the first. Let its own spread before the displacement be $`\varsigma`$, and let $`\sigma'`$ be the width of its partner packet. Then the positions of its world-particles, divided by $`G`$, have the density $`\rho`$ blurred with the variance $`(\varsigma^2 + \sigma'^2)/G^2`$.*
 
-*Proof.* The pointer's place is $`Y = Gx + y`$ with $`y`$ independent of $`x`$. OW15(b), for the coordinate of the pointer, adds an independent term of variance $`\sigma'^2`$. Divide by $`G`$. $`\square`$
+*Proof.* The pointer's position is $`Y = Gx + y`$ with $`y`$ independent of $`x`$. OW15(b), for the coordinate of the pointer, adds an independent term of variance $`\sigma'^2`$. Divide by $`G`$. $`\square`$
 
-So the *fraction of worlds* in which the pointer shows a result tends to Born's probability as the gain grows. A blur of one cell does not matter on a dial. The argument is known: Drummond and Reid (2020) use it for amplifiers and Friederich (2021) for the pointer of an apparatus, where the density is that of one real configuration and not of many worlds ([`husimi_literature.md`](../supplement/husimi_literature.md), §6). This is one step towards OW-SP8 and OW-SP6, and no more: it assumes the pointer's motion, and says nothing about what one observer finds in one run.
+So the *fraction of worlds* in which the pointer shows a given result tends to Born's probability as the gain grows. A blur of one cell is negligible on the scale of a dial. The argument is known: Drummond and Reid (2020) use it for amplifiers and Friederich (2021) for the pointer of an apparatus, where the density is that of one real configuration and not of many worlds ([`husimi_literature.md`](../supplement/husimi_literature.md), §6). This is only one step towards OW-SP8 and OW-SP6: it takes the motion of the pointer as given, and says nothing about what one observer finds in one run.
 
 ### 17.5 What was known
 
@@ -1145,7 +1148,7 @@ So the *fraction of worlds* in which the pointer shows a result tends to Born's 
 | DeWitt & Feintzeig 2025 | the same without the future: many particles guided by the slope of the logarithm of their own smoothed density, with noise | clocks; parity |
 | Auger, Chassande-Mottin & Flandrin 2012 | OW17, for signals | physics |
 
-So OW15 to OW18 are known, or a line away from what is known. A fuller review is in [`husimi_literature.md`](../supplement/husimi_literature.md). In a short search we did not find the combination used here: worlds distributed by Husimi's function, each with a clock, whose opposite pairs give Royer's parity. That is not evidence that it is new. Of the papers in the table, Royer's were read in full. Husimi's and Klauder's are cited through Royer. The others were seen as abstracts, extracts or summaries only.
+So OW15 to OW18 are either known or follow from known results in a line. A fuller review is in [`husimi_literature.md`](../supplement/husimi_literature.md). In a brief search we did not find the combination used here: worlds distributed by Husimi's function, each with a clock, whose opposite pairs give Royer's parity. That does not show that it is new. Of the papers in the table, Royer's were read in full. Husimi's and Klauder's are cited through Royer. The others were seen as abstracts, extracts or summaries only.
 
 ### 17.6 Verification
 
