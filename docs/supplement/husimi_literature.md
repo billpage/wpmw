@@ -226,6 +226,14 @@ In step 32 it is clear where locality fails. The exchange acts between worlds at
 - *What fixes $`\kappa`$?* HL1 sharpens this question: $`\kappa`$ determines how much of the motion is due to Newton's laws and how much to the push that keeps the partner packet in shape.
 - *One name or two?* The density is Husimi's function only for a Gaussian packet. With another packet everything in step 32 still holds, but the name no longer applies.
 
+**Update, 1 January 2027.** Bill Page decided two of these questions on 31 December 2026, and left one open. The list above is kept as it was written.
+
+- *The clock* of a world is a primitive variable. It is not computed from the density of worlds, although for a pure state it could be (OW17).
+- *The name* "Husimi worlds" is used for the general class, with any partner packet that keeps its shape. Where a statement needs Husimi's function in the strict sense, that is, a Gaussian packet, this is to be said.
+- *What fixes $`\kappa`$* remains open. The hope is to fix it later, by analysis or by a physical assumption.
+
+The step sketched here has since been drafted as step 33, *Husimi worlds* ([pull request 59](https://github.com/billpage/wpmw/pull/59), not yet merged).
+
 ---
 
 ## 9. Verification
