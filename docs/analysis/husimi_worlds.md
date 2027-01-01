@@ -152,6 +152,8 @@ with $`f`$ analytic in the whole plane. OW17 is the same condition, written for 
 - **It is neutrally stable.** A deviation from it, measured by $`\int\lvert D\Phi\rvert^2`$, neither grows nor decays. Errors in individual clocks behave in the same way (OW13).
 - **Other ensembles also have a meaning.** In that case $`\Phi`$ describes the system together with a partner that is not in the chosen state and may be entangled with the system. The system still obeys quantum mechanics, in general as a mixture, but the density of worlds is not Husimi's function (OW15).
 
+**Is the choice of $`\kappa`$ a choice of representation?** For the state, yes. $`\kappa`$ sets the width of the Gaussian that turns $`W`$ into Husimi's function $`Q`$. The smoothing can be undone, so $`Q`$ and $`W`$ carry the same information, and no prediction depends on $`\kappa`$. For the worlds, no. The density of worlds and their trajectories depend on $`\kappa`$. If worlds are only a representation, $`\kappa`$ is a convention and nothing needs to fix it. If worlds are real, as HW1(a) postulates, different values of $`\kappa`$ describe different things that exist, with the same predictions, and what fixes $`\kappa`$ is an open question (HW-SP1).
+
 From here on the packet is Gaussian unless stated otherwise.
 
 ---
@@ -331,7 +333,7 @@ If the relative frequencies of worlds after a time of flight are to equal the pr
 
 - a new constant of nature,
 - a property of the environment, for example of whatever records the result, or
-- a convention, in which case individual trajectories are conventional too.
+- a convention, in which case individual trajectories are conventional too. This amounts to regarding worlds as only a representation (§2).
 
 The question remains open. The hope is to fix $`\kappa`$ later, by analysis or by a physical assumption (HW-SP1).
 
