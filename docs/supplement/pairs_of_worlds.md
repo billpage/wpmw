@@ -1,11 +1,12 @@
 # Pairs of worlds: a tutorial for step 32
 
 **In most of this project a world has a sign, and the Wigner function at a point is the
-number of positive worlds there less the number of negative ones. In step 32 a world has a
-clock instead of a sign, and the Wigner function at a point is read from pairs of worlds that
-have this point in the middle. This tutorial goes from the first picture to the second. It
-says how pairs are represented, how they start, how they evolve and how they are counted, and
-it walks through the program that does it. The main surprise: no program ever stores a pair.**
+number of positive worlds there minus the number of negative ones. In step 32 a world has a
+clock instead of a sign, and the Wigner function at a point is obtained from the pairs of worlds
+that have this point midway between them. This tutorial leads from the first picture to the
+second. It explains how pairs are represented, how they are initialised, how they evolve and how
+they are counted, and it goes through a program that does this. The main surprise: no program
+ever stores a pair.**
 
 ---
 
@@ -25,20 +26,20 @@ it walks through the program that does it. The main surprise: no program ever st
 
 ## 0. How to read this
 
-A companion to step 32, [`opposite_worlds.md`](../analysis/opposite_worlds.md), written on 29 December 2026 after Bill Page's review of it. You need no other step of the ladder. Labels OW are in step 32, and PW1 to PW3 are here. The standing is that of step 32: a proposal. PW1 to PW3 are mathematics about it, and correct nothing. How much of this was known before is said in §9, added on the same day together with PW3.
+A companion to step 32, [`opposite_worlds.md`](../analysis/opposite_worlds.md), written on 29 December 2026 after Bill Page reviewed that note. No other step of the ladder is needed. Labels OW refer to step 32; PW1 to PW3 are defined here. Like step 32, this is a proposal. PW1 to PW3 are mathematical results about it and correct nothing. Section 9, added on the same day together with PW3, says how much of this was already known.
 
-**One particle, many worlds.** A world is one point in configuration phase space: a position and a momentum for each of its world-particles. It has one clock. In this tutorial there is one particle, on a line, so every world has just one world-particle and its point is $`z = (q, p)`$. We call this point the world's *place*. With several particles, pairs of worlds are formed in the same way; see [step 32, §10](../analysis/opposite_worlds.md#10-more-than-one-particle).
+**One particle, many worlds.** A world is a single point in the phase space of the whole configuration: a position and a momentum for each of its world-particles. It has one clock. In this tutorial there is one particle, moving on a line, so every world has just one world-particle and its point is $`z = (q, p)`$. We call this point the world's *place*. With several particles, pairs of worlds are formed in the same way; see [step 32, §10](../analysis/opposite_worlds.md#10-more-than-one-particle).
 
-**Four things have been called a pair or a partner in this project.** Only the first is the subject here.
+**Four different things have been called a pair or a partner in this project.** Only the first is the subject of this tutorial.
 
-| words | what it is | do the two act on each other? |
+| term | what it is | do the two act on each other? |
 |---|---|---|
-| **pair of worlds**, or opposite pair | any two worlds, asked about the point half way between them | no; the pair is only a way of reading $`W`$ |
+| **pair of worlds**, or opposite pair | any two worlds, considered in relation to the point half way between them | no; the pair is only a way of obtaining $`W`$ |
 | worlds in contact | worlds at the same *position* with different momenta | yes, by the exchange of OW7 |
 | sea pair | a positive and a negative world that travel together (steps 4 to 24) | not used in step 32 |
 | partner packet | a fixed bell-shaped function $`g`$, about one cell $`h`$ in size, that every world adds to the wave function | not a world at all |
 
-The first two are easy to confuse. *Pairs across a point* give $`W`$. *Worlds at one position* push each other. They are different pairs, and the dynamics needs only the second kind.
+The first two are easy to confuse. *Pairs of worlds opposite each other about a point* give $`W`$. *Worlds at the same position* push each other. These are different pairings, and only the second enters the dynamics.
 
 ---
 
@@ -52,13 +53,13 @@ W(Z) \approx \frac{\text{positive worlds near } Z\ -\ \text{negative worlds near
 
 One world is one entry in the sum. The sign belongs to the world, and the world is *at* the place where it counts.
 
-**The pair picture.** Now a world has a place and a clock, and no sign. A sign appears only when two worlds $`j`$ and $`k`$ are compared. It is the cosine of an angle $`\varphi`$ between their clocks, and it counts at the point *half way between* them, which need not be the place of any world.
+**The pair picture.** Now a world has a place and a clock, but no sign. A sign appears only when two worlds $`j`$ and $`k`$ are compared. It is the cosine of the angle $`\varphi`$ between their clocks, and it contributes at the point *half way between* the two worlds, which need not be the place of any world.
 
 ![One signed world, and one pair](https://raw.githubusercontent.com/billpage/wpmw/output/figures/pairs_of_worlds_idea.png)
 
 **Figure 1.** *The same entry in the sum for $`W`$, held in two ways.*
 
-So the translation is:
+The two pictures correspond as follows.
 
 | signed worlds | pairs of worlds with clocks |
 |---|---|
@@ -69,7 +70,7 @@ So the translation is:
 | a world contributes at one place | a world takes part in $`N - 1`$ pairs, at $`N - 1`$ different places |
 | where $`W`$ is negative there must be negative worlds | a point where $`W`$ is negative need not be the place of any world |
 
-The last two rows are the change of thinking that is needed. **A signed world is an entry. A world with a clock is not an entry; it is one half of many.**
+The last two rows show the change of thinking required. **A signed world is one entry in the sum for $`W`$. A world with a clock is not an entry; it is one half of many entries.**
 
 ![The same state three times](https://raw.githubusercontent.com/billpage/wpmw/output/figures/pairs_of_worlds_count.png)
 
@@ -79,9 +80,9 @@ The last two rows are the change of thinking that is needed. **A signed world is
 
 ## 2. How a pair is represented
 
-**What is stored.** A list of worlds. For each world $`k`$ there are three numbers: $`q_k`$, $`p_k`$ and the reading $`\theta_k`$ of its clock. (A fourth, $`n_k`$, says how crowded its place is. It is worked out from the others at every step.) That is all. There is no list of pairs, and no world knows which pairs it is in.
+**What is stored.** A list of worlds. For each world $`k`$ there are three numbers: $`q_k`$, $`p_k`$ and the reading $`\theta_k`$ of its clock. (A fourth, $`n_k`$, is the density of worlds at its place. It is computed from the others at every step.) That is all. There is no list of pairs, and no world knows which pairs it belongs to.
 
-**What is worked out.** For any two worlds $`j`$ and $`k`$:
+**What is computed.** For any two worlds $`j`$ and $`k`$:
 
 ```math
 \text{the middle:}\quad Z_{jk} = (X, P) = \Bigl(\frac{q_j + q_k}2,\ \frac{p_j + p_k}2\Bigr) ,
@@ -89,9 +90,9 @@ The last two rows are the change of thinking that is needed. **A signed world is
 \text{the angle:}\quad \varphi_{jk} = \theta_k - \theta_j - \frac{P\,(q_k - q_j)}{\hbar} .
 ```
 
-The last term compares clocks that are kept at different positions. A wave of momentum $`P`$ turns by $`P\,(q_k - q_j)/\hbar`$ on the way from $`q_j`$ to $`q_k`$, even when nothing is out of step. (This is the [lever](../GLOSSARY.md#lever) of the ladder.) Exchanging $`j`$ and $`k`$ only reverses the sign of $`\varphi`$, so $`\cos\varphi`$ belongs to the pair.
+The last term is needed to compare clocks located at different positions. The phase of a wave of momentum $`P`$ advances by $`P\,(q_k - q_j)/\hbar`$ between $`q_j`$ and $`q_k`$, even when nothing is out of step. (This is the [lever](../GLOSSARY.md#lever) of the ladder.) Exchanging $`j`$ and $`k`$ only reverses the sign of $`\varphi`$, so $`\cos\varphi`$ belongs to the pair.
 
-**What a pair says about $`W`$.** In §16 of step 32 the worlds together make a wave function, their *company*: each adds one packet, turned by its clock and weighted by $`1/\sqrt{n_k}`$,
+**What a pair contributes to $`W`$.** In §16 of step 32 the worlds together make up a wave function, called their *company*: each contributes one packet, with a phase given by its clock and a weight $`1/\sqrt{n_k}`$,
 
 ```math
 \hat\psi(x) = \frac1N\sum_k \frac{e^{i\theta_k}}{\sqrt{n_k}}\;g(x - q_k)\,e^{ip_k(x - q_k)/\hbar} .
@@ -99,7 +100,7 @@ The last term compares clocks that are kept at different positions. A wave of mo
 
 $`W`$ is a product of two wave functions, so it is a sum over two worlds at a time.
 
-**Proposition PW1 (the sum over pairs).** *Let $`g`$ be real and even, and let $`G(u, v)`$ be its own Wigner function, a hill of the size of a cell $`h`$ around the origin. Then the Wigner function of $`\hat\psi`$ is exactly*
+**Proposition PW1 (the sum over pairs).** *Let $`g`$ be real and even, and let $`G(u, v)`$ be its own Wigner function, a peak of the size of a cell $`h`$ centred at the origin. Then the Wigner function of $`\hat\psi`$ is exactly*
 
 ```math
 W(Z) = \frac1{\mathcal N}\Bigl[\;\sum_j \frac{G(Z - z_j)}{n_j}
@@ -115,12 +116,12 @@ SymPy confirms the whole of it for a Gaussian $`g`$, with the integral (Part A1)
 
 In words:
 
-- **A pair is a smeared signed world.** Its entry is a hill $`G`$ centred half way between the two worlds, with the sign $`\cos\varphi_{jk}`$ in the middle.
-- **It has stripes.** Away from the middle the cosine turns. The stripes run along the line that joins the two worlds, and they are finer the farther apart the two are. So a pair of distant worlds adds as much negative as positive.
-- **It reaches one cell.** "Exactly opposite" in OW6 was about places of a filled lattice. For single worlds, *opposite about $`Z`$* means: with a middle within a packet's width of $`Z`$.
-- **Every world also stands opposite itself.** That is the first sum, with $`Z_{jj} = z_j`$ and $`\varphi = 0`$. It is always positive, and its share falls as $`1/N`$. So in the end all of $`W`$ comes from pairs, the positive hills included. Those come from pairs of near neighbours.
+- **A pair is like a smeared-out signed world.** Its contribution is a peak $`G`$ centred half way between the two worlds, with the sign of $`\cos\varphi_{jk}`$ at the centre.
+- **The contribution has stripes.** Away from the centre the cosine oscillates. The stripes run parallel to the line joining the two worlds, and they are finer the farther apart the worlds are. So the contribution of a distant pair is negative about as much as it is positive.
+- **It extends over one cell.** "Exactly opposite" in OW6 referred to places on a filled lattice. For individual worlds, *opposite about $`Z`$* means that the midpoint of the pair lies within a packet's width of $`Z`$.
+- **Every world is also paired with itself.** These terms form the first sum, with $`Z_{jj} = z_j`$ and $`\varphi = 0`$. They are always positive, and their share falls as $`1/N`$. So in the limit of many worlds all of $`W`$, including its positive peaks, comes from pairs of distinct worlds; the positive peaks come from pairs of near neighbours.
 
-### Four worlds, written out
+### An example with four worlds
 
 Two pulses at $`-3`$ and $`+3`$ in opposite phase, $`\hbar = 1`$, two worlds on each side (Part B):
 
@@ -131,7 +132,7 @@ Two pulses at $`-3`$ and $`+3`$ in opposite phase, $`\hbar = 1`$, two worlds on 
 | 3 | +2.7 | +0.3 | +0.986 | 0.447 |
 | 4 | +3.2 | −0.2 | +0.994 | 0.476 |
 
-Four worlds have six pairs. What do they add to $`\tfrac h2 W`$ at the middle of the gap, $`(0, 0)`$?
+Four worlds form six pairs. What does each pair contribute to $`\tfrac h2 W`$ at the middle of the gap, $`(0, 0)`$?
 
 | pair | middle $`(X, P)`$ | $`\varphi/\pi`$ | $`\cos\varphi`$ | adds at $`(0, 0)`$ |
 |---|---|---|---|---|
@@ -146,8 +147,8 @@ Four worlds have six pairs. What do they add to $`\tfrac h2 W`$ at the middle of
 
 The exact value is $`-1`$, as negative as $`W`$ can be.
 
-- The pairs *across* the gap do it, and there is no world in the gap. The pairs on one side have their middles far away and add nothing here. They make the positive hills at $`\pm3`$.
-- Look at the pair 1, 3. In its own middle its sign is positive, and yet it adds a negative amount at $`(0, 0)`$. That is the stripes: half a unit away from the middle the cosine has turned over. This is why each pair has to be asked about $`Z`$, and cannot be given one sign for good.
+- The negative value comes from the pairs that span the gap, although there is no world in the gap. The pairs lying on one side have their midpoints far away and contribute nothing here; they produce the positive peaks at $`\pm3`$.
+- Consider the pair 1, 3. At its own midpoint its sign is positive, yet its contribution at $`(0, 0)`$ is negative. This is the effect of the stripes: half a unit from the midpoint the cosine has changed sign. That is why a pair cannot be given a fixed sign, and its contribution must be evaluated at the point $`Z`$ in question.
 
 (These four were placed by hand near the centres of the pulses. Four worlds drawn at random do much worse, see §5.)
 
@@ -155,13 +156,13 @@ The exact value is $`-1`$, as negative as $`W`$ can be.
 
 ## 3. How pairs start
 
-**Pairs are not prepared.** Only worlds are, one at a time and independently:
+**Pairs are not prepared.** Only worlds are prepared, one at a time and independently:
 
 1. Work out the amplitude of the initial state, $`\Phi(q, p) = \int g(s)\,\psi_0(q + s)\,e^{-ips/\hbar}\,ds`$ (Definition OW3).
 2. Draw $`N`$ places at random with the density $`n(q, p) = |\Phi(q, p)|^2`$. This is never negative, so it is ordinary sampling.
 3. Set the clock of each world to $`\theta_k = \arg\Phi(q_k, p_k)`$.
 
-With that, all $`N(N-1)/2`$ pairs exist, with the right angles. Every world is paired with every other; nothing had to be chosen.
+This creates all $`N(N-1)/2`$ pairs, with the correct angles. Every world is paired with every other; no choice of partners is needed.
 
 | | signed worlds | worlds with clocks |
 |---|---|---|
@@ -169,13 +170,13 @@ With that, all $`N(N-1)/2`$ pairs exist, with the right angles. Every world is p
 | then give each | the sign of $`W`$ at its place | the phase of $`\Phi`$ at its place |
 | the initial interference is in | the signs, and the worlds that sit in the stripes | the clocks alone |
 
-Can one really set only single clocks and get every pair right? Yes, because the angles are not independent: $`\varphi_{jk}`$ is a difference of two readings. There are $`N`$ clocks and about $`N^2/2`$ angles. This is also what limits the picture. Angles that are *not* differences of single readings belong to no wave function (compare R1 of step 6).
+Can setting the clocks of individual worlds really give every pair the correct angle? Yes, because the angles are not independent: $`\varphi_{jk}`$ is a difference of two readings. There are $`N`$ clocks and about $`N^2/2`$ angles. This is also what limits the picture. Angles that are *not* differences of single readings belong to no wave function (compare R1 of step 6).
 
 ---
 
 ## 4. How a pair evolves
 
-**A pair has no law of its own.** Each world moves, and the pair is whatever they become. But it is useful to see what that means for the entry in $`W`$, since a signed world's entry is so simple: it moves along Newton's path and keeps its sign.
+**A pair has no equation of motion of its own.** Each world moves, and the pair is determined by where its two worlds are. It is still useful to see how the pair's contribution to $`W`$ changes, for comparison with a signed world, whose contribution simply moves along a Newtonian path and keeps its sign.
 
 **While the worlds are not in contact,** each moves by Newton, and its clock runs at the rate $`\mathcal L/\hbar = (p^2/2m - V(q))/\hbar`$.
 
@@ -189,9 +190,9 @@ Can one really set only single clocks and get every pair right? Yes, because the
 
 *Proof.* Differentiate the definitions in §2 and put in Newton's equations and the rate of the clocks (Lean: `pair_turning`; Part A2). For a quadratic $`V`$, $`V'`$ is linear, so the mean of the two forces is the force at the middle, and the bracket is zero (Lean: `trapezoid_quadratic`). $`\square`$
 
-- **What turns a pair is an error of the trapezoid rule.** The bracket compares the true difference of the potential with the difference one would guess from the forces at the two ends. To lowest order $`\dot\varphi = V'''\,(q_k - q_j)^3/12\hbar`$ (Part A3). So close pairs hardly turn and distant pairs turn fast.
+- **The angle of a pair changes at a rate equal to an error of the trapezoidal rule.** The bracket is the difference between the true change of the potential from one world to the other and the change estimated from the forces at the two ends. To lowest order $`\dot\varphi = V'''\,(q_k - q_j)^3/12\hbar`$ (Part A3). So the angle hardly changes for close pairs and changes rapidly for distant ones.
 - **In free flight and in a harmonic well a pair behaves just like a signed world.** Its middle follows Newton's path and its sign is constant. The two pictures cannot be told apart there.
-- **Otherwise it differs in two ways.** The middle leaves Newton's path, and the sign turns *gradually* through zero. Signed worlds cannot do that. A sign is fixed for life, so the compensated ladder has to create and remove worlds to change $`W`$. Here nothing is created: there are $`N`$ worlds and $`N(N-1)/2`$ pairs from beginning to end.
+- **For other potentials it differs in two ways.** The midpoint departs from the Newtonian path, and the sign changes *gradually*, passing through zero. A signed world cannot do this. Its sign is permanent, so the compensated ladder has to create and remove worlds to change $`W`$. Here nothing is created: there are $`N`$ worlds and $`N(N-1)/2`$ pairs from beginning to end.
 
 ![One pair in motion](https://raw.githubusercontent.com/billpage/wpmw/output/figures/pairs_of_worlds_motion.png)
 
@@ -199,13 +200,13 @@ Can one really set only single clocks and get every pair right? Yes, because the
 
 **When worlds are in contact** (at the same position, with different momenta), two more things happen to each world: it is pushed to another momentum, and its clock is turned (OW7, and OW12 for the rate). Both change the pair. If $`F_j`$ and $`F_k`$ are the pushes and $`\dot\theta^{c}`$ the turning by contact, the angle turns in addition by $`\dot\theta^{c}_k - \dot\theta^{c}_j - \tfrac12(F_j + F_k)(q_k - q_j)/\hbar`$.
 
-**The pair does not cause any of this.** Worlds $`j`$ and $`k`$ are in general far apart and do not feel each other. Each one deals with the worlds at *its own* position. Figure 3b shows what goes wrong without contact. The pairs would turn at the wrong total rate, and $`W`$ would be that of Newton's paths with clocks, which fails in the double well (an rms error of 0.33 against 0.0001 in the first table of §8 of step 32).
+**None of this is caused by the pairing.** Worlds $`j`$ and $`k`$ are in general far apart and do not act on each other. Each interacts only with the worlds at *its own* position. Figure 3b shows the motion without contact. If contact were omitted altogether, the angles would change at the wrong total rate and $`W`$ would be that given by Newtonian paths with clocks, which fails in the double well (an rms error of 0.33, compared with 0.0001 for the full rule, in the first table of §8 of step 32).
 
 ### The kicks of half a quantum
 
-This is for readers who know the spawning rule for a cosine potential ([`poisson_kicks_and_pair_branching.md`](poisson_kicks_and_pair_branching.md)). There a signed world at $`(x, p)`$ sends out worlds of both signs at $`p \pm \hbar k/2`$. Where does *half* a quantum come from, when the potential can only give a whole one?
+This section is for readers who know the spawning rule for a cosine potential ([`poisson_kicks_and_pair_branching.md`](poisson_kicks_and_pair_branching.md)). In that rule a signed world at $`(x, p)`$ creates worlds of both signs at $`p \pm \hbar k/2`$. Where does the *half* quantum come from, when the potential can only transfer a whole quantum $`\hbar k`$?
 
-Let the exchange do all the work of $`V = V_0\cos kx`$ (no Newton force and $`\kappa = 0`$, as on the ring in §16.5 of step 32). A cosine is two waves, $`\tfrac12V_0(e^{ikx} + e^{-ikx})`$, and each wave does a simple thing to a world.
+Let the whole effect of $`V = V_0\cos kx`$ be carried by the exchange (no Newtonian force and $`\kappa = 0`$, as on the ring in §16.5 of step 32). The cosine is the sum of two exponentials, $`\tfrac12V_0(e^{ikx} + e^{-ikx})`$, and each has a simple effect on a world.
 
 **Proposition PW3 (half a quantum).** *(a) The wave $`e^{\pm ikx}`$ takes the packet of a world from $`(q, p)`$ to $`(q, p \pm \hbar k)`$ and turns its clock by $`\pm kq`$. (b) If one world of a pair is kicked in this way and the other is not, the pair counts for $`W`$ as before, but moved by $`\pm\hbar k/2`$ in momentum, with its angle turned by $`\pm kX`$ or $`\mp kX`$, depending on which of the two was kicked. (c) The four possible kicks of a pair add up to*
 
@@ -219,7 +220,7 @@ Let the exchange do all the work of $`V = V_0\cos kx`$ (no Newton force and $`\k
 
 - **A world takes a whole quantum, and its pairs move by half of it,** because the other end stays where it is.
 - **The two signs come from the two ends.** Each kick turns the angle by $`kX`$ one way or the other, and the difference of the two is $`\sin kX`$. In the spawning rule the same term is made by a pair of signed worlds. Here no world is created.
-- **This is the picture of jumps.** With pushes, or when Newton's force takes part of the work, the single worlds do something else and $`W`$ changes in the same way.
+- **This describes the picture with jumps.** With pushes, or when the Newtonian force carries part of the effect, the individual worlds move differently but $`W`$ changes in the same way.
 
 ---
 
@@ -229,15 +230,15 @@ Three rules, all contained in PW1.
 
 **1. Every pair counts once, and none is left out.** $`N`$ worlds have $`N(N-1)/2`$ pairs. A world is not used up by being in one.
 
-**2. A pair counts where its middle is.** To find $`W(Z)`$ go through all pairs and weigh each by how near its middle is to $`Z`$, that is by $`G(Z - Z_{jk})`$, and by the cosine.
+**2. A pair counts near its midpoint.** To find $`W(Z)`$, sum over all pairs, weighting each by how close its midpoint is to $`Z`$, that is by $`G(Z - Z_{jk})`$, and multiplying by the cosine.
 
-**3. Each counts with the weight $`1/\sqrt{n_j n_k}`$.** Why? Suppose there are 4 worlds at a place $`z`$ and 9 at the opposite place $`z'`$, all clocks in step. That makes $`4\times9 = 36`$ pairs. Each has the weight $`1/\sqrt{4\times9} = 1/6`$, and together they count
+**3. Each pair has the weight $`1/\sqrt{n_j n_k}`$.** Why? Suppose there are 4 worlds at a place $`z`$ and 9 at the opposite place $`z'`$, with all clocks in step. These form $`4\times9 = 36`$ pairs. Each has the weight $`1/\sqrt{4\times9} = 1/6`$, and together they count
 
 ```math
 36 \times \tfrac16 = 6 = \sqrt{4 \times 9} .
 ```
 
-So two groups of worlds count as the *square root* of the product of their numbers. That is the rule of OW6 for places, $`\sqrt{n\,n'}\cos\varphi`$, and it is why the two forms agree. It is also the count of two slits: with amplitudes 2 and 3 the bright output is $`(2 + 3)^2/4 = 6.25`$, the dark one $`(3 - 2)^2/4 = 0.25`$. Together they make $`6.5 = (4 + 9)/2`$, half of the worlds present, because in the sum over all places this pair of places comes up twice. The difference is 6 again.
+So two groups of worlds together count as the *geometric mean* of their numbers, the square root of the product. This is the rule of OW6 for places, $`\sqrt{n\,n'}\cos\varphi`$, and is why the two forms agree. It is also what one finds for two slits: with amplitudes 2 and 3 the intensity at the bright output is $`(2 + 3)^2/4 = 6.25`$ and at the dark output $`(3 - 2)^2/4 = 0.25`$. Their sum, $`6.5 = (4 + 9)/2`$, is half the number of worlds present, because in the sum over all places this pair of places occurs twice. Their difference is again 6.
 
 **In step 32 both ways are used:**
 
@@ -255,13 +256,13 @@ So two groups of worlds count as the *square root* of the product of their numbe
 | 100 | 4950 | −0.86 | 0.10 | 0.24 |
 | 1000 | 499 500 | −0.980 | 0.009 | 2.5 |
 
-Few worlds give too small a value, because the terms in which a world stands opposite itself take a share of the total. That share falls as $`1/N`$.
+With few worlds the magnitude comes out too small, because the terms in which a world is paired with itself take up part of the total. Their share falls as $`1/N`$.
 
 ---
 
 ## 6. The algorithm
 
-**The dynamics does not use pairs across a point.** It uses worlds one by one, and worlds in contact. This is one step of length $`dt`$ (with $`\hbar = m = 1`$).
+**The dynamics does not use pairs of opposite worlds.** It treats worlds individually, together with the contact between worlds at the same position. The table describes one time step of length $`dt`$ (with $`\hbar = m = 1`$).
 
 | | what happens | to each world | rule |
 |--|------|---------------|----|
@@ -272,11 +273,11 @@ Few worlds give too small a value, because the terms in which a world stands opp
 | 5 | turn the clock | $`\theta`$ grows by the change of $`\arg\Phi`$, from $`\Phi_0`$ at the old momentum to $`\Phi_1`$ at the new one | OW12(b) |
 | 6 | half a step of Newton | as 1, in the opposite order | OW4, P1 |
 
-The grid in 2 and 3 is only for looking things up. No world sits on it, and $`\hat\psi`$, $`\Phi_0`$ and $`\Phi_1`$ are thrown away at the end of the step. What goes on to the next step is the list of worlds.
+The grid used in steps 2 and 3 only serves to tabulate the functions. Worlds are not confined to it, and $`\hat\psi`$, $`\Phi_0`$ and $`\Phi_1`$ are discarded at the end of the step. Only the list of worlds is carried to the next step.
 
 ![The push, and a run](https://raw.githubusercontent.com/billpage/wpmw/output/figures/pairs_of_worlds_algorithm.png)
 
-**Figure 4.** *(a) Step 4 at the top of the barrier of the double well, for a contact of 0.2 (ten times the step, to make it visible). The curves say what fraction of the worlds has less than a given momentum. Each world goes across from one curve to the other. (b) The minimal program below: the chance of finding the particle on the right.*
+**Figure 4.** *(a) Step 4 at the top of the barrier of the double well, for a contact lasting 0.2 (ten time steps, to make it visible). The curves are cumulative distributions: the fraction of worlds with less than a given momentum. Each world moves horizontally from one curve to the other. (b) The minimal program below: the chance of finding the particle on the right.*
 
 **The whole program** is [`src/opposite_worlds_minimal.py`](../../src/opposite_worlds_minimal.py), about a hundred lines of NumPy. Here it is in full, in four parts.
 
@@ -391,9 +392,9 @@ if __name__ == "__main__":
                   f"worlds there {(q > 0).mean():.4f}")
 ```
 
-With 5000 worlds and 500 steps it takes about half a minute and keeps an overlap of 0.992 with the exact state at $`t = 10`$. The step never sees Schrödinger's equation. The program solves it separately, to compare.
+With 5000 worlds and 500 steps the run takes about half a minute, and at $`t = 10`$ the overlap with the exact state is still 0.992. The time step makes no use of the exact solution of Schrödinger's equation, which the program computes separately for comparison.
 
-**Step 32 uses four programs,** and they do not all move single worlds.
+**Step 32 uses four programs,** and not all of them move individual worlds.
 
 | program | what is stored | who moves | used in step 32 for |
 |---|---|---|---|
@@ -408,11 +409,11 @@ The first three are in `src/wpmwlib/opposite_worlds.py`. The last is the model t
 
 ## 7. Reading results from a run
 
-At the end there is a list of worlds. What can be read from it?
+At the end of a run there is a list of worlds. What can be obtained from it?
 
-- **Where the particle is.** Not by counting worlds. $`q_k`$ is the place of a *world*, and the packet blurs it. Take $`|\hat\psi(x)|^2`$. In figure 4b, at $`t = 2`$, counting worlds gives 0.052 and $`\hat\psi`$ gives 0.032, where 0.039 is exact. The error of $`\hat\psi`$ shrinks with more worlds and smaller steps. That of counting does not.
-- **$`W`$ at a point, by pairs.** Go through all pairs as in §5.
-- **The same by the wave function.** Make $`\hat\psi`$ and use Wigner's formula. By PW1 it gives exactly the same number, with $`N`$ operations in place of $`N^2`$. So programs do that when they need $`W`$, and the pairs are the *meaning* of the result more than a way to get it.
+- **The probability of the particle's position.** Not by counting worlds: $`q_k`$ is the position of a *world*, which differs from that of the particle by the blur of the packet. Use $`|\hat\psi(x)|^2`$ instead. In figure 4b, at $`t = 2`$, counting worlds gives 0.052 and $`\hat\psi`$ gives 0.032, where the exact value is 0.039. The error of $`\hat\psi`$ shrinks with more worlds and smaller steps; the error due to counting does not.
+- **$`W`$ at a point, from pairs.** Sum over all pairs as in §5.
+- **The same from the wave function.** Construct $`\hat\psi`$ and use Wigner's formula. By PW1 this gives exactly the same number, with about $`N`$ operations instead of $`N^2`$. Programs therefore do this when they need $`W`$. The pairs give the *meaning* of the result rather than a practical way to compute it.
 
 After the run of the minimal program ($`t = 10`$, 5000 worlds, 12.5 million pairs; Part E):
 
@@ -426,37 +427,37 @@ After the run of the minimal program ($`t = 10`$, 5000 worlds, 12.5 million pair
 | (0, 0) | +0.025 | +0.011 | 61 |
 | (+3.5, +2.0) | −0.004 | +0.001 | 5 |
 
-The two strongest values near the barrier, one of each sign, are at places with few worlds. They were not there at the start: they were made by the motion of the worlds and the turning of their clocks. This is one seed, and errors of a few hundredths are what 5000 worlds give.
+Near the barrier, large values of both signs occur where there are few worlds. These values were not present at the start: they were produced by the motion of the worlds and the advance of their clocks. This is a run with a single random seed, and errors of a few hundredths are to be expected with 5000 worlds.
 
 ---
 
 ## 8. Questions a reader may have
 
-**Is a pair two halves of one thing, made together?** No. It is like the distance between two people. Any two have one, and it changes when either moves.
+**Is a pair two halves of one thing, created together?** No. A pair is like the distance between two people: any two people have one, and it changes when either of them moves.
 
 **Which world is the partner of world 17?** All the others, each about a different point. For a given $`Z`$, those that are near the opposite place $`2Z - z_{17}`$.
 
 **Do opposite worlds act on each other?** No. Contact is between worlds at the same position. An opposite pair is at the same position only if $`Z`$ is there too.
 
-**Where is a negative world?** Nowhere. There is only a negative *sum* at some points. When two groups of worlds have clocks half a turn apart, the points between them are negative.
+**Where are the negative worlds?** There are none. Only the *sum* over pairs is negative at some points. For example, when two groups of worlds have clocks half a turn apart, $`W`$ is negative half way between them.
 
 **What replaces creation and annihilation?** The turning of clocks (PW2) and the pushes. The number of worlds is constant.
 
-**If a world has a clock, why does it need the others to have a sign?** The reading of one clock has no meaning by itself: turn all clocks by the same angle and nothing changes. Only differences count.
+**Why does a world with a clock need another world before it has a sign?** The reading of a single clock has no meaning by itself: if all clocks are turned by the same angle, nothing changes. Only differences matter.
 
-**Does each world need to know all the others?** It needs its company, the part of $`\hat\psi`$ within about a cell of its own place (§16 of step 32). That is the weak point of the picture as physics. It is also why it remains quantum mechanics in another form, and does not derive it (§12 there).
+**Does each world need to know about all the others?** It needs only its company, the part of $`\hat\psi`$ within about one cell of its own place (§16 of step 32). That requirement is the weak point of the picture as physics. It is also why the picture remains a reformulation of quantum mechanics rather than a derivation of it (§12 there).
 
 ---
 
 ## 9. What was known before
 
-**Reading $`W`$ from two trajectories is not a new idea.** Two groups did it as an approximation. The statements about their papers are this note's reading.
+**Obtaining $`W`$ from pairs of trajectories is not a new idea.** Two groups have used it as an approximation. The statements about their papers are this note's interpretation.
 
 - **Rios and Ozorio de Almeida (2002)** move the two ends of a chord by Newton, and not its middle (§7 of step 32).
 - **Dittrich, Viviescas and Sandoval (2006)** turn this into a propagator, for any initial state. Each pair of Newton trajectories contributes at the point half way between them, with a cosine. They note that in a harmonic potential all these middles fall on Newton's path.
 - **Dittrich, Gómez and Pachón (2010)** test it in a Morse potential and in a double well. For their program (§IV B) they take *all* $`N(N-1)/2`$ pairs of $`N`$ trajectories.
 
-So PW2 is not new. The rate at which the phase of a pair changes in their equation (11) is exactly that of PW2 (Part A4), and what PW2 says about the harmonic well is their remark. Rule 1 of §5, that every pair counts, is in their program. We found these papers after this tutorial was written.
+So PW2 is not new. The rate of change of the phase of a pair in their equation (11) is exactly that of PW2 (Part A4), and they made the same remark about the harmonic well. Their program also follows rule 1 of §5, that every pair counts. We found these papers after this tutorial was written.
 
 (On A4: the area in their (11) is taken with the sign for which the part linear in the chord cancels, as they say it does below their (14).)
 
@@ -470,11 +471,11 @@ So PW2 is not new. The rate at which the phase of a pair changes in their equati
 | the weight of a pair | from the stability of the two trajectories | $`1/\sqrt{n_j n_k}`$ |
 | standing | a semiclassical approximation | an exact rule, sampled with finitely many worlds |
 
-The first and last rows belong together. With Newton's trajectories alone the method is an approximation. In step 32 it is the exchange that makes the rule exact. In the double well, below the top of the barrier, they do find tunnelling, from pairs whose two trajectories start far apart. They write that the revivals of the starting state come out too strong. In their figure 16, as we read it, the two highest peaks come out too low (0.68 and 0.55, exact 0.72 and 0.62). An earlier version of this section said "too much tunnelling", which neither supports. The benchmarks of the 2010 paper are run with worlds in [`worlds_benchmarks.md`](worlds_benchmarks.md).
+The first and last rows are connected. With Newtonian trajectories alone the method is an approximation; in step 32 the exchange makes the rule exact. In the double well, at energies below the top of the barrier, they do find tunnelling, arising from pairs whose two trajectories start far apart. Their text states that the revivals of the initial state come out too strong, whereas in their figure 16, as we read it, the two highest peaks come out too low (0.68 and 0.55, exact 0.72 and 0.62). An earlier version of this section said that their method gives "too much tunnelling"; neither of these observations supports that. The benchmarks of the 2010 paper are run with worlds in [`worlds_benchmarks.md`](worlds_benchmarks.md).
 
-**A warning from the same paper.** They conclude that there is no "quantum trajectory" along which the values of $`W`$ are carried. Nothing here contradicts that. A pushed world carries a clock and not a value of $`W`$, and $`W`$ is found between worlds.
+**A caution from the same paper.** They conclude that there is no "quantum trajectory" along which values of $`W`$ are transported. Nothing here contradicts this. A pushed world carries a clock, not a value of $`W`$, and $`W`$ arises from relations between worlds.
 
-A short search found no exact rule of this kind. That is not evidence that it is new.
+A brief search found no exact rule of this kind. That does not show that it is new.
 
 **Sources.** Full entries are in [`references/bibliography.md`](../../references/bibliography.md).
 
