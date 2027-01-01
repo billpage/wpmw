@@ -1576,6 +1576,9 @@ see that directory's README for the ladder itself.
   worlds that only move forward. D: entanglement without a residual. E: the barrier of García de Polavieja
   (1996). F: figure. A minute.
 
+- `study_company_stiffness.py` — step 33, §2: error of a finite population of worlds against the stiffness of the
+  partner, at the start (part A) and after a run in the double well of step 32 (part B). About half an hour for
+  the largest population.
 - `demo_husimi_worlds.py` — companion to step 33, `docs/analysis/husimi_worlds.md` (HW2 to HW8). A: exact
   identities. B: self-consistent simulation of free flight. C: long flights, distributions and clocks, for
   two stiffnesses of the partner. D: does the result of one world converge? E: the ground state of an
