@@ -2,10 +2,10 @@
 r"""
 Step 34, the quantum residual in a Husimi ensemble: checks.
 
-Companion to docs/analysis/quantum_residual.md (QR1 to QR7).
+Companion to docs/analysis/quantum_residual.md (QR1 to QR8).
 
   A  (SymPy) orders of the QLE and of the rule (QR1); the exchange forced by the Husimi condition (QR2), each order repaired by
-     the next (QR3); the residual of a pair split four ways (QR4, QR5); force and clock of the cubic term (QR6).
+     the next (QR3); the residual of a pair split four ways (QR4, QR5); force of the cubic term (QR6); the clock exists where M_2[n] = 0 (QR8).
   B  (amplitude on a lattice) a Morse bond with the parameters of H2: parts of the exchange removed, or the odd part rescaled.
   C  (quadrature, exact state) direct shares of the four contributions in the rate of parity, for five stiffnesses.
   D  (lattice, exact state) inter-world force on a world by part, and the force at the displaced place (QR6).
@@ -84,6 +84,13 @@ class Lattice:
         return (abs((P.conj() * f).sum(0) * DX) ** 2).sum() * DX, (abs(A) ** 2).sum() * DX
 
 
+def second_minor(L, f):
+    """M_2[n] = n^2 + sigma^2 (n n_qq - n_q^2) + varsigma^2 (n n_pp - n_p^2) of Van Herstraeten and Chabaud: 0 for a pure state, >= 0 for a state"""
+    s2 = .5 / np.sqrt(L.kap); dq = lambda F, j: ifft((1j * L.k[:, None]) ** j * fft(F, axis=0), axis=0); dp = lambda j: L.toP((-1j * L.s) ** j * f)
+    F = L.toP(f); n = abs(F) ** 2; d1 = lambda A: 2 * (F.conj() * A).real; d2 = lambda A, B: 2 * (F.conj() * B).real + 2 * abs(A) ** 2
+    Fq, Fp = dq(F, 1), dp(1); return n * n + s2 * (n * d2(Fq, dq(F, 2)) - d1(Fq) ** 2) + .25 / s2 * (n * d2(Fp, dp(2)) - d1(Fp) ** 2)
+
+
 # ---------------------------------------------------------------- A
 def part_A():
     import sympy as sp
@@ -123,6 +130,9 @@ def part_A():
     # QR6
     r, th, V3 = sp.Function("r")(p), sp.Function("theta")(p), sp.Symbol("V3", real=True); P3 = sp.expand(sp.simplify(-sp.I / hb * V3 / 6 * sh(r * sp.exp(sp.I * th), 3) / (r * sp.exp(sp.I * th))))
     re = (P3 + P3.subs(sp.I, -sp.I)) / 2; sb = -hb * sp.diff(th, p); f3 = -V3 / 2 * (sb ** 2 + hb ** 2 * (sp.diff(r, p) / r) ** 2 / 3 - sp.Rational(2, 3) * hb ** 2 * sp.diff(r, p, 2) / r)
+    n = sp.Function("n")(q, p); ln = sp.log(n); S, W2 = sp.symbols("sigma2 hbar2"); tq, tp = p + W2 / (4 * S) * sp.diff(ln, p), -S * sp.diff(ln, q)          # hbar times the gradient of the clock, OW17
+    M2 = n ** 2 + S * (n * sp.diff(n, q, 2) - sp.diff(n, q) ** 2) + W2 / (4 * S) * (n * sp.diff(n, p, 2) - sp.diff(n, p) ** 2)
+    print("  QR8  n^2 [d_p(hbar theta_q) - d_q(hbar theta_p)] - M_2[n] =", sp.simplify(n ** 2 * (sp.diff(tq, p) - sp.diff(tp, q)) - M2))
     print("  QR6  cubic term: d_t n + d_p(n f3) =", sp.simplify(2 * r ** 2 * re + sp.diff(r ** 2 * f3, p)))
 
 
@@ -140,7 +150,13 @@ def part_B():
     print("  odd part multiplied by a factor, kappa = 1, one period:", end=" ")
     for lam in (0, .5, .9, 1, 1.1, 1.5):
         L = Lattice(1., odd=lam); print(f"{lam}: %.4f/%.4f" % L.compare(L.run(L.start(psi0).astype(complex), 2 * np.pi), STATE(6.28)), end="; ", flush=True)
-    print()
+    print("\n  is the density of worlds still a Husimi function? M_2[n] is 0 for a pure state and never negative for any state (QR8); kappa = 1")
+    for name, w in (("all", {}), ("no odd", dict(odd=0)), ("no exchange", dict(odd=0, second=0, higher=0))):
+        L = Lattice(1., **w); f, out = L.start(psi0).astype(complex), []
+        for T, step in ((.125, .125), (.25, .125), (.5, .25)):
+            f = L.run(f, 2 * np.pi * step); m2, n = second_minor(L, f), abs(L.toP(f)) ** 2
+            out.append(f"{T:g} periods: smallest M_2 {m2.min():+.3f}, {100 * n[m2 < -.01].sum() / n.sum():.0f} % of the worlds where M_2 < -0.01")
+        print(f"    {name:12s} " + "; ".join(out), flush=True)
 
 
 # ---------------------------------------------------------------- C
