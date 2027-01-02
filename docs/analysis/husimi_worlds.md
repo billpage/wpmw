@@ -27,8 +27,9 @@
 > no-signalling. The whole description is equivalent to Schrödinger's equation and
 > does not derive it. In a run with 20 000 worlds the relative rms error against
 > `|psi|^2` is 0.029 for a Husimi ensemble (sampling noise 0.032) and 0.615
-> without interaction. Open: what fixes the stiffness of the partner (HW-SP1), the
-> residual (HW-SP3), and a Bell test by relative frequencies (HW-SP4).
+> without interaction. Open: what fixes the stiffness of the partner (HW-SP1) and
+> a Bell test by relative frequencies (HW-SP4). The residual (HW-SP3) is taken up
+> in step 34.
 
 *Ladder abstract — see the [full list](README.md#the-ladder).*
 
@@ -213,7 +214,7 @@ Suppose first that $`V`$ is at most quadratic. Then $`R_\kappa = \tfrac12\sum c_
 
 *Proof.* The second term of $`\dot p_i`$ is the inter-world force. It is the result HL1 extended to several coordinates: the term $`-\tfrac i{2\hbar}\sum c_{ij}\hat s_i\hat s_j\Phi`$ changes $`n`$ by minus the divergence in $`p`$ of the current $`n`$ times the force. The rate of the clock follows from OW12(b). The real part of $`R_\kappa\Phi/\Phi`$ gives $`\tfrac\hbar2c\,(\sqrt n''/\sqrt n - \theta'^2)`$, and the inter-world force times the momentum gradient of the phase gives $`\hbar c\,\theta'^2`$ (Lean: `clock_along_path`; SymPy for two coordinates). $`\square`$
 
-The derivatives compare worlds in one configuration at neighbouring momenta. The interaction is therefore local in phase space: all that affects a world is the gradient of the phase and the curvature of the density in its neighbourhood. For a general potential these come from the terms of $`R_\kappa`$ of second order in $`s`$. The remaining terms of $`R_\kappa`$ contribute further effects. Their odd part is the quantum residual, which this draft leaves out.
+The derivatives compare worlds in one configuration at neighbouring momenta. The interaction is therefore local in phase space: all that affects a world is the gradient of the phase and the curvature of the density in its neighbourhood. For a general potential these come from the terms of $`R_\kappa`$ of second order in $`s`$. The remaining terms of $`R_\kappa`$ contribute further effects, which this note leaves out. They are the subject of step 34 ([`quantum_residual.md`](quantum_residual.md)). (*Corrected on 1 January 2027:* an earlier version called their odd part the quantum residual. The residual belongs to pairs of worlds, and all parts of the rule contribute to it: step 34, QR4 and QR5.)
 
 **Clock, action and Hamilton's principal function.** By postulate, in the absence of an inter-world force a clock advances by the action of its trajectory divided by $`\hbar`$. This does not make $`\hbar\theta`$ Hamilton's principal function $`S`$, which is a field on configuration space with $`\partial S/\partial q = p`$. The difference between the two is measured by the 1-form
 
@@ -393,7 +394,7 @@ The first is shown here and in step 32. The second is the usual argument from de
 
 - **HW-SP1.** *What fixes $`\kappa`$?* Is it a constant, a property of the environment, or a convention (§9)? Do all particles have the same $`\kappa`$, or the same $`\sigma`$? Can it be derived, or does it need a physical assumption? Does the accuracy of a finite population single out a value (§2)? Open by decision of 31 December 2026.
 - **HW-SP2.** *When does the result of a single world converge?* Prove the criterion of §7. What does the oscillation in $`\ln t`$ mean for two detectors, one behind the other?
-- **HW-SP3.** *The quantum residual.* The motion with $`V''' \neq 0`$ in the terms of this note: what the odd part does to a Husimi ensemble, and to the parity of pairs.
+- **HW-SP3.** *The quantum residual.* The motion with $`V''' \neq 0`$ in the terms of this note: what the odd part does to a Husimi ensemble, and to the parity of pairs. Answered in step 34 ([`quantum_residual.md`](quantum_residual.md), QR2 to QR5).
 - **HW-SP4.** *A Bell test by relative frequencies.* Two particles, two amplifiers, settings chosen late. By HW8(a) the marginal on each side is independent of the setting on the other.
 - **HW-SP5.** *Records.* Construct a model of a permanent record, in which worlds with different results cease to interact.
 

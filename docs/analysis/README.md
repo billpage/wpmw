@@ -19,6 +19,38 @@ Newest first: the most recent step is at the top, and the list runs back to
 step 1 at the bottom. To follow the argument from its beginning, read from the
 bottom up. Each note states in its §0 what it inherits and what it retracts.
 
+- **34.** **[`quantum_residual.md`](quantum_residual.md)** \
+  A draft that continues step 33 and takes up the quantum residual, the motion
+  with `V''' != 0`. **Proposition QR1** compares the two laws: the quantum
+  Liouville equation for `W` contains only odd orders, because it compares the
+  potential on both sides of a point, while the rule for the amplitude of worlds
+  contains all orders, because a world sees one side only. **Proposition QR2**
+  (Lean) is the main result: if worlds drift with `p/m`, their clocks have the
+  kinetic rate, the law is linear and acts at one position, and a Husimi ensemble
+  stays one, then the rest of the law is fixed. The force must be Newton's, the
+  exchange must be that of step 32 with all its orders, and the wave function
+  obeys Schrödinger's equation. The quantum residual is therefore not an addition
+  to the model but a consequence of the condition that defines its ensemble.
+  **Proposition QR3** (Lean in part): each order of the exchange repairs the
+  damage that the order before does to that condition, and the odd part can be
+  left out only if `V''' = 0`. **Proposition QR8**: by a condition that Van
+  Herstraeten and Chabaud found for the Husimi function of a pure state, the
+  density of worlds alone decides whether clocks can exist. **Proposition QR4**
+  (Lean): in a pair of worlds the half chord of the quantum Liouville equation is
+  half the separation of the worlds plus the displacement of the partner, so that
+  the residual is shared among the clocks, Newton's forces, the even part and the
+  odd part. **Proposition QR5** (Lean in part): for a cubic potential the direct
+  share of the odd part is zero, and for a stiff partner the whole residual is
+  carried by the clocks. This corrects step 33 and the supplement on the Husimi
+  literature, which identified the odd part with the quantum residual.
+  **Proposition QR6**: to leading order a world feels the force at a displaced
+  place. **Proposition QR7** and a simulation: two nuclei bound by a Morse
+  potential with the parameters of the hydrogen molecule. After 33 fs, 50 000
+  worlds that store nothing but their places and clocks have an overlap of 0.996
+  with the exact state, and 0.64 (10 000 worlds) without the exchange. Open: what
+  the best stiffness is (QR-SP1), which assumptions of QR2 can be weakened
+  (QR-SP2), and a bond that breaks (QR-SP3).
+
 - **33.** **[`husimi_worlds.md`](husimi_worlds.md)** \
   A draft that continues step 32 and takes the ensemble of worlds as its subject.
   The density of worlds is Husimi's function, or a function of the same class, and
@@ -47,8 +79,9 @@ bottom up. Each note states in its §0 what it inherits and what it retracts.
   no-signalling. The whole description is equivalent to Schrödinger's equation and
   does not derive it. In a run with 20 000 worlds the relative rms error against
   `|psi|^2` is 0.029 for a Husimi ensemble (sampling noise 0.032) and 0.615
-  without interaction. Open: what fixes the stiffness of the partner (HW-SP1), the
-  residual (HW-SP3), and a Bell test by relative frequencies (HW-SP4).
+  without interaction. Open: what fixes the stiffness of the partner (HW-SP1) and
+  a Bell test by relative frequencies (HW-SP4). The residual (HW-SP3) is taken up
+  in step 34.
 - **32.** **[`opposite_worlds.md`](opposite_worlds.md)** \
   A second step from Royer's parity, in a different direction from step 31.
   There a world at a point holds the answer, yes or no, to whether the state is

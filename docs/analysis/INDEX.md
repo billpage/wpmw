@@ -59,6 +59,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | RL | step 29 (RL0–RL5) | "Rate law". Third note of the branch of step 27. Not R of step 6, nor L of step 22. |
 | IL | step 30 (IL0–IL6) | "Interacting lines". Fourth note of the branch of step 27. Not I of step 12, nor L of step 22. |
 | LW | step 31 (LW1–LW12) | "Leaning worlds". First note of the branch that starts from Royer's parity. Not L of step 22. |
+| QR | step 34 (QR1–QR8) | "Quantum residual". Continues HW. Not Q of step 23, nor R of step 6. |
 | HW | step 33 (HW1–HW8) | "Husimi worlds". Continues OW; not HL of the supplement on the literature. |
 | OW | step 32 (OW1–OW18) | "Opposite worlds". Starts from Royer's parity in another direction than step 31. Not O of step 11, nor WC of step 25. |
 | CX | supplement/world_crossings.md (CX1–CX6) | "Crossing". Cited from step 26 (PC-SP4); see §9. |
@@ -67,7 +68,7 @@ Theorem and open-item labels are shared across the whole of `docs/`. Each note u
 | ZG | supplement/zero_gap_superposition.md (ZG0–ZG8) | "Zero gap". A worked example for V1 and R2; no new postulate. |
 | RP | supplement/signs_as_parities.md (RP1, RP2, RP8, RP9, RP17 to RP19) | "Royer parity". Established physics. RP3 to RP7, RP10 to RP16 and RP-SP1 to RP-SP8 are retired; step 31 §12 lists their LW labels. |
 | PW | supplement/pairs_of_worlds.md (PW1 to PW3) | "Pairs of worlds". A tutorial for step 32. Not P of step 9, nor the pairs of the sea. |
-| HL | supplement/husimi_literature.md (HL1 to HL3) | "Husimi: literature". The exchange of step 32 split into a part that keeps the packet in shape and a quantum part, and the flow of worlds compared with other flows. |
+| HL | supplement/husimi_literature.md (HL1 to HL3) | "Husimi: literature". The exchange of step 32 split into an even and an odd part (their roles corrected by QR4 and QR5), and the flow of worlds compared with other flows. |
 | WB | supplement/worlds_benchmarks.md (WB1, WB2) | "Worlds: benchmarks". Numerical tests of step 32, two particles, and the number of worlds needed. Not W of the Limkumnerd supplement, nor WC of step 25. |
 | Thm 1–4, Lem 0–5, Prop 1–3, Cor 4.x | steps 4 and 5 | Numbered without a letter; later notes cite them as 'Theorem 4', 'Lemma 4', 'Proposition 3'. |
 | F, H, J, T, W | supplement: four_action_foundations (F1–F4), holland_two_fluid_correspondence (H1–H7), emission_and_absorption (J1–J2), takabayasi_1954_stochastic_picture (T-series), limkumnerd_weighted_paths (W1–W5) | Cited from the analysis notes; see §9. |
@@ -610,6 +611,19 @@ No labelled results. See the note's own sections.
 | [Prop LT6](lines_that_turn_in_time.md#13-addendum-a-turn-as-a-moving-mirror) | 13 | Per unit parent weight the full kernel's turns move the mean momentum at −grad V and the mean kinetic energy at −v'.grad V = −dV/dt along the flight; the compensated kernel's at neither; Delta T varies turn by turn; along a line of step 27 dH/ds = (P/m) J^Q_P. | mean = v'.(mean transfer) proved in Lean (mean_energy); first moments exact (SymPy, Moyal series to hbar^6); measured: +0.320 from events, −0.315 in flight, cosine basin |
 | [Prop LT7](lines_that_turn_in_time.md#13-addendum-a-turn-as-a-moving-mirror) | 13 | Pair potential V(x1 − x2): every turn and every line conserves P1 + P2 exactly; Delta T = Delta P1.(v1' − v2'), Galilean invariant, equal in the mean to −dV(r)/dt. | proved in Lean (pair_force_cancel, two_body_energy, rel_velocity_boost); kernel support exact (SymPy); measured: P1 + P2 unchanged to 12 digits |
 
+### Step 34 — [The quantum residual in a Husimi ensemble](quantum_residual.md)
+
+| ID | § | Says | Standing |
+|---|---|---|---|
+| [Prop QR1](quantum_residual.md#1-two-laws-two-kinds-of-orders) | 1 | The QLE has only odd orders in the momentum derivative, the rule for the amplitude of worlds has all; in odd order r the coefficients differ by 2^(r−1). | exact (SymPy to order 5) |
+| [Prop QR2](quantum_residual.md#2-the-exchange-is-forced) | 2 | Drift p/m, the kinetic clock, linearity and action at one position, with the condition that one Husimi ensemble without zeros stays one, fix the law: F = U(q + s) − (hbar^2/2m) g''/g, hence Newton's force, the exchange R_kappa and Schrödinger's equation. | proved in Lean (kinetic_cancels, exchange_forced, exchange_is_remainder, commit 32030f3); converse of Prop HW2 |
+| [Prop QR3](quantum_residual.md#3-each-order-repairs-the-one-before) | 3 | Each order of the exchange repairs what the order before does to D Phi = 0; cut off after order r the rate is V^(r+1) s^r/r!. Newton alone is enough only for V'' = kappa, and no odd part only for V''' = 0. | (c), (d) in Lean (no_exchange_quadratic, no_odd_quadratic); (a) SymPy to order 6; measured in Part B |
+| [Prop QR8](quantum_residual.md#what-the-density-alone-can-tell) | 3 | For a density n > 0 on a region without holes a clock with D Phi = 0 exists exactly where the second condition of Van Herstraeten and Chabaud, M_2[n] = 0, holds: the density decides whether clocks can exist. | proof in the note from OW17; identity in SymPy; measured in Part B |
+| [Prop QR4](quantum_residual.md#4-the-residual-belongs-to-pairs) | 4 | The half chord of the QLE is half the separation of a pair of worlds plus the displacement of the partner; the residual splits exactly into shares of the clocks, Newton's forces, the even and the odd part, and kappa cancels. | splitting in Lean (pair_split), the rest in the note from OW6; corrects HL (supplement) and step 33 §3 |
+| [Prop QR5](quantum_residual.md#5-who-carries-it) | 5 | Direct shares: for a cubic potential that of the odd part is zero; for a stiff partner the clocks carry the whole residual, with corrections of order sigma^2 that cancel. | (a) in Lean (odd_average_zero); (b) SymPy to degree 6; measured in Part C |
+| [Prop QR6](quantum_residual.md#6-the-force-on-one-world) | 6 | Force on a world: exact to third order; to leading order in all orders −V'(q + sbar) + kappa sbar, with sbar = −hbar times the momentum gradient of the clock. | (b) SymPy; (c) leading order only, correlation 0.97 to 0.997 in Part D |
+| [Prop QR7](quantum_residual.md#8-two-nuclei-and-a-bond) | 8 | Two particles and a bond: its exchange can be realised by opposite pushes; a harmonic bond in a matching trap leaves a product state a product. | proof in the note; Morse bond with the parameters of H2 in Part E |
+
 ### Step 33 — [Husimi worlds](husimi_worlds.md)
 
 | ID | § | Says | Standing |
@@ -717,6 +731,7 @@ Results that say something cannot be done. Each is as valuable as a positive res
 | Step 26 — [Prop PC7](population_control.md#51-proposition-pc7-retention-and-credited-absorption) | Leaving part of each cell's opposite-sign population to absorption, with K1 correcting the first moment (retention, credited absorption within the cell): f passes one half but the deficit more than doubles; uncredited, it is a contact sink. | K1s10 alone (Prop PC6). |
 | Step 29 — [Thm RL3](rate_law_in_tau.md#3-one-rate-per-world-cannot-carry-it) | A rule with one rate per world (one-body jump generators for forward and backward pieces) cannot give the single-mode term. | With step 2's lemma: the rate must be linear in a mediator; read in tau it then needs a density (Prop RL2) unless a sea is pinned (Prop RL5). |
 | Step 32 — [Prop OW2](opposite_worlds.md#2-can-particles-carry-parity) | Worlds that carry the parity about their own place unchanged, along any flow that is the same for every state, unless the third derivative of V is zero. | They carry a clock, and exchange at one position (Prop OW4). |
+| Step 34 — [Prop QR3](quantum_residual.md#3-each-order-repairs-the-one-before) | An exchange without its odd part, or none at all, that preserves a Husimi ensemble in an anharmonic potential. | The full exchange, which QR2 shows to be the only one. |
 
 ## 6. Corrections and retractions
 
@@ -763,6 +778,7 @@ What each note corrected in an earlier statement, most of which the earlier stat
 | Step 30 | step 29 Prop RL4 (three places for the density a turn needs) | A fourth: the ensemble of worlds itself, counted (Prop IL1, Def IL4). RL4 had said it did not exclude many-body rules. The aim of LT-SP1, a rate law in tau, is not needed for the statistics: worlds interact at equal t. [§0](interacting_lines.md#0-what-this-note-asks-settles-and-leaves-open). |
 | Step 31 | its own earlier form in the supplement `signs_as_parities.md` (labels RP3 to RP7, RP10 to RP16, RP-SP1 to RP-SP8) | Labels retired and replaced. "Changing answers lose interference" was an error of the cells; "the double well needs a deeper background" holds for permanent answers only. [§12](leaning_worlds.md#12-how-the-conclusions-changed). |
 | Step 25 (amendment) | ORIENTATION §2.3 and the glossary (world-particle = world); the word *body* in all notes | A world-particle is one particle in one world, not the world; the two coincide only for one particle, so no one-particle result changes. *Body* is retired: *unpaired world* in the ledger sense, *particle* in steps 21 and 24 (Def WC0, WC-SP1). |
+| Step 34 | step 33 §3; supplement/husimi_literature.md §3 | The odd part of the exchange is not the quantum residual. The residual belongs to pairs of worlds, and the odd part has only a small or no direct share in it (QR4, QR5). Both texts were changed. [§4](quantum_residual.md#4-the-residual-belongs-to-pairs). |
 
 ## 7. Open items
 
@@ -1106,13 +1122,23 @@ Labelled items link to their line; the unlabelled items of the older notes are g
 | [IL-SP6](interacting_lines.md#10-open-items) | Can the push strength be derived from a relation between worlds, such as their clocks, instead of being read from V? | open; in step 32 the flow depends on the angle between clocks, and its strength is still read from V (Prop OW7) | CA3; steps 20 to 23 |
 | [IL-SP7](interacting_lines.md#10-open-items) | Is the sign of a world a parity (Royer 1977), and a push an exchange of signs in a phase space filled at density 2/h? No births and no turns; the background returns. | developed and simulated in step 31 ([`leaning_worlds.md`](leaning_worlds.md)), a proposal, not adopted; it would replace both premises of IL0. Step 32 ([`opposite_worlds.md`](opposite_worlds.md)) answers differently: the parity belongs to pairs of opposite worlds | Def IL0; Prop FL10; step 16 §2 (W as a mean parity) |
 
+### Step 34 — [The quantum residual in a Husimi ensemble](quantum_residual.md#10-open-items)
+
+| ID | Question | Status | Related |
+|---|---|---|---|
+| [QR-SP1](quantum_residual.md#10-open-items) | Is there a best stiffness for a given state and a finite population, and is it the one that makes the exchange smallest? | open; kappa matched to the bond does better than 4 (Part E) | HW-SP1 |
+| [QR-SP2](quantum_residual.md#10-open-items) | Which assumptions of QR2 can be weakened: Galilean invariance for the free part, a packet that changes with time, a law for the density alone? | open | Props QR2, HW2; OW17 |
+| [QR-SP3](quantum_residual.md#10-open-items) | A bond that breaks: bound and separated worlds in one state. | open | HW-SP5 |
+| [QR-SP4](quantum_residual.md#10-open-items) | A real molecule: three dimensions, rotation, free centre of mass, exchange of the protons. | open | WC-SP7; step 32 §10.4 |
+| [QR-SP5](quantum_residual.md#10-open-items) | The higher conditions M_3, M_4, ... on Husimi's function: their meaning for mixed states as several populations of worlds, and a law for n alone that preserves M_2[n] = 0. | open | Prop QR8; QR-SP2 |
+
 ### Step 33 — [Husimi worlds](husimi_worlds.md#11-open-items)
 
 | ID | Question | Status | Related |
 |---|---|---|---|
 | [HW-SP1](husimi_worlds.md#11-open-items) | What fixes the stiffness kappa of the partner: a constant, the environment, or a convention? | open by the owner's decision (31 December 2026), to be fixed later by analysis or by a physical assumption; free motion argues for kappa > 0 (§9) | OW-SP2; Props HW6, HW7 |
 | [HW-SP2](husimi_worlds.md#11-open-items) | When does the result of a single world converge? Criterion: the integral of dt/G is finite. | open; an estimate and two runs | Prop HW7; Prop OW18 |
-| [HW-SP3](husimi_worlds.md#11-open-items) | What does the odd part of the exchange, the quantum residual, do to a Husimi ensemble and to the parity of pairs? | open; next part | Props OW1, OW7; HL1 |
+| [HW-SP3](husimi_worlds.md#11-open-items) | What does the odd part of the exchange do to a Husimi ensemble and to the parity of pairs? | answered in step 34: it maintains the ensemble (QR2, QR3), and its direct share in the residual is small or zero (QR4, QR5) | Props OW1, OW7; HL1 |
 | [HW-SP4](husimi_worlds.md#11-open-items) | A Bell test by relative frequencies of worlds after two amplifiers with late settings. | open | Prop HW8; supplement/worlds_benchmarks.md §3 |
 | [HW-SP5](husimi_worlds.md#11-open-items) | A model of a permanent record, in which worlds with different results stop interacting. | open | OW-SP6; OW-SP8 |
 
