@@ -240,7 +240,7 @@ def part_F():
     ax[1].set_title("(b) Rule for a world: one side only;\n      all orders remain", loc="left")
     ks = np.array([.25, 1, 4, 16, 64]); r = shares(27.36, ks)
     for j, (n, c, m) in enumerate((("clocks", blue, "o"), ("Newton", orange, "s"), ("even part", green, "^"), ("odd part", "k", "D"))): ax[2].loglog(ks, r[:, j], color=c, marker=m, lw=1.8, ms=5); ax[2].text(74, r[-1, j], n, va="center")
-    ax[2].axhline(1, color=grey, lw=.8, ls="--"); ax[2].set_xlim(.2, 260); ax[2].set_xticks(ks, ["1/4", "1", "4", "16", "64"]); ax[2].minorticks_off(); ax[2].set_xlabel("stiffness of the partner, $\\kappa$"); ax[2].set_ylabel("share in the rate of parity (rms)"); ax[2].set_title("(c) Where the residual is carried,\n      Morse bond at 33 fs", loc="left")
+    ax[2].hlines(1, .2, 64, color=grey, lw=.8, ls="--"); ax[2].set_xlim(.2, 260); ax[2].set_xticks(ks, ["1/4", "1", "4", "16", "64"]); ax[2].minorticks_off(); ax[2].set_xlabel("stiffness of the partner, $\\kappa$"); ax[2].set_ylabel("share in the rate of parity (rms)"); ax[2].set_title("(c) Where the residual is carried,\n      Morse bond at 33 fs", loc="left")
     save(fig, "quantum_residual_orders.png")
 
     M = bond_model(1, 1.); st = exact(gauss(M.x, DISP), M.x); w = M.start(3000, [(DISP, 0.)], np.random.default_rng(1)); ev, t1 = 8, 27.36; path = [w[0][:, 0].copy()]
