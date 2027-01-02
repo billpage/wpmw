@@ -6,6 +6,7 @@
    1. steps():  d = 1 or 2, the company is added up on a grid.
         V = sum_a U_a(q_a) + c q1 q2 + W(q1 - q2),  W(r) = w0 exp(-r^2 / 2 b^2)
         U: type 0 Morse D (1 - exp(-a q))^2, par = {D, a};  type 1 quartic c2 q^2 + c4 q^4, par = {c2, c4}
+        type 2 (step 34): U_1 is the Morse bond, U_2 a harmonic trap of stiffness worlds_trap
         partner packet g = exp(-s'As/2 - i ch s'Ks); K holds c, so the exchange term is R1(q1,s1) + R2(q2,s2).
    2. fsteps(): any d <= 16, no grid: a trap for each of d particles and W between every two.
 
@@ -18,6 +19,7 @@
 #include <string.h>
 typedef double complex cd;
 #define NS 128
+double worlds_trap = 1.0;  /* type 2 only */
 double worlds_floor = 1e-3; /* weights 1/sqrt(n): n is never taken smaller than this times its largest value */
 typedef struct {
   int d, type, nx;
@@ -25,7 +27,7 @@ typedef struct {
   int single;
 } Sys; /* K,A: 11,12,22; S: reach of the packet */
 static inline double U(const Sys *s, double q) {
-  if (s->type == 0) {
+  if (s->type != 1) {
     double e = 1 - exp(-s->par[1] * q);
     return s->par[0] * e * e;
   }
@@ -33,18 +35,21 @@ static inline double U(const Sys *s, double q) {
   return s->par[0] * q2 + s->par[1] * q2 * q2;
 }
 static inline double dU(const Sys *s, double q) {
-  if (s->type == 0) {
+  if (s->type != 1) {
     double e = exp(-s->par[1] * q);
     return 2 * s->par[0] * s->par[1] * e * (1 - e);
   }
   return 2 * s->par[0] * q + 4 * s->par[1] * q * q * q;
 }
+/* the second coordinate */
+static inline double U2(const Sys *s, double q) { return s->type == 2 ? 0.5 * worlds_trap * q * q : U(s, q); }
+static inline double dU2(const Sys *s, double q) { return s->type == 2 ? worlds_trap * q : dU(s, q); }
 static inline double Wp(const Sys *s, double r) { return s->w0 * exp(-r * r / (2 * s->b * s->b)); }
 static inline double dWp(const Sys *s, double r) { return -r / (s->b * s->b) * Wp(s, r); }
 static double Vt(const Sys *s, const double *q) {
   double v = U(s, q[0]);
   if (s->d == 2) {
-    v += U(s, q[1]) + s->c * q[0] * q[1];
+    v += U2(s, q[1]) + s->c * q[0] * q[1];
     if (s->w0 != 0) v += Wp(s, q[0] - q[1]);
   }
   return v;
@@ -53,7 +58,7 @@ static void force(const Sys *s, const double *q, double *f) {
   f[0] = -dU(s, q[0]);
   if (s->d == 2) {
     f[0] -= s->c * q[1];
-    f[1] = -dU(s, q[1]) - s->c * q[0];
+    f[1] = -dU2(s, q[1]) - s->c * q[0];
     if (s->w0 != 0) {
       double e = dWp(s, q[0] - q[1]);
       f[0] -= e;
@@ -235,11 +240,11 @@ void contact(const Sys *s, long N, double *q, double *p, double *th, double *n, 
           for (int i = 0; i < n0; i++) h1[i] = h0[i] * t1[i];
           P[0] = push(h0, h1, n0, u0, s->dx, P[0], &th[k], &n[k]);
         }
-        double V2 = U(s, Q[1]), d2 = dU(s, Q[1]);
+        double V2 = U2(s, Q[1]), d2 = dU2(s, Q[1]);
         ph(e1, n0, P[0], u0, s->dx, -1);
         for (int j = 0; j < m0; j++) {
           double v = v0 + j * s->dx;
-          t2[j] = cexp(-I * dt * (U(s, Q[1] + v) - V2 - d2 * v - 0.5 * s->K[2] * v * v));
+          t2[j] = cexp(-I * dt * (U2(s, Q[1] + v) - V2 - d2 * v - 0.5 * s->K[2] * v * v));
           h0[j] = 0;
         }
         for (int i = 0; i < n0; i++) {
