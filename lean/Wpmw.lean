@@ -12,3 +12,4 @@ import Wpmw.SeveralParticles
 import Wpmw.DensityOfWorlds
 import Wpmw.HusimiFlow
 import Wpmw.HusimiWorlds
+import Wpmw.QuantumResidual

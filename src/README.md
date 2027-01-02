@@ -1584,6 +1584,11 @@ see that directory's README for the ladder itself.
   two stiffnesses of the partner. D: does the result of one world converge? E: the ground state of an
   oscillator. F: two entangled particles without a force. G: figure. About seven minutes.
 
+- `demo_quantum_residual.py` — companion to step 34, `docs/analysis/quantum_residual.md` (QR1 to QR8). A: exact
+  identities. B: a Morse bond with the parameters of H₂, with parts of the exchange removed. C: who carries
+  the residual of a pair. D: the force on a world by parts. E: worlds with clocks of their own, one bond and
+  two nuclei (uses `worlds.c`; about 40 minutes on 12 threads). F: figures. Without E three minutes.
+
 - `study_worlds_benchmarks.py` with `worlds.c` — companion to
   `docs/supplement/worlds_benchmarks.md` (WB1, WB2): worlds with their own clocks, compiled C
   (needs `gcc`), one or two degrees of freedom on a grid or any number of particles without one.

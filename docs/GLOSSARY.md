@@ -1268,6 +1268,8 @@ stiffness $`\kappa`$.
   one cell ([§17](analysis/opposite_worlds.md#17-addendum-the-density-of-worlds-is-husimis-function), Proposition OW15).
 - **What it does to a finite population:** it sets the shape of a world's company, the neighbourhood of worlds that
   supplies its amplitude ([step 33 §2](analysis/husimi_worlds.md#partner-configuration-and-company)).
+- **What fixes its well:** the shape of the packet, $`(\hbar^2/2m)\,g''/g`$ up to a constant
+  ([step 34 §2](analysis/quantum_residual.md#2-the-exchange-is-forced), Proposition QR2).
 - **Not to confuse with:** the two *partners* of a sea [pair](#pair).
 
 ### phase
@@ -1402,6 +1404,11 @@ and odd, hence signed, so it cannot be a one-body Markov jump generator: the
 negative part is supplied by the sea.
 
 - **Defined:** [`ORIENTATION.md` §4](../ORIENTATION.md#4-what-the-residual-events-actually-are).
+- **In steps 32 to 34** there are no such events. The residual is a property of a *pair* of worlds,
+  $`V(X + y) - V(X - y) - 2V'(X)\,y`$, where the half chord $`y`$ is half the separation of the worlds plus
+  the displacement of the [partner](#partner-packet). Clocks, Newton's forces and the exchange share it
+  ([step 34 §4](analysis/quantum_residual.md#4-the-residual-belongs-to-pairs), Proposition QR4). It is not the
+  odd part of the exchange.
 - **Not to confuse with:** a numerical residual or error.
 
 ### row

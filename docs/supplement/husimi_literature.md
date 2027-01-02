@@ -72,8 +72,8 @@ For a free particle or a harmonic oscillator Wigner's function obeys Liouville's
 
 In step 32 this can be seen in the motion of the worlds. Everything beyond Newton's motion is in the exchange term $`R_\kappa(q, \hat s)`$, with $`\hat s = i\hbar\,\partial_p`$, which splits into a part even in $`s`$ and a part odd in $`s`$.
 
-- **The odd part** starts with $`\tfrac16V'''s^3`$. It is Wigner's residual up to a factor 2 (step 32, §7), and it alone changes the parity carried along Newton's path (OW1). **It is the quantum part of the motion.**
-- **The even part** starts with $`\tfrac12c\,s^2`$. It does not change the parity carried along Newton's path. **Its job is to keep the partner packet in shape.**
+- **The odd part** starts with $`\tfrac16V'''s^3`$. As a function it is Wigner's residual up to a factor 2 (step 32, §7), but the rule evaluates it at the displacement $`s`$ of the partner and not at the half chord between two worlds. It is absent when $`V''' = 0`$.
+- **The even part** starts with $`\tfrac12c\,s^2`$. For a quadratic potential it is the whole exchange, it leaves the parity carried along Newton's path unchanged, and **its job is to keep the partner packet in shape.**
 
 **Proposition HL1 (curvature is a push; García de Polavieja 1996).** *For any amplitude $`\Phi`$, the part $`\tfrac12c\,\hat s^2`$ of the exchange changes the density of worlds in the same way as a flow in momentum with the velocity $`\hbar c\,\partial_p\theta`$:*
 
@@ -96,7 +96,9 @@ In form, this part of the exchange is the kinetic term of a Schrödinger equatio
 | oscillator, $`V'' = 4 = \kappa`$ | 1.00 | 0 | 0 | 0 |
 | double well | 1.33 | **0.62** | 0.09 | 0.43 |
 
-So it would be wrong to say that worlds obey classical mechanics apart from a quantum residual connected with Wigner's function and parity. There are three contributions: **Newton's laws move the worlds, the even part of the exchange keeps their density equal to Husimi's function, and the odd part changes the parity.** In the double well the even part is a larger correction than the odd part.
+So it would be wrong to say that worlds obey classical mechanics apart from a quantum residual connected with Wigner's function and parity. There are three contributions: **Newton's laws move the worlds, and the even and the odd part of the exchange together keep their density equal to Husimi's function.** In the double well the even part is a larger correction than the odd part.
+
+**Corrected on 1 January 2027.** An earlier version of this section said that the odd part alone changes the parity and is the quantum part of the motion. That was wrong. The parity belongs to pairs of worlds. All parts of the rule contribute to its change, mainly the clocks, and for a cubic potential the direct share of the odd part is zero. See step 34 ([`quantum_residual.md`](../analysis/quantum_residual.md), Propositions QR4 and QR5).
 
 ---
 

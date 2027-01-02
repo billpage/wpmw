@@ -959,6 +959,12 @@ and Dürr et al. (2003, 2004) under deterministic motion punctuated by stochasti
 - García de Polavieja, G. — "A causal quantum theory in phase space." *Phys. Lett. A* **220**, 303–314
   (1996). https://doi.org/10.1016/0375-9601(96)00523-3. One particle guided by a wave on phase space,
   distributed by Husimi's function; on a line its motion is that of step 32 (OW9(a)). Read in full.
+- Huber, J. D.; Kleinmann, M. — "Certain Quantum States Already Require Quantum Time Evolution" (2026).
+  https://arxiv.org/abs/2610.32937. Within a class of brackets, some states stay acceptable in an anharmonic
+  potential only under Moyal's; related to QR2 of step 34. Extracts read.
+- Van Herstraeten, Z.; Chabaud, U. — "Differential hierarchy of the Husimi representation" (2026).
+  https://arxiv.org/abs/2609.29388. Conditions at single points for a function to be the Husimi function of a
+  state; the second is the condition for clocks (QR8 of step 34).
 - Husimi's function as a density of something real, its dynamics and its paths: the list, with how each
   item was read, is in [`husimi_literature.md`](../docs/supplement/husimi_literature.md), §10 (Bopp 1956;
   O'Connell and Wigner 1981; Takahashi 1989; Skodje et al. 1989; García de Polavieja 1996; Appleby 1999;

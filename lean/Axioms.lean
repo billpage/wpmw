@@ -124,3 +124,10 @@ import Wpmw
 #print axioms Wpmw.HusimiWorlds.ground_state_turns
 #print axioms Wpmw.HusimiWorlds.far_field_place
 #print axioms Wpmw.HusimiWorlds.far_field_velocity
+#print axioms Wpmw.QuantumResidual.kinetic_cancels
+#print axioms Wpmw.QuantumResidual.exchange_forced
+#print axioms Wpmw.QuantumResidual.exchange_is_remainder
+#print axioms Wpmw.QuantumResidual.no_exchange_quadratic
+#print axioms Wpmw.QuantumResidual.no_odd_quadratic
+#print axioms Wpmw.QuantumResidual.pair_split
+#print axioms Wpmw.QuantumResidual.odd_average_zero

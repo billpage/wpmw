@@ -304,7 +304,7 @@ Dittrich, Viviescas and Sandoval (2006) and Dittrich, Gómez and Pachón (2010) 
 
 These prescriptions are semiclassical and omit the exchange described by OW7. How important the omission is depends on the problem. In the double well the exchange accounts for nearly all of the tunnelling (§8).
 
-The link with the ladder is simple. By CA2 the chord action has a part linear in the chord, which is Liouville streaming, and the residual $`R(X, Y)`$, which is the whole quantum part of the QLE. The odd part of $`R_\kappa(q, s)`$ in $`s`$ is that same residual, up to a factor 2 (Lean: `odd_part`). The ladder evaluates the residual at the midpoint of a chord between two worlds. Here each end of the chord has its own remainder term.
+The link with the ladder is simple. By CA2 the chord action has a part linear in the chord, which is Liouville streaming, and the residual $`R(X, Y)`$, which is the whole quantum part of the QLE. The odd part of $`R_\kappa(q, s)`$ in $`s`$ is that same residual, up to a factor 2 (Lean: `odd_part`). The ladder evaluates the residual at the midpoint of a chord between two worlds. Here each end of the chord has its own remainder term. How the residual is shared among the clocks, Newton's forces and the two parts of $`R_\kappa`$ is the subject of step 34 ([`quantum_residual.md`](quantum_residual.md), QR4 and QR5).
 
 ---
 
